@@ -823,8 +823,9 @@
           <h3>Playing the Bells</h3>
           <ul>
             <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> — Ring Quarter Bells 1–4 (G♯4, F♯4, E4, B3)</li>
-            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E2, 13.5-ton Great Bell)</li>
+            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E2, 13.7-tonne dead-hung Great Bell)</li>
             <li>Click or tap directly on any bell inside the 3D belfry, or tap the brass keys below</li>
+            <li>Watch the 6 external counterweighted hammers (including 2 alternating hammers on Bell 4), rubber stirrup buffers, and vertical pull-wires operate inside the cast-iron belfry frame</li>
           </ul>
         </div>
 
@@ -861,12 +862,46 @@
        1. CONFIGURATION, TUNINGS & WESTMINSTER MELODIES
        ========================================================================= */
     const BELL_INFO = [
-      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 415.30, keyLabel: '1 / A', radius: 0.38, height: 0.72, pos: [-1.80, 38.68,  1.25], swingAxis: 'x', hammerSide: -1, color: [0.58, 0.45, 0.28], decay: 3.6 },
-      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 369.99, keyLabel: '2 / S', radius: 0.43, height: 0.80, pos: [ 1.80, 38.68,  1.25], swingAxis: 'x', hammerSide:  1, color: [0.56, 0.43, 0.27], decay: 3.9 },
-      { id: 2, name: 'Bell 3', note: 'E4',  freq: 329.63, keyLabel: '3 / D', radius: 0.48, height: 0.90, pos: [-1.52, 39.24, -1.38], swingAxis: 'x', hammerSide: -1, color: [0.53, 0.41, 0.26], decay: 4.3 },
-      { id: 3, name: 'Bell 4', note: 'B3',  freq: 246.94, keyLabel: '4 / F', radius: 0.54, height: 1.00, pos: [ 1.52, 39.24, -1.38], swingAxis: 'x', hammerSide:  1, color: [0.50, 0.39, 0.25], decay: 4.8 },
-      { id: 4, name: 'Big Ben', note: 'E2', freq: 82.41,  keyLabel: 'Space', radius: 0.96, height: 1.78, pos: [ 0.00, 38.88,  0.00], swingAxis: 'z', hammerSide:  1, color: [0.46, 0.35, 0.22], decay: 7.4 }
+      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 415.30, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.65, 38.86,  1.38], hammers: [{ azimuth: -Math.PI * 0.42, hScale: 0.62 }], color: [0.58, 0.45, 0.28], decay: 3.6 },
+      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 369.99, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.65, 38.86,  1.38], hammers: [{ azimuth: -Math.PI * 0.58, hScale: 0.66 }], color: [0.56, 0.43, 0.27], decay: 3.9 },
+      { id: 2, name: 'Bell 3', note: 'E4',  freq: 329.63, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.58, 39.04, -1.38], hammers: [{ azimuth: -0.20, hScale: 0.72 }], color: [0.53, 0.41, 0.26], decay: 4.3 },
+      { id: 3, name: 'Bell 4', note: 'B3',  freq: 246.94, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.52, 39.10, -1.38], hammers: [{ azimuth: Math.PI + 0.22, hScale: 0.82 }, { azimuth: 1.42, hScale: 0.82 }], color: [0.50, 0.39, 0.25], decay: 4.8 },
+      { id: 4, name: 'Big Ben', note: 'E2', freq: 82.41,  keyLabel: 'Space', radius: 1.02, height: 1.72, pos: [ 0.00, 38.72,  0.00], hammers: [{ azimuth: Math.PI, hScale: 1.15 }], color: [0.46, 0.35, 0.22], decay: 7.4 }
     ];
+
+    const HAMMER_SPECS = [];
+    BELL_INFO.forEach((info) => {
+      info.hammerIndices = [];
+      const strikeR = info.radius * 0.96;
+      const strikeY = info.pos[1] - info.height * 0.90;
+      info.hammers.forEach((hc) => {
+        const idx = HAMMER_SPECS.length;
+        info.hammerIndices.push(idx);
+        const s = hc.hScale;
+        const L_arm = 0.62 * s;
+        const L_tail = 0.36 * s;
+        const pivotDropY = 0.18 * s;
+        const dirX = Math.cos(hc.azimuth);
+        const dirZ = Math.sin(hc.azimuth);
+        const px = info.pos[0] + dirX * (strikeR + L_arm);
+        const py = strikeY + pivotDropY;
+        const pz = info.pos[2] + dirZ * (strikeR + L_arm);
+        HAMMER_SPECS.push({
+          id: idx,
+          bellId: info.id,
+          azimuth: hc.azimuth,
+          dirX,
+          dirZ,
+          hScale: s,
+          L_arm,
+          L_tail,
+          pivotDropY,
+          pivot: [px, py, pz],
+          stirrupPos: [px - dirX * (L_arm * 0.48), py - 0.135 * s, pz - dirZ * (L_arm * 0.48)],
+          tailRest: [px + dirX * L_tail, py, pz + dirZ * L_tail]
+        });
+      });
+    });
 
     const SKY_MOODS = [
       {
@@ -929,7 +964,7 @@
       westminster: { yaw: 0.36, pitch:  0.08, dist: 84.0, targetX: 0.0, targetY: 23.0, targetZ:  0.0 },
       street:      { yaw: 0.38, pitch: -0.14, dist: 42.0, targetX: 6.5, targetY: 13.5, targetZ: -6.0 },
       clock:       { yaw: 0.32, pitch:  0.08, dist: 16.5, targetX: 0.0, targetY: 30.2, targetZ:  0.0 },
-      belfry:      { yaw: 0.06, pitch:  0.10, dist: 11.4, targetX: 0.0, targetY: 37.8, targetZ:  0.0 }
+      belfry:      { yaw: 0.22, pitch:  0.09, dist:  8.6, targetX: 0.0, targetY: 37.55, targetZ:  0.0 }
     };
 
     function bridgeY(z) {
@@ -1634,29 +1669,36 @@
         }
       }
 
-      // Lathe-revolved 3D bell mesh (pivot at crown y=0, body hangs down to -height)
-      addBell(radius, height, segs, bodyColor, goldColor) {
-        // Profile: [rNorm, yNorm, isGoldBand]
+      // Lathe-revolved dead-hung 3D bell mesh (pivot at crown y=0, body hangs to -height, bolted iron yoke above)
+      addBell(radius, height, segs, bodyColor, goldColor, isGreatBell = false) {
+        const prevSurf = this._surfaceType;
+        const prevRough = this._roughness;
+
+        // Profile: [rNorm, yNorm, isGoldBand] with realistic cordons & heavy sound bow
         const profile = [
           [0.00,  0.00, false],
           [0.24, -0.02, false],
           [0.42, -0.08, false],
-          [0.45, -0.14, true],  // upper gilded band
-          [0.46, -0.20, false],
-          [0.50, -0.38, false],
-          [0.56, -0.56, false],
-          [0.67, -0.72, true],  // inscription gold band
-          [0.72, -0.77, false],
-          [0.86, -0.89, false],
-          [0.98, -0.96, true],  // sound bow gold rim
-          [1.02, -1.00, true],
-          [0.90, -1.00, false], // thick inner lip
-          [0.76, -0.89, false],
-          [0.59, -0.73, false],
-          [0.47, -0.52, false],
-          [0.40, -0.25, false],
-          [0.20, -0.10, false],
-          [0.00, -0.09, false]
+          [0.46, -0.13, true],  // upper shoulder gilded cordon
+          [0.45, -0.17, false],
+          [0.47, -0.22, false],
+          [0.51, -0.38, false],
+          [0.57, -0.55, false],
+          [0.64, -0.66, true],  // upper waist cordon
+          [0.66, -0.71, false],
+          [0.71, -0.76, true],  // inscription gold band
+          [0.74, -0.80, false],
+          [0.88, -0.90, false],
+          [1.00, -0.95, true],  // sound bow gold rim
+          [1.03, -0.99, true],
+          [0.97, -1.00, false],
+          [0.88, -0.99, false], // thick dead-hung bronze sound bow lip
+          [0.75, -0.88, false],
+          [0.58, -0.72, false],
+          [0.46, -0.51, false],
+          [0.39, -0.24, false],
+          [0.20, -0.09, false],
+          [0.00, -0.08, false]
         ];
 
         for (let p = 0; p < profile.length - 1; p++) {
@@ -1664,9 +1706,10 @@
           const [r1n, y1n, g1] = profile[p + 1];
           const r0 = r0n * radius, y0 = y0n * height;
           const r1 = r1n * radius, y1 = y1n * height;
-          const col = (g0 && g1) ? goldColor : bodyColor;
+          const isBand = g0 && g1;
+          const col = isBand ? goldColor : bodyColor;
+          this.setSurface(0, isBand ? 0.24 : 0.30);
 
-          // Profile tangent -> radial outward normal
           const dr = r1 - r0, dy = y1 - y0;
           let nr = -dy, ny = dr;
           const nl = Math.hypot(nr, ny) || 1;
@@ -1676,8 +1719,8 @@
           for (let s = 0; s <= segs; s++) {
             const a = (s / segs) * Math.PI * 2;
             const ca = Math.cos(a), sa = Math.sin(a);
-            this.addVertex(ca*r0, y0, sa*r0, ca*nr, ny, sa*nr, col[0], col[1], col[2], 0.92, 0.0);
-            this.addVertex(ca*r1, y1, sa*r1, ca*nr, ny, sa*nr, col[0], col[1], col[2], 0.92, 0.0);
+            this.addVertex(ca*r0, y0, sa*r0, ca*nr, ny, sa*nr, col[0], col[1], col[2], 0.90, 0.0);
+            this.addVertex(ca*r1, y1, sa*r1, ca*nr, ny, sa*nr, col[0], col[1], col[2], 0.90, 0.0);
           }
           for (let s = 0; s < segs; s++) {
             const i = base + s * 2;
@@ -1685,12 +1728,44 @@
           }
         }
 
-        // Internal clapper hanging inside the sound bow
-        const iron = [0.22, 0.21, 0.20];
-        this.addCylinder(0, -height * 0.45, 0, radius * 0.055, radius * 0.04, height * 0.78, 8, iron, 0.85, 0);
-        this.addSphere(0, -height * 0.87, 0, radius * 0.16, 10, 8, goldColor, 0.9, 0);
-        // Top crown headstock bar
-        this.addBox(0, height * 0.09, 0, radius * 0.9, height * 0.14, radius * 0.34, iron, 0.7, 0);
+        // Fixed dead-hung cast-iron crown suspension plate, bolted iron yoke & hanger rods up to girder
+        // (No internal clappers: real Elizabeth Tower bells hang dead and are struck from outside)
+        const iron = [0.18, 0.19, 0.22];
+        const boltMetal = [0.34, 0.36, 0.40];
+        this.setSurface(0, 0.38);
+        this.addCylinder(0, height * 0.025, 0, radius * 0.38, radius * 0.36, height * 0.06, 12, iron, 0.78, 0);
+        this.addBox(0, height * 0.11, 0, radius * 0.88, height * 0.11, radius * 0.46, iron, 0.75, 0);
+        this.addBox(0, height * 0.20, 0, radius * 0.66, height * 0.08, radius * 0.56, iron, 0.75, 0);
+        [[-0.24, -0.14], [0.24, -0.14], [-0.24, 0.14], [0.24, 0.14]].forEach(([bx, bz]) => {
+          this.addCylinder(bx * radius, height * 0.12, bz * radius, radius * 0.045, radius * 0.045, height * 0.24, 6, boltMetal, 0.85, 0);
+        });
+
+        // Historic 1859 crack & Sir George Airy's square anti-propagation cut on Big Ben's front (+Z) sound bow
+        if (isGreatBell) {
+          const crackCol = [0.06, 0.055, 0.05];
+          const notchCol = [0.03, 0.03, 0.03];
+          this.setSurface(0, 0.92);
+          const crackPts = [
+            [ 0.06, 1.035, -0.99],
+            [ 0.02, 1.015, -0.94],
+            [-0.04, 0.885, -0.86],
+            [ 0.01, 0.775, -0.78],
+            [-0.03, 0.675, -0.69]
+          ];
+          for (let k = 0; k < crackPts.length - 1; k++) {
+            const [dx0, rn0, yn0] = crackPts[k];
+            const [dx1, rn1, yn1] = crackPts[k + 1];
+            const mx = (dx0 + dx1) * 0.5 * radius;
+            const mr = (rn0 + rn1) * 0.5 * radius + 0.008;
+            const my = (yn0 + yn1) * 0.5 * height;
+            const segH = Math.abs(yn1 - yn0) * height + 0.025;
+            this.addBox(mx, my, mr, 0.024, segH, 0.026, crackCol, 0.2, 0);
+          }
+          // Square anti-propagation hole cut at top of the 1859 crack
+          this.addBox(-0.03 * radius, -0.66 * height, 0.65 * radius + 0.012, 0.078 * radius, 0.078 * radius, 0.04, notchCol, 0.1, 0);
+        }
+
+        this.setSurface(prevSurf, prevRough);
       }
 
       upload(gl) {
@@ -2717,59 +2792,232 @@
         sb.addBox(gx, 33.9, gz, Math.abs(ca)*4.4 + Math.abs(sa)*0.52, 0.22, Math.abs(sa)*4.4 + Math.abs(ca)*0.52, gold, 0.88, 0);
       }
 
-      // 4) Open Belfry Chamber (y = 34.4 .. 40.4) — Wide open sightlines to all 5 bells!
+      // 4) Open Belfry Chamber (y = 34.4 .. 40.4) — Authentic Elizabeth Tower Interior & Frame
+      const oakDeckCol  = [0.34, 0.24, 0.14];
+      const ironDark    = [0.14, 0.16, 0.19];
+      const ironRib     = [0.21, 0.23, 0.27];
+      const brassCol    = [0.76, 0.58, 0.24];
+
+      // 4 main stone corner piers
       [[-2.62,-2.62],[2.62,-2.62],[-2.62,2.62],[2.62,2.62]].forEach(([px, pz]) => {
         sb.setSurface(1);
         sb.addBox(px, 37.4, pz, 0.76, 6.0, 0.76, stoneLight);
         sb.setSurface(0, 0.24);
         sb.addBox(px, 40.3, pz, 0.88, 0.26, 0.88, gold, 0.85, 0);
       });
-      // Lower balustrade railings, upper arch lintels, & stone arch spandrels/voussoirs on all 4 sides
+
+      // Lower stone balustrade, interior wrought-iron visitor safety railing, Gothic triple-arch columns & spandrels
       [-2.62, 2.62].forEach((bz) => {
+        const innerZ = bz > 0 ? bz - 0.28 : bz + 0.28;
         sb.setSurface(1);
         sb.addBox(0, 34.75, bz, 5.2, 0.65, 0.42, stoneDark);
         sb.setSurface(0, 0.25);
         sb.addBox(0, 35.12, bz, 5.2, 0.12, 0.50, gold, 0.8, 0);
+        // Gothic flanking arch columns (keep wide central opening ±1.58 unobstructed)
+        [-1.58, 1.58].forEach((cx) => {
+          sb.setSurface(1);
+          sb.addBox(cx, 37.16, bz, 0.26, 3.85, 0.28, stoneLight);
+          sb.addBox(cx, 35.30, bz, 0.34, 0.18, 0.34, stoneDark);
+          sb.addBox(cx, 39.04, bz, 0.36, 0.20, 0.36, stoneLight);
+        });
+        // Upper lintel, triple-arch voussoir spandrels & central keystone
         sb.setSurface(1);
         sb.addBox(0, 40.05, bz, 5.4, 0.70, 0.56, stoneLight);
-        sb.addBox(-1.78, 39.42, bz, 0.92, 0.58, 0.46, stone);
-        sb.addBox( 1.78, 39.42, bz, 0.92, 0.58, 0.46, stone);
-        sb.addBox(0, 39.56, bz, 0.48, 0.34, 0.50, stoneLight);
+        sb.addBox(-1.92, 39.38, bz, 0.92, 0.64, 0.44, stone);
+        sb.addBox( 1.92, 39.38, bz, 0.92, 0.64, 0.44, stone);
+        sb.addBox(-1.26, 39.46, bz, 0.52, 0.48, 0.42, stone);
+        sb.addBox( 1.26, 39.46, bz, 0.52, 0.48, 0.42, stone);
+        sb.addBox(0, 39.58, bz, 0.44, 0.34, 0.48, stoneLight);
         sb.setSurface(0, 0.24);
-        sb.addBox(0, 39.65, bz, 4.9, 0.14, 0.62, gold, 0.85, 0);
+        sb.addBox(0, 39.68, bz, 4.9, 0.12, 0.60, gold, 0.85, 0);
+        // Dark wrought-iron visitor safety balustrade inside parapet
+        sb.setSurface(0, 0.36);
+        sb.addBox(0, 35.84, innerZ, 4.5, 0.05, 0.05, ironDark, 0.72, 0);
+        sb.addBox(0, 35.48, innerZ, 4.5, 0.035, 0.035, ironDark, 0.72, 0);
+        for (let bx = -2.0; bx <= 2.0; bx += 0.50) {
+          sb.addBox(bx, 35.48, innerZ, 0.035, 0.72, 0.035, ironDark, 0.72, 0);
+        }
       });
       [-2.62, 2.62].forEach((bx) => {
+        const innerX = bx > 0 ? bx - 0.28 : bx + 0.28;
         sb.setSurface(1);
         sb.addBox(bx, 34.75, 0, 0.42, 0.65, 5.2, stoneDark);
         sb.setSurface(0, 0.25);
         sb.addBox(bx, 35.12, 0, 0.50, 0.12, 5.2, gold, 0.8, 0);
+        [-1.58, 1.58].forEach((cz) => {
+          sb.setSurface(1);
+          sb.addBox(bx, 37.16, cz, 0.28, 3.85, 0.26, stoneLight);
+          sb.addBox(bx, 35.30, cz, 0.34, 0.18, 0.34, stoneDark);
+          sb.addBox(bx, 39.04, cz, 0.36, 0.20, 0.36, stoneLight);
+        });
         sb.setSurface(1);
         sb.addBox(bx, 40.05, 0, 0.56, 0.70, 5.4, stoneLight);
-        sb.addBox(bx, 39.42, -1.78, 0.46, 0.58, 0.92, stone);
-        sb.addBox(bx, 39.42,  1.78, 0.46, 0.58, 0.92, stone);
-        sb.addBox(bx, 39.56, 0, 0.50, 0.34, 0.48, stoneLight);
+        sb.addBox(bx, 39.38, -1.92, 0.44, 0.64, 0.92, stone);
+        sb.addBox(bx, 39.38,  1.92, 0.44, 0.64, 0.92, stone);
+        sb.addBox(bx, 39.46, -1.26, 0.42, 0.48, 0.52, stone);
+        sb.addBox(bx, 39.46,  1.26, 0.42, 0.48, 0.52, stone);
+        sb.addBox(bx, 39.58, 0, 0.48, 0.34, 0.44, stoneLight);
         sb.setSurface(0, 0.24);
-        sb.addBox(bx, 39.65, 0, 0.62, 0.14, 4.9, gold, 0.85, 0);
+        sb.addBox(bx, 39.68, 0, 0.60, 0.12, 4.9, gold, 0.85, 0);
+        sb.setSurface(0, 0.36);
+        sb.addBox(innerX, 35.84, 0, 0.05, 0.05, 4.5, ironDark, 0.72, 0);
+        sb.addBox(innerX, 35.48, 0, 0.035, 0.035, 4.5, ironDark, 0.72, 0);
+        for (let bz = -2.0; bz <= 2.0; bz += 0.50) {
+          sb.addBox(innerX, 35.48, bz, 0.035, 0.72, 0.035, ironDark, 0.72, 0);
+        }
       });
-      // Interior dark wrought-iron bell frame beams (aligned to updated bell layout)
-      sb.setSurface(0, 0.34);
-      sb.addBox(0, 39.18,  1.25, 4.6, 0.24, 0.26, iron, 0.75, 0);
-      sb.addBox(0, 39.40, -1.38, 4.6, 0.24, 0.26, iron, 0.75, 0);
-      sb.addBox(0, 39.12,  0.00, 4.6, 0.30, 0.34, iron, 0.75, 0);
-      sb.addBox(-1.80, 39.18, 0, 0.22, 0.24, 4.6, iron, 0.75, 0);
-      sb.addBox( 1.80, 39.18, 0, 0.22, 0.24, 4.6, iron, 0.75, 0);
-      sb.addBox(-1.52, 39.40, 0, 0.22, 0.24, 4.6, iron, 0.75, 0);
-      sb.addBox( 1.52, 39.40, 0, 0.22, 0.24, 4.6, iron, 0.75, 0);
+
       // Belfry floor plate
       sb.setSurface(1);
       sb.addBox(0, 34.48, 0, 5.2, 0.28, 5.2, stoneDark);
-      // Hammer mounting stanchion posts from belfry floor up to each hammer pivot
+
+      // Heavy Riveted Cast-Iron Girder Bell Frame
       sb.setSurface(0, 0.34);
-      BELL_INFO.forEach((info) => {
-        const hx = info.pos[0] + info.radius * 1.18 * info.hammerSide;
-        const py = info.pos[1] - info.height * 1.15 - 0.12;
-        const postH = Math.max(0.2, py - 34.62);
-        sb.addBox(hx, 34.62 + postH * 0.5, info.pos[2], 0.10, postH, 0.10, iron, 0.8, 0);
+      // 4 main cast-iron corner stanchion columns with baseplates & top caps
+      [[-2.05, -1.85], [2.05, -1.85], [-2.05, 1.85], [2.05, 1.85]].forEach(([cx, cz]) => {
+        sb.addBox(cx, 34.67, cz, 0.38, 0.10, 0.38, ironRib, 0.78, 0);
+        sb.addBox(cx, 36.90, cz, 0.20, 4.46, 0.20, ironDark, 0.78, 0);
+        sb.addBox(cx, 39.06, cz, 0.30, 0.14, 0.30, ironRib, 0.78, 0);
+      });
+      // Perimeter top tie beams & upper diagonal knee-braces (keep open central view)
+      sb.addBox(0, 39.20, -1.85, 4.30, 0.22, 0.22, ironDark, 0.78, 0);
+      sb.addBox(0, 39.20,  1.85, 4.30, 0.22, 0.22, ironDark, 0.78, 0);
+      sb.addBox(-2.05, 39.20, 0, 0.22, 0.22, 3.90, ironDark, 0.78, 0);
+      sb.addBox( 2.05, 39.20, 0, 0.22, 0.22, 3.90, ironDark, 0.78, 0);
+      [[-2.05, -1.55, 1], [2.05, -1.55, 1], [-2.05, 1.55, -1], [2.05, 1.55, -1]].forEach(([kx, kz, sz]) => {
+        for (let step = 0; step < 3; step++) {
+          sb.addBox(kx, 38.45 + step * 0.22, kz + sz * step * 0.08, 0.12, 0.24, 0.14, ironRib, 0.75, 0);
+        }
+      });
+
+      // Twin massive East-West cast-iron I-beam girders suspending Big Ben (z = ±0.34, y = 39.04)
+      [-0.34, 0.34].forEach((gz) => {
+        sb.addBox(0, 39.04, gz, 4.28, 0.34, 0.11, ironDark, 0.78, 0); // girder web
+        sb.addBox(0, 39.24, gz, 4.28, 0.07, 0.24, ironRib, 0.80, 0);  // top flange
+        sb.addBox(0, 38.84, gz, 4.28, 0.07, 0.24, ironRib, 0.80, 0);  // bottom flange
+        [-1.6, -0.8, 0.0, 0.8, 1.6].forEach((rx) => {
+          sb.addBox(rx, 39.04, gz, 0.08, 0.32, 0.22, ironRib, 0.76, 0); // web stiffener ribs
+        });
+      });
+      // Central heavy saddle crossbeams uniting twin girders over Big Ben's crown (y = 39.02..39.26)
+      [-0.40, 0.0, 0.40].forEach((sx) => {
+        sb.addBox(sx, 39.12, 0, 0.18, 0.26, 0.92, ironRib, 0.80, 0);
+      });
+      // Bolted cast-iron crown bolster seating Big Ben's crown solidly into the twin suspension girders
+      sb.addBox(0, 38.86, 0, 0.96, 0.28, 0.84, ironDark, 0.78, 0);
+
+      // Quarter bell longitudinal suspension I-beams (z = ±1.38) & cross girders (x = ±1.60)
+      [-1.38, 1.38].forEach((qz) => {
+        sb.addBox(0, 39.24, qz, 4.28, 0.22, 0.14, ironDark, 0.78, 0);
+        sb.addBox(0, 39.37, qz, 4.28, 0.05, 0.24, ironRib, 0.80, 0);
+        sb.addBox(0, 39.11, qz, 4.28, 0.05, 0.24, ironRib, 0.80, 0);
+      });
+      [-1.60, 1.60].forEach((qx) => {
+        sb.addBox(qx, 39.24, 0, 0.14, 0.22, 3.88, ironDark, 0.78, 0);
+        sb.addBox(qx, 39.37, 0, 0.24, 0.05, 3.88, ironRib, 0.80, 0);
+      });
+      // Solid drop-hangers bridging Quarter Bell crown plates up into suspension girders
+      BELL_INFO.slice(0, 4).forEach((info) => {
+        const crownTop = info.pos[1] + info.height * 0.20;
+        const gapH = Math.max(0.08, 39.22 - crownTop);
+        sb.addBox(info.pos[0], crownTop + gapH * 0.5, info.pos[2], info.radius * 0.72, gapH + 0.08, info.radius * 0.54, ironRib, 0.78, 0);
+      });
+
+      // Under-roof iron ceiling rafters & 4 warm belfry work lanterns
+      sb.addBox(0, 40.26, -0.95, 4.6, 0.14, 0.14, ironDark, 0.75, 0);
+      sb.addBox(0, 40.26,  0.95, 4.6, 0.14, 0.14, ironDark, 0.75, 0);
+      sb.addBox(-0.95, 40.26, 0, 0.14, 0.14, 4.6, ironDark, 0.75, 0);
+      sb.addBox( 0.95, 40.26, 0, 0.14, 0.14, 4.6, ironDark, 0.75, 0);
+      [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
+        sb.setSurface(0, 0.34);
+        sb.addCylinder(lx, 39.88, lz, 0.03, 0.03, 0.42, 6, ironDark, 0.75, 0);
+        sb.addCylinder(lx, 39.67, lz, 0.14, 0.18, 0.06, 8, ironRib, 0.75, 0);
+        sb.setSurface(0, 0.18);
+        sb.addSphere(lx, 39.56, lz, 0.10, 8, 6, [1.0, 0.80, 0.42], 0.0, 0.95);
+      });
+
+      // Historic Oak Timber Crash Platform directly beneath Big Ben (protects tower below)
+      [[-0.96, -0.96], [0.96, -0.96], [-0.96, 0.96], [0.96, 0.96]].forEach(([px, pz]) => {
+        sb.setSurface(0, 0.36);
+        sb.addBox(px, 34.86, pz, 0.18, 0.48, 0.18, ironDark, 0.75, 0);
+      });
+      sb.setSurface(0, 0.36);
+      sb.addBox(0, 35.15, -0.92, 2.24, 0.14, 0.16, ironRib, 0.76, 0);
+      sb.addBox(0, 35.15,  0.92, 2.24, 0.14, 0.16, ironRib, 0.76, 0);
+      sb.setSurface(0, 0.84);
+      for (let pi = -3; pi <= 3; pi++) {
+        sb.addBox(pi * 0.31, 35.30, 0, 0.27, 0.16, 2.26, oakDeckCol, 0.0, 0);
+      }
+
+      // Oriented local-frame builder for the 6 external Hammer A-Frames, U-Stirrups & Floor Sheaves
+      const addAzBox = (ox, oy, oz, lx, ly, lz, w, h, d, az, col, met = 0.0, em = 0.0) => {
+        const ca = Math.cos(az), sa = Math.sin(az);
+        const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+        const rp = (px, py, pz) => [ox + px * ca - pz * sa, oy + py, oz + px * sa + pz * ca];
+        const rn = (nx, ny, nz) => [nx * ca - nz * sa, ny, nx * sa + nz * ca];
+        const x0 = lx - hx, x1 = lx + hx, y0 = ly - hy, y1 = ly + hy, z0 = lz - hz, z1 = lz + hz;
+        const npx = rn(1, 0, 0), nmx = rn(-1, 0, 0), npz = rn(0, 0, 1), nmz = rn(0, 0, -1);
+        sb.addQuad(rp(x1,y0,z1), rp(x1,y0,z0), rp(x1,y1,z0), rp(x1,y1,z1), npx[0], npx[1], npx[2], col, met, em);
+        sb.addQuad(rp(x0,y0,z0), rp(x0,y0,z1), rp(x0,y1,z1), rp(x0,y1,z0), nmx[0], nmx[1], nmx[2], col, met, em);
+        sb.addQuad(rp(x0,y1,z1), rp(x1,y1,z1), rp(x1,y1,z0), rp(x0,y1,z0), 0, 1, 0, col, met, em);
+        sb.addQuad(rp(x0,y0,z0), rp(x1,y0,z0), rp(x1,y0,z1), rp(x0,y0,z1), 0, -1, 0, col, met, em);
+        sb.addQuad(rp(x0,y0,z1), rp(x1,y0,z1), rp(x1,y1,z1), rp(x0,y1,z1), npz[0], npz[1], npz[2], col, met, em);
+        sb.addQuad(rp(x1,y0,z0), rp(x0,y0,z0), rp(x0,y1,z0), rp(x1,y1,z0), nmz[0], nmz[1], nmz[2], col, met, em);
+      };
+
+      HAMMER_SPECS.forEach((spec) => {
+        const [ox, oy, oz] = spec.pivot;
+        const s = spec.hScale;
+        const az = spec.azimuth;
+        const lyFloor = 34.62 - oy;
+
+        sb.setSurface(0, 0.34);
+        if (spec.bellId === 4) {
+          // Big Ben's 200 kg hammer keeps its heavy cast-iron floor A-frame pedestal
+          const postH = Math.max(0.4, oy - 34.62);
+          addAzBox(ox, oy, oz, 0, lyFloor + 0.03, 0, 0.28 * s, 0.06, 0.30 * s, az, ironRib, 0.78);
+          [-0.08 * s, 0.08 * s].forEach((czOff) => {
+            addAzBox(ox, oy, oz, 0, lyFloor + postH * 0.5, czOff, 0.11 * s, postH, 0.045 * s, az, ironDark, 0.78);
+            addAzBox(ox, oy, oz, 0, 0.01 * s, czOff, 0.13 * s, 0.11 * s, 0.06 * s, az, ironRib, 0.80);
+          });
+          addAzBox(ox, oy, oz, 0, lyFloor + postH * 0.45, 0, 0.08 * s, 0.10 * s, 0.16 * s, az, ironRib, 0.76);
+        } else {
+          // Quarter Bells 1-4 hang from overhead cast-iron girder drop-hanger brackets (Y = 39.24)
+          const hangH = Math.max(0.35, 39.24 - oy);
+          addAzBox(ox, oy, oz, 0, 39.24 - oy, 0, 0.38 * s, 0.07, 0.42 * s, az, ironRib, 0.80);
+          if (oz < -1.25) {
+            sb.addBox(ox, 39.24, -1.615, 0.16, 0.18, 0.56, ironDark, 0.78, 0);
+          } else if (ox < 0) {
+            const xMin = -2.05, xMax = Math.max(-1.52, ox + 0.14);
+            sb.addBox((xMin + xMax) * 0.5, 39.24, oz, xMax - xMin, 0.18, 0.16, ironDark, 0.78, 0);
+          } else {
+            const xMin = Math.min(1.52, ox - 0.14), xMax = 2.05;
+            sb.addBox((xMin + xMax) * 0.5, 39.24, oz, xMax - xMin, 0.18, 0.16, ironDark, 0.78, 0);
+          }
+          [-0.08 * s, 0.08 * s].forEach((czOff) => {
+            addAzBox(ox, oy, oz, 0, hangH * 0.5, czOff, 0.09 * s, hangH, 0.04 * s, az, ironDark, 0.78);
+            addAzBox(ox, oy, oz, 0, 0.01 * s, czOff, 0.13 * s, 0.11 * s, 0.06 * s, az, ironRib, 0.80);
+          });
+          addAzBox(ox, oy, oz, 0, hangH * 0.5, 0, 0.08 * s, 0.08 * s, 0.16 * s, az, ironRib, 0.76);
+        }
+
+        // Wrought-iron U-shaped check stirrup catching hammer shank + diagonal brace arm
+        const sx = -0.48 * spec.L_arm;
+        const syBottom = -0.145 * s;
+        addAzBox(ox, oy, oz, sx, syBottom, 0, 0.13 * s, 0.035 * s, 0.17 * s, az, ironRib, 0.80); // U base saddle
+        [-0.075 * s, 0.075 * s].forEach((uzOff) => {
+          addAzBox(ox, oy, oz, sx, syBottom + 0.095 * s, uzOff, 0.09 * s, 0.19 * s, 0.025 * s, az, ironDark, 0.78); // U side cheeks
+        });
+        addAzBox(ox, oy, oz, sx * 0.5, syBottom - 0.06 * s, 0, Math.abs(sx) + 0.06 * s, 0.045 * s, 0.06 * s, az, ironDark, 0.78);
+
+        // Grooved floor guide pulley (sheave) & clevis bracket at pull-wire descent point
+        const tx = spec.L_tail;
+        addAzBox(ox, oy, oz, tx, lyFloor + 0.03, 0, 0.15 * s, 0.06, 0.14 * s, az, ironRib, 0.78);
+        [-0.036 * s, 0.036 * s].forEach((pzOff) => {
+          addAzBox(ox, oy, oz, tx, lyFloor + 0.10, pzOff, 0.07 * s, 0.12, 0.02, az, ironDark, 0.78);
+        });
+        sb.setSurface(0, 0.24);
+        addAzBox(ox, oy, oz, tx, 34.72 - oy, 0, 0.085 * s, 0.085 * s, 0.036 * s, az, brassCol, 0.88);
       });
 
       // 5) Stepped Gothic Roof, Ayrton Light & Spire (y = 40.4 .. 51.4)
@@ -3478,21 +3726,82 @@
         landscape: landscapeVertCount
       };
 
-      /* --- Build 5 Distinct Lathe Bell Meshes + Hammer Arms --- */
+      /* --- Build 5 Dead-Hung Lathe Bell Meshes + 6-Hammer Mechanical Parts --- */
       const goldTrim = [0.92, 0.72, 0.30];
-      const bellMeshes = BELL_INFO.map((info) => {
+      const bellMeshes = BELL_INFO.map((info, idx) => {
         const bb = new MeshBuilder();
-        bb.setSurface(0, 0.26);
-        bb.addBell(info.radius, info.height, 26, info.color, goldTrim);
+        bb.setSurface(0, 0.30);
+        bb.addBell(info.radius, info.height, 26, info.color, goldTrim, idx === 4);
         return bb.upload(gl);
       });
 
-      // Hammer arm mesh (pivots around local origin; extends downward/inward to head)
-      const hb = new MeshBuilder();
-      hb.setSurface(0, 0.26);
-      hb.addCylinder(0, 0.34, 0, 0.045, 0.045, 0.68, 8, iron, 0.85, 0);
-      hb.addSphere(0, 0.68, 0, 0.13, 10, 8, gold, 0.9, 0);
-      const hammerMesh = hb.upload(gl);
+      const addTiltZBox = (mb, cx, cy, cz, w, h, d, radZ, col, met, em = 0) => {
+        const c = Math.cos(radZ), s = Math.sin(radZ);
+        const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+        const tp = (lx, ly, lz) => [cx + lx * c - ly * s, cy + lx * s + ly * c, cz + lz];
+        const tn = (nx, ny, nz) => [nx * c - ny * s, nx * s + ny * c, nz];
+        const nX = tn(1, 0, 0), nMX = tn(-1, 0, 0), nY = tn(0, 1, 0), nMY = tn(0, -1, 0);
+        mb.addQuad(tp( hx,-hy, hz), tp( hx,-hy,-hz), tp( hx, hy,-hz), tp( hx, hy, hz), nX[0], nX[1], nX[2], col, met, em);
+        mb.addQuad(tp(-hx,-hy,-hz), tp(-hx,-hy, hz), tp(-hx, hy, hz), tp(-hx, hy,-hz), nMX[0], nMX[1], nMX[2], col, met, em);
+        mb.addQuad(tp(-hx, hy, hz), tp( hx, hy, hz), tp( hx, hy,-hz), tp(-hx, hy,-hz), nY[0], nY[1], nY[2], col, met, em);
+        mb.addQuad(tp(-hx,-hy,-hz), tp( hx,-hy,-hz), tp( hx,-hy, hz), tp(-hx,-hy, hz), nMY[0], nMY[1], nMY[2], col, met, em);
+        mb.addQuad(tp(-hx,-hy, hz), tp( hx,-hy, hz), tp( hx, hy, hz), tp(-hx, hy, hz), 0, 0, 1, col, met, em);
+        mb.addQuad(tp( hx,-hy,-hz), tp(-hx,-hy,-hz), tp(-hx, hy,-hz), tp( hx, hy,-hz), 0, 0, -1, col, met, em);
+      };
+
+      // 1) Forged Cast-Iron Hammer Lever Mesh (origin = trunnion axle; -X faces bell, +X faces pull-wire tail)
+      const hlb = new MeshBuilder();
+      const steelBright = [0.46, 0.48, 0.52];
+      const headDark = [0.15, 0.16, 0.19];
+      const leverRib = [0.22, 0.24, 0.28];
+      const brassPin = [0.78, 0.60, 0.24];
+      const armTilt = Math.atan2(0.18, 0.62); // points straight down-inward to (-0.62, -0.18, 0)
+
+      hlb.setSurface(0, 0.32);
+      // Central trunnion axle shaft, flanged hub & brass bearing collars
+      hlb.addBox(0, 0, 0, 0.055, 0.055, 0.23, steelBright, 0.88, 0);
+      hlb.addBox(0, 0, 0, 0.115, 0.115, 0.085, leverRib, 0.78, 0);
+      hlb.setSurface(0, 0.22);
+      hlb.addBox(0, 0, -0.058, 0.085, 0.085, 0.025, brassPin, 0.88, 0);
+      hlb.addBox(0, 0,  0.058, 0.085, 0.085, 0.025, brassPin, 0.88, 0);
+
+      // Angled forged-iron hammer shank + stiffening upper tie rib
+      hlb.setSurface(0, 0.34);
+      addTiltZBox(hlb, -0.31, -0.09, 0, 0.65, 0.048, 0.052, armTilt, iron, 0.80);
+      addTiltZBox(hlb, -0.29, -0.015, 0, 0.54, 0.026, 0.032, armTilt * 1.42, leverRib, 0.78);
+
+      // Barrel-shaped cast-iron striker head, clamp collar & hardened steel impact face at (-0.62, -0.18, 0)
+      addTiltZBox(hlb, -0.58, -0.168, 0, 0.13, 0.118, 0.118, armTilt, headDark, 0.80);
+      addTiltZBox(hlb, -0.53, -0.153, 0, 0.045, 0.132, 0.132, armTilt, leverRib, 0.82);
+      addTiltZBox(hlb, -0.66, -0.192, 0, 0.050, 0.096, 0.096, armTilt, steelBright, 0.88);
+
+      // Rear counterweight tail lever arm, heavy cast counterweight block & pull-wire clevis pin at (+0.36, 0, 0)
+      hlb.addBox(0.185, 0, 0, 0.37, 0.048, 0.050, iron, 0.80, 0);
+      hlb.addBox(0.25, 0.01, 0, 0.115, 0.135, 0.14, headDark, 0.78, 0);
+      hlb.addBox(0.25, 0.01, 0, 0.125, 0.045, 0.15, leverRib, 0.82, 0);
+      hlb.setSurface(0, 0.24);
+      hlb.addBox(0.36, 0, 0, 0.035, 0.035, 0.095, brassPin, 0.88, 0);
+      const hammerLeverMesh = hlb.upload(gl);
+
+      // 2) Check Stirrup Rebound Buffer Pad (sits inside U-stirrup; Y = 0 bottom seat .. 0.060 top pad)
+      const bpb = new MeshBuilder();
+      bpb.setSurface(0, 0.36);
+      bpb.addBox(-0.024, 0.009, 0, 0.032, 0.018, 0.095, steelBright, 0.85, 0);
+      bpb.addBox( 0.024, 0.009, 0, 0.032, 0.018, 0.095, steelBright, 0.85, 0);
+      bpb.setSurface(0, 0.90);
+      bpb.addBox(0, 0.034, 0, 0.092, 0.036, 0.115, [0.075, 0.08, 0.09], 0.02, 0); // vulcanized rubber pad
+      bpb.setSurface(0, 0.32);
+      bpb.addBox(0, 0.056, 0, 0.086, 0.008, 0.105, [0.34, 0.36, 0.40], 0.82, 0); // steel wear plate
+      const bufferPadMesh = bpb.upload(gl);
+
+      // 3) Vertical Steel Pull-Wire Draw Rod + Turnbuckle (unit height Y = 0 .. -1.0)
+      const pwb = new MeshBuilder();
+      pwb.setSurface(0, 0.26);
+      pwb.addBox(0, -0.50, 0, 0.014, 1.00, 0.014, steelBright, 0.90, 0);
+      pwb.addBox(0, -0.005, 0, 0.028, 0.012, 0.046, leverRib, 0.80, 0);
+      pwb.setSurface(0, 0.22);
+      pwb.addBox(0, -0.055, 0, 0.032, 0.026, 0.032, brassPin, 0.88, 0);
+      const pullWireMesh = pwb.upload(gl);
 
       /* --- Clock Dial Quad (unit [-1..1] in XY facing +Z) --- */
       const dialPos = new Float32Array([-2.06,-2.06,0,  2.06,-2.06,0,  2.06,2.06,0,  -2.06,2.06,0]);
@@ -3585,11 +3894,11 @@
 
       return {
         skyProg, mainProg, dialProg, waterProg, ringProg, shadowProg, decalProg,
-        shadowFBO, shadowTex, shadowReady, lightVP, softDiscMesh, LAMP_POOLS,
+        shadowFBO, shadowTex, shadowReady, lightVP, softDiscMesh, LAMP_POOLS, HAMMER_SPECS,
         staticMesh, cityMesh, landscapeMesh, londonEyeMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
-        bellMeshes, hammerMesh, dialMesh, minuteHandMesh, hourHandMesh,
+        bellMeshes, hammerLeverMesh, bufferPadMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
         skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, vertexCounts
       };
@@ -3636,11 +3945,19 @@
     };
 
     const bellAnim = BELL_INFO.map(() => ({
-      swingAngle: 0,
-      swingVel: 0,
+      vibAmp: 0,
+      vibPhase: 0,
       glow: 0,
-      hammerAngle: -0.36, // resting cocked outward away from sound bow
-      cueGlow: 0
+      cueGlow: 0,
+      nextHammer: 0
+    }));
+
+    const hammerAnim = HAMMER_SPECS.map(() => ({
+      liftAngle: 0.11, // resting atop U-stirrup rubber buffer
+      liftVel: 0,
+      phase: 'idle',   // 'idle' | 'drop' | 'rebound'
+      bufferSquash: 0,
+      strikeGlow: 0
     }));
 
     const shockwaves = [];
@@ -4076,7 +4393,10 @@
         boats: boats.length,
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
         vertexCounts: scene.vertexCounts,
-        shadowReady: scene.shadowReady
+        shadowReady: scene.shadowReady,
+        totalHammers: HAMMER_SPECS.length,
+        bell4NextHammer: bellAnim[3].nextHammer,
+        hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3)))
       };
     };
 
@@ -4087,6 +4407,7 @@
 
     // Auto-chime scheduler
     let autoChimeTimers = [];
+    let autoChimeSchedule = [];
     let autoChimeActive = false;
 
     // Mode & Chime Challenge state
@@ -4152,9 +4473,17 @@
 
       const st = bellAnim[bellIdx];
       const isBig = bellIdx === 4;
-      st.swingVel += (isBig ? 1.85 : 2.55) * (Math.random() > 0.5 ? 1 : -1);
+      st.vibAmp = 1.0;
       st.glow = 1.0;
-      st.hammerAngle = 0.16; // slam inward into sound bow
+
+      const hList = info.hammerIndices;
+      const hIdx = hList[st.nextHammer % hList.length];
+      st.nextHammer = (st.nextHammer + 1) % hList.length;
+      const h = hammerAnim[hIdx];
+      h.phase = 'drop';
+      h.liftAngle = Math.max(h.liftAngle, 0.48);
+      h.liftVel = isBig ? -7.8 : -9.8;
+      h.strikeGlow = 1.0;
 
       // Spawn glowing acoustic shockwave ring
       shockwaves.push({
@@ -4288,6 +4617,7 @@
     function stopAutoChime() {
       autoChimeTimers.forEach((id) => clearTimeout(id));
       autoChimeTimers = [];
+      autoChimeSchedule = [];
       autoChimeActive = false;
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'false');
@@ -4319,6 +4649,8 @@
         [9.30, 0], [9.98, 2], [10.66, 1], [11.34, 3],
         [13.0, 4], [14.7, 4], [16.4, 4], [18.1, 4]
       ];
+      const basePerf = performance.now();
+      autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
       seq.forEach(([sec, bell]) => {
         autoChimeTimers.push(setTimeout(() => {
           if (autoChimeActive) strikeBell(bell, false);
@@ -4424,7 +4756,7 @@
           const pts = Array.from(pointers.values());
           const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           if (lastPinchDist > 0) {
-            camera.goalDist = Math.max(7.5, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
+            camera.goalDist = Math.max(5.5, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
           }
           lastPinchDist = d;
         }
@@ -4478,7 +4810,7 @@
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      camera.goalDist = Math.max(7.5, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
+      camera.goalDist = Math.max(5.5, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
     }, { passive: false });
 
     /* --- UI Control Listeners --- */
@@ -4614,7 +4946,7 @@
       if (e.code === 'ArrowRight') { camera.goalYaw -= 0.12; e.preventDefault(); }
       if (e.code === 'ArrowUp')    { camera.goalPitch = Math.min(1.08, camera.goalPitch + 0.08); e.preventDefault(); }
       if (e.code === 'ArrowDown')  { camera.goalPitch = Math.max(-0.24, camera.goalPitch - 0.08); e.preventDefault(); }
-      if (e.key === '+' || e.key === '=') { camera.goalDist = Math.max(7.5, camera.goalDist - 3.0); }
+      if (e.key === '+' || e.key === '=') { camera.goalDist = Math.max(5.5, camera.goalDist - 3.0); }
       if (e.key === '-' || e.key === '_') { camera.goalDist = Math.min(105.0, camera.goalDist + 3.0); }
     });
 
@@ -4894,21 +5226,100 @@
       // Update bell recoil springs & hammer returns
       let belfryGlowMax = 0;
       let belfryGlowPos = [0, 38.2, 0];
+      const nowPerf = performance.now();
+
       bellAnim.forEach((st, idx) => {
         const isBig = idx === 4;
-        const stiffness = isBig ? 14.0 : 22.0;
-        const damping = isBig ? 1.45 : 2.1;
-        const acc = -stiffness * st.swingAngle - damping * st.swingVel;
-        st.swingVel += acc * rawDt;
-        st.swingAngle += st.swingVel * rawDt;
+        st.vibPhase += rawDt * (isBig ? 26.0 : 42.0);
+        st.vibAmp *= Math.exp(-(isBig ? 0.85 : 1.35) * rawDt);
+        if (st.vibAmp < 0.001) st.vibAmp = 0;
         st.glow *= Math.exp(-(isBig ? 0.55 : 0.95) * rawDt);
-        st.hammerAngle += (-0.36 - st.hammerAngle) * (1 - Math.exp(-7.5 * rawDt));
 
         if (st.glow > belfryGlowMax) {
           belfryGlowMax = st.glow;
           const p = BELL_INFO[idx].pos;
           belfryGlowPos = [p[0], p[1] - 0.8, p[2]];
         }
+      });
+
+      // Pre-cock upcoming hammers cleanly 0.02s..0.48s before scheduled strikes
+      const cockTargets = new Float32Array(HAMMER_SPECS.length);
+      const bellCockCount = [0, 0, 0, 0, 0];
+      if (autoChimeActive && autoChimeSchedule.length > 0) {
+        for (let i = 0; i < autoChimeSchedule.length; i++) {
+          const ev = autoChimeSchedule[i];
+          const dtSec = (ev.tPerf - nowPerf) * 0.001;
+          if (dtSec >= 0.02 && dtSec <= 0.48) {
+            const bIdx = ev.bell;
+            const bInfo = BELL_INFO[bIdx];
+            const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
+            bellCockCount[bIdx]++;
+            const prog = Math.min(1.0, Math.max(0.0, (0.48 - dtSec) / 0.36));
+            const target = 0.11 + prog * 0.39;
+            if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
+          }
+        }
+      }
+      if (gameMode === 'challenge' && challenge.running) {
+        const tNowCh = (nowPerf - challenge.startPerf) * 0.001 - challenge.leadIn;
+        for (let i = 0; i < challenge.notes.length; i++) {
+          const n = challenge.notes[i];
+          if (n.state !== 'pending') continue;
+          const dtSec = n.t - tNowCh;
+          if (dtSec >= 0.02 && dtSec <= 0.48) {
+            const bIdx = n.bell;
+            const bInfo = BELL_INFO[bIdx];
+            const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
+            bellCockCount[bIdx]++;
+            const prog = Math.min(1.0, Math.max(0.0, (0.48 - dtSec) / 0.36));
+            const target = 0.11 + prog * 0.39;
+            if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
+          }
+        }
+      }
+
+      // 6 external counterweighted hammer levers + U-stirrup rubber buffer physics
+      hammerAnim.forEach((h, idx) => {
+        const isBig = HAMMER_SPECS[idx].bellId === 4;
+        const cock = cockTargets[idx];
+
+        if (h.phase === 'drop') {
+          const grav = isBig ? -26.0 : -34.0;
+          h.liftVel += grav * rawDt;
+          h.liftAngle += h.liftVel * rawDt;
+          if (h.liftAngle <= 0.0) {
+            h.liftAngle = 0.0;
+            h.liftVel = isBig ? 2.6 : 3.2;
+            h.bufferSquash = 1.0;
+            h.phase = 'rebound';
+          }
+        } else if (h.phase === 'rebound') {
+          const recGrav = isBig ? -11.0 : -14.0;
+          h.liftVel += recGrav * rawDt;
+          h.liftAngle += h.liftVel * rawDt;
+          if (cock > 0.12 && h.liftVel <= 0.5) {
+            h.phase = 'idle';
+            h.liftVel = 0;
+          } else if (h.liftAngle <= 0.11 && h.liftVel < 0) {
+            if (Math.abs(h.liftVel) > 0.65) {
+              h.bufferSquash = Math.max(h.bufferSquash, Math.min(0.45, Math.abs(h.liftVel) * 0.22));
+              h.liftAngle = 0.11;
+              h.liftVel = -h.liftVel * 0.35;
+            } else {
+              h.liftAngle = 0.11;
+              h.liftVel = 0;
+              h.phase = 'idle';
+            }
+          }
+        } else {
+          const target = cock > 0.11 ? cock : 0.11;
+          const rate = target > h.liftAngle ? 11.0 : 8.0;
+          h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
+          h.liftVel = 0;
+        }
+
+        h.bufferSquash *= Math.exp(-9.5 * rawDt);
+        h.strikeGlow *= Math.exp(-(isBig ? 1.1 : 1.6) * rawDt);
       });
 
       // Update acoustic shockwaves
@@ -5173,28 +5584,59 @@
         drawBoundMesh(scene.pedLimbMesh, modelMat, ped.coatColor, [0,0,0], 0.0, mainLocs);
       }
 
-      // 5 Animated Bells & Striking Hammers
+      // 5 Dead-Hung Bolted Bells (radial acoustic micro-vibration only, no swinging)
       gl.uniform1f(mainLocs.uStoneNoise, 0.0);
       BELL_INFO.forEach((info, idx) => {
         const st = bellAnim[idx];
         const isHovered = hoveredBell === idx;
         const hlAmount = Math.max(st.glow * 0.95, st.cueGlow * 0.85, isHovered ? 0.65 : 0.0);
         const hlColor = st.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.78, 0.38];
+        const vibScale = 1.0 + st.vibAmp * 0.009 * Math.sin(st.vibPhase);
 
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, info.pos[0], info.pos[1], info.pos[2]);
-        if (info.swingAxis === 'z') Mat4.rotateZ(modelMat, st.swingAngle);
-        else Mat4.rotateX(modelMat, st.swingAngle);
+        Mat4.scale(modelMat, vibScale, 1.0, vibScale);
         drawStandardMesh(scene.mainProg, scene.bellMeshes[idx], modelMat, hlColor, hlAmount, mainLocs);
+      });
 
-        // Striking hammer mounted beside sound bow
-        const hScale = idx === 4 ? 1.5 : (0.65 + idx * 0.09);
+      // 6 External Counterweighted Hammers, Vulcanized Buffer Pads & Vertical Pull-Wires
+      HAMMER_SPECS.forEach((spec, idx) => {
+        const h = hammerAnim[idx];
+        const bSt = bellAnim[spec.bellId];
+        const isBellHovered = hoveredBell === spec.bellId;
+        const hHighlight = Math.max(h.strikeGlow * 0.72, bSt.cueGlow * 0.55, isBellHovered ? 0.35 : 0.0);
+        const hTint = bSt.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.80, 0.42];
+
+        // a) Forged cast-iron hammer lever pivoting on trunnion axle
         Mat4.identity(modelMat);
-        const hOffset = info.radius * 1.18 * info.hammerSide;
-        Mat4.translate(modelMat, info.pos[0] + hOffset, info.pos[1] - info.height * 1.15 - 0.12, info.pos[2]);
-        Mat4.rotateZ(modelMat, st.hammerAngle * info.hammerSide);
-        Mat4.scale(modelMat, hScale, hScale, hScale);
-        drawStandardMesh(scene.mainProg, scene.hammerMesh, modelMat, [1.0, 0.8, 0.4], st.glow * 0.4, mainLocs);
+        Mat4.translate(modelMat, spec.pivot[0], spec.pivot[1], spec.pivot[2]);
+        Mat4.rotateY(modelMat, -spec.azimuth);
+        Mat4.rotateZ(modelMat, -h.liftAngle);
+        Mat4.scale(modelMat, spec.hScale, spec.hScale, spec.hScale);
+        drawStandardMesh(scene.mainProg, scene.hammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
+
+        // b) Vulcanized rubber rebound buffer inside static U-stirrup
+        const squashY = Math.max(0.55, 1.0 - 0.42 * h.bufferSquash);
+        Mat4.identity(modelMat);
+        Mat4.translate(modelMat, spec.stirrupPos[0], spec.stirrupPos[1], spec.stirrupPos[2]);
+        Mat4.rotateY(modelMat, -spec.azimuth);
+        Mat4.scale(modelMat, spec.hScale, spec.hScale * squashY, spec.hScale);
+        drawStandardMesh(scene.mainProg, scene.bufferPadMesh, modelMat, [1.0, 0.80, 0.42], h.bufferSquash * 0.35, mainLocs);
+
+        // c) Vertical steel pull-wire & turnbuckle from moving tail clevis down to brass floor sheave (Y = 34.72)
+        const cosA = Math.cos(h.liftAngle);
+        const sinA = Math.sin(h.liftAngle);
+        const tx = spec.pivot[0] + spec.dirX * (spec.L_tail * cosA);
+        const ty = spec.pivot[1] - spec.L_tail * sinA;
+        const tz = spec.pivot[2] + spec.dirZ * (spec.L_tail * cosA);
+        const wireLen = Math.max(0.25, ty - 34.72);
+        const wireXZ = 0.65 + spec.hScale * 0.35;
+
+        Mat4.identity(modelMat);
+        Mat4.translate(modelMat, tx, ty, tz);
+        Mat4.rotateY(modelMat, -spec.azimuth);
+        Mat4.scale(modelMat, wireXZ, wireLen, wireXZ);
+        drawStandardMesh(scene.mainProg, scene.pullWireMesh, modelMat, hTint, Math.max(hHighlight * 0.6, h.liftAngle > 0.14 ? 0.25 : 0.0), mainLocs);
       });
 
       // 8 Animated 3D Clock Hands (mounted proud of the 4 dials)

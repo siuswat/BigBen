@@ -804,10 +804,10 @@
           <span class="bell-name">Bell 4</span>
           <span class="bell-note">B3</span>
         </button>
-        <button type="button" class="bell-key bell-bigben" data-bell="4" aria-label="Big Ben Great Bell, note E 2, keys Space, 5, or G">
+        <button type="button" class="bell-key bell-bigben" data-bell="4" aria-label="Big Ben Great Bell, note E 3, keys Space, 5, or G">
           <span class="bell-kbd">Space / G</span>
           <span class="bell-name">BIG BEN</span>
-          <span class="bell-note">E2 · Great Bell</span>
+          <span class="bell-note">E3 · Great Bell</span>
         </button>
       </div>
     </footer>
@@ -823,9 +823,9 @@
           <h3>Playing the Bells</h3>
           <ul>
             <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> — Ring Quarter Bells 1–4 (G♯4, F♯4, E4, B3)</li>
-            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E2, 13.7-tonne dead-hung Great Bell)</li>
+            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E3, 13.7-tonne cracked Great Bell)</li>
             <li>Click or tap directly on any bell inside the 3D belfry, or tap the brass keys below</li>
-            <li>Watch the 6 external counterweighted hammers (including 2 alternating hammers on Bell 4), rubber stirrup buffers, and vertical pull-wires operate inside the cast-iron belfry frame</li>
+            <li>Watch the 6 top-pivoted curved pendulum hammers (including opposite-side twin hammers on Bell 4), diagonal twin-rod check stirrups with rubber buffers, and actuating pull-cables operate inside the cast-iron belfry frame</li>
           </ul>
         </div>
 
@@ -845,7 +845,7 @@
             <strong>1st Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4</span>
             <strong>2nd Quarter:</strong> <span class="songbook-notes">3 - 1 - 2 - 4 · 3 - 2 - 1 - 3</span>
             <strong>3rd Quarter:</strong> <span class="songbook-notes">1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 · 1 - 2 - 3 - 4</span>
-            <strong>Hour Strike:</strong> <span class="songbook-notes">Full 4-phrase quarters + Big Ben (Space)</span>
+            <strong>Hour Strike:</strong> <span class="songbook-notes">3 - 1 - 2 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 + Big Ben (Space)</span>
           </div>
         </div>
       </div>
@@ -862,43 +862,53 @@
        1. CONFIGURATION, TUNINGS & WESTMINSTER MELODIES
        ========================================================================= */
     const BELL_INFO = [
-      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 415.30, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.65, 38.86,  1.38], hammers: [{ azimuth: -Math.PI * 0.42, hScale: 0.62 }], color: [0.58, 0.45, 0.28], decay: 3.6 },
-      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 369.99, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.65, 38.86,  1.38], hammers: [{ azimuth: -Math.PI * 0.58, hScale: 0.66 }], color: [0.56, 0.43, 0.27], decay: 3.9 },
-      { id: 2, name: 'Bell 3', note: 'E4',  freq: 329.63, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.58, 39.04, -1.38], hammers: [{ azimuth: -0.20, hScale: 0.72 }], color: [0.53, 0.41, 0.26], decay: 4.3 },
-      { id: 3, name: 'Bell 4', note: 'B3',  freq: 246.94, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.52, 39.10, -1.38], hammers: [{ azimuth: Math.PI + 0.22, hScale: 0.82 }, { azimuth: 1.42, hScale: 0.82 }], color: [0.50, 0.39, 0.25], decay: 4.8 },
-      { id: 4, name: 'Big Ben', note: 'E2', freq: 82.41,  keyLabel: 'Space', radius: 1.02, height: 1.72, pos: [ 0.00, 38.72,  0.00], hammers: [{ azimuth: Math.PI, hScale: 1.15 }], color: [0.46, 0.35, 0.22], decay: 7.4 }
+      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 435.3, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.65, 38.86,  1.38], hammers: [{ azimuth: 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.58, 0.45, 0.28], decay: 6.8 },
+      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 385.8, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.65, 38.86,  1.38], hammers: [{ azimuth: Math.PI - 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.56, 0.43, 0.27], decay: 7.4 },
+      { id: 2, name: 'Bell 3', note: 'E4',  freq: 340.0, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.58, 39.04, -1.38], hammers: [{ azimuth: -0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.53, 0.41, 0.26], decay: 8.2 },
+      { id: 3, name: 'Bell 4', note: 'B3',  freq: 253.3, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.15, 39.06, -1.32], hammers: [{ azimuth: Math.PI + 0.48, sheaveOut: 1.42, anchorOut: 1.40 }, { azimuth: 0.48, sheaveOut: 1.42, anchorOut: 1.40 }], color: [0.50, 0.39, 0.25], decay: 9.8 },
+      { id: 4, name: 'Big Ben', note: 'E3', freq: 167.0, keyLabel: 'Space', radius: 1.02, height: 1.72, pos: [ 0.00, 38.72,  0.00], hammers: [{ azimuth: Math.PI, sheaveOut: 1.88, anchorOut: 1.87 }], color: [0.46, 0.35, 0.22], decay: 17.5 }
     ];
 
     const HAMMER_SPECS = [];
     BELL_INFO.forEach((info) => {
       info.hammerIndices = [];
-      const strikeR = info.radius * 0.96;
-      const strikeY = info.pos[1] - info.height * 0.90;
+      const R = info.radius;
+      const H = info.height;
       info.hammers.forEach((hc) => {
         const idx = HAMMER_SPECS.length;
         info.hammerIndices.push(idx);
-        const s = hc.hScale;
-        const L_arm = 0.62 * s;
-        const L_tail = 0.36 * s;
-        const pivotDropY = 0.18 * s;
         const dirX = Math.cos(hc.azimuth);
         const dirZ = Math.sin(hc.azimuth);
-        const px = info.pos[0] + dirX * (strikeR + L_arm);
-        const py = strikeY + pivotDropY;
-        const pz = info.pos[2] + dirZ * (strikeR + L_arm);
+        // Top crown pivot lug directly above bell's crown shoulder
+        const px = info.pos[0] + dirX * (0.14 * R);
+        const py = info.pos[1] + 0.08 * H;
+        const pz = info.pos[2] + dirZ * (0.14 * R);
+
+        const lugLocal0 = [0.96 * R, -1.36 * R];
+        const sheaveLocal = [hc.sheaveOut * R, (info.id === 4 ? -1.08 : -1.04) * R];
+        const bufferLocal = [0.76 * R, -1.33 * R];
+        const anchorOut = hc.anchorOut * R;
+
+        const restA = 0.055;
+        const cosR = Math.cos(restA), sinR = Math.sin(restA);
+        const rx = lugLocal0[0] * cosR - lugLocal0[1] * sinR;
+        const ry = lugLocal0[0] * sinR + lugLocal0[1] * cosR;
+        const restCableLen = Math.hypot(sheaveLocal[0] - rx, sheaveLocal[1] - ry);
+
         HAMMER_SPECS.push({
           id: idx,
           bellId: info.id,
           azimuth: hc.azimuth,
           dirX,
           dirZ,
-          hScale: s,
-          L_arm,
-          L_tail,
-          pivotDropY,
+          R,
+          H,
           pivot: [px, py, pz],
-          stirrupPos: [px - dirX * (L_arm * 0.48), py - 0.135 * s, pz - dirZ * (L_arm * 0.48)],
-          tailRest: [px + dirX * L_tail, py, pz + dirZ * L_tail]
+          lugLocal0,
+          sheaveLocal,
+          bufferLocal,
+          anchorOut,
+          restCableLen
         });
       });
     });
@@ -964,7 +974,7 @@
       westminster: { yaw: 0.36, pitch:  0.08, dist: 84.0, targetX: 0.0, targetY: 23.0, targetZ:  0.0 },
       street:      { yaw: 0.38, pitch: -0.14, dist: 42.0, targetX: 6.5, targetY: 13.5, targetZ: -6.0 },
       clock:       { yaw: 0.32, pitch:  0.08, dist: 16.5, targetX: 0.0, targetY: 30.2, targetZ:  0.0 },
-      belfry:      { yaw: 0.22, pitch:  0.09, dist:  8.6, targetX: 0.0, targetY: 37.55, targetZ:  0.0 }
+      belfry:      { yaw: 0.20, pitch:  0.08, dist:  8.5, targetX: 0.0, targetY: 37.65, targetZ:  0.0 }
     };
 
     function bridgeY(z) {
@@ -986,37 +996,37 @@
         leadIn: 2.0,
         notes: [
           { t: 0.00, bell: 0 },
-          { t: 0.75, bell: 1 },
-          { t: 1.50, bell: 2 },
-          { t: 2.25, bell: 3 }
+          { t: 0.95, bell: 1 },
+          { t: 1.90, bell: 2 },
+          { t: 2.85, bell: 3 }
         ]
       },
       {
         title: 'Half Past',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 2 }, { t: 0.72, bell: 0 }, { t: 1.44, bell: 1 }, { t: 2.16, bell: 3 },
-          { t: 3.30, bell: 2 }, { t: 4.02, bell: 1 }, { t: 4.74, bell: 0 }, { t: 5.46, bell: 2 }
+          { t: 0.00, bell: 2 }, { t: 0.92, bell: 0 }, { t: 1.84, bell: 1 }, { t: 2.76, bell: 3 },
+          { t: 4.60, bell: 2 }, { t: 5.52, bell: 1 }, { t: 6.44, bell: 0 }, { t: 7.36, bell: 2 }
         ]
       },
       {
         title: 'Three Quarters',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.70, bell: 2 }, { t: 1.40, bell: 1 }, { t: 2.10, bell: 3 },
-          { t: 3.20, bell: 3 }, { t: 3.90, bell: 1 }, { t: 4.60, bell: 0 }, { t: 5.30, bell: 2 },
-          { t: 6.40, bell: 0 }, { t: 7.10, bell: 1 }, { t: 7.80, bell: 2 }, { t: 8.50, bell: 3 }
+          { t: 0.00, bell: 0 }, { t: 0.90, bell: 2 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
+          { t: 4.50, bell: 3 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
+          { t: 9.00, bell: 0 }, { t: 9.90, bell: 1 }, { t: 10.80, bell: 2 }, { t: 11.70, bell: 3 }
         ]
       },
       {
         title: 'Midnight Twelve',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.68, bell: 1 }, { t: 1.36, bell: 2 }, { t: 2.04, bell: 3 },
-          { t: 3.10, bell: 2 }, { t: 3.78, bell: 0 }, { t: 4.46, bell: 1 }, { t: 5.14, bell: 3 },
-          { t: 6.20, bell: 2 }, { t: 6.88, bell: 1 }, { t: 7.56, bell: 0 }, { t: 8.24, bell: 2 },
-          { t: 9.30, bell: 0 }, { t: 9.98, bell: 2 }, { t: 10.66, bell: 1 }, { t: 11.34, bell: 3 },
-          { t: 13.00, bell: 4 }, { t: 14.55, bell: 4 }, { t: 16.10, bell: 4 }, { t: 17.65, bell: 4 }
+          { t: 0.00, bell: 2 }, { t: 0.90, bell: 0 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
+          { t: 4.50, bell: 2 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
+          { t: 9.00, bell: 0 }, { t: 9.90, bell: 2 }, { t: 10.80, bell: 1 }, { t: 11.70, bell: 3 },
+          { t: 13.50, bell: 3 }, { t: 14.40, bell: 1 }, { t: 15.30, bell: 0 }, { t: 16.20, bell: 2 },
+          { t: 19.40, bell: 4 }, { t: 23.40, bell: 4 }, { t: 27.40, bell: 4 }, { t: 31.40, bell: 4 }
         ]
       }
     ];
@@ -1204,14 +1214,325 @@
     /* =========================================================================
        3. WEB AUDIO BRONZE BELL SYNTHESIZER + STONE CHAMBER REVERB
        ========================================================================= */
+    // Measured Elizabeth Tower partial spectra (Hz) calibrated from 1969 BBC WAV & 2001 belfry recordings:
+    // Each partial entry: [freqHz, amp, decaySec, attackSec, bendPct]
+    const BELL_ACOUSTICS = [
+      {
+        name: 'Bell 1 (First Quarter)',
+        note: 'G♯4',
+        strikeHz: 435.3,
+        nominalHz: 870.5,
+        voiceGain: 0.24,
+        wetSend: 0.88,
+        impact: [
+          { freq: 370.0, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
+          { freq: 1784.5, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
+          { freq: 3743.2, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [244.1, 0.24, 6.8, 0.022, 0],
+          [375.6, 0.20, 5.2, 0.016, 0],
+          [435.3, 0.34, 1.25, 0.005, 0],
+          [514.2, 0.36, 4.6, 0.010, 0],
+          [515.1, 0.16, 4.4, 0.010, 0],
+          [747.3, 0.14, 2.8, 0.007, 0],
+          [869.8, 0.72, 3.8, 0.004, 0],
+          [871.3, 0.36, 3.6, 0.004, 0],
+          [1299.8, 0.44, 2.3, 0.003, 0.0035],
+          [1301.8, 0.18, 2.1, 0.003, 0.0035],
+          [1740.5, 0.36, 1.55, 0.0025, 0.0035],
+          [2295.7, 0.22, 0.95, 0.002, 0.0035],
+          [2831.2, 0.15, 0.62, 0.002, 0.0035],
+          [3493.7, 0.12, 0.40, 0.002, 0.0035],
+          [4360.0, 0.07, 0.20, 0.0015, 0.0035],
+          [5240.0, 0.045, 0.12, 0.0015, 0.0035]
+        ]
+      },
+      {
+        name: 'Bell 2 (Second Quarter)',
+        note: 'F♯4',
+        strikeHz: 385.8,
+        nominalHz: 771.6,
+        voiceGain: 0.24,
+        wetSend: 0.88,
+        impact: [
+          { freq: 327.9, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
+          { freq: 1581.8, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
+          { freq: 3317.9, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [206.3, 0.26, 7.4, 0.024, 0],
+          [365.7, 0.26, 5.6, 0.016, 0],
+          [385.8, 0.34, 1.35, 0.005, 0],
+          [454.3, 0.38, 5.0, 0.011, 0],
+          [455.3, 0.18, 4.7, 0.011, 0],
+          [580.0, 0.11, 3.0, 0.008, 0],
+          [771.0, 0.74, 4.2, 0.004, 0],
+          [772.4, 0.38, 4.0, 0.004, 0],
+          [1158.6, 0.46, 2.5, 0.003, 0.0035],
+          [1160.5, 0.18, 2.3, 0.003, 0.0035],
+          [1543.2, 0.38, 1.75, 0.0025, 0.0035],
+          [2067.8, 0.24, 1.05, 0.002, 0.0035],
+          [2559.0, 0.16, 0.68, 0.002, 0.0035],
+          [3071.4, 0.12, 0.44, 0.002, 0.0035],
+          [3890.0, 0.075, 0.22, 0.0015, 0.0035],
+          [4720.0, 0.045, 0.13, 0.0015, 0.0035]
+        ]
+      },
+      {
+        name: 'Bell 3 (Third Quarter)',
+        note: 'E4',
+        strikeHz: 340.0,
+        nominalHz: 680.0,
+        voiceGain: 0.24,
+        wetSend: 0.88,
+        impact: [
+          { freq: 289.0, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
+          { freq: 1394.0, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
+          { freq: 2924.0, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [186.0, 0.30, 8.2, 0.026, 0],
+          [313.1, 0.25, 6.2, 0.017, 0],
+          [340.0, 0.36, 1.50, 0.006, 0],
+          [402.8, 0.42, 5.6, 0.012, 0],
+          [403.9, 0.20, 5.2, 0.012, 0],
+          [510.0, 0.11, 3.2, 0.008, 0],
+          [679.0, 0.76, 4.6, 0.0045, 0],
+          [680.8, 0.40, 4.3, 0.0045, 0],
+          [1016.6, 0.46, 2.8, 0.003, 0.0035],
+          [1018.8, 0.20, 2.5, 0.003, 0.0035],
+          [1359.5, 0.40, 1.95, 0.0025, 0.0035],
+          [1816.8, 0.25, 1.20, 0.002, 0.0035],
+          [2256.2, 0.17, 0.78, 0.002, 0.0035],
+          [2635.5, 0.13, 0.50, 0.002, 0.0035],
+          [3410.0, 0.08, 0.25, 0.0015, 0.0035],
+          [4240.0, 0.05, 0.14, 0.0015, 0.0035]
+        ]
+      },
+      {
+        name: 'Bell 4 (Fourth Quarter)',
+        note: 'B3',
+        strikeHz: 253.3,
+        nominalHz: 506.6,
+        voiceGain: 0.24,
+        wetSend: 0.88,
+        impact: [
+          { freq: 215.3, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
+          { freq: 1038.5, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
+          { freq: 2178.4, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [141.5, 0.36, 9.8, 0.032, 0],
+          [142.0, 0.14, 9.2, 0.032, 0],
+          [245.4, 0.44, 7.5, 0.018, 0],
+          [253.3, 0.34, 1.65, 0.006, 0],
+          [298.8, 0.46, 6.8, 0.014, 0],
+          [299.8, 0.22, 6.4, 0.014, 0],
+          [380.0, 0.12, 3.8, 0.009, 0],
+          [505.1, 0.78, 5.6, 0.005, 0],
+          [507.6, 0.42, 5.2, 0.005, 0],
+          [756.9, 0.48, 3.4, 0.0035, 0.0035],
+          [759.1, 0.22, 3.1, 0.0035, 0.0035],
+          [1013.2, 0.42, 2.3, 0.003, 0.0035],
+          [1349.3, 0.28, 1.45, 0.0025, 0.0035],
+          [1671.8, 0.19, 0.92, 0.002, 0.0035],
+          [2004.3, 0.14, 0.58, 0.002, 0.0035],
+          [2660.0, 0.085, 0.30, 0.0015, 0.0035],
+          [3390.0, 0.055, 0.16, 0.0015, 0.0035]
+        ]
+      },
+      {
+        name: 'Big Ben (Great Bell)',
+        note: 'E3',
+        strikeHz: 167.0,
+        nominalHz: 334.0,
+        voiceGain: 0.28,
+        wetSend: 1.00,
+        impact: [
+          { freq: 175.0, q: 1.2, amp: 0.42, dec: 0.085, shaper: false },
+          { freq: 920.0, q: 3.2, amp: 0.34, dec: 0.055, shaper: false },
+          { freq: 2450.0, q: 2.4, amp: 0.24, dec: 0.032, shaper: true }
+        ],
+        partials: [
+          [96.65, 0.32, 14.5, 0.048, 0],
+          [96.76, 0.14, 14.0, 0.048, 0],
+          [155.47, 0.34, 12.0, 0.032, 0],
+          [155.60, 0.12, 11.5, 0.032, 0],
+          [167.00, 0.24, 1.85, 0.008, 0],
+          [199.35, 0.62, 17.5, 0.026, 0],
+          [200.55, 0.48, 17.0, 0.026, 0],
+          [240.70, 0.10, 5.0, 0.015, 0],
+          [332.74, 0.84, 13.5, 0.007, 0],
+          [335.44, 0.72, 13.0, 0.007, 0],
+          [339.10, 0.18, 7.5, 0.006, 0],
+          [494.83, 0.56, 11.5, 0.005, 0.0035],
+          [499.67, 0.64, 12.2, 0.005, 0.0035],
+          [508.36, 0.18, 5.5, 0.005, 0.0035],
+          [678.00, 0.48, 7.2, 0.004, 0.0035],
+          [680.10, 0.20, 6.4, 0.004, 0.0035],
+          [883.34, 0.68, 4.4, 0.003, 0.0035],
+          [886.80, 0.26, 3.2, 0.003, 0.0035],
+          [1069.10, 0.34, 2.8, 0.0025, 0.0035],
+          [1074.10, 0.18, 2.4, 0.0025, 0.0035],
+          [1308.70, 0.28, 1.9, 0.002, 0.0035],
+          [1357.20, 0.22, 1.5, 0.002, 0.0035],
+          [1692.00, 0.16, 0.95, 0.002, 0.0035],
+          [2148.00, 0.11, 0.55, 0.0015, 0.0035],
+          [2785.00, 0.075, 0.30, 0.0015, 0.0035],
+          [3420.00, 0.045, 0.16, 0.0015, 0.0035]
+        ]
+      }
+    ];
+
     class BellAudioEngine {
       constructor() {
         this.ctx = null;
         this.masterGain = null;
+        this.dryFilter = null;
         this.dryGain = null;
+        this.wetFilter = null;
         this.wetGain = null;
         this.convolver = null;
+        this.compressor = null;
         this.muted = false;
+        this._lastDist = 84.0;
+        this.activeVoices = [];
+        this._noiseCache = new WeakMap();
+        this._crushCurve = null;
+      }
+
+      _getCrushCurve() {
+        if (!this._crushCurve) {
+          const n = 512;
+          const curve = new Float32Array(n);
+          const norm = Math.tanh(2.2);
+          for (let i = 0; i < n; i++) {
+            const x = (i / (n - 1)) * 2 - 1;
+            curve[i] = Math.tanh(x * 2.2) / norm;
+          }
+          this._crushCurve = curve;
+        }
+        return this._crushCurve;
+      }
+
+      _getImpactNoiseBuffer(ctx) {
+        let buf = this._noiseCache.get(ctx);
+        if (buf) return buf;
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * 0.22);
+        buf = ctx.createBuffer(1, length, rate);
+        const data = buf.getChannelData(0);
+        let seed = 0x18590531;
+        for (let i = 0; i < length; i++) {
+          seed = (seed + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          const rnd = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          data[i] = rnd * 2 - 1;
+        }
+        this._noiseCache.set(ctx, buf);
+        return buf;
+      }
+
+      _computeDistanceParams(dist) {
+        const u = Math.max(0, Math.min(1, (dist - 10.0) / 74.0));
+        return {
+          lpfHz: 15000.0 * Math.pow(5800.0 / 15000.0, u),
+          dry: 0.86 + (0.64 - 0.86) * u,
+          wet: 0.36 + (0.56 - 0.36) * u
+        };
+      }
+
+      _buildImpulseResponse(ctx, duration = 4.1) {
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * duration);
+        const buf = ctx.createBuffer(2, length, rate);
+        const tapsMs = [11, 17, 24, 33, 44, 57, 71];
+
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let seed = (18590531 + ch * 977) >>> 0;
+          const rand = () => {
+            seed = (seed + 0x6D2B79F5) >>> 0;
+            let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+
+          // Stage A: Stone belfry chamber early reflections
+          for (let k = 0; k < tapsMs.length; k++) {
+            const ms = tapsMs[k] + (ch === 0 ? 0 : 2.3) + (k % 2 === ch ? 0.6 : -0.4);
+            const idx = Math.floor((ms * 0.001) * rate);
+            if (idx >= 0 && idx < length - 8) {
+              const pol = (k + ch) % 3 === 0 ? -1 : 1;
+              const tapAmp = pol * 0.28 * Math.pow(0.76, k);
+              data[idx] += tapAmp;
+              data[idx + 1] += tapAmp * 0.45;
+              data[idx + 2] -= tapAmp * 0.18;
+            }
+          }
+
+          // Stage B: Dual-band diffuse belfry + Westminster tail
+          let lpWarm = 0;
+          let lpAir = 0;
+          const startIdx = Math.floor(0.032 * rate);
+          for (let i = startIdx; i < length; i++) {
+            const tSec = i / rate;
+            const white = rand() * 2 - 1;
+            lpWarm = lpWarm * 0.84 + white * 0.16;
+            lpAir = lpAir * 0.42 + white * 0.58;
+            const onset = 1 - Math.exp(-(tSec - 0.030) / 0.014);
+            const tailWindow = Math.pow(Math.max(0, 1 - i / length), 0.5);
+            const brightEnv = Math.exp(-tSec / 1.25);
+            const warmEnv = Math.exp(-tSec / 3.90);
+            data[i] += (lpWarm * warmEnv * 0.72 + lpAir * brightEnv * 0.28) * onset * tailWindow * 0.38;
+          }
+        }
+        return buf;
+      }
+
+      _createMasterGraph(ctx, dist, isMuted) {
+        const dp = this._computeDistanceParams(dist);
+
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.value = -12;
+        compressor.knee.value = 16;
+        compressor.ratio.value = 3.0;
+        compressor.attack.value = 0.008;
+        compressor.release.value = 0.28;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.value = isMuted ? 0 : 0.88;
+
+        const dryFilter = ctx.createBiquadFilter();
+        dryFilter.type = 'lowpass';
+        dryFilter.frequency.value = dp.lpfHz;
+        dryFilter.Q.value = 0.65;
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = dp.dry;
+
+        const wetFilter = ctx.createBiquadFilter();
+        wetFilter.type = 'highpass';
+        wetFilter.frequency.value = 95;
+        wetFilter.Q.value = 0.70;
+
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = dp.wet;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = this._buildImpulseResponse(ctx, 4.1);
+
+        dryFilter.connect(dryGain);
+        dryGain.connect(compressor);
+        wetFilter.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(compressor);
+        compressor.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        return { compressor, masterGain, dryFilter, dryGain, wetFilter, wetGain, convolver };
       }
 
       ensure() {
@@ -1219,31 +1540,15 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return null;
           this.ctx = new AudioCtx();
-
-          const compressor = this.ctx.createDynamicsCompressor();
-          compressor.threshold.value = -14;
-          compressor.knee.value = 18;
-          compressor.ratio.value = 4.5;
-          compressor.attack.value = 0.004;
-          compressor.release.value = 0.25;
-
-          this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = this.muted ? 0 : 0.85;
-
-          this.dryGain = this.ctx.createGain();
-          this.dryGain.gain.value = 0.72;
-
-          this.wetGain = this.ctx.createGain();
-          this.wetGain.gain.value = 0.42;
-
-          this.convolver = this.ctx.createConvolver();
-          this.convolver.buffer = this._buildImpulseResponse(this.ctx, 2.7, 2.4);
-
-          this.dryGain.connect(compressor);
-          this.wetGain.connect(this.convolver);
-          this.convolver.connect(compressor);
-          compressor.connect(this.masterGain);
-          this.masterGain.connect(this.ctx.destination);
+          const g = this._createMasterGraph(this.ctx, this._lastDist, this.muted);
+          this.compressor = g.compressor;
+          this.masterGain = g.masterGain;
+          this.dryFilter = g.dryFilter;
+          this.dryGain = g.dryGain;
+          this.wetFilter = g.wetFilter;
+          this.wetGain = g.wetGain;
+          this.convolver = g.convolver;
+          this._getImpactNoiseBuffer(this.ctx);
         }
         if (this.ctx.state === 'suspended') {
           this.ctx.resume().catch(() => {});
@@ -1251,120 +1556,202 @@
         return this.ctx;
       }
 
-      _buildImpulseResponse(ctx, duration, decay) {
-        const rate = ctx.sampleRate;
-        const length = Math.floor(rate * duration);
-        const buf = ctx.createBuffer(2, length, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = buf.getChannelData(ch);
-          let lp = 0;
-          for (let i = 0; i < length; i++) {
-            const t = i / length;
-            const env = Math.pow(1 - t, decay) * (1 - Math.exp(-i / (rate * 0.015)));
-            const white = Math.random() * 2 - 1;
-            lp = lp * 0.68 + white * 0.32;
-            data[i] = lp * env * 0.7;
-          }
+      setListenerDistance(dist) {
+        if (!Number.isFinite(dist)) return;
+        if (!this.ctx || !this.dryFilter || !this.dryGain || !this.wetGain) {
+          this._lastDist = dist;
+          return;
         }
-        return buf;
+        if (Math.abs(dist - this._lastDist) <= 0.5) return;
+        this._lastDist = dist;
+        const dp = this._computeDistanceParams(dist);
+        const t = this.ctx.currentTime;
+        this.dryFilter.frequency.setTargetAtTime(dp.lpfHz, t, 0.12);
+        this.dryGain.gain.setTargetAtTime(dp.dry, t, 0.12);
+        this.wetGain.gain.setTargetAtTime(dp.wet, t, 0.12);
       }
 
       setMuted(m) {
         this.muted = m;
         if (this.masterGain && this.ctx) {
-          this.masterGain.gain.setTargetAtTime(m ? 0 : 0.85, this.ctx.currentTime, 0.03);
+          this.masterGain.gain.setTargetAtTime(m ? 0 : 0.88, this.ctx.currentTime, 0.03);
         }
       }
 
-      strike(bellIndex, velocity = 1.0) {
+      _triggerVoice(ctx, dryDest, wetDest, now, bellIndex, velocity = 1.0, hammerSlot = 0, deterministic = false) {
+        const spec = BELL_ACOUSTICS[bellIndex];
+        const info = BELL_INFO[bellIndex];
+        if (!spec || !info) return null;
+
+        const vel = Math.min(1.15, Math.max(0.5, velocity));
+        const voiceBus = ctx.createGain();
+        voiceBus.gain.value = spec.voiceGain * vel;
+
+        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        if (panner) {
+          let pan = bellIndex === 4 ? 0 : info.pos[0] * 0.22;
+          if (bellIndex === 3) {
+            pan += (hammerSlot % 2 === 0 ? -0.09 : 0.09);
+          }
+          panner.pan.value = Math.max(-0.55, Math.min(0.55, pan));
+          voiceBus.connect(panner);
+          panner.connect(dryDest);
+          const wetSend = ctx.createGain();
+          wetSend.gain.value = spec.wetSend;
+          panner.connect(wetSend);
+          wetSend.connect(wetDest);
+        } else {
+          voiceBus.connect(dryDest);
+          const wetSend = ctx.createGain();
+          wetSend.gain.value = spec.wetSend;
+          voiceBus.connect(wetSend);
+          wetSend.connect(wetDest);
+        }
+
+        const nyquistGuard = Math.min(14500, ctx.sampleRate * 0.45);
+        let maxDec = 0;
+        for (let i = 0; i < spec.partials.length; i++) {
+          const [baseFreq, baseAmp, dec, atk, bend] = spec.partials[i];
+          if (baseFreq > nyquistGuard) continue;
+          if (dec > maxDec) maxDec = dec;
+
+          let freq = baseFreq;
+          let amp = baseAmp;
+          if (!deterministic) {
+            amp *= 1.0 + (Math.random() * 2 - 1) * 0.04;
+            if (baseFreq > spec.nominalHz * 1.6) {
+              freq *= 1.0 + (Math.random() * 2 - 1) * 0.0005;
+            }
+          }
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          if (bend > 0) {
+            osc.frequency.setValueAtTime(freq * (1.0 + bend), now);
+            osc.frequency.exponentialRampToValueAtTime(freq, now + 0.026);
+          } else {
+            osc.frequency.setValueAtTime(freq, now);
+          }
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(Math.max(0.0002, amp), now + atk);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dec);
+          gain.gain.linearRampToValueAtTime(0.0, now + dec + 0.03);
+
+          osc.connect(gain);
+          gain.connect(voiceBus);
+          osc.start(now);
+          osc.stop(now + dec + 0.04);
+        }
+
+        // Multi-layered iron hammer impact transient (body thud + mid bronze clank + high iron clack)
+        const noiseBuf = this._getImpactNoiseBuffer(ctx);
+        for (let i = 0; i < spec.impact.length; i++) {
+          const layer = spec.impact[i];
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(layer.freq, now);
+          bp.Q.value = layer.q;
+
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(layer.amp, now);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + layer.dec);
+          nGain.gain.linearRampToValueAtTime(0.0, now + layer.dec + 0.015);
+
+          src.connect(bp);
+          if (layer.shaper) {
+            const ws = ctx.createWaveShaper();
+            ws.curve = this._getCrushCurve();
+            ws.oversample = '2x';
+            bp.connect(ws);
+            ws.connect(nGain);
+          } else {
+            bp.connect(nGain);
+          }
+          nGain.connect(voiceBus);
+          src.start(now);
+          src.stop(now + layer.dec + 0.025);
+        }
+
+        return { voiceBus, endTime: now + maxDec + 0.1 };
+      }
+
+      strike(bellIndex, velocity = 1.0, hammerSlot = 0) {
         if (this.muted) return;
         const ctx = this.ensure();
         if (!ctx) return;
 
         const now = ctx.currentTime;
-        const info = BELL_INFO[bellIndex];
-        const f0 = info.freq;
-        const isBigBen = bellIndex === 4;
-
-        // Stereo pan subtle width matching belfry placement
-        const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-        const voiceBus = ctx.createGain();
-        voiceBus.gain.value = (isBigBen ? 0.46 : 0.30) * Math.min(1.15, Math.max(0.5, velocity));
-
-        if (panner) {
-          panner.pan.value = isBigBen ? 0 : Math.max(-0.45, Math.min(0.45, info.pos[0] * 0.22));
-          voiceBus.connect(panner);
-          panner.connect(this.dryGain);
-          panner.connect(this.wetGain);
-        } else {
-          voiceBus.connect(this.dryGain);
-          voiceBus.connect(this.wetGain);
+        this.activeVoices = this.activeVoices.filter((v) => v.endTime > now);
+        while (this.activeVoices.length >= 14) {
+          const oldest = this.activeVoices.shift();
+          try {
+            oldest.voiceBus.gain.cancelScheduledValues(now);
+            oldest.voiceBus.gain.setValueAtTime(Math.max(0.0001, oldest.voiceBus.gain.value), now);
+            oldest.voiceBus.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            oldest.voiceBus.gain.linearRampToValueAtTime(0.0, now + 0.065);
+          } catch (_) {}
+          setTimeout(() => {
+            try { oldest.voiceBus.disconnect(); } catch (_) {}
+          }, 85);
         }
 
-        // Authentic bronze bell partials (hum, prime, minor-3rd tierce, quint, nominal, superquint, octave)
-        const partials = isBigBen ? [
-          { ratio: 1.000, amp: 0.90, dec: 7.4 }, // E2 deep hum
-          { ratio: 2.000, amp: 1.00, dec: 5.8 }, // E3 prime
-          { ratio: 2.382, amp: 0.72, dec: 4.5 }, // Minor third tierce (Big Ben's famous character)
-          { ratio: 3.005, amp: 0.42, dec: 3.6 }, // Quint
-          { ratio: 4.000, amp: 0.74, dec: 2.9 }, // Nominal E4
-          { ratio: 4.016, amp: 0.48, dec: 3.1 }, // Beating bronze doublet
-          { ratio: 5.995, amp: 0.28, dec: 1.9 },
-          { ratio: 8.030, amp: 0.16, dec: 1.2 }
-        ] : [
-          { ratio: 0.500, amp: 0.46, dec: info.decay * 1.15 }, // Hum
-          { ratio: 1.000, amp: 1.00, dec: info.decay },        // Prime
-          { ratio: 1.189, amp: 0.68, dec: info.decay * 0.82 }, // Minor third tierce
-          { ratio: 1.502, amp: 0.40, dec: info.decay * 0.65 }, // Quint
-          { ratio: 2.000, amp: 0.78, dec: info.decay * 0.54 }, // Nominal
-          { ratio: 2.011, amp: 0.42, dec: info.decay * 0.56 }, // Beating shimmer
-          { ratio: 3.010, amp: 0.24, dec: info.decay * 0.34 },
-          { ratio: 4.035, amp: 0.13, dec: info.decay * 0.22 }
-        ];
+        const voice = this._triggerVoice(ctx, this.dryFilter, this.wetFilter, now, bellIndex, velocity, hammerSlot, false);
+        if (voice) this.activeVoices.push(voice);
+      }
 
-        const maxDur = isBigBen ? 8.0 : info.decay * 1.25;
-
-        partials.forEach((p) => {
-          const freq = f0 * p.ratio;
-          if (freq > 14000) return;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(p.amp, now + (isBigBen ? 0.012 : 0.006));
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dec);
-
-          osc.connect(gain);
-          gain.connect(voiceBus);
-          osc.start(now);
-          osc.stop(now + Math.min(maxDur, p.dec + 0.1));
-        });
-
-        // Metallic hammer impact transient
-        const noiseLen = Math.floor(ctx.sampleRate * (isBigBen ? 0.16 : 0.09));
-        const nBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-        const nData = nBuf.getChannelData(0);
-        for (let i = 0; i < noiseLen; i++) {
-          nData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * (isBigBen ? 0.025 : 0.012)));
+      async renderOffline(bellIndex, durationSec = 4.0, dist = 12.0) {
+        const OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OffCtx) throw new Error('OfflineAudioContext unavailable');
+        const rate = 44100;
+        const offCtx = new OffCtx(2, Math.floor(rate * durationSec), rate);
+        const g = this._createMasterGraph(offCtx, dist, false);
+        this._triggerVoice(offCtx, g.dryFilter, g.wetFilter, 0.0, bellIndex, 1.0, 0, true);
+        const buf = await offCtx.startRendering();
+        const ch0 = buf.getChannelData(0);
+        let peak = 0;
+        let sumSq = 0;
+        let hasNaN = false;
+        for (let i = 0; i < ch0.length; i++) {
+          const s = ch0[i];
+          if (!Number.isFinite(s)) { hasNaN = true; continue; }
+          const a = Math.abs(s);
+          if (a > peak) peak = a;
+          sumSq += s * s;
         }
-        const noiseSrc = ctx.createBufferSource();
-        noiseSrc.buffer = nBuf;
+        return {
+          bellIndex,
+          note: BELL_INFO[bellIndex]?.note,
+          sampleRate: buf.sampleRate,
+          length: buf.length,
+          peak,
+          rms: Math.sqrt(sumSq / ch0.length),
+          hasNaN,
+          channelData: ch0
+        };
+      }
 
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(isBigBen ? 520 : f0 * 3.1, now);
-        bp.Q.value = 1.6;
-
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(isBigBen ? 0.85 : 0.45, now);
-        nGain.gain.exponentialRampToValueAtTime(0.001, now + (isBigBen ? 0.15 : 0.08));
-
-        noiseSrc.connect(bp);
-        bp.connect(nGain);
-        nGain.connect(voiceBus);
-        noiseSrc.start(now);
+      getDebugInfo() {
+        const now = this.ctx ? this.ctx.currentTime : 0;
+        const activeCount = this.ctx ? this.activeVoices.filter((v) => v.endTime > now).length : 0;
+        return {
+          initialized: Boolean(this.ctx),
+          state: this.ctx ? this.ctx.state : 'uninitialized',
+          muted: this.muted,
+          activeVoices: activeCount,
+          listenerDist: Number(this._lastDist.toFixed(2)),
+          tunings: BELL_ACOUSTICS.map((a, idx) => ({
+            id: idx,
+            note: a.note,
+            strikeHz: a.strikeHz,
+            nominalHz: a.nominalHz,
+            partialsCount: a.partials.length
+          }))
+        };
       }
     }
 
@@ -2794,8 +3181,11 @@
 
       // 4) Open Belfry Chamber (y = 34.4 .. 40.4) — Authentic Elizabeth Tower Interior & Frame
       const oakDeckCol  = [0.34, 0.24, 0.14];
-      const ironDark    = [0.14, 0.16, 0.19];
-      const ironRib     = [0.21, 0.23, 0.27];
+      const ironDark    = [0.22, 0.25, 0.29];
+      const ironRib     = [0.33, 0.37, 0.42];
+      const armSteel    = [0.54, 0.58, 0.62];
+      const spliceSteel = [0.64, 0.68, 0.72];
+      const boltBright  = [0.74, 0.77, 0.80];
       const brassCol    = [0.76, 0.58, 0.24];
 
       // 4 main stone corner piers
@@ -2901,10 +3291,13 @@
       });
       // Central heavy saddle crossbeams uniting twin girders over Big Ben's crown (y = 39.02..39.26)
       [-0.40, 0.0, 0.40].forEach((sx) => {
-        sb.addBox(sx, 39.12, 0, 0.18, 0.26, 0.92, ironRib, 0.80, 0);
+        sb.addBox(sx, 39.14, 0, 0.18, 0.22, 0.92, ironRib, 0.80, 0);
       });
-      // Bolted cast-iron crown bolster seating Big Ben's crown solidly into the twin suspension girders
-      sb.addBox(0, 38.86, 0, 0.96, 0.28, 0.84, ironDark, 0.78, 0);
+      // Twin cast-iron crown bolster cheeks leaving central -X slot clear for top-pivoted curved hammer arm
+      [-0.24, 0.24].forEach((bz) => {
+        sb.addBox(0, 38.86, bz, 0.96, 0.28, 0.28, ironDark, 0.78, 0);
+      });
+      sb.addBox(0.22, 38.90, 0, 0.44, 0.26, 0.36, ironRib, 0.80, 0);
 
       // Quarter bell longitudinal suspension I-beams (z = ±1.38) & cross girders (x = ±1.60)
       [-1.38, 1.38].forEach((qz) => {
@@ -2965,59 +3358,118 @@
         sb.addQuad(rp(x1,y0,z0), rp(x0,y0,z0), rp(x0,y1,z0), rp(x1,y1,z0), nmz[0], nmz[1], nmz[2], col, met, em);
       };
 
+      const addAzBeam = (ox, oy, oz, x0, y0, x1, y1, zOff, thickY, depthZ, az, col, met = 0.78, overlap = 0.02) => {
+        const dx = x1 - x0, dy = y1 - y0;
+        const len = Math.hypot(dx, dy) + overlap;
+        const cx = (x0 + x1) * 0.5, cy = (y0 + y1) * 0.5;
+        const angZ = Math.atan2(dy, dx);
+        const cz = Math.cos(angZ), sz = Math.sin(angZ);
+        const ca = Math.cos(az), sa = Math.sin(az);
+        const hx = len * 0.5, hy = thickY * 0.5, hz = depthZ * 0.5;
+        const rp = (tx, ty, tz) => {
+          const lx = cx + tx * cz - ty * sz;
+          const ly = cy + tx * sz + ty * cz;
+          const lz = zOff + tz;
+          return [ox + lx * ca - lz * sa, oy + ly, oz + lx * sa + lz * ca];
+        };
+        const rn = (nx0, ny0, nz0) => {
+          const nx1 = nx0 * cz - ny0 * sz;
+          const ny1 = nx0 * sz + ny0 * cz;
+          return [nx1 * ca - nz0 * sa, ny1, nx1 * sa + nz0 * ca];
+        };
+        const nPX = rn( 1, 0, 0), nMX = rn(-1, 0, 0);
+        const nPY = rn( 0, 1, 0), nMY = rn( 0,-1, 0);
+        const nPZ = rn( 0, 0, 1), nMZ = rn( 0, 0,-1);
+        sb.addQuad(rp( hx,-hy, hz), rp( hx,-hy,-hz), rp( hx, hy,-hz), rp( hx, hy, hz), nPX[0], nPX[1], nPX[2], col, met, 0);
+        sb.addQuad(rp(-hx,-hy,-hz), rp(-hx,-hy, hz), rp(-hx, hy, hz), rp(-hx, hy,-hz), nMX[0], nMX[1], nMX[2], col, met, 0);
+        sb.addQuad(rp(-hx, hy, hz), rp( hx, hy, hz), rp( hx, hy,-hz), rp(-hx, hy,-hz), nPY[0], nPY[1], nPY[2], col, met, 0);
+        sb.addQuad(rp(-hx,-hy,-hz), rp( hx,-hy,-hz), rp( hx,-hy, hz), rp(-hx,-hy, hz), nMY[0], nMY[1], nMY[2], col, met, 0);
+        sb.addQuad(rp(-hx,-hy, hz), rp( hx,-hy, hz), rp( hx, hy, hz), rp(-hx, hy, hz), nPZ[0], nPZ[1], nPZ[2], col, met, 0);
+        sb.addQuad(rp( hx,-hy,-hz), rp(-hx,-hy,-hz), rp(-hx, hy,-hz), rp( hx, hy,-hz), nMZ[0], nMZ[1], nMZ[2], col, met, 0);
+      };
+
+      const addOverheadTie = (wx, wz) => {
+        if (Math.abs(wx) >= 1.93) return;
+        const nearZ = wz < 0 ? -1.38 : 1.38;
+        if (Math.abs(wz - nearZ) > 0.05) {
+          const zMin = Math.min(nearZ, wz) - 0.06;
+          const zMax = Math.max(nearZ, wz) + 0.06;
+          sb.addBox(wx, 39.24, (zMin + zMax) * 0.5, 0.14, 0.16, zMax - zMin, ironDark, 0.78, 0);
+        }
+      };
+
       HAMMER_SPECS.forEach((spec) => {
         const [ox, oy, oz] = spec.pivot;
-        const s = spec.hScale;
+        const R = spec.R;
         const az = spec.azimuth;
+        const lyGirder = 39.24 - oy;
         const lyFloor = 34.62 - oy;
+
+        // a) Top Crown Pivot Yoke bolted directly above bell crown
+        sb.setSurface(0, 0.34);
+        [-0.068 * R, 0.068 * R].forEach((czOff) => {
+          addAzBox(ox, oy, oz, 0, 0.03 * R, czOff, 0.22 * R, 0.20 * R, 0.036 * R, az, ironRib, 0.80);
+          if (spec.bellId !== 4 && lyGirder > 0.04) {
+            addAzBox(ox, oy, oz, 0, lyGirder * 0.5, czOff, 0.16 * R, lyGirder + 0.06, 0.032 * R, az, ironDark, 0.78);
+          }
+        });
+        if (spec.bellId !== 4 && lyGirder > 0.04) {
+          addAzBox(ox, oy, oz, 0, lyGirder, 0, 0.28 * R, 0.07, 0.24 * R, az, ironRib, 0.80);
+        }
+        addAzBox(ox, oy, oz, 0, 0, 0, 0.055 * R, 0.055 * R, 0.21 * R, az, boltBright, 0.88);
+
+        // b) Stationary Diagonal Twin-Rod Check Stirrup (slotted cheek bars, 4-bolt gusset, 2 suspension tie-rods)
+        sb.setSurface(0, 0.30);
+        [-0.058 * R, 0.058 * R].forEach((czOff) => {
+          addAzBeam(ox, oy, oz, 0.64 * R, -1.42 * R, 1.28 * R, -0.98 * R, czOff, 0.135 * R, 0.034 * R, az, armSteel, 0.78, 0.0);
+        });
+        // Blunt inner stirrup tip & raised 4-bolt rectangular gusset yoke
+        addAzBeam(ox, oy, oz, 0.61 * R, -1.44 * R, 0.68 * R, -1.39 * R, 0, 0.14 * R, 0.15 * R, az, spliceSteel, 0.80, 0.01);
+        addAzBeam(ox, oy, oz, 1.15 * R, -1.07 * R, 1.38 * R, -0.91 * R, 0, 0.175 * R, 0.16 * R, az, spliceSteel, 0.80, 0.0);
+        [[-0.03, 0.03], [0.03, 0.03], [-0.03, -0.03], [0.03, -0.03]].forEach(([dx, dy]) => {
+          [-0.086 * R, 0.086 * R].forEach((bzOff) => {
+            addAzBox(ox, oy, oz, (1.265 + dx) * R, (-0.99 + dy) * R, bzOff, 0.032 * R, 0.032 * R, 0.022 * R, az, boltBright, 0.88);
+          });
+        });
+
+        // Two slender diagonal suspension tie-rods up-outward to overhead girder anchor
+        addAzBeam(ox, oy, oz, 1.32 * R, -0.89 * R, spec.anchorOut, lyGirder + 0.02, 0, 0.032 * R, 0.040 * R, az, armSteel, 0.82, 0.02);
+        addAzBeam(ox, oy, oz, 1.36 * R, -1.00 * R, spec.anchorOut, lyGirder - 0.05, 0, 0.032 * R, 0.040 * R, az, armSteel, 0.82, 0.02);
+        addAzBox(ox, oy, oz, spec.anchorOut, lyGirder, 0, 0.24 * R, 0.08, 0.24 * R, az, ironRib, 0.80);
+
+        const axW = ox + spec.dirX * spec.anchorOut;
+        const azW = oz + spec.dirZ * spec.anchorOut;
+        if (spec.bellId !== 4) addOverheadTie(axW, azW);
+
+        // c) Stationary Brass Turning Sheave & Floor Guide Ferrule
+        const [sx, sy] = spec.sheaveLocal;
+        const swx = ox + spec.dirX * sx;
+        const swz = oz + spec.dirZ * sx;
+        [-0.036 * R, 0.036 * R].forEach((czOff) => {
+          addAzBox(ox, oy, oz, sx, sy, czOff, 0.14 * R, 0.15 * R, 0.026 * R, az, ironRib, 0.80);
+        });
+        sb.setSurface(0, 0.24);
+        addAzBox(ox, oy, oz, sx, sy, 0, 0.11 * R, 0.11 * R, 0.042 * R, az, brassCol, 0.88);
 
         sb.setSurface(0, 0.34);
         if (spec.bellId === 4) {
-          // Big Ben's 200 kg hammer keeps its heavy cast-iron floor A-frame pedestal
-          const postH = Math.max(0.4, oy - 34.62);
-          addAzBox(ox, oy, oz, 0, lyFloor + 0.03, 0, 0.28 * s, 0.06, 0.30 * s, az, ironRib, 0.78);
-          [-0.08 * s, 0.08 * s].forEach((czOff) => {
-            addAzBox(ox, oy, oz, 0, lyFloor + postH * 0.5, czOff, 0.11 * s, postH, 0.045 * s, az, ironDark, 0.78);
-            addAzBox(ox, oy, oz, 0, 0.01 * s, czOff, 0.13 * s, 0.11 * s, 0.06 * s, az, ironRib, 0.80);
-          });
-          addAzBox(ox, oy, oz, 0, lyFloor + postH * 0.45, 0, 0.08 * s, 0.10 * s, 0.16 * s, az, ironRib, 0.76);
+          // West frame cable-sheave stanchion along x = -2.05 keeping floor around Big Ben clear
+          sb.addBox(-2.05, 36.90, 0, 0.14, 4.56, 0.16, ironDark, 0.78, 0);
+          sb.addBox(-2.05, oy + sy, 0, 0.22, 0.16, 0.22, ironRib, 0.80, 0);
         } else {
-          // Quarter Bells 1-4 hang from overhead cast-iron girder drop-hanger brackets (Y = 39.24)
-          const hangH = Math.max(0.35, 39.24 - oy);
-          addAzBox(ox, oy, oz, 0, 39.24 - oy, 0, 0.38 * s, 0.07, 0.42 * s, az, ironRib, 0.80);
-          if (oz < -1.25) {
-            sb.addBox(ox, 39.24, -1.615, 0.16, 0.18, 0.56, ironDark, 0.78, 0);
-          } else if (ox < 0) {
-            const xMin = -2.05, xMax = Math.max(-1.52, ox + 0.14);
-            sb.addBox((xMin + xMax) * 0.5, 39.24, oz, xMax - xMin, 0.18, 0.16, ironDark, 0.78, 0);
-          } else {
-            const xMin = Math.min(1.52, ox - 0.14), xMax = 2.05;
-            sb.addBox((xMin + xMax) * 0.5, 39.24, oz, xMax - xMin, 0.18, 0.16, ironDark, 0.78, 0);
-          }
-          [-0.08 * s, 0.08 * s].forEach((czOff) => {
-            addAzBox(ox, oy, oz, 0, hangH * 0.5, czOff, 0.09 * s, hangH, 0.04 * s, az, ironDark, 0.78);
-            addAzBox(ox, oy, oz, 0, 0.01 * s, czOff, 0.13 * s, 0.11 * s, 0.06 * s, az, ironRib, 0.80);
-          });
-          addAzBox(ox, oy, oz, 0, hangH * 0.5, 0, 0.08 * s, 0.08 * s, 0.16 * s, az, ironRib, 0.76);
+          const shH = Math.max(0.25, lyGirder - sy);
+          addAzBox(ox, oy, oz, sx, sy + shH * 0.5, 0, 0.085 * R, shH + 0.04, 0.055 * R, az, ironDark, 0.78);
+          addAzBox(ox, oy, oz, sx, lyGirder, 0, 0.20 * R, 0.07, 0.20 * R, az, ironRib, 0.80);
+          addOverheadTie(swx, swz);
         }
 
-        // Wrought-iron U-shaped check stirrup catching hammer shank + diagonal brace arm
-        const sx = -0.48 * spec.L_arm;
-        const syBottom = -0.145 * s;
-        addAzBox(ox, oy, oz, sx, syBottom, 0, 0.13 * s, 0.035 * s, 0.17 * s, az, ironRib, 0.80); // U base saddle
-        [-0.075 * s, 0.075 * s].forEach((uzOff) => {
-          addAzBox(ox, oy, oz, sx, syBottom + 0.095 * s, uzOff, 0.09 * s, 0.19 * s, 0.025 * s, az, ironDark, 0.78); // U side cheeks
-        });
-        addAzBox(ox, oy, oz, sx * 0.5, syBottom - 0.06 * s, 0, Math.abs(sx) + 0.06 * s, 0.045 * s, 0.06 * s, az, ironDark, 0.78);
-
-        // Grooved floor guide pulley (sheave) & clevis bracket at pull-wire descent point
-        const tx = spec.L_tail;
-        addAzBox(ox, oy, oz, tx, lyFloor + 0.03, 0, 0.15 * s, 0.06, 0.14 * s, az, ironRib, 0.78);
-        [-0.036 * s, 0.036 * s].forEach((pzOff) => {
-          addAzBox(ox, oy, oz, tx, lyFloor + 0.10, pzOff, 0.07 * s, 0.12, 0.02, az, ironDark, 0.78);
+        // Grooved floor guide pulley ferrule at Y = 34.70 directly beneath turning sheave
+        addAzBox(ox, oy, oz, sx, lyFloor + 0.025, 0, 0.16 * R, 0.05, 0.16 * R, az, ironRib, 0.78);
+        [-0.034 * R, 0.034 * R].forEach((pzOff) => {
+          addAzBox(ox, oy, oz, sx, lyFloor + 0.08, pzOff, 0.08 * R, 0.10, 0.022, az, ironDark, 0.78);
         });
         sb.setSurface(0, 0.24);
-        addAzBox(ox, oy, oz, tx, 34.72 - oy, 0, 0.085 * s, 0.085 * s, 0.036 * s, az, brassCol, 0.88);
+        addAzBox(ox, oy, oz, sx, 34.70 - oy, 0, 0.085 * R, 0.085 * R, 0.038 * R, az, brassCol, 0.88);
       });
 
       // 5) Stepped Gothic Roof, Ayrton Light & Spire (y = 40.4 .. 51.4)
@@ -3749,58 +4201,86 @@
         mb.addQuad(tp( hx,-hy,-hz), tp(-hx,-hy,-hz), tp(-hx, hy,-hz), tp( hx, hy,-hz), 0, 0, -1, col, met, em);
       };
 
-      // 1) Forged Cast-Iron Hammer Lever Mesh (origin = trunnion axle; -X faces bell, +X faces pull-wire tail)
+      const addXYBeam = (mb, x0, y0, x1, y1, zOff, thickY, depthZ, col, met, overlap = 0.02) => {
+        const dx = x1 - x0, dy = y1 - y0;
+        const len = Math.hypot(dx, dy) + overlap;
+        addTiltZBox(mb, (x0 + x1) * 0.5, (y0 + y1) * 0.5, zOff, len, thickY, depthZ, Math.atan2(dy, dx), col, met, 0);
+      };
+
+      // 1) Top-Pivoted Curved Swan-Neck Pendulum Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
       const hlb = new MeshBuilder();
-      const steelBright = [0.46, 0.48, 0.52];
-      const headDark = [0.15, 0.16, 0.19];
-      const leverRib = [0.22, 0.24, 0.28];
-      const brassPin = [0.78, 0.60, 0.24];
-      const armTilt = Math.atan2(0.18, 0.62); // points straight down-inward to (-0.62, -0.18, 0)
+      const steelBright = boltBright;
+      const headDark = [0.13, 0.14, 0.17];
+      const leverRib = [0.30, 0.33, 0.37];
+      const brassPin = brassCol;
 
-      hlb.setSurface(0, 0.32);
-      // Central trunnion axle shaft, flanged hub & brass bearing collars
-      hlb.addBox(0, 0, 0, 0.055, 0.055, 0.23, steelBright, 0.88, 0);
-      hlb.addBox(0, 0, 0, 0.115, 0.115, 0.085, leverRib, 0.78, 0);
+      // Top crown pivot axle shaft, hub & brass bearing collars
+      hlb.setSurface(0, 0.30);
+      hlb.addBox(0, 0, 0, 0.060, 0.060, 0.19, steelBright, 0.88, 0);
+      hlb.addBox(0, 0, 0, 0.145, 0.145, 0.075, spliceSteel, 0.82, 0);
       hlb.setSurface(0, 0.22);
-      hlb.addBox(0, 0, -0.058, 0.085, 0.085, 0.025, brassPin, 0.88, 0);
-      hlb.addBox(0, 0,  0.058, 0.085, 0.085, 0.025, brassPin, 0.88, 0);
+      hlb.addBox(0, 0, -0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
+      hlb.addBox(0, 0,  0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
 
-      // Angled forged-iron hammer shank + stiffening upper tie rib
-      hlb.setSurface(0, 0.34);
-      addTiltZBox(hlb, -0.31, -0.09, 0, 0.65, 0.048, 0.052, armTilt, iron, 0.80);
-      addTiltZBox(hlb, -0.29, -0.015, 0, 0.54, 0.026, 0.032, armTilt * 1.42, leverRib, 0.78);
+      // 7-segment curved light-grey swan-neck arm arching from crown pivot down along bell waist
+      hlb.setSurface(0, 0.28);
+      const armPts = [
+        [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
+        [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [0.99, -1.56]
+      ];
+      for (let i = 0; i < armPts.length - 1; i++) {
+        addXYBeam(hlb, armPts[i][0], armPts[i][1], armPts[i+1][0], armPts[i+1][1], 0, 0.115 - i * 0.002, 0.052, armSteel, 0.80, 0.032);
+      }
 
-      // Barrel-shaped cast-iron striker head, clamp collar & hardened steel impact face at (-0.62, -0.18, 0)
-      addTiltZBox(hlb, -0.58, -0.168, 0, 0.13, 0.118, 0.118, armTilt, headDark, 0.80);
-      addTiltZBox(hlb, -0.53, -0.153, 0, 0.045, 0.132, 0.132, armTilt, leverRib, 0.82);
-      addTiltZBox(hlb, -0.66, -0.192, 0, 0.050, 0.096, 0.096, armTilt, steelBright, 0.88);
+      // 4-bolt rectangular lap splice plate on lower curved leg
+      addXYBeam(hlb, 0.65, -0.94, 0.79, -1.22, 0, 0.135, 0.072, spliceSteel, 0.82, 0.0);
+      [[-0.025, 0.045], [0.025, 0.065], [-0.025, -0.055], [0.025, -0.035]].forEach(([dx, dy]) => {
+        [-0.042, 0.042].forEach((bz) => {
+          hlb.addBox(0.72 + dx, -1.08 + dy, bz, 0.028, 0.028, 0.018, steelBright, 0.88, 0);
+        });
+      });
 
-      // Rear counterweight tail lever arm, heavy cast counterweight block & pull-wire clevis pin at (+0.36, 0, 0)
-      hlb.addBox(0.185, 0, 0, 0.37, 0.048, 0.050, iron, 0.80, 0);
-      hlb.addBox(0.25, 0.01, 0, 0.115, 0.135, 0.14, headDark, 0.78, 0);
-      hlb.addBox(0.25, 0.01, 0, 0.125, 0.045, 0.15, leverRib, 0.82, 0);
-      hlb.setSurface(0, 0.24);
-      hlb.addBox(0.36, 0, 0, 0.035, 0.035, 0.095, brassPin, 0.88, 0);
+      // Heavy dark cast-iron anvil-block hammer head, twin cheek straps, 2 large clamp bolts & lower lug
+      hlb.setSurface(0, 0.38);
+      addTiltZBox(hlb, 1.01, -1.68, 0, 0.36, 0.23, 0.23, -0.38, headDark, 0.80);
+      addTiltZBox(hlb, 0.835, -1.62, 0, 0.065, 0.175, 0.18, -0.38, [0.34, 0.37, 0.41], 0.88); // striking face boss
+      hlb.setSurface(0, 0.30);
+      [-0.128, 0.128].forEach((czOff) => {
+        addXYBeam(hlb, 0.94, -1.48, 1.06, -1.72, czOff, 0.13, 0.032, spliceSteel, 0.82, 0.02);
+        hlb.addBox(0.97, -1.55, czOff * 1.14, 0.055, 0.055, 0.030, steelBright, 0.88, 0);
+        hlb.addBox(1.03, -1.67, czOff * 1.14, 0.055, 0.055, 0.030, steelBright, 0.88, 0);
+      });
+      // Outer-lower projecting lug/ear + clevis lug behind neck for pull-cable
+      addTiltZBox(hlb, 1.21, -1.73, 0, 0.11, 0.09, 0.10, -0.38, armSteel, 0.80);
+      hlb.addBox(0.94, -1.36, 0, 0.10, 0.075, 0.10, spliceSteel, 0.82, 0);
+      hlb.setSurface(0, 0.22);
+      hlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
       const hammerLeverMesh = hlb.upload(gl);
 
-      // 2) Check Stirrup Rebound Buffer Pad (sits inside U-stirrup; Y = 0 bottom seat .. 0.060 top pad)
+      // 2) Vulcanized Rubber Rebound Buffer Pad (inside diagonal stirrup inner throat; +X pad thickness)
       const bpb = new MeshBuilder();
-      bpb.setSurface(0, 0.36);
-      bpb.addBox(-0.024, 0.009, 0, 0.032, 0.018, 0.095, steelBright, 0.85, 0);
-      bpb.addBox( 0.024, 0.009, 0, 0.032, 0.018, 0.095, steelBright, 0.85, 0);
-      bpb.setSurface(0, 0.90);
-      bpb.addBox(0, 0.034, 0, 0.092, 0.036, 0.115, [0.075, 0.08, 0.09], 0.02, 0); // vulcanized rubber pad
-      bpb.setSurface(0, 0.32);
-      bpb.addBox(0, 0.056, 0, 0.086, 0.008, 0.105, [0.34, 0.36, 0.40], 0.82, 0); // steel wear plate
+      bpb.setSurface(0, 0.34);
+      bpb.addBox(0.012, 0, 0, 0.024, 0.145, 0.145, [0.40, 0.43, 0.47], 0.85, 0);
+      bpb.setSurface(0, 0.92);
+      bpb.addBox(0.056, 0, 0, 0.068, 0.125, 0.125, [0.06, 0.065, 0.075], 0.02, 0);
+      bpb.setSurface(0, 0.88);
+      bpb.addBox(0.092, 0, 0, 0.010, 0.110, 0.110, [0.12, 0.13, 0.15], 0.05, 0);
       const bufferPadMesh = bpb.upload(gl);
 
-      // 3) Vertical Steel Pull-Wire Draw Rod + Turnbuckle (unit height Y = 0 .. -1.0)
+      // 3) Plain Steel Cable Segment (unit height Y = 0 .. -1.0, hammer lug -> brass turning sheave)
+      const csb = new MeshBuilder();
+      csb.setSurface(0, 0.26);
+      csb.addBox(0, -0.50, 0, 0.015, 1.00, 0.015, armSteel, 0.90, 0);
+      csb.addBox(0, -0.008, 0, 0.030, 0.016, 0.046, leverRib, 0.80, 0);
+      const cableSpanMesh = csb.upload(gl);
+
+      // 4) Vertical Steel Drop-Cable + Sliding Brass Turnbuckle (unit height Y = 0 .. -1.0, sheave -> floor)
       const pwb = new MeshBuilder();
       pwb.setSurface(0, 0.26);
-      pwb.addBox(0, -0.50, 0, 0.014, 1.00, 0.014, steelBright, 0.90, 0);
-      pwb.addBox(0, -0.005, 0, 0.028, 0.012, 0.046, leverRib, 0.80, 0);
+      pwb.addBox(0, -0.50, 0, 0.015, 1.00, 0.015, armSteel, 0.90, 0);
+      pwb.addBox(0, -0.006, 0, 0.028, 0.012, 0.044, leverRib, 0.80, 0);
       pwb.setSurface(0, 0.22);
-      pwb.addBox(0, -0.055, 0, 0.032, 0.026, 0.032, brassPin, 0.88, 0);
+      pwb.addBox(0, -0.18, 0, 0.036, 0.034, 0.036, brassPin, 0.88, 0);
       const pullWireMesh = pwb.upload(gl);
 
       /* --- Clock Dial Quad (unit [-1..1] in XY facing +Z) --- */
@@ -3898,7 +4378,7 @@
         staticMesh, cityMesh, landscapeMesh, londonEyeMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
-        bellMeshes, hammerLeverMesh, bufferPadMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
+        bellMeshes, hammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
         skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, vertexCounts
       };
@@ -3953,9 +4433,9 @@
     }));
 
     const hammerAnim = HAMMER_SPECS.map(() => ({
-      liftAngle: 0.11, // resting atop U-stirrup rubber buffer
+      liftAngle: 0.055, // resting against diagonal check stirrup rubber buffer
       liftVel: 0,
-      phase: 'idle',   // 'idle' | 'drop' | 'rebound'
+      phase: 'idle',    // 'idle' | 'drop' | 'rebound'
       bufferSquash: 0,
       strikeGlow: 0
     }));
@@ -4396,9 +4876,14 @@
         shadowReady: scene.shadowReady,
         totalHammers: HAMMER_SPECS.length,
         bell4NextHammer: bellAnim[3].nextHammer,
-        hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3)))
+        hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3))),
+        audio: audio.getDebugInfo(),
+        autoChimeActive,
+        autoChimeCount: autoChimeSchedule.length,
+        autoChimeBells: autoChimeSchedule.map((e) => e.bell)
       };
     };
+    window.__bigBenDebug.renderBell = (bellIdx, durSec, dist) => audio.renderOffline(bellIdx, durSec, dist);
 
     // Clock state synced to real local time + auto-chime offset
     let clockHours = new Date().getHours();
@@ -4469,20 +4954,22 @@
       const info = BELL_INFO[bellIdx];
       if (!info) return;
 
-      audio.strike(bellIdx, 1.0);
-
       const st = bellAnim[bellIdx];
       const isBig = bellIdx === 4;
       st.vibAmp = 1.0;
       st.glow = 1.0;
 
       const hList = info.hammerIndices;
-      const hIdx = hList[st.nextHammer % hList.length];
+      const hammerSlot = st.nextHammer % hList.length;
+      const hIdx = hList[hammerSlot];
       st.nextHammer = (st.nextHammer + 1) % hList.length;
+
+      audio.strike(bellIdx, 1.0, hammerSlot);
+
       const h = hammerAnim[hIdx];
       h.phase = 'drop';
-      h.liftAngle = Math.max(h.liftAngle, 0.48);
-      h.liftVel = isBig ? -7.8 : -9.8;
+      h.liftAngle = Math.max(h.liftAngle, isBig ? 0.34 : 0.27);
+      h.liftVel = isBig ? -4.2 : -5.6;
       h.strikeGlow = 1.0;
 
       // Spawn glowing acoustic shockwave ring
@@ -4637,17 +5124,22 @@
       btn.textContent = 'Stop Chime';
       announce('Playing Westminster Quarters and Big Ben hour tolls');
 
-      // Advance displayed clock smoothly to the top of the hour for authenticity
-      clockMinutes = 0;
-      clockSeconds = 0;
+      // Cue clock to 21 seconds before the hour so it strikes XX:00 right as Big Ben drops
+      clockMinutes = 59;
+      clockSeconds = 39;
       updateClockReadout();
 
       const seq = [
-        [0.0, 0], [0.68, 1], [1.36, 2], [2.04, 3],
-        [3.10, 2], [3.78, 0], [4.46, 1], [5.14, 3],
-        [6.20, 2], [6.88, 1], [7.56, 0], [8.24, 2],
-        [9.30, 0], [9.98, 2], [10.66, 1], [11.34, 3],
-        [13.0, 4], [14.7, 4], [16.4, 4], [18.1, 4]
+        // Change 2: E4 - G#4 - F#4 - B3
+        [0.00, 2], [0.96, 0], [1.92, 1], [2.88, 3],
+        // Change 3: E4 - F#4 - G#4 - E4
+        [4.82, 2], [5.78, 1], [6.74, 0], [7.70, 2],
+        // Change 4: G#4 - E4 - F#4 - B3
+        [9.64, 0], [10.60, 2], [11.56, 1], [12.52, 3],
+        // Change 5: B3 - F#4 - G#4 - E4 (consecutive B3 alternates Bell 4 twin hammers)
+        [14.46, 3], [15.42, 1], [16.38, 0], [17.34, 2],
+        // Dramatic pre-hour silence (~3.80s) -> Big Ben strikes every 4.50s
+        [21.14, 4], [25.64, 4], [30.14, 4], [34.64, 4]
       ];
       const basePerf = performance.now();
       autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
@@ -4658,7 +5150,7 @@
       });
       autoChimeTimers.push(setTimeout(() => {
         stopAutoChime();
-      }, 19800));
+      }, 39800));
     }
 
     /* --- Camera Presets & Orbit Input --- */
@@ -5242,20 +5734,23 @@
         }
       });
 
-      // Pre-cock upcoming hammers cleanly 0.02s..0.48s before scheduled strikes
+      // Pre-cock upcoming hammers smoothly outward ahead of scheduled strikes (Big Ben cocks ~2.15s early in Auto-Chime)
       const cockTargets = new Float32Array(HAMMER_SPECS.length);
       const bellCockCount = [0, 0, 0, 0, 0];
       if (autoChimeActive && autoChimeSchedule.length > 0) {
         for (let i = 0; i < autoChimeSchedule.length; i++) {
           const ev = autoChimeSchedule[i];
+          const bIdx = ev.bell;
+          const isBig = bIdx === 4;
+          const maxWin = isBig ? 2.15 : 0.70;
           const dtSec = (ev.tPerf - nowPerf) * 0.001;
-          if (dtSec >= 0.02 && dtSec <= 0.48) {
-            const bIdx = ev.bell;
+          if (dtSec >= 0.02 && dtSec <= maxWin) {
             const bInfo = BELL_INFO[bIdx];
             const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
             bellCockCount[bIdx]++;
-            const prog = Math.min(1.0, Math.max(0.0, (0.48 - dtSec) / 0.36));
-            const target = 0.11 + prog * 0.39;
+            const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+            const cockMax = isBig ? 0.36 : 0.28;
+            const target = 0.055 + prog * (cockMax - 0.055);
             if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
           }
         }
@@ -5265,55 +5760,58 @@
         for (let i = 0; i < challenge.notes.length; i++) {
           const n = challenge.notes[i];
           if (n.state !== 'pending') continue;
+          const bIdx = n.bell;
+          const isBig = bIdx === 4;
+          const maxWin = isBig ? 1.45 : 0.65;
           const dtSec = n.t - tNowCh;
-          if (dtSec >= 0.02 && dtSec <= 0.48) {
-            const bIdx = n.bell;
+          if (dtSec >= 0.02 && dtSec <= maxWin) {
             const bInfo = BELL_INFO[bIdx];
             const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
             bellCockCount[bIdx]++;
-            const prog = Math.min(1.0, Math.max(0.0, (0.48 - dtSec) / 0.36));
-            const target = 0.11 + prog * 0.39;
+            const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+            const cockMax = isBig ? 0.36 : 0.28;
+            const target = 0.055 + prog * (cockMax - 0.055);
             if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
           }
         }
       }
 
-      // 6 external counterweighted hammer levers + U-stirrup rubber buffer physics
+      // 6 top-pivoted pendulum hammer arms + rubber buffer physics (restAngle = 0.055)
       hammerAnim.forEach((h, idx) => {
         const isBig = HAMMER_SPECS[idx].bellId === 4;
         const cock = cockTargets[idx];
 
         if (h.phase === 'drop') {
-          const grav = isBig ? -26.0 : -34.0;
+          const grav = isBig ? -16.0 : -24.0;
           h.liftVel += grav * rawDt;
           h.liftAngle += h.liftVel * rawDt;
           if (h.liftAngle <= 0.0) {
             h.liftAngle = 0.0;
-            h.liftVel = isBig ? 2.6 : 3.2;
+            h.liftVel = isBig ? 1.8 : 2.3;
             h.bufferSquash = 1.0;
             h.phase = 'rebound';
           }
         } else if (h.phase === 'rebound') {
-          const recGrav = isBig ? -11.0 : -14.0;
+          const recGrav = isBig ? -9.5 : -13.0;
           h.liftVel += recGrav * rawDt;
           h.liftAngle += h.liftVel * rawDt;
-          if (cock > 0.12 && h.liftVel <= 0.5) {
+          if (cock > 0.065 && h.liftVel <= 0.4) {
             h.phase = 'idle';
             h.liftVel = 0;
-          } else if (h.liftAngle <= 0.11 && h.liftVel < 0) {
-            if (Math.abs(h.liftVel) > 0.65) {
+          } else if (h.liftAngle <= 0.055 && h.liftVel < 0) {
+            if (Math.abs(h.liftVel) > 0.55) {
               h.bufferSquash = Math.max(h.bufferSquash, Math.min(0.45, Math.abs(h.liftVel) * 0.22));
-              h.liftAngle = 0.11;
-              h.liftVel = -h.liftVel * 0.35;
+              h.liftAngle = 0.055;
+              h.liftVel = -h.liftVel * 0.32;
             } else {
-              h.liftAngle = 0.11;
+              h.liftAngle = 0.055;
               h.liftVel = 0;
               h.phase = 'idle';
             }
           }
         } else {
-          const target = cock > 0.11 ? cock : 0.11;
-          const rate = target > h.liftAngle ? 11.0 : 8.0;
+          const target = cock > 0.055 ? cock : 0.055;
+          const rate = target > h.liftAngle ? 5.5 : 8.0;
           h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
           h.liftVel = 0;
         }
@@ -5335,9 +5833,10 @@
         challenge.elapsed = (performance.now() - challenge.startPerf) / 1000 - challenge.leadIn;
       }
 
-      // Camera position
+      // Camera position & distance-based acoustic perspective
       const aspect = viewWidth / viewHeight;
       const effectiveDist = camera.dist * ((activePreset === 'westminster' && aspect < 0.85) ? 1.28 : 1.0);
+      audio.setListenerDistance(effectiveDist);
       const shakeY = camera.impulse * Math.sin(now * 0.055);
       const camX = camera.targetX + Math.sin(camera.yaw) * Math.cos(camera.pitch) * effectiveDist;
       const camY = Math.max(2.4, camera.targetY + Math.sin(camera.pitch) * effectiveDist + shakeY);
@@ -5599,44 +6098,73 @@
         drawStandardMesh(scene.mainProg, scene.bellMeshes[idx], modelMat, hlColor, hlAmount, mainLocs);
       });
 
-      // 6 External Counterweighted Hammers, Vulcanized Buffer Pads & Vertical Pull-Wires
+      // 6 Top-Pivoted Curved Pendulum Hammers, Vulcanized Buffers & 2-Segment Pull-Cables
       HAMMER_SPECS.forEach((spec, idx) => {
         const h = hammerAnim[idx];
         const bSt = bellAnim[spec.bellId];
         const isBellHovered = hoveredBell === spec.bellId;
         const hHighlight = Math.max(h.strikeGlow * 0.72, bSt.cueGlow * 0.55, isBellHovered ? 0.35 : 0.0);
         const hTint = bSt.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.80, 0.42];
+        const [px, py, pz] = spec.pivot;
 
-        // a) Forged cast-iron hammer lever pivoting on trunnion axle
+        // a) Top-pivoted curved light-grey swan-neck hammer swinging outward by +liftAngle
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, spec.pivot[0], spec.pivot[1], spec.pivot[2]);
+        Mat4.translate(modelMat, px, py, pz);
         Mat4.rotateY(modelMat, -spec.azimuth);
-        Mat4.rotateZ(modelMat, -h.liftAngle);
-        Mat4.scale(modelMat, spec.hScale, spec.hScale, spec.hScale);
+        Mat4.rotateZ(modelMat, h.liftAngle);
+        Mat4.scale(modelMat, spec.R, spec.R, spec.R);
         drawStandardMesh(scene.mainProg, scene.hammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
 
-        // b) Vulcanized rubber rebound buffer inside static U-stirrup
-        const squashY = Math.max(0.55, 1.0 - 0.42 * h.bufferSquash);
+        // b) Vulcanized rubber rebound buffer inside diagonal check stirrup inner throat
+        const squashX = Math.max(0.52, 1.0 - 0.44 * h.bufferSquash);
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, spec.stirrupPos[0], spec.stirrupPos[1], spec.stirrupPos[2]);
+        Mat4.translate(modelMat, px, py, pz);
         Mat4.rotateY(modelMat, -spec.azimuth);
-        Mat4.scale(modelMat, spec.hScale, spec.hScale * squashY, spec.hScale);
+        Mat4.translate(modelMat, spec.bufferLocal[0], spec.bufferLocal[1], 0);
+        Mat4.rotateZ(modelMat, 0.55);
+        Mat4.scale(modelMat, spec.R * squashX, spec.R, spec.R);
         drawStandardMesh(scene.mainProg, scene.bufferPadMesh, modelMat, [1.0, 0.80, 0.42], h.bufferSquash * 0.35, mainLocs);
 
-        // c) Vertical steel pull-wire & turnbuckle from moving tail clevis down to brass floor sheave (Y = 34.72)
+        // c) Segment 1 angled pull-cable: moving hammer cable lug -> stationary brass turning sheave
         const cosA = Math.cos(h.liftAngle);
         const sinA = Math.sin(h.liftAngle);
-        const tx = spec.pivot[0] + spec.dirX * (spec.L_tail * cosA);
-        const ty = spec.pivot[1] - spec.L_tail * sinA;
-        const tz = spec.pivot[2] + spec.dirZ * (spec.L_tail * cosA);
-        const wireLen = Math.max(0.25, ty - 34.72);
-        const wireXZ = 0.65 + spec.hScale * 0.35;
+        const lx = spec.lugLocal0[0] * cosA - spec.lugLocal0[1] * sinA;
+        const ly = spec.lugLocal0[0] * sinA + spec.lugLocal0[1] * cosA;
+        const [sx, sy] = spec.sheaveLocal;
+        const dx = sx - lx;
+        const dy = sy - ly;
+        const spanLen = Math.max(0.05, Math.hypot(dx, dy));
+        const wireXZ = 0.65 + spec.R * 0.45;
+        const pullGlow = Math.max(hHighlight * 0.6, h.liftAngle > 0.09 ? 0.25 : 0.0);
 
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, tx, ty, tz);
+        Mat4.translate(modelMat, px, py, pz);
+        Mat4.rotateY(modelMat, -spec.azimuth);
+        Mat4.translate(modelMat, lx, ly, 0);
+        Mat4.rotateZ(modelMat, Math.atan2(dx, -dy));
+        Mat4.scale(modelMat, wireXZ, spanLen, wireXZ);
+        drawStandardMesh(scene.mainProg, scene.cableSpanMesh, modelMat, hTint, pullGlow, mainLocs);
+
+        // d) Segment 2 vertical drop-cable + sliding brass turnbuckle: turning sheave -> floor ferrule (Y = 34.70)
+        const pullDelta = Math.max(0, spec.restCableLen - spanLen);
+        const swx = px + spec.dirX * sx;
+        const swy = py + sy;
+        const swz = pz + spec.dirZ * sx;
+        const ty = Math.max(35.30, swy - pullDelta);
+        const wireLen = Math.max(0.25, ty - 34.70);
+
+        if (pullDelta > 0.008) {
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, swx, swy, swz);
+          Mat4.rotateY(modelMat, -spec.azimuth);
+          Mat4.scale(modelMat, wireXZ, swy - ty + 0.02, wireXZ);
+          drawStandardMesh(scene.mainProg, scene.cableSpanMesh, modelMat, hTint, pullGlow, mainLocs);
+        }
+        Mat4.identity(modelMat);
+        Mat4.translate(modelMat, swx, ty, swz);
         Mat4.rotateY(modelMat, -spec.azimuth);
         Mat4.scale(modelMat, wireXZ, wireLen, wireXZ);
-        drawStandardMesh(scene.mainProg, scene.pullWireMesh, modelMat, hTint, Math.max(hHighlight * 0.6, h.liftAngle > 0.14 ? 0.25 : 0.0), mainLocs);
+        drawStandardMesh(scene.mainProg, scene.pullWireMesh, modelMat, hTint, pullGlow, mainLocs);
       });
 
       // 8 Animated 3D Clock Hands (mounted proud of the 4 dials)

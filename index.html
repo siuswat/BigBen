@@ -4433,9 +4433,17 @@
     }));
 
     const hammerAnim = HAMMER_SPECS.map(() => ({
-      liftAngle: 0.055, // resting against diagonal check stirrup rubber buffer
+      liftAngle: 0.055,     // resting against diagonal check stirrup rubber buffer
       liftVel: 0,
-      phase: 'idle',    // 'idle' | 'drop' | 'rebound'
+      phase: 'idle',        // 'idle' | 'lift' | 'drop' | 'rebound'
+      liftStartAngle: 0.055,
+      liftTarget: 0.28,
+      liftElapsed: 0,
+      liftDur: 0.55,
+      pendingImpact: false,
+      pendingBellIdx: -1,
+      pendingHammerSlot: 0,
+      queuedStrikes: 0,
       bufferSquash: 0,
       strikeGlow: 0
     }));
@@ -4877,6 +4885,7 @@
         totalHammers: HAMMER_SPECS.length,
         bell4NextHammer: bellAnim[3].nextHammer,
         hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3))),
+        hammerPhases: hammerAnim.map((h) => h.phase),
         audio: audio.getDebugInfo(),
         autoChimeActive,
         autoChimeCount: autoChimeSchedule.length,
@@ -4950,7 +4959,7 @@
     updateClockReadout();
 
     /* --- Triggering a Bell Strike --- */
-    function strikeBell(bellIdx, fromChallengeUser = true) {
+    function triggerBellImpact(bellIdx, hammerSlot, hIdx) {
       const info = BELL_INFO[bellIdx];
       if (!info) return;
 
@@ -4959,18 +4968,11 @@
       st.vibAmp = 1.0;
       st.glow = 1.0;
 
-      const hList = info.hammerIndices;
-      const hammerSlot = st.nextHammer % hList.length;
-      const hIdx = hList[hammerSlot];
-      st.nextHammer = (st.nextHammer + 1) % hList.length;
-
       audio.strike(bellIdx, 1.0, hammerSlot);
 
-      const h = hammerAnim[hIdx];
-      h.phase = 'drop';
-      h.liftAngle = Math.max(h.liftAngle, isBig ? 0.34 : 0.27);
-      h.liftVel = isBig ? -4.2 : -5.6;
-      h.strikeGlow = 1.0;
+      if (hammerAnim[hIdx]) {
+        hammerAnim[hIdx].strikeGlow = 1.0;
+      }
 
       // Spawn glowing acoustic shockwave ring
       shockwaves.push({
@@ -4991,8 +4993,31 @@
 
       // Send acoustic reaction wave out to Westminster pedestrians & traffic
       triggerPedestrianReaction(bellIdx);
+    }
 
-      // Flash brass button key
+    function beginManualHammerLift(h, bellIdx, hammerSlot) {
+      const isBig = bellIdx === 4;
+      h.phase = 'lift';
+      h.liftVel = 0;
+      h.liftStartAngle = h.liftAngle;
+      h.liftTarget = isBig ? 0.36 : 0.28;
+      const fullSpan = h.liftTarget - 0.055;
+      const remFrac = Math.max(0.35, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
+      h.liftDur = (isBig ? 1.15 : 0.55) * remFrac;
+      h.liftElapsed = 0;
+      h.pendingImpact = true;
+      h.pendingBellIdx = bellIdx;
+      h.pendingHammerSlot = hammerSlot;
+    }
+
+    function strikeBell(bellIdx, fromChallengeUser = true) {
+      const info = BELL_INFO[bellIdx];
+      if (!info) return;
+
+      // Unlock Web Audio inside the user gesture even when impact fires after the slow hammer hoist
+      audio.ensure();
+
+      // Immediate tactile flash on brass console key
       const btn = bellButtons[bellIdx];
       if (btn) {
         btn.classList.add('is-struck');
@@ -5000,9 +5025,38 @@
         btn._strikeTimer = setTimeout(() => btn.classList.remove('is-struck'), 190);
       }
 
-      // Evaluate note timing in Chime Challenge
-      if (fromChallengeUser && gameMode === 'challenge' && challenge.running) {
+      const inChallenge = fromChallengeUser && gameMode === 'challenge' && challenge.running;
+      if (inChallenge) {
         evaluateChallengeHit(bellIdx);
+      }
+
+      const st = bellAnim[bellIdx];
+      const isBig = bellIdx === 4;
+      const hList = info.hammerIndices;
+      const useSlowLift = fromChallengeUser && !inChallenge;
+
+      let hammerSlot = st.nextHammer % hList.length;
+      if (useSlowLift && hList.length > 1 && hammerAnim[hList[hammerSlot]].phase === 'lift') {
+        const altSlot = (hammerSlot + 1) % hList.length;
+        if (hammerAnim[hList[altSlot]].phase !== 'lift') {
+          hammerSlot = altSlot;
+        }
+      }
+      const hIdx = hList[hammerSlot];
+      st.nextHammer = (hammerSlot + 1) % hList.length;
+
+      const h = hammerAnim[hIdx];
+      if (!useSlowLift) {
+        h.pendingImpact = false;
+        h.queuedStrikes = 0;
+        triggerBellImpact(bellIdx, hammerSlot, hIdx);
+        h.phase = 'drop';
+        h.liftAngle = Math.max(h.liftAngle, isBig ? 0.34 : 0.27);
+        h.liftVel = isBig ? -4.2 : -5.6;
+      } else if (h.phase === 'lift' || (h.phase === 'drop' && h.pendingImpact)) {
+        h.queuedStrikes = Math.min(2, h.queuedStrikes + 1);
+      } else {
+        beginManualHammerLift(h, bellIdx, hammerSlot);
       }
     }
 
@@ -5060,6 +5114,7 @@
 
     function startChallenge(pieceIdx = challenge.pieceIdx) {
       stopAutoChime();
+      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
       const piece = CHALLENGE_PIECES[pieceIdx];
       challenge.pieceIdx = pieceIdx;
       pieceSelect.value = String(pieceIdx);
@@ -5118,6 +5173,7 @@
         return;
       }
       audio.ensure();
+      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
       autoChimeActive = true;
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'true');
@@ -5781,13 +5837,28 @@
         const isBig = HAMMER_SPECS[idx].bellId === 4;
         const cock = cockTargets[idx];
 
-        if (h.phase === 'drop') {
-          const grav = isBig ? -16.0 : -24.0;
+        if (h.phase === 'lift') {
+          h.liftElapsed += rawDt;
+          const u = Math.min(1.0, h.liftElapsed / Math.max(0.05, h.liftDur));
+          const eased = u < 0.5 ? 2.0 * u * u : 1.0 - Math.pow(-2.0 * u + 2.0, 2) * 0.5;
+          h.liftAngle = h.liftStartAngle + (h.liftTarget - h.liftStartAngle) * eased;
+          h.liftVel = 0;
+          if (u >= 1.0) {
+            h.liftAngle = h.liftTarget;
+            h.phase = 'drop';
+            h.liftVel = isBig ? -0.8 : -1.2;
+          }
+        } else if (h.phase === 'drop') {
+          const grav = isBig ? -18.0 : -28.0;
           h.liftVel += grav * rawDt;
           h.liftAngle += h.liftVel * rawDt;
           if (h.liftAngle <= 0.0) {
             h.liftAngle = 0.0;
-            h.liftVel = isBig ? 1.8 : 2.3;
+            if (h.pendingImpact) {
+              h.pendingImpact = false;
+              triggerBellImpact(h.pendingBellIdx, h.pendingHammerSlot, idx);
+            }
+            h.liftVel = isBig ? 1.35 : 1.70;
             h.bufferSquash = 1.0;
             h.phase = 'rebound';
           }
@@ -5795,7 +5866,10 @@
           const recGrav = isBig ? -9.5 : -13.0;
           h.liftVel += recGrav * rawDt;
           h.liftAngle += h.liftVel * rawDt;
-          if (cock > 0.065 && h.liftVel <= 0.4) {
+          if (h.queuedStrikes > 0 && h.liftAngle <= 0.08 && h.liftVel <= 0) {
+            h.queuedStrikes--;
+            beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+          } else if (cock > 0.065 && h.liftVel <= 0.4) {
             h.phase = 'idle';
             h.liftVel = 0;
           } else if (h.liftAngle <= 0.055 && h.liftVel < 0) {
@@ -5810,10 +5884,15 @@
             }
           }
         } else {
-          const target = cock > 0.055 ? cock : 0.055;
-          const rate = target > h.liftAngle ? 5.5 : 8.0;
-          h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
-          h.liftVel = 0;
+          if (h.queuedStrikes > 0) {
+            h.queuedStrikes--;
+            beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+          } else {
+            const target = cock > 0.055 ? cock : 0.055;
+            const rate = target > h.liftAngle ? 5.5 : 8.0;
+            h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
+            h.liftVel = 0;
+          }
         }
 
         h.bufferSquash *= Math.exp(-9.5 * rawDt);
@@ -6135,7 +6214,7 @@
         const dy = sy - ly;
         const spanLen = Math.max(0.05, Math.hypot(dx, dy));
         const wireXZ = 0.65 + spec.R * 0.45;
-        const pullGlow = Math.max(hHighlight * 0.6, h.liftAngle > 0.09 ? 0.25 : 0.0);
+        const pullGlow = Math.max(hHighlight * 0.6, h.phase === 'lift' ? 0.38 : (h.liftAngle > 0.09 ? 0.25 : 0.0));
 
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, px, py, pz);

@@ -862,11 +862,11 @@
        1. CONFIGURATION, TUNINGS & WESTMINSTER MELODIES
        ========================================================================= */
     const BELL_INFO = [
-      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 435.3, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.65, 38.86,  1.38], hammers: [{ azimuth: 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.58, 0.45, 0.28], decay: 6.8 },
-      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 385.8, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.65, 38.86,  1.38], hammers: [{ azimuth: Math.PI - 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.56, 0.43, 0.27], decay: 7.4 },
-      { id: 2, name: 'Bell 3', note: 'E4',  freq: 340.0, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.58, 39.04, -1.38], hammers: [{ azimuth: -0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.53, 0.41, 0.26], decay: 8.2 },
-      { id: 3, name: 'Bell 4', note: 'B3',  freq: 253.3, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.15, 39.06, -1.32], hammers: [{ azimuth: Math.PI + 0.48, sheaveOut: 1.42, anchorOut: 1.40 }, { azimuth: 0.48, sheaveOut: 1.42, anchorOut: 1.40 }], color: [0.50, 0.39, 0.25], decay: 9.8 },
-      { id: 4, name: 'Big Ben', note: 'E3', freq: 167.0, keyLabel: 'Space', radius: 1.02, height: 1.72, pos: [ 0.00, 38.72,  0.00], hammers: [{ azimuth: Math.PI, sheaveOut: 1.88, anchorOut: 1.87 }], color: [0.46, 0.35, 0.22], decay: 17.5 }
+      { id: 0, name: 'Bell 1', note: 'G♯4', freq: 435.3, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.65, 38.86,  1.38], hammers: [{ azimuth: 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.58, 0.45, 0.28], decay: 15.0 },
+      { id: 1, name: 'Bell 2', note: 'F♯4', freq: 385.8, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.65, 38.86,  1.38], hammers: [{ azimuth: Math.PI - 0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.56, 0.43, 0.27], decay: 16.5 },
+      { id: 2, name: 'Bell 3', note: 'E4',  freq: 340.0, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.58, 39.04, -1.38], hammers: [{ azimuth: -0.12, sheaveOut: 1.65, anchorOut: 1.68 }], color: [0.53, 0.41, 0.26], decay: 18.5 },
+      { id: 3, name: 'Bell 4', note: 'B3',  freq: 253.3, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.15, 39.06, -1.32], hammers: [{ azimuth: Math.PI + 0.48, sheaveOut: 1.42, anchorOut: 1.40 }, { azimuth: 0.48, sheaveOut: 1.42, anchorOut: 1.40 }], color: [0.50, 0.39, 0.25], decay: 22.0 },
+      { id: 4, name: 'Big Ben', note: 'E3', freq: 167.0, keyLabel: 'Space', radius: 1.02, height: 1.72, pos: [ 0.00, 38.72,  0.00], hammers: [{ azimuth: Math.PI, sheaveOut: 1.88, anchorOut: 1.87 }], color: [0.46, 0.35, 0.22], decay: 29.0 }
     ];
 
     const HAMMER_SPECS = [];
@@ -1215,37 +1215,37 @@
        3. WEB AUDIO BRONZE BELL SYNTHESIZER + STONE CHAMBER REVERB
        ========================================================================= */
     // Measured Elizabeth Tower partial spectra (Hz) calibrated from 1969 BBC WAV & 2001 belfry recordings:
-    // Each partial entry: [freqHz, amp, decaySec, attackSec, bendPct]
+    // Each partial entry: [freqHz, amp, t60Sec, attackSec, bendPct]
     const BELL_ACOUSTICS = [
       {
         name: 'Bell 1 (First Quarter)',
         note: 'G♯4',
         strikeHz: 435.3,
         nominalHz: 870.5,
-        voiceGain: 0.24,
-        wetSend: 0.88,
+        voiceGain: 0.46,
+        wetSend: 0.94,
         impact: [
-          { freq: 370.0, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
-          { freq: 1784.5, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
-          { freq: 3743.2, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+          { freq: 370.0, q: 1.2, amp: 0.32, dec: 0.045, shaper: false },
+          { freq: 1784.5, q: 3.2, amp: 0.29, dec: 0.028, shaper: false },
+          { freq: 3743.2, q: 2.4, amp: 0.21, dec: 0.018, shaper: false }
         ],
         partials: [
-          [244.1, 0.24, 6.8, 0.022, 0],
-          [375.6, 0.20, 5.2, 0.016, 0],
-          [435.3, 0.34, 1.25, 0.005, 0],
-          [514.2, 0.36, 4.6, 0.010, 0],
-          [515.1, 0.16, 4.4, 0.010, 0],
-          [747.3, 0.14, 2.8, 0.007, 0],
-          [869.8, 0.72, 3.8, 0.004, 0],
-          [871.3, 0.36, 3.6, 0.004, 0],
-          [1299.8, 0.44, 2.3, 0.003, 0.0035],
-          [1301.8, 0.18, 2.1, 0.003, 0.0035],
-          [1740.5, 0.36, 1.55, 0.0025, 0.0035],
-          [2295.7, 0.22, 0.95, 0.002, 0.0035],
-          [2831.2, 0.15, 0.62, 0.002, 0.0035],
-          [3493.7, 0.12, 0.40, 0.002, 0.0035],
-          [4360.0, 0.07, 0.20, 0.0015, 0.0035],
-          [5240.0, 0.045, 0.12, 0.0015, 0.0035]
+          [244.1, 0.24, 15.0, 0.022, 0],
+          [375.6, 0.20, 12.0, 0.016, 0],
+          [435.3, 0.34, 3.2, 0.005, 0],
+          [514.2, 0.36, 11.5, 0.010, 0],
+          [515.1, 0.16, 11.0, 0.010, 0],
+          [747.3, 0.14, 6.5, 0.007, 0],
+          [869.8, 0.72, 9.5, 0.004, 0],
+          [871.3, 0.36, 9.0, 0.004, 0],
+          [1299.8, 0.44, 5.8, 0.003, 0.0035],
+          [1301.8, 0.18, 5.4, 0.003, 0.0035],
+          [1740.5, 0.36, 4.0, 0.0025, 0.0035],
+          [2295.7, 0.22, 2.4, 0.002, 0.0035],
+          [2831.2, 0.15, 1.6, 0.002, 0.0035],
+          [3493.7, 0.12, 1.05, 0.002, 0.0035],
+          [4360.0, 0.07, 0.55, 0.0015, 0.0035],
+          [5240.0, 0.045, 0.32, 0.0015, 0.0035]
         ]
       },
       {
@@ -1253,30 +1253,30 @@
         note: 'F♯4',
         strikeHz: 385.8,
         nominalHz: 771.6,
-        voiceGain: 0.24,
-        wetSend: 0.88,
+        voiceGain: 0.46,
+        wetSend: 0.94,
         impact: [
-          { freq: 327.9, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
-          { freq: 1581.8, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
-          { freq: 3317.9, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+          { freq: 327.9, q: 1.2, amp: 0.32, dec: 0.045, shaper: false },
+          { freq: 1581.8, q: 3.2, amp: 0.29, dec: 0.028, shaper: false },
+          { freq: 3317.9, q: 2.4, amp: 0.21, dec: 0.018, shaper: false }
         ],
         partials: [
-          [206.3, 0.26, 7.4, 0.024, 0],
-          [365.7, 0.26, 5.6, 0.016, 0],
-          [385.8, 0.34, 1.35, 0.005, 0],
-          [454.3, 0.38, 5.0, 0.011, 0],
-          [455.3, 0.18, 4.7, 0.011, 0],
-          [580.0, 0.11, 3.0, 0.008, 0],
-          [771.0, 0.74, 4.2, 0.004, 0],
-          [772.4, 0.38, 4.0, 0.004, 0],
-          [1158.6, 0.46, 2.5, 0.003, 0.0035],
-          [1160.5, 0.18, 2.3, 0.003, 0.0035],
-          [1543.2, 0.38, 1.75, 0.0025, 0.0035],
-          [2067.8, 0.24, 1.05, 0.002, 0.0035],
-          [2559.0, 0.16, 0.68, 0.002, 0.0035],
-          [3071.4, 0.12, 0.44, 0.002, 0.0035],
-          [3890.0, 0.075, 0.22, 0.0015, 0.0035],
-          [4720.0, 0.045, 0.13, 0.0015, 0.0035]
+          [206.3, 0.26, 16.5, 0.024, 0],
+          [365.7, 0.26, 13.0, 0.016, 0],
+          [385.8, 0.34, 3.5, 0.005, 0],
+          [454.3, 0.38, 12.5, 0.011, 0],
+          [455.3, 0.18, 11.8, 0.011, 0],
+          [580.0, 0.11, 7.0, 0.008, 0],
+          [771.0, 0.74, 10.5, 0.004, 0],
+          [772.4, 0.38, 10.0, 0.004, 0],
+          [1158.6, 0.46, 6.4, 0.003, 0.0035],
+          [1160.5, 0.18, 5.9, 0.003, 0.0035],
+          [1543.2, 0.38, 4.4, 0.0025, 0.0035],
+          [2067.8, 0.24, 2.7, 0.002, 0.0035],
+          [2559.0, 0.16, 1.8, 0.002, 0.0035],
+          [3071.4, 0.12, 1.15, 0.002, 0.0035],
+          [3890.0, 0.075, 0.60, 0.0015, 0.0035],
+          [4720.0, 0.045, 0.35, 0.0015, 0.0035]
         ]
       },
       {
@@ -1284,30 +1284,30 @@
         note: 'E4',
         strikeHz: 340.0,
         nominalHz: 680.0,
-        voiceGain: 0.24,
-        wetSend: 0.88,
+        voiceGain: 0.46,
+        wetSend: 0.94,
         impact: [
-          { freq: 289.0, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
-          { freq: 1394.0, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
-          { freq: 2924.0, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+          { freq: 289.0, q: 1.2, amp: 0.32, dec: 0.045, shaper: false },
+          { freq: 1394.0, q: 3.2, amp: 0.29, dec: 0.028, shaper: false },
+          { freq: 2924.0, q: 2.4, amp: 0.21, dec: 0.018, shaper: false }
         ],
         partials: [
-          [186.0, 0.30, 8.2, 0.026, 0],
-          [313.1, 0.25, 6.2, 0.017, 0],
-          [340.0, 0.36, 1.50, 0.006, 0],
-          [402.8, 0.42, 5.6, 0.012, 0],
-          [403.9, 0.20, 5.2, 0.012, 0],
-          [510.0, 0.11, 3.2, 0.008, 0],
-          [679.0, 0.76, 4.6, 0.0045, 0],
-          [680.8, 0.40, 4.3, 0.0045, 0],
-          [1016.6, 0.46, 2.8, 0.003, 0.0035],
-          [1018.8, 0.20, 2.5, 0.003, 0.0035],
-          [1359.5, 0.40, 1.95, 0.0025, 0.0035],
-          [1816.8, 0.25, 1.20, 0.002, 0.0035],
-          [2256.2, 0.17, 0.78, 0.002, 0.0035],
-          [2635.5, 0.13, 0.50, 0.002, 0.0035],
-          [3410.0, 0.08, 0.25, 0.0015, 0.0035],
-          [4240.0, 0.05, 0.14, 0.0015, 0.0035]
+          [186.0, 0.30, 18.5, 0.026, 0],
+          [313.1, 0.25, 14.5, 0.017, 0],
+          [340.0, 0.36, 3.8, 0.006, 0],
+          [402.8, 0.42, 13.5, 0.012, 0],
+          [403.9, 0.20, 12.8, 0.012, 0],
+          [510.0, 0.11, 7.5, 0.008, 0],
+          [679.0, 0.76, 11.8, 0.0045, 0],
+          [680.8, 0.40, 11.0, 0.0045, 0],
+          [1016.6, 0.46, 7.0, 0.003, 0.0035],
+          [1018.8, 0.20, 6.5, 0.003, 0.0035],
+          [1359.5, 0.40, 4.9, 0.0025, 0.0035],
+          [1816.8, 0.25, 3.0, 0.002, 0.0035],
+          [2256.2, 0.17, 2.0, 0.002, 0.0035],
+          [2635.5, 0.13, 1.30, 0.002, 0.0035],
+          [3410.0, 0.08, 0.68, 0.0015, 0.0035],
+          [4240.0, 0.05, 0.38, 0.0015, 0.0035]
         ]
       },
       {
@@ -1315,31 +1315,31 @@
         note: 'B3',
         strikeHz: 253.3,
         nominalHz: 506.6,
-        voiceGain: 0.24,
-        wetSend: 0.88,
+        voiceGain: 0.46,
+        wetSend: 0.94,
         impact: [
-          { freq: 215.3, q: 1.2, amp: 0.24, dec: 0.045, shaper: false },
-          { freq: 1038.5, q: 3.2, amp: 0.22, dec: 0.028, shaper: false },
-          { freq: 2178.4, q: 2.4, amp: 0.16, dec: 0.018, shaper: false }
+          { freq: 215.3, q: 1.2, amp: 0.32, dec: 0.045, shaper: false },
+          { freq: 1038.5, q: 3.2, amp: 0.29, dec: 0.028, shaper: false },
+          { freq: 2178.4, q: 2.4, amp: 0.21, dec: 0.018, shaper: false }
         ],
         partials: [
-          [141.5, 0.36, 9.8, 0.032, 0],
-          [142.0, 0.14, 9.2, 0.032, 0],
-          [245.4, 0.44, 7.5, 0.018, 0],
-          [253.3, 0.34, 1.65, 0.006, 0],
-          [298.8, 0.46, 6.8, 0.014, 0],
-          [299.8, 0.22, 6.4, 0.014, 0],
-          [380.0, 0.12, 3.8, 0.009, 0],
-          [505.1, 0.78, 5.6, 0.005, 0],
-          [507.6, 0.42, 5.2, 0.005, 0],
-          [756.9, 0.48, 3.4, 0.0035, 0.0035],
-          [759.1, 0.22, 3.1, 0.0035, 0.0035],
-          [1013.2, 0.42, 2.3, 0.003, 0.0035],
-          [1349.3, 0.28, 1.45, 0.0025, 0.0035],
-          [1671.8, 0.19, 0.92, 0.002, 0.0035],
-          [2004.3, 0.14, 0.58, 0.002, 0.0035],
-          [2660.0, 0.085, 0.30, 0.0015, 0.0035],
-          [3390.0, 0.055, 0.16, 0.0015, 0.0035]
+          [141.5, 0.36, 22.0, 0.032, 0],
+          [142.0, 0.14, 20.5, 0.032, 0],
+          [245.4, 0.44, 17.5, 0.018, 0],
+          [253.3, 0.34, 4.2, 0.006, 0],
+          [298.8, 0.46, 16.0, 0.014, 0],
+          [299.8, 0.22, 15.0, 0.014, 0],
+          [380.0, 0.12, 8.5, 0.009, 0],
+          [505.1, 0.78, 13.5, 0.005, 0],
+          [507.6, 0.42, 12.5, 0.005, 0],
+          [756.9, 0.48, 8.2, 0.0035, 0.0035],
+          [759.1, 0.22, 7.6, 0.0035, 0.0035],
+          [1013.2, 0.42, 5.6, 0.003, 0.0035],
+          [1349.3, 0.28, 3.5, 0.0025, 0.0035],
+          [1671.8, 0.19, 2.3, 0.002, 0.0035],
+          [2004.3, 0.14, 1.50, 0.002, 0.0035],
+          [2660.0, 0.085, 0.78, 0.0015, 0.0035],
+          [3390.0, 0.055, 0.44, 0.0015, 0.0035]
         ]
       },
       {
@@ -1347,40 +1347,40 @@
         note: 'E3',
         strikeHz: 167.0,
         nominalHz: 334.0,
-        voiceGain: 0.28,
-        wetSend: 1.00,
+        voiceGain: 0.38,
+        wetSend: 1.05,
         impact: [
-          { freq: 175.0, q: 1.2, amp: 0.42, dec: 0.085, shaper: false },
-          { freq: 920.0, q: 3.2, amp: 0.34, dec: 0.055, shaper: false },
-          { freq: 2450.0, q: 2.4, amp: 0.24, dec: 0.032, shaper: true }
+          { freq: 175.0, q: 1.2, amp: 0.52, dec: 0.085, shaper: false },
+          { freq: 920.0, q: 3.2, amp: 0.42, dec: 0.055, shaper: false },
+          { freq: 2450.0, q: 2.4, amp: 0.30, dec: 0.032, shaper: true }
         ],
         partials: [
-          [96.65, 0.32, 14.5, 0.048, 0],
-          [96.76, 0.14, 14.0, 0.048, 0],
-          [155.47, 0.34, 12.0, 0.032, 0],
-          [155.60, 0.12, 11.5, 0.032, 0],
-          [167.00, 0.24, 1.85, 0.008, 0],
-          [199.35, 0.62, 17.5, 0.026, 0],
-          [200.55, 0.48, 17.0, 0.026, 0],
-          [240.70, 0.10, 5.0, 0.015, 0],
-          [332.74, 0.84, 13.5, 0.007, 0],
-          [335.44, 0.72, 13.0, 0.007, 0],
-          [339.10, 0.18, 7.5, 0.006, 0],
-          [494.83, 0.56, 11.5, 0.005, 0.0035],
-          [499.67, 0.64, 12.2, 0.005, 0.0035],
-          [508.36, 0.18, 5.5, 0.005, 0.0035],
-          [678.00, 0.48, 7.2, 0.004, 0.0035],
-          [680.10, 0.20, 6.4, 0.004, 0.0035],
-          [883.34, 0.68, 4.4, 0.003, 0.0035],
-          [886.80, 0.26, 3.2, 0.003, 0.0035],
-          [1069.10, 0.34, 2.8, 0.0025, 0.0035],
-          [1074.10, 0.18, 2.4, 0.0025, 0.0035],
-          [1308.70, 0.28, 1.9, 0.002, 0.0035],
-          [1357.20, 0.22, 1.5, 0.002, 0.0035],
-          [1692.00, 0.16, 0.95, 0.002, 0.0035],
-          [2148.00, 0.11, 0.55, 0.0015, 0.0035],
-          [2785.00, 0.075, 0.30, 0.0015, 0.0035],
-          [3420.00, 0.045, 0.16, 0.0015, 0.0035]
+          [96.65, 0.32, 29.0, 0.048, 0],
+          [96.76, 0.14, 28.0, 0.048, 0],
+          [155.47, 0.34, 24.0, 0.032, 0],
+          [155.60, 0.12, 23.0, 0.032, 0],
+          [167.00, 0.24, 4.6, 0.008, 0],
+          [199.35, 0.62, 29.0, 0.026, 0],
+          [200.55, 0.48, 28.0, 0.026, 0],
+          [240.70, 0.10, 11.0, 0.015, 0],
+          [332.74, 0.84, 23.0, 0.007, 0],
+          [335.44, 0.72, 22.0, 0.007, 0],
+          [339.10, 0.18, 14.0, 0.006, 0],
+          [494.83, 0.56, 21.0, 0.005, 0.0035],
+          [499.67, 0.64, 22.0, 0.005, 0.0035],
+          [508.36, 0.18, 11.0, 0.005, 0.0035],
+          [678.00, 0.48, 13.5, 0.004, 0.0035],
+          [680.10, 0.20, 12.0, 0.004, 0.0035],
+          [883.34, 0.68, 8.0, 0.003, 0.0035],
+          [886.80, 0.26, 6.0, 0.003, 0.0035],
+          [1069.10, 0.34, 5.4, 0.0025, 0.0035],
+          [1074.10, 0.18, 4.6, 0.0025, 0.0035],
+          [1308.70, 0.28, 3.8, 0.002, 0.0035],
+          [1357.20, 0.22, 3.0, 0.002, 0.0035],
+          [1692.00, 0.16, 2.0, 0.002, 0.0035],
+          [2148.00, 0.11, 1.2, 0.0015, 0.0035],
+          [2785.00, 0.075, 0.65, 0.0015, 0.0035],
+          [3420.00, 0.045, 0.35, 0.0015, 0.0035]
         ]
       }
     ];
@@ -1400,6 +1400,7 @@
         this.activeVoices = [];
         this._noiseCache = new WeakMap();
         this._crushCurve = null;
+        this._ceilingCurve = null;
       }
 
       _getCrushCurve() {
@@ -1414,6 +1415,23 @@
           this._crushCurve = curve;
         }
         return this._crushCurve;
+      }
+
+      _getCeilingCurve() {
+        if (!this._ceilingCurve) {
+          const n = 2049;
+          const curve = new Float32Array(n);
+          const knee = 0.72;
+          const ceil = 0.95;
+          const span = ceil - knee;
+          for (let i = 0; i < n; i++) {
+            const x = (i / (n - 1)) * 2 - 1;
+            const ax = Math.abs(x);
+            curve[i] = ax <= knee ? x : Math.sign(x) * (knee + span * Math.tanh((ax - knee) / span));
+          }
+          this._ceilingCurve = curve;
+        }
+        return this._ceilingCurve;
       }
 
       _getImpactNoiseBuffer(ctx) {
@@ -1438,13 +1456,13 @@
       _computeDistanceParams(dist) {
         const u = Math.max(0, Math.min(1, (dist - 10.0) / 74.0));
         return {
-          lpfHz: 15000.0 * Math.pow(5800.0 / 15000.0, u),
-          dry: 0.86 + (0.64 - 0.86) * u,
-          wet: 0.36 + (0.56 - 0.36) * u
+          lpfHz: 16000.0 * Math.pow(7200.0 / 16000.0, u),
+          dry: 1.04 + (0.86 - 1.04) * u,
+          wet: 0.48 + (0.72 - 0.48) * u
         };
       }
 
-      _buildImpulseResponse(ctx, duration = 4.1) {
+      _buildImpulseResponse(ctx, duration = 5.8) {
         const rate = ctx.sampleRate;
         const length = Math.floor(rate * duration);
         const buf = ctx.createBuffer(2, length, rate);
@@ -1466,7 +1484,7 @@
             const idx = Math.floor((ms * 0.001) * rate);
             if (idx >= 0 && idx < length - 8) {
               const pol = (k + ch) % 3 === 0 ? -1 : 1;
-              const tapAmp = pol * 0.28 * Math.pow(0.76, k);
+              const tapAmp = pol * 0.34 * Math.pow(0.76, k);
               data[idx] += tapAmp;
               data[idx + 1] += tapAmp * 0.45;
               data[idx + 2] -= tapAmp * 0.18;
@@ -1484,9 +1502,9 @@
             lpAir = lpAir * 0.42 + white * 0.58;
             const onset = 1 - Math.exp(-(tSec - 0.030) / 0.014);
             const tailWindow = Math.pow(Math.max(0, 1 - i / length), 0.5);
-            const brightEnv = Math.exp(-tSec / 1.25);
-            const warmEnv = Math.exp(-tSec / 3.90);
-            data[i] += (lpWarm * warmEnv * 0.72 + lpAir * brightEnv * 0.28) * onset * tailWindow * 0.38;
+            const brightEnv = Math.exp(-tSec / 1.80);
+            const warmEnv = Math.exp(-tSec / 5.40);
+            data[i] += (lpWarm * warmEnv * 0.72 + lpAir * brightEnv * 0.28) * onset * tailWindow * 0.46;
           }
         }
         return buf;
@@ -1495,15 +1513,21 @@
       _createMasterGraph(ctx, dist, isMuted) {
         const dp = this._computeDistanceParams(dist);
 
+        // Stage 1: gentle glue compressor (keeps attack-to-tail natural without pumping)
         const compressor = ctx.createDynamicsCompressor();
-        compressor.threshold.value = -12;
-        compressor.knee.value = 16;
-        compressor.ratio.value = 3.0;
+        compressor.threshold.value = -4.5;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 2.2;
         compressor.attack.value = 0.008;
-        compressor.release.value = 0.28;
+        compressor.release.value = 0.25;
+
+        // Stage 2: C1-smooth soft-clip safety ceiling (< 0.95) for loud overlapping chords
+        const ceilingShaper = ctx.createWaveShaper();
+        ceilingShaper.curve = this._getCeilingCurve();
+        ceilingShaper.oversample = '4x';
 
         const masterGain = ctx.createGain();
-        masterGain.gain.value = isMuted ? 0 : 0.88;
+        masterGain.gain.value = isMuted ? 0 : 0.98;
 
         const dryFilter = ctx.createBiquadFilter();
         dryFilter.type = 'lowpass';
@@ -1522,17 +1546,18 @@
         wetGain.gain.value = dp.wet;
 
         const convolver = ctx.createConvolver();
-        convolver.buffer = this._buildImpulseResponse(ctx, 4.1);
+        convolver.buffer = this._buildImpulseResponse(ctx, 5.8);
 
         dryFilter.connect(dryGain);
         dryGain.connect(compressor);
         wetFilter.connect(convolver);
         convolver.connect(wetGain);
         wetGain.connect(compressor);
-        compressor.connect(masterGain);
+        compressor.connect(ceilingShaper);
+        ceilingShaper.connect(masterGain);
         masterGain.connect(ctx.destination);
 
-        return { compressor, masterGain, dryFilter, dryGain, wetFilter, wetGain, convolver };
+        return { compressor, ceilingShaper, masterGain, dryFilter, dryGain, wetFilter, wetGain, convolver };
       }
 
       ensure() {
@@ -1574,7 +1599,7 @@
       setMuted(m) {
         this.muted = m;
         if (this.masterGain && this.ctx) {
-          this.masterGain.gain.setTargetAtTime(m ? 0 : 0.88, this.ctx.currentTime, 0.03);
+          this.masterGain.gain.setTargetAtTime(m ? 0 : 0.98, this.ctx.currentTime, 0.03);
         }
       }
 
@@ -1609,11 +1634,12 @@
         }
 
         const nyquistGuard = Math.min(14500, ctx.sampleRate * 0.45);
-        let maxDec = 0;
+        let maxDur = 0;
         for (let i = 0; i < spec.partials.length; i++) {
-          const [baseFreq, baseAmp, dec, atk, bend] = spec.partials[i];
+          const [baseFreq, baseAmp, t60, atk, bend] = spec.partials[i];
           if (baseFreq > nyquistGuard) continue;
-          if (dec > maxDec) maxDec = dec;
+          const dur = t60 * 1.10;
+          if (atk + dur > maxDur) maxDur = atk + dur;
 
           let freq = baseFreq;
           let amp = baseAmp;
@@ -1634,15 +1660,17 @@
             osc.frequency.setValueAtTime(freq, now);
           }
 
+          const endGain = Math.max(0.00005, amp * 0.0005);
+          const endTime = now + atk + dur;
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.linearRampToValueAtTime(Math.max(0.0002, amp), now + atk);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + dec);
-          gain.gain.linearRampToValueAtTime(0.0, now + dec + 0.03);
+          gain.gain.exponentialRampToValueAtTime(endGain, endTime);
+          gain.gain.linearRampToValueAtTime(0.0, endTime + 0.06);
 
           osc.connect(gain);
           gain.connect(voiceBus);
           osc.start(now);
-          osc.stop(now + dec + 0.04);
+          osc.stop(endTime + 0.08);
         }
 
         // Multi-layered iron hammer impact transient (body thud + mid bronze clank + high iron clack)
@@ -1677,7 +1705,7 @@
           src.stop(now + layer.dec + 0.025);
         }
 
-        return { voiceBus, endTime: now + maxDec + 0.1 };
+        return { voiceBus, endTime: now + maxDur + 0.15 };
       }
 
       strike(bellIndex, velocity = 1.0, hammerSlot = 0) {
@@ -1687,7 +1715,7 @@
 
         const now = ctx.currentTime;
         this.activeVoices = this.activeVoices.filter((v) => v.endTime > now);
-        while (this.activeVoices.length >= 14) {
+        while (this.activeVoices.length >= 24) {
           const oldest = this.activeVoices.shift();
           try {
             oldest.voiceBus.gain.cancelScheduledValues(now);
@@ -1710,28 +1738,41 @@
         const rate = 44100;
         const offCtx = new OffCtx(2, Math.floor(rate * durationSec), rate);
         const g = this._createMasterGraph(offCtx, dist, false);
-        this._triggerVoice(offCtx, g.dryFilter, g.wetFilter, 0.0, bellIndex, 1.0, 0, true);
+        if (Array.isArray(bellIndex)) {
+          for (let i = 0; i < bellIndex.length; i++) {
+            const [tSec, bIdx] = bellIndex[i];
+            this._triggerVoice(offCtx, g.dryFilter, g.wetFilter, tSec, bIdx, 1.0, i % 2, true);
+          }
+        } else {
+          this._triggerVoice(offCtx, g.dryFilter, g.wetFilter, 0.0, bellIndex, 1.0, 0, true);
+        }
         const buf = await offCtx.startRendering();
         const ch0 = buf.getChannelData(0);
+        const ch1 = buf.getChannelData(1);
+        const mono = new Float32Array(ch0.length);
         let peak = 0;
         let sumSq = 0;
         let hasNaN = false;
         for (let i = 0; i < ch0.length; i++) {
-          const s = ch0[i];
-          if (!Number.isFinite(s)) { hasNaN = true; continue; }
-          const a = Math.abs(s);
-          if (a > peak) peak = a;
-          sumSq += s * s;
+          const l = ch0[i];
+          const r = ch1[i];
+          if (!Number.isFinite(l) || !Number.isFinite(r)) { hasNaN = true; continue; }
+          const al = Math.abs(l);
+          const ar = Math.abs(r);
+          if (al > peak) peak = al;
+          if (ar > peak) peak = ar;
+          sumSq += 0.5 * (l * l + r * r);
+          mono[i] = 0.5 * (l + r);
         }
         return {
           bellIndex,
-          note: BELL_INFO[bellIndex]?.note,
+          note: Array.isArray(bellIndex) ? 'CHORD' : BELL_INFO[bellIndex]?.note,
           sampleRate: buf.sampleRate,
           length: buf.length,
           peak,
           rms: Math.sqrt(sumSq / ch0.length),
           hasNaN,
-          channelData: ch0
+          channelData: mono
         };
       }
 

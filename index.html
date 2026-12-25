@@ -706,9 +706,9 @@
 
     .console-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.38fr);
       gap: 8px;
-      width: min(96vw, 600px);
+      width: min(96vw, 760px);
       pointer-events: auto;
     }
 
@@ -732,9 +732,28 @@
       transition: transform 90ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
     }
 
-    .bell-key:hover {
+    .bell-key:hover:not(:disabled) {
       border-color: var(--brass-bright);
       background: linear-gradient(180deg, rgba(64, 50, 32, 0.95) 0%, rgba(28, 30, 39, 0.96) 100%);
+    }
+
+    .bell-key.bell-bigben {
+      border-color: rgba(245, 212, 130, 0.62);
+      background: linear-gradient(180deg, rgba(84, 58, 25, 0.95) 0%, rgba(34, 24, 15, 0.96) 100%);
+    }
+
+    .bell-key.bell-bigben:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(108, 74, 30, 0.96) 0%, rgba(44, 30, 17, 0.97) 100%);
+    }
+
+    .bell-key.bell-bigben.is-stopped,
+    .bell-key.bell-bigben:disabled {
+      opacity: 0.56;
+      border-style: dashed;
+      border-color: rgba(182, 146, 86, 0.45);
+      background: linear-gradient(180deg, rgba(36, 30, 24, 0.88) 0%, rgba(18, 20, 28, 0.92) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
+      cursor: not-allowed;
     }
 
     .bell-key.is-cued {
@@ -1111,6 +1130,11 @@
           <span class="bell-name">Bell 4</span>
           <span class="bell-note">B3</span>
         </button>
+        <button type="button" class="bell-key bell-bigben is-stopped" data-bell="4" disabled aria-label="Big Ben Great Bell, note E 3, keys Space, 5, or G" title="Big Ben is stopped — turn Stop Big Ben off to ring">
+          <span class="bell-kbd">Space / G</span>
+          <span class="bell-name">BIG BEN</span>
+          <span class="bell-note">E3 · Stopped</span>
+        </button>
       </div>
     </footer>
 
@@ -1146,10 +1170,10 @@
         <div class="dialog-section">
           <h3>Westminster Quarters</h3>
           <div class="songbook-grid">
-            <strong>1st Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4</span>
-            <strong>2nd Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3</span>
-            <strong>3rd Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4</span>
-            <strong>Hour Strike:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 + Big Ben (Space)</span>
+            <strong>1st Quarter:</strong> <span class="songbook-notes">1 - 3 - 2 - 4</span>
+            <strong>2nd Quarter:</strong> <span class="songbook-notes">1 - 3 - 2 - 4 · 4 - 2 - 1 - 3</span>
+            <strong>3rd Quarter:</strong> <span class="songbook-notes">1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 · 1 - 3 - 2 - 4</span>
+            <strong>Hour Strike:</strong> <span class="songbook-notes">1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 · 1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 + Big Ben (Space)</span>
           </div>
         </div>
       </div>
@@ -1304,8 +1328,8 @@
         leadIn: 2.0,
         notes: [
           { t: 0.00, bell: 0 },
-          { t: 0.95, bell: 1 },
-          { t: 1.90, bell: 2 },
+          { t: 0.95, bell: 2 },
+          { t: 1.90, bell: 1 },
           { t: 2.85, bell: 3 }
         ]
       },
@@ -1313,16 +1337,16 @@
         title: 'Half Past',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.92, bell: 1 }, { t: 1.84, bell: 2 }, { t: 2.76, bell: 3 },
-          { t: 4.60, bell: 2 }, { t: 5.52, bell: 1 }, { t: 6.44, bell: 0 }, { t: 7.36, bell: 2 }
+          { t: 0.00, bell: 0 }, { t: 0.92, bell: 2 }, { t: 1.84, bell: 1 }, { t: 2.76, bell: 3 },
+          { t: 4.60, bell: 3 }, { t: 5.52, bell: 1 }, { t: 6.44, bell: 0 }, { t: 7.36, bell: 2 }
         ]
       },
       {
         title: 'Three Quarters',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.90, bell: 1 }, { t: 1.80, bell: 2 }, { t: 2.70, bell: 3 },
-          { t: 4.50, bell: 2 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
+          { t: 0.00, bell: 0 }, { t: 0.90, bell: 2 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
+          { t: 4.50, bell: 3 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
           { t: 9.00, bell: 0 }, { t: 9.90, bell: 2 }, { t: 10.80, bell: 1 }, { t: 11.70, bell: 3 }
         ]
       },
@@ -1330,8 +1354,8 @@
         title: 'Midnight Twelve',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.90, bell: 1 }, { t: 1.80, bell: 2 }, { t: 2.70, bell: 3 },
-          { t: 4.50, bell: 2 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
+          { t: 0.00, bell: 0 }, { t: 0.90, bell: 2 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
+          { t: 4.50, bell: 3 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
           { t: 9.00, bell: 0 }, { t: 9.90, bell: 2 }, { t: 10.80, bell: 1 }, { t: 11.70, bell: 3 },
           { t: 13.50, bell: 3 }, { t: 14.40, bell: 1 }, { t: 15.30, bell: 0 }, { t: 16.20, bell: 2 },
           { t: 19.40, bell: 4 }, { t: 23.40, bell: 4 }, { t: 27.40, bell: 4 }, { t: 31.40, bell: 4 }
@@ -6609,6 +6633,21 @@
       if (clockStopBigBenEl) {
         clockStopBigBenEl.checked = bigBenStopped;
       }
+      const bigBenKeyBtn = bellButtons[4];
+      if (bigBenKeyBtn) {
+        bigBenKeyBtn.disabled = bigBenStopped;
+        bigBenKeyBtn.classList.toggle('is-stopped', bigBenStopped);
+        if (bigBenStopped) {
+          bigBenKeyBtn.classList.remove('is-cued', 'is-struck');
+          bigBenKeyBtn.title = 'Big Ben is stopped — turn Stop Big Ben off to ring';
+        } else {
+          bigBenKeyBtn.removeAttribute('title');
+        }
+        const noteEl = bigBenKeyBtn.querySelector('.bell-note');
+        if (noteEl) {
+          noteEl.textContent = bigBenStopped ? 'E3 · Stopped' : 'E3 · Great Bell';
+        }
+      }
       if (bigBenStopped) {
         BELL_INFO[4].hammerIndices.forEach((hIdx) => {
           const h = hammerAnim[hIdx];
@@ -6856,16 +6895,16 @@
       let hourCount = 0;
       let label = '';
       if (quarterMin === 15) {
-        changes = [1];
+        changes = [4];
         label = 'Quarter Past';
       } else if (quarterMin === 30) {
-        changes = [1, 3];
+        changes = [4, 5];
         label = 'Half Past';
       } else if (quarterMin === 45) {
-        changes = [1, 3, 4];
+        changes = [4, 5, 4];
         label = 'Three Quarters';
       } else if (quarterMin === 0) {
-        changes = [1, 3, 4, 5];
+        changes = [4, 5, 4, 5];
         if (bigBenStopped) {
           hourCount = 0;
           label = 'Westminster Quarters (Big Ben stopped)';
@@ -7908,7 +7947,7 @@
       const hitLineY = bellButtons[0].getBoundingClientRect().top - 10;
       const travelSec = 2.05;
 
-      // Compute exact lane centers & widths aligned to the 4 quarter-bell buttons
+      // Compute exact lane centers & widths aligned to the 5 brass buttons
       const lanes = bellButtons.map((btn) => {
         const r = btn.getBoundingClientRect();
         return {
@@ -7930,16 +7969,18 @@
       const laneHeightPx = Math.max(10, yHit - yTop);
 
       // Subtle translucent dark lane guide tracks
-      lanes.forEach((ln) => {
+      lanes.forEach((ln, idx) => {
+        const isBig = idx === 4;
+        const isStoppedBig = isBig && bigBenStopped;
         const grad = highwayCtx.createLinearGradient(0, yTop, 0, yHit);
         grad.addColorStop(0, 'rgba(12, 16, 24, 0.0)');
-        grad.addColorStop(0.25, 'rgba(15, 20, 29, 0.30)');
-        grad.addColorStop(1, 'rgba(18, 24, 34, 0.50)');
+        grad.addColorStop(0.25, isStoppedBig ? 'rgba(15, 20, 29, 0.16)' : (isBig ? 'rgba(42, 30, 15, 0.34)' : 'rgba(15, 20, 29, 0.30)'));
+        grad.addColorStop(1, isStoppedBig ? 'rgba(18, 24, 34, 0.28)' : (isBig ? 'rgba(64, 45, 20, 0.55)' : 'rgba(18, 24, 34, 0.50)'));
         highwayCtx.fillStyle = grad;
         highwayCtx.fillRect(ln.x + 2 * dpr, yTop, ln.w - 4 * dpr, laneHeightPx);
 
         // Hit target bar right above each bell key
-        highwayCtx.fillStyle = 'rgba(226, 180, 86, 0.32)';
+        highwayCtx.fillStyle = isStoppedBig ? 'rgba(182, 146, 86, 0.16)' : (isBig ? 'rgba(245, 212, 130, 0.45)' : 'rgba(226, 180, 86, 0.32)');
         highwayCtx.fillRect(ln.x + 4 * dpr, yHit - 2 * dpr, ln.w - 8 * dpr, 3 * dpr);
       });
 
@@ -7966,9 +8007,10 @@
         const progress = 1 - dt / travelSec;
         const ny = yTop + progress * laneHeightPx;
         const isBig = n.bell === 4;
+        const usingFallbackLane = !lanes[n.bell];
         const ln = lanes[n.bell] || bigBenLane;
         const barW = ln.w - 14 * dpr;
-        const barH = (isBig ? 22 : 14) * dpr;
+        const barH = (isBig ? (usingFallbackLane ? 22 : 18) : 14) * dpr;
         const barX = ln.cx - barW * 0.5;
         const barY = ny - barH * 0.5;
 
@@ -7990,7 +8032,7 @@
         highwayCtx.lineWidth = 1.5 * dpr;
         highwayCtx.strokeStyle = 'rgba(255, 248, 224, 0.85)';
         highwayCtx.stroke();
-        if (isBig) {
+        if (isBig && usingFallbackLane) {
           highwayCtx.fillStyle = '#1b1307';
           highwayCtx.font = `700 ${Math.round(11 * dpr)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
           highwayCtx.textAlign = 'center';

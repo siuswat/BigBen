@@ -97,12 +97,12 @@
     }
 
     /* Accessible Focus Rings */
-    :where(button, select, a:any-link):focus-visible {
+    :where(button, select, input, a:any-link):focus-visible {
       outline: 3px solid var(--brass);
       outline-offset: 2px;
     }
 
-    button, select {
+    button, select, input {
       font: inherit;
       color: inherit;
     }
@@ -118,8 +118,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 12px;
-      padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+      gap: 6px 8px;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
       background: linear-gradient(180deg, rgba(10, 14, 22, 0.86) 0%, rgba(10, 14, 22, 0.45) 75%, rgba(10, 14, 22, 0) 100%);
       pointer-events: none;
     }
@@ -130,9 +130,9 @@
 
     .brand-group {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
-      padding: 5px 12px;
+      padding: 4px 10px 4px 12px;
       border-radius: 10px;
       background: var(--slate-glass);
       border: 1px solid var(--border-brass);
@@ -148,13 +148,269 @@
       color: var(--brass-bright);
     }
 
+    .clock-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px 3px 10px;
+      margin: 0;
+      border: 1px solid transparent;
+      border-left: 1px solid var(--border-brass);
+      border-radius: 0 7px 7px 0;
+      background: transparent;
+      cursor: pointer;
+      color: var(--ivory);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .clock-trigger:hover,
+    .clock-trigger[aria-expanded="true"] {
+      background: rgba(226, 180, 86, 0.16);
+      border-color: var(--border-strong);
+      color: var(--brass-bright);
+    }
+
     .clock-readout {
       font-variant-numeric: tabular-nums;
       font-size: 0.9rem;
       font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .clock-mode-dot {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass-bright);
+      box-shadow: 0 0 8px rgba(245, 212, 130, 0.9);
+    }
+
+    .clock-mode-dot.is-custom {
+      display: inline-block;
+    }
+
+    .clock-edit-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brass-bright);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: rgba(226, 180, 86, 0.18);
+    }
+
+    /* Custom Clock Time Popover */
+    .clock-popover {
+      position: fixed;
+      top: calc(var(--hud-top-h, 58px) + 6px);
+      left: max(12px, env(safe-area-inset-left));
+      z-index: 30;
+      width: min(92vw, 336px);
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: rgba(14, 19, 28, 0.94);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
       color: var(--ivory);
-      padding-left: 8px;
-      border-left: 1px solid var(--border-brass);
+      pointer-events: auto;
+    }
+
+    .clock-popover[hidden] {
+      display: none;
+    }
+
+    .clock-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--border-brass);
+    }
+
+    .clock-popover-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--brass-bright);
+    }
+
+    .clock-badge {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(134, 211, 165, 0.45);
+      background: rgba(134, 211, 165, 0.12);
+      color: var(--good);
+    }
+
+    .clock-badge.is-custom {
+      border-color: var(--border-strong);
+      background: rgba(226, 180, 86, 0.16);
+      color: var(--brass-bright);
+    }
+
+    .clock-close-btn {
+      min-block-size: 28px;
+      min-inline-size: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory-muted);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .clock-close-btn:hover {
+      background: rgba(226, 180, 86, 0.16);
+      color: var(--ivory);
+    }
+
+    .clock-form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .clock-inputs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-num-in {
+      width: 48px;
+      min-block-size: 36px;
+      padding: 4px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border-brass);
+      background: rgba(9, 13, 20, 0.85);
+      color: var(--ivory);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .clock-num-in::-webkit-outer-spin-button,
+    .clock-num-in::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .clock-colon {
+      color: var(--brass);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .clock-presets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .clock-preset-btn {
+      min-block-size: 30px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .clock-preset-btn:hover {
+      background: rgba(226, 180, 86, 0.16);
+      border-color: var(--border-strong);
+      color: var(--brass-bright);
+    }
+
+    .clock-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(226, 180, 86, 0.18);
+      margin-bottom: 8px;
+    }
+
+    .clock-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--ivory-muted);
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .clock-toggle input {
+      accent-color: var(--brass);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .clock-sync-btn {
+      min-block-size: 28px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-brass);
+      background: rgba(226, 180, 86, 0.08);
+      color: var(--brass-bright);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .clock-sync-btn:hover {
+      background: rgba(226, 180, 86, 0.22);
+      border-color: var(--border-strong);
+    }
+
+    .clock-status {
+      margin: 0;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(226, 180, 86, 0.16);
+      font-size: 0.74rem;
+      color: var(--ivory-muted);
+      line-height: 1.3;
+    }
+
+    .clock-status.is-chiming {
+      color: var(--brass-bright);
+      border-color: rgba(245, 212, 130, 0.45);
+      background: rgba(226, 180, 86, 0.10);
     }
 
     .hud-panel {
@@ -172,7 +428,7 @@
     .hud-btn {
       min-block-size: 32px;
       min-inline-size: 32px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
@@ -642,7 +898,16 @@
       }
 
       .brand-group {
-        padding: 3px 9px;
+        padding: 3px 6px 3px 9px;
+      }
+
+      .clock-trigger {
+        padding: 2px 6px 2px 8px;
+      }
+
+      .clock-popover {
+        left: 50%;
+        transform: translateX(-50%);
       }
 
       .hud-panel {
@@ -713,7 +978,11 @@
     <header class="hud-top">
       <div class="brand-group">
         <h1>Big Ben</h1>
-        <time id="clock-readout" class="clock-readout" aria-label="Westminster clock time" datetime="12:00">12:00</time>
+        <button type="button" id="clock-btn" class="clock-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="clock-popover" title="Set custom clock time">
+          <time id="clock-readout" class="clock-readout" aria-label="Westminster clock time" datetime="12:00:00">12:00:00</time>
+          <span id="clock-mode-dot" class="clock-mode-dot" aria-hidden="true"></span>
+          <span class="clock-edit-label" aria-hidden="true">Set Time</span>
+        </button>
       </div>
 
       <div class="hud-panel" role="group" aria-label="Game mode">
@@ -734,6 +1003,39 @@
         <button type="button" class="hud-btn" id="help-btn" aria-label="Controls and Westminster songbook">?</button>
       </div>
     </header>
+
+    <section id="clock-popover" class="clock-popover" role="dialog" aria-label="Set Westminster clock time" hidden>
+      <div class="clock-popover-head">
+        <h2 class="clock-popover-title">Westminster Clock <span id="clock-source-badge" class="clock-badge">Live</span></h2>
+        <button type="button" id="clock-close-btn" class="clock-close-btn" aria-label="Close clock settings">&times;</button>
+      </div>
+      <form id="clock-form" class="clock-form">
+        <div class="clock-inputs">
+          <input type="number" id="clock-in-h" class="clock-num-in" min="0" max="23" step="1" value="12" inputmode="numeric" aria-label="Hours (0 to 23)" required>
+          <span class="clock-colon" aria-hidden="true">:</span>
+          <input type="number" id="clock-in-m" class="clock-num-in" min="0" max="59" step="1" value="00" inputmode="numeric" aria-label="Minutes (0 to 59)" required>
+          <span class="clock-colon" aria-hidden="true">:</span>
+          <input type="number" id="clock-in-s" class="clock-num-in" min="0" max="59" step="1" value="00" inputmode="numeric" aria-label="Seconds (0 to 59)" required>
+        </div>
+        <button type="submit" class="btn-primary">Set Time</button>
+      </form>
+      <div class="clock-presets" role="group" aria-label="Quick chime test times">
+        <button type="button" class="clock-preset-btn" data-time="03:15:00">:15 Quarter</button>
+        <button type="button" class="clock-preset-btn" data-time="06:30:00">:30 Half</button>
+        <button type="button" class="clock-preset-btn" data-time="09:45:00">:45 Three-Qtr</button>
+        <button type="button" class="clock-preset-btn" data-time="03:00:00">03:00 &middot; 3 tolls</button>
+        <button type="button" class="clock-preset-btn" data-time="12:00:00">12:00 &middot; 12 tolls</button>
+        <button type="button" class="clock-preset-btn" data-time="11:59:55">5s to 12:00</button>
+      </div>
+      <div class="clock-footer">
+        <label class="clock-toggle" for="clock-auto-ring">
+          <input type="checkbox" id="clock-auto-ring" checked>
+          <span>Ring automatically at :15, :30, :45 &amp; :00</span>
+        </label>
+        <button type="button" id="clock-sync-live" class="clock-sync-btn">Sync Live Time</button>
+      </div>
+      <p id="clock-status-msg" class="clock-status">Next chime at 12:15 (Quarter Past)</p>
+    </section>
 
     <main class="stage" id="stage">
       <canvas
@@ -782,7 +1084,7 @@
     </main>
 
     <footer class="bell-console" aria-label="Westminster bell console">
-      <div class="console-hint">Drag to orbit · Scroll to zoom · Click 3D bells or press keys 1–4 &amp; Space</div>
+      <div class="console-hint">Drag to orbit · Scroll to zoom · Click the belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
       <div class="console-grid" id="console-grid">
         <button type="button" class="bell-key" data-bell="0" aria-label="Bell 1, note G sharp 4, keys 1 or A">
           <span class="bell-kbd">1 / A</span>
@@ -824,8 +1126,9 @@
           <ul>
             <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> — Ring Quarter Bells 1–4 (G♯4, F♯4, E4, B3)</li>
             <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E3, 13.7-tonne cracked Great Bell)</li>
-            <li>Click or tap directly on any bell inside the 3D belfry, or tap the brass keys below</li>
+            <li>Click the covered Gothic louvered belfry exterior (or press <strong>Belfry</strong>) to go inside the bell chamber, then click or tap any bell directly</li>
             <li>Watch the 6 top-pivoted curved pendulum hammers (including opposite-side twin hammers on Bell 4), diagonal twin-rod check stirrups with rubber buffers, and actuating pull-cables operate inside the cast-iron belfry frame</li>
+            <li>Click <strong>Set Time</strong> next to the clock readout in the top-left corner to set a custom time and hear authentic automatic chimes at <strong>:15</strong>, <strong>:30</strong>, <strong>:45</strong>, and <strong>:00</strong> (with 1–12 Big Ben hour tolls)</li>
           </ul>
         </div>
 
@@ -916,57 +1219,60 @@
     const SKY_MOODS = [
       {
         name: 'Dusk',
-        zenith: [0.05, 0.12, 0.30],
-        horizon: [0.72, 0.38, 0.20],
-        sunColor: [1.00, 0.76, 0.44],
-        sunDir: [-0.84, 0.18, -0.52],
-        ambientSky: [0.36, 0.34, 0.46],
-        ambientGround: [0.22, 0.15, 0.12],
-        keyColor: [1.00, 0.72, 0.44],
-        keyIntensity: 2.35,
-        ambIntensity: 0.95,
-        fogColor: [0.34, 0.24, 0.23],
-        fogDensity: 0.0038,
-        starAlpha: 0.24,
-        dialGlow: 0.95,
-        floodLight: 0.95,
-        waterBase: [0.03, 0.06, 0.11]
+        zenith: [0.035, 0.085, 0.25],
+        midSky: [0.34, 0.17, 0.28],
+        horizon: [0.78, 0.36, 0.18],
+        sunColor: [1.00, 0.72, 0.38],
+        sunDir: [-0.84, 0.15, -0.52],
+        ambientSky: [0.28, 0.33, 0.54],
+        ambientGround: [0.15, 0.11, 0.10],
+        keyColor: [1.00, 0.66, 0.34],
+        keyIntensity: 2.45,
+        ambIntensity: 0.78,
+        fogColor: [0.42, 0.25, 0.24],
+        fogDensity: 0.0040,
+        starAlpha: 0.30,
+        dialGlow: 0.98,
+        floodLight: 0.92,
+        waterBase: [0.018, 0.042, 0.095]
       },
       {
         name: 'Night',
-        zenith: [0.015, 0.028, 0.07],
-        horizon: [0.09, 0.10, 0.16],
-        sunColor: [0.72, 0.82, 1.00],
+        zenith: [0.009, 0.018, 0.052],
+        midSky: [0.028, 0.045, 0.105],
+        horizon: [0.075, 0.095, 0.165],
+        sunColor: [0.76, 0.85, 1.00],
         sunDir: [0.42, 0.38, -0.82],
-        ambientSky: [0.16, 0.20, 0.34],
-        ambientGround: [0.09, 0.08, 0.11],
-        keyColor: [0.58, 0.68, 0.92],
-        keyIntensity: 0.75,
-        ambIntensity: 0.72,
-        fogColor: [0.07, 0.09, 0.15],
+        ambientSky: [0.13, 0.18, 0.35],
+        ambientGround: [0.06, 0.065, 0.095],
+        keyColor: [0.58, 0.72, 1.00],
+        keyIntensity: 0.88,
+        ambIntensity: 0.64,
+        fogColor: [0.06, 0.085, 0.15],
         fogDensity: 0.0046,
         starAlpha: 1.00,
-        dialGlow: 1.18,
-        floodLight: 1.25,
-        waterBase: [0.015, 0.03, 0.065]
+        dialGlow: 1.24,
+        floodLight: 1.30,
+        waterBase: [0.009, 0.020, 0.052]
       },
       {
         name: 'Day',
-        zenith: [0.16, 0.42, 0.78],
-        horizon: [0.74, 0.83, 0.91],
-        sunColor: [1.00, 0.97, 0.90],
-        sunDir: [0.52, 0.64, 0.56],
-        ambientSky: [0.52, 0.62, 0.78],
-        ambientGround: [0.30, 0.27, 0.22],
-        keyColor: [1.00, 0.95, 0.86],
-        keyIntensity: 2.65,
-        ambIntensity: 1.15,
-        fogColor: [0.68, 0.77, 0.86],
-        fogDensity: 0.0032,
+        zenith: [0.11, 0.36, 0.82],
+        midSky: [0.34, 0.58, 0.88],
+        horizon: [0.68, 0.81, 0.93],
+        sunColor: [1.00, 0.96, 0.88],
+        sunDir: [0.56, 0.58, 0.59],
+        ambientSky: [0.40, 0.55, 0.84],
+        ambientGround: [0.24, 0.22, 0.18],
+        keyColor: [1.00, 0.93, 0.82],
+        keyIntensity: 2.25,
+        ambIntensity: 0.74,
+        fogColor: [0.64, 0.76, 0.89],
+        fogDensity: 0.0029,
         starAlpha: 0.0,
-        dialGlow: 0.25,
-        floodLight: 0.12,
-        waterBase: [0.04, 0.12, 0.18]
+        dialGlow: 0.10,
+        floodLight: 0.0,
+        waterBase: [0.022, 0.092, 0.16]
       }
     ];
 
@@ -974,7 +1280,7 @@
       westminster: { yaw: 0.36, pitch:  0.08, dist: 84.0, targetX: 0.0, targetY: 23.0, targetZ:  0.0 },
       street:      { yaw: 0.38, pitch: -0.14, dist: 42.0, targetX: 6.5, targetY: 13.5, targetZ: -6.0 },
       clock:       { yaw: 0.32, pitch:  0.08, dist: 16.5, targetX: 0.0, targetY: 30.2, targetZ:  0.0 },
-      belfry:      { yaw: 0.20, pitch:  0.08, dist:  8.5, targetX: 0.0, targetY: 37.65, targetZ:  0.0 }
+      belfry:      { yaw: 0.20, pitch:  0.04, dist:  7.2, targetX: 0.0, targetY: 37.65, targetZ:  0.0 }
     };
 
     function bridgeY(z) {
@@ -2136,7 +2442,7 @@
           const r1 = r1n * radius, y1 = y1n * height;
           const isBand = g0 && g1;
           const col = isBand ? goldColor : bodyColor;
-          this.setSurface(0, isBand ? 0.24 : 0.30);
+          this.setSurface(isBand ? 0 : 8, isBand ? 0.22 : 0.30);
 
           const dr = r1 - r0, dy = y1 - y0;
           let nr = -dy, ny = dr;
@@ -2235,132 +2541,236 @@
       const g = c.getContext('2d');
       const cx = size * 0.5, cy = size * 0.5;
       const rOuter = size * 0.48;
+      const prussian = '#112b52';
+      const prussianDeep = '#0a1a35';
+      const goldHi = '#f5d272';
+      const goldMid = '#d4a13c';
+      const goldLo = '#7a561c';
 
-      // Dark cast-iron spandrel corner backdrop
-      g.fillStyle = '#252931';
+      // Sculpted warm Anston limestone spandrel frame backdrop
+      const stoneBg = g.createRadialGradient(cx, cy, rOuter * 0.88, cx, cy, size * 0.72);
+      stoneBg.addColorStop(0, '#4f4331');
+      stoneBg.addColorStop(0.55, '#7c6c52');
+      stoneBg.addColorStop(1, '#594c38');
+      g.fillStyle = stoneBg;
       g.fillRect(0, 0, size, size);
 
-      // Gilded spandrel corner Tudor rosettes (scaled for 1024px)
-      g.strokeStyle = 'rgba(218, 172, 74, 0.70)';
-      g.lineWidth = 6;
-      [[84, 84], [size - 84, 84], [84, size - 84], [size - 84, size - 84]].forEach(([sx, sy]) => {
+      // Subtle bevel border around stone surround
+      g.strokeStyle = 'rgba(24, 18, 12, 0.55)';
+      g.lineWidth = 14;
+      g.strokeRect(7, 7, size - 14, size - 14);
+      g.strokeStyle = 'rgba(218, 178, 86, 0.45)';
+      g.lineWidth = 4;
+      g.strokeRect(20, 20, size - 40, size - 40);
+
+      // Ornate recessed Gothic trefoil/quatrefoil corner spandrels & gilded shields
+      [[90, 90], [size - 90, 90], [90, size - 90], [size - 90, size - 90]].forEach(([sx, sy]) => {
         g.beginPath();
-        g.arc(sx, sy, 44, 0, Math.PI * 2);
-        g.stroke();
-        g.beginPath();
-        g.arc(sx, sy, 18, 0, Math.PI * 2);
-        g.fillStyle = 'rgba(218, 172, 74, 0.78)';
+        g.arc(sx, sy, 58, 0, Math.PI * 2);
+        g.fillStyle = '#2c251c';
         g.fill();
+        g.strokeStyle = goldMid;
+        g.lineWidth = 6;
+        g.stroke();
+        // Quatrefoil gilded tracery lobes
+        g.strokeStyle = 'rgba(232, 190, 92, 0.78)';
+        g.lineWidth = 4;
+        for (let l = 0; l < 4; l++) {
+          const la = (l * Math.PI) / 2 + Math.PI * 0.25;
+          g.beginPath();
+          g.arc(sx + Math.cos(la) * 24, sy + Math.sin(la) * 24, 16, 0, Math.PI * 2);
+          g.stroke();
+        }
+        g.beginPath();
+        g.arc(sx, sy, 16, 0, Math.PI * 2);
+        g.fillStyle = goldHi;
+        g.fill();
+        g.strokeStyle = prussianDeep;
+        g.lineWidth = 3;
+        g.stroke();
       });
 
-      // Ornate gold outer frame ring
-      const frameGrad = g.createRadialGradient(cx, cy, rOuter * 0.84, cx, cy, rOuter);
-      frameGrad.addColorStop(0, '#c89738');
-      frameGrad.addColorStop(0.5, '#f2cc6c');
-      frameGrad.addColorStop(1, '#7a571e');
+      // Outer deep shadow recess around clock bezel
+      g.beginPath();
+      g.arc(cx, cy, rOuter + 12, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(18, 14, 10, 0.55)';
+      g.fill();
+
+      // Ornate multi-layered gilded bronze outer frame ring
+      const frameGrad = g.createRadialGradient(cx, cy, rOuter * 0.85, cx, cy, rOuter);
+      frameGrad.addColorStop(0, goldLo);
+      frameGrad.addColorStop(0.28, goldMid);
+      frameGrad.addColorStop(0.62, goldHi);
+      frameGrad.addColorStop(0.88, '#b5842a');
+      frameGrad.addColorStop(1, '#5d3f12');
       g.beginPath();
       g.arc(cx, cy, rOuter, 0, Math.PI * 2);
       g.fillStyle = frameGrad;
       g.fill();
 
-      // Luminous opal glass dial face
-      const opalGrad = g.createRadialGradient(cx, cy, 20, cx, cy, rOuter * 0.87);
-      opalGrad.addColorStop(0, '#fffcf2');
-      opalGrad.addColorStop(0.75, '#f4ebd4');
-      opalGrad.addColorStop(1, '#dfd0af');
+      // 60 gilded bezel bead rivets along outer ring
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2;
+        const rx = cx + Math.cos(a) * rOuter * 0.945;
+        const ry = cy + Math.sin(a) * rOuter * 0.945;
+        g.beginPath();
+        g.arc(rx, ry, i % 5 === 0 ? 5.5 : 3.2, 0, Math.PI * 2);
+        g.fillStyle = i % 5 === 0 ? '#fff0b8' : '#e8be5c';
+        g.fill();
+      }
+
+      // Luminous pot-opal milk glass dial face
+      const opalGrad = g.createRadialGradient(cx, cy, 18, cx, cy, rOuter * 0.875);
+      opalGrad.addColorStop(0, '#fffdf6');
+      opalGrad.addColorStop(0.55, '#f6eed9');
+      opalGrad.addColorStop(0.86, '#e7d9b8');
+      opalGrad.addColorStop(1, '#d3c29d');
       g.beginPath();
-      g.arc(cx, cy, rOuter * 0.87, 0, Math.PI * 2);
+      g.arc(cx, cy, rOuter * 0.875, 0, Math.PI * 2);
       g.fillStyle = opalGrad;
       g.fill();
 
-      // Subtle frosted opal glass pane texture & radial mullions
+      // Individual leaded milk-glass tile variation (subtle 312-pane craft look)
       g.save();
       g.beginPath();
       g.arc(cx, cy, rOuter * 0.86, 0, Math.PI * 2);
       g.clip();
-      for (let i = 0; i < 60; i++) {
-        const a = (i / 60) * Math.PI * 2;
-        g.beginPath();
-        g.moveTo(cx + Math.cos(a) * rOuter * 0.56, cy + Math.sin(a) * rOuter * 0.56);
-        g.lineTo(cx + Math.cos(a) * rOuter * 0.79, cy + Math.sin(a) * rOuter * 0.79);
-        g.strokeStyle = 'rgba(130, 114, 88, 0.09)';
-        g.lineWidth = 2;
-        g.stroke();
-      }
-      for (let r = 0.28; r < 0.85; r += 0.11) {
-        g.beginPath();
-        g.arc(cx, cy, rOuter * r, 0, Math.PI * 2);
-        g.strokeStyle = 'rgba(140, 120, 88, 0.07)';
-        g.lineWidth = 3;
-        g.stroke();
+      const rings = [0.22, 0.32, 0.42, 0.56, 0.68, 0.79, 0.86];
+      for (let ri = 0; ri < rings.length - 1; ri++) {
+        const rIn = rOuter * rings[ri];
+        const rOut = rOuter * rings[ri + 1];
+        const panes = ri >= 3 ? 60 : 24;
+        for (let pi = 0; pi < panes; pi++) {
+          const a0 = (pi / panes) * Math.PI * 2;
+          const a1 = ((pi + 1) / panes) * Math.PI * 2;
+          const hVal = Math.sin(pi * 12.9898 + ri * 78.233) * 43758.5453;
+          const v = hVal - Math.floor(hVal);
+          g.beginPath();
+          g.arc(cx, cy, rOut, a0, a1);
+          g.arc(cx, cy, rIn, a1, a0, true);
+          g.closePath();
+          g.fillStyle = v > 0.5
+            ? `rgba(255, 250, 232, ${(v - 0.5) * 0.22})`
+            : `rgba(195, 174, 134, ${(0.5 - v) * 0.16})`;
+          g.fill();
+          g.strokeStyle = 'rgba(110, 96, 72, 0.10)';
+          g.lineWidth = 1.6;
+          g.stroke();
+        }
       }
       g.restore();
 
-      // Concentric cast-iron Gothic tracery circles
-      g.strokeStyle = '#1d2129';
-      [0.86, 0.79, 0.56, 0.42, 0.22].forEach((f, idx) => {
+      // Restored Prussian blue Gothic concentric tracery circles with thin gold trim
+      [0.862, 0.788, 0.562, 0.420, 0.224].forEach((f, idx) => {
         g.beginPath();
         g.arc(cx, cy, rOuter * f, 0, Math.PI * 2);
-        g.lineWidth = idx < 2 ? 12 : 7;
+        g.strokeStyle = prussianDeep;
+        g.lineWidth = idx < 2 ? 15 : 9;
         g.stroke();
+        g.strokeStyle = prussian;
+        g.lineWidth = idx < 2 ? 11 : 6.5;
+        g.stroke();
+        if (idx === 0 || idx === 2 || idx === 4) {
+          g.beginPath();
+          g.arc(cx, cy, rOuter * (f + (idx === 0 ? 0.014 : 0)), 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(232, 190, 92, 0.65)';
+          g.lineWidth = 2.5;
+          g.stroke();
+        }
       });
 
-      // Radiating iron Gothic spokes & 24 inner trefoil segments
+      // Radiating Prussian blue Gothic spokes & 24 inner trefoil cusps
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * Math.PI * 2 - Math.PI * 0.5;
         g.beginPath();
-        g.moveTo(cx + Math.cos(a) * rOuter * 0.22, cy + Math.sin(a) * rOuter * 0.22);
-        g.lineTo(cx + Math.cos(a) * rOuter * 0.56, cy + Math.sin(a) * rOuter * 0.56);
-        g.lineWidth = 6;
+        g.moveTo(cx + Math.cos(a) * rOuter * 0.224, cy + Math.sin(a) * rOuter * 0.224);
+        g.lineTo(cx + Math.cos(a) * rOuter * 0.562, cy + Math.sin(a) * rOuter * 0.562);
+        g.strokeStyle = prussian;
+        g.lineWidth = 7;
         g.stroke();
       }
       for (let i = 0; i < 24; i++) {
         const a = (i / 24) * Math.PI * 2;
+        const aMid = ((i + 0.5) / 24) * Math.PI * 2;
         g.beginPath();
-        g.moveTo(cx + Math.cos(a) * rOuter * 0.42, cy + Math.sin(a) * rOuter * 0.42);
-        g.lineTo(cx + Math.cos(a) * rOuter * 0.56, cy + Math.sin(a) * rOuter * 0.56);
-        g.lineWidth = 4;
+        g.moveTo(cx + Math.cos(a) * rOuter * 0.420, cy + Math.sin(a) * rOuter * 0.420);
+        g.lineTo(cx + Math.cos(a) * rOuter * 0.562, cy + Math.sin(a) * rOuter * 0.562);
+        g.strokeStyle = prussian;
+        g.lineWidth = 4.5;
+        g.stroke();
+        // Delicate Gothic arch cusp between spokes
+        g.beginPath();
+        g.arc(cx + Math.cos(aMid) * rOuter * 0.468, cy + Math.sin(aMid) * rOuter * 0.468, rOuter * 0.042, aMid + Math.PI * 0.65, aMid + Math.PI * 1.35);
+        g.strokeStyle = goldMid;
+        g.lineWidth = 2.4;
         g.stroke();
       }
 
-      // 60 Minute ticks & 12 hour markers
+      // 60 Prussian blue minute ticks & bold gilded-accent hour blocks
       for (let i = 0; i < 60; i++) {
         const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
         const isFive = i % 5 === 0;
-        const r0 = rOuter * (isFive ? 0.785 : 0.805);
-        const r1 = rOuter * 0.855;
+        const r0 = rOuter * (isFive ? 0.786 : 0.806);
+        const r1 = rOuter * 0.858;
         g.beginPath();
         g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
         g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-        g.lineWidth = isFive ? 11 : 5;
-        g.strokeStyle = '#15181f';
+        g.lineWidth = isFive ? 13 : 5.5;
+        g.strokeStyle = prussianDeep;
+        g.stroke();
+        g.lineWidth = isFive ? 9 : 3.5;
+        g.strokeStyle = isFive ? prussian : '#173665';
         g.stroke();
       }
 
-      // Authentic Big Ben Roman Numerals (note "IIII" instead of "IV")
+      // Authentic Big Ben Roman Numerals in restored Prussian blue (note "IIII" instead of "IV")
       const romans = ['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'];
-      g.fillStyle = '#15181f';
-      g.font = 'bold 62px Georgia, "Times New Roman", serif';
+      g.font = 'bold 64px Georgia, "Times New Roman", serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       romans.forEach((txt, i) => {
         const a = (i / 12) * Math.PI * 2 - Math.PI * 0.5;
-        const rx = cx + Math.cos(a) * rOuter * 0.675;
-        const ry = cy + Math.sin(a) * rOuter * 0.675;
+        const rx = cx + Math.cos(a) * rOuter * 0.676;
+        const ry = cy + Math.sin(a) * rOuter * 0.676;
         g.save();
         g.translate(rx, ry);
         g.rotate(a + Math.PI * 0.5);
+        g.lineWidth = 3;
+        g.strokeStyle = prussianDeep;
+        g.strokeText(txt, 0, 2);
+        g.fillStyle = prussian;
         g.fillText(txt, 0, 2);
         g.restore();
       });
 
-      // Central gilded Tudor Rose boss
+      // Ornate central gilded Tudor Rose medallion with Prussian blue inner petals
+      const roseGrad = g.createRadialGradient(cx, cy, 4, cx, cy, rOuter * 0.145);
+      roseGrad.addColorStop(0, goldHi);
+      roseGrad.addColorStop(0.68, goldMid);
+      roseGrad.addColorStop(1, goldLo);
       g.beginPath();
-      g.arc(cx, cy, rOuter * 0.14, 0, Math.PI * 2);
-      g.fillStyle = '#d4a345';
+      g.arc(cx, cy, rOuter * 0.145, 0, Math.PI * 2);
+      g.fillStyle = roseGrad;
       g.fill();
-      g.lineWidth = 6;
-      g.strokeStyle = '#1d2129';
+      g.lineWidth = 7;
+      g.strokeStyle = prussianDeep;
+      g.stroke();
+      for (let p = 0; p < 5; p++) {
+        const pa = (p / 5) * Math.PI * 2 - Math.PI * 0.5;
+        g.beginPath();
+        g.arc(cx + Math.cos(pa) * rOuter * 0.068, cy + Math.sin(pa) * rOuter * 0.068, rOuter * 0.042, 0, Math.PI * 2);
+        g.fillStyle = prussian;
+        g.fill();
+        g.lineWidth = 2.5;
+        g.strokeStyle = goldHi;
+        g.stroke();
+      }
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.036, 0, Math.PI * 2);
+      g.fillStyle = goldHi;
+      g.fill();
+      g.strokeStyle = prussianDeep;
+      g.lineWidth = 3;
       g.stroke();
 
       const tex = gl.createTexture();
@@ -2414,6 +2824,12 @@
         vec3 toLinear(vec3 c) {
           return pow(max(c, vec3(0.0)), vec3(2.2));
         }
+        vec3 horizonSkyLin(vec3 viewDir, vec3 horLin, vec3 sunLin, vec3 sunDir) {
+          vec2 hDir = normalize(viewDir.xz + vec2(0.0001));
+          vec2 sHDir = normalize(sunDir.xz + vec2(0.0001));
+          float az = max(dot(hDir, sHDir), 0.0);
+          return horLin + sunLin * pow(az, 4.0) * 0.24;
+        }
         vec3 acesFilm(vec3 x) {
           float a = 2.51;
           float b = 0.03;
@@ -2423,11 +2839,14 @@
           return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
         }
         vec3 finishColor(vec3 linearCol) {
-          return pow(acesFilm(max(linearCol, vec3(0.0))), vec3(1.0 / 2.2));
+          vec3 mapped = acesFilm(max(linearCol, vec3(0.0)));
+          float luma = dot(mapped, vec3(0.2126, 0.7152, 0.0722));
+          mapped = clamp(mix(vec3(luma), mapped, 1.06), 0.0, 1.0);
+          return pow(mapped, vec3(1.0 / 2.2));
         }
       `;
 
-      // 0. Static Directional Shadow Depth Shader & 1024x1024 Universal WebGL 1 FBO
+      // 0. Static Directional Shadow Depth Shader & up to 2048x2048 Universal WebGL 1 FBO
       const shadowProg = createProgram(gl, `
         attribute vec3 aPos;
         uniform mat4 uLightVP;
@@ -2448,7 +2867,7 @@
         }
       `);
 
-      const SHADOW_RES = 1024;
+      const SHADOW_RES = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 1024, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 1024);
       const shadowTex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, shadowTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SHADOW_RES, SHADOW_RES, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -2471,7 +2890,7 @@
       gl.bindTexture(gl.TEXTURE_2D, null);
       const lightVP = Mat4.create();
 
-      // 1. Sky Dome Shader (Mie scatter, FBM clouds, pinpoint sub-cell stars, ACES)
+      // 1. Sky Dome Shader (3-stop gradient, Mie scatter, 2-layer sunlit FBM clouds, pinpoint stars)
       const skyProg = createProgram(gl, `
         attribute vec3 aPos;
         uniform mat4 uViewProj;
@@ -2487,6 +2906,7 @@
         ${colorGlsl}
         varying vec3 vDir;
         uniform vec3 uZenith;
+        uniform vec3 uMidSky;
         uniform vec3 uHorizon;
         uniform vec3 uSunColor;
         uniform vec3 uSunDir;
@@ -2509,42 +2929,60 @@
         float fbm(vec2 p) {
           float v = 0.0;
           float a = 0.5;
+          mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
           for (int i = 0; i < 4; i++) {
             v += a * noise(p);
-            p *= 2.03;
+            p = rot * p * 2.04 + vec2(1.7, 9.2);
             a *= 0.5;
           }
           return v;
+        }
+        float cloudField(vec2 uv, float t) {
+          float c1 = fbm(uv * 1.15 + vec2(t * 0.011, t * 0.004));
+          float c2 = fbm(uv * 2.45 - vec2(t * 0.007, -t * 0.003));
+          return c1 * 0.66 + c2 * 0.34;
         }
 
         void main() {
           vec3 dir = normalize(vDir);
           float h = clamp(dir.y, 0.0, 1.0);
           vec3 zenLin = toLinear(uZenith);
+          vec3 midLin = toLinear(uMidSky);
           vec3 horLin = toLinear(uHorizon);
           vec3 sunLin = toLinear(uSunColor);
+          vec3 sdir = normalize(uSunDir);
 
-          vec3 col = mix(horLin, zenLin, smoothstep(0.0, 0.58, pow(h, 0.72)));
-          col += horLin * exp(-h * 8.0) * 0.18;
+          // 3-stop Rayleigh sky gradient matching mainProg & waterProg horizon exactly
+          vec3 horAz = horizonSkyLin(dir, horLin, sunLin, sdir);
+          vec3 col = mix(horAz, midLin, smoothstep(0.0, 0.24, h));
+          col = mix(col, zenLin, smoothstep(0.18, 0.82, h));
 
           // Sun / Moon Mie halo & luminous disc
-          vec3 sdir = normalize(uSunDir);
           float sunDot = max(dot(dir, sdir), 0.0);
-          col += sunLin * (pow(sunDot, 5.0) * 0.18 + pow(sunDot, 36.0) * 0.52);
-          col += sunLin * smoothstep(0.9987, 0.99965, sunDot) * 2.2;
+          col += sunLin * (pow(sunDot, 6.0) * 0.16 + pow(sunDot, 42.0) * 0.58);
+          col += sunLin * smoothstep(0.9988, 0.99968, sunDot) * 2.4;
 
-          // Multi-layered drifting clouds with sun-edge scattering
-          if (dir.y > 0.015) {
-            vec2 baseUV = dir.xz / (dir.y + 0.18);
-            float cl1 = fbm(baseUV * 1.25 + vec2(uTime * 0.013, uTime * 0.005));
-            float cl2 = fbm(baseUV * 2.55 - vec2(uTime * 0.009, -uTime * 0.004));
-            float clDensity = smoothstep(0.46, 0.82, cl1 * 0.68 + cl2 * 0.32);
-            vec3 cloudBase = mix(horLin * 0.92, zenLin * 1.25 + horLin * 0.35, 0.38);
-            vec3 cloudLit = mix(cloudBase, sunLin * 1.28, pow(sunDot, 3.0) * 0.72);
-            col = mix(col, cloudLit, clDensity * 0.48 * smoothstep(0.015, 0.24, dir.y));
+          // 2-layer sunlit self-shadowed cumulus/stratus clouds
+          float clDensity = 0.0;
+          if (dir.y > 0.012) {
+            vec2 baseUV = dir.xz / (dir.y + 0.16);
+            vec2 sunStep = normalize(sdir.xz + vec2(0.0001)) * 0.22;
+            float d0 = cloudField(baseUV, uTime);
+            float d1 = cloudField(baseUV + sunStep, uTime);
+            clDensity = smoothstep(0.45, 0.80, d0);
+            float lightTrans = clamp((d0 - d1) * 1.9 + 0.55, 0.0, 1.0);
+            float sunEdge = pow(sunDot, 3.0) * 0.65 + (1.0 - clDensity) * 0.35;
+            vec3 cloudDark = mix(zenLin * 0.95, midLin * 0.82, 0.45);
+            vec3 cloudLit = mix(mix(midLin * 1.45, horLin * 1.25, 0.55), sunLin * 1.38, clamp(lightTrans * 0.68 + sunEdge * 0.42, 0.0, 1.0));
+            vec3 cloudCol = mix(cloudDark, cloudLit, clamp(lightTrans * 0.82 + 0.18, 0.0, 1.0));
+            // Higher thin wispy cirrus layer for depth
+            float cirrus = smoothstep(0.56, 0.84, fbm(baseUV * 0.72 + vec2(-uTime * 0.005, uTime * 0.008)));
+            float cirrusFade = smoothstep(0.04, 0.30, dir.y) * (1.0 - clDensity * 0.7);
+            col = mix(col, mix(horAz, sunLin * 1.1, 0.32), cirrus * 0.20 * cirrusFade);
+            col = mix(col, cloudCol, clDensity * 0.72 * smoothstep(0.012, 0.22, dir.y));
           }
 
-          // Crisp pinpoint twinkling stars at Dusk / Night (sub-cell Euclidean discs)
+          // Crisp pinpoint twinkling stars at Dusk / Night (masked behind thick cloud cores)
           if (uStarAlpha > 0.005 && dir.y > 0.05) {
             vec2 sp = dir.xz / (dir.y + 0.38) * 105.0;
             vec2 sci = floor(sp);
@@ -2558,7 +2996,8 @@
               float pin = smoothstep(starRadius, 0.0, d);
               float tw = 0.58 + 0.42 * sin(uTime * (1.8 + st * 2.0) + st * 95.0);
               vec3 starTint = mix(vec3(0.76, 0.87, 1.0), vec3(1.0, 0.94, 0.82), hash(sci + vec2(11.1, 29.3)));
-              col += starTint * uStarAlpha * pin * tw * 1.95 * smoothstep(0.05, 0.42, dir.y);
+              float cloudMask = 1.0 - clDensity * 0.85;
+              col += starTint * uStarAlpha * pin * tw * 1.95 * cloudMask * smoothstep(0.05, 0.42, dir.y);
             }
           }
 
@@ -2566,7 +3005,7 @@
         }
       `);
 
-      // 2. Main Architectural / GGX PBR + Procedural Material + PCF Shadow Shader
+      // 2. Main Architectural / GGX PBR + Procedural Material + 12-Tap Vogel PCF Shadow Shader
       const mainProg = createProgram(gl, `
         attribute vec3 aPos;
         attribute vec3 aNormal;
@@ -2588,7 +3027,7 @@
           vNormal = normalize(uNormalMat * aNormal);
           vColor = aColor * uColorTint;
           vMat = aMat;
-          vShadowPos = uLightVP * wp;
+          vShadowPos = uLightVP * vec4(wp.xyz + vNormal * 0.08, 1.0);
           gl_Position = uViewProj * wp;
         }
       `, `
@@ -2602,13 +3041,16 @@
 
         uniform sampler2D uShadowMap;
         uniform float uShadowEnabled;
+        uniform float uShadowTexel;
         uniform vec3 uCamPos;
         uniform vec3 uSunDir;
+        uniform vec3 uSunColor;
         uniform vec3 uKeyColor;
         uniform float uKeyIntensity;
         uniform vec3 uAmbSky;
         uniform vec3 uAmbGround;
         uniform float uAmbIntensity;
+        uniform vec3 uZenith;
         uniform vec3 uHorizon;
         uniform vec3 uFogColor;
         uniform float uFogDensity;
@@ -2649,13 +3091,13 @@
 
         // Procedural scalar height fields for analytical tangent bump mapping
         float stoneHeight(vec3 p) {
-          float row = floor(p.y * 2.25);
-          float u = (p.x + p.z) * 0.72 + mod(row, 2.0) * 0.5;
-          vec2 uv = fract(vec2(u, p.y * 2.25));
-          float mortar = smoothstep(0.0, 0.065, uv.x) * smoothstep(1.0, 0.935, uv.x)
-                       * smoothstep(0.0, 0.075, uv.y) * smoothstep(1.0, 0.925, uv.y);
-          float grain = vnoise3(p * 3.4) * 0.25;
-          return mortar * 0.75 + grain;
+          float row = floor(p.y * 3.85);
+          float u = (p.x + p.z) * 1.35 + mod(row, 2.0) * 0.5;
+          vec2 uv = fract(vec2(u, p.y * 3.85));
+          float mortar = smoothstep(0.0, 0.06, uv.x) * smoothstep(1.0, 0.94, uv.x)
+                       * smoothstep(0.0, 0.07, uv.y) * smoothstep(1.0, 0.93, uv.y);
+          float grain = vnoise3(p * 4.8) * 0.24;
+          return mortar * 0.76 + grain;
         }
         float brickHeight(vec3 p) {
           float row = floor(p.y * 4.8);
@@ -2666,12 +3108,12 @@
           return mortar * 0.8 + vnoise3(p * 7.5) * 0.2;
         }
         float slateHeight(vec3 p) {
-          float row = floor(p.y * 3.4);
-          float u = (p.x + p.z) * 1.45 + mod(row, 2.0) * 0.5;
-          vec2 uv = fract(vec2(u, p.y * 3.4));
-          float overlap = uv.y * 0.75;
-          float seam = smoothstep(0.0, 0.07, uv.x) * smoothstep(1.0, 0.93, uv.x);
-          return overlap * seam + vnoise2(vec2(u, p.y * 3.4) * 4.0) * 0.15;
+          float row = floor(p.y * 3.2);
+          float u = (p.x + p.z) * 1.35 + mod(row, 2.0) * 0.5;
+          vec2 uv = fract(vec2(u, p.y * 3.2));
+          float overlap = smoothstep(0.0, 0.14, uv.y) * (0.45 + 0.55 * uv.y);
+          float seam = smoothstep(0.0, 0.09, uv.x) * smoothstep(1.0, 0.91, uv.x);
+          return overlap * seam * 0.72 + vnoise2(vec2(u, p.y * 3.2) * 3.6) * 0.20;
         }
         float yorkstoneHeight(vec3 p) {
           vec2 uv = fract(p.xz * vec2(0.82, 1.08));
@@ -2697,17 +3139,18 @@
           }
           float edgeFade = smoothstep(0.0, 0.05, proj.x) * smoothstep(1.0, 0.95, proj.x)
                          * smoothstep(0.0, 0.05, proj.y) * smoothstep(1.0, 0.95, proj.y);
-          float bias = max(0.0032 * (1.0 - ndl), 0.0010);
-          float texel = 1.0 / 1024.0;
+          float bias = max(0.0020 * (1.0 - ndl), 0.00065);
+          float rot = hash21(floor(gl_FragCoord.xy)) * 6.2831853;
           float litSum = 0.0;
-          for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
-              vec2 tapUV = clamp(proj.xy + vec2(float(dx), float(dy)) * texel, 0.001, 0.999);
-              float mapD = decodeShadowDepth(tapUV);
-              litSum += (proj.z - bias <= mapD) ? 1.0 : 0.0;
-            }
+          for (int i = 0; i < 12; i++) {
+            float fi = float(i);
+            float r = sqrt((fi + 0.5) / 12.0) * 2.15;
+            float ang = fi * 2.39996323 + rot;
+            vec2 tapUV = clamp(proj.xy + vec2(cos(ang), sin(ang)) * r * uShadowTexel, 0.001, 0.999);
+            float mapD = decodeShadowDepth(tapUV);
+            litSum += (proj.z - bias <= mapD) ? 1.0 : 0.0;
           }
-          return mix(1.0, litSum / 9.0, edgeFade);
+          return mix(1.0, litSum / 12.0, edgeFade);
         }
 
         void main() {
@@ -2731,23 +3174,26 @@
           float dhT = 0.0;
           float dhB = 0.0;
           float bumpScale = 0.0;
-          float eps = 0.035;
+          float eps = 0.032;
+          float cavityAO = 1.0;
 
-          // Procedural Surface Materials (1..7)
+          // Procedural Surface Materials (1..8)
           if (surf > 0.5 && surf < 1.5) {
-            // 1: Gothic Portland / Ashlar Limestone
-            float row = floor(vWorldPos.y * 2.25);
-            float colIdx = floor((vWorldPos.x + vWorldPos.z) * 0.72 + mod(row, 2.0) * 0.5);
-            float blkVar = hash31(vec3(colIdx, row, floor((vWorldPos.x - vWorldPos.z) * 0.35)));
+            // 1: Gothic Anston / Portland Ashlar Limestone (refined scale + weathering)
+            float row = floor(vWorldPos.y * 3.85);
+            float colIdx = floor((vWorldPos.x + vWorldPos.z) * 1.35 + mod(row, 2.0) * 0.5);
+            float blkVar = hash31(vec3(colIdx, row, floor((vWorldPos.x - vWorldPos.z) * 0.45)));
             float h0 = stoneHeight(vWorldPos);
             dhT = stoneHeight(vWorldPos + T * eps) - h0;
             dhB = stoneHeight(vWorldPos + B * eps) - h0;
-            bumpScale = 0.36;
+            bumpScale = 0.28;
             float mortarMask = smoothstep(0.18, 0.65, h0);
-            albedo *= (0.88 + 0.17 * blkVar) * mix(0.78, 1.0, mortarMask);
-            // Subtle soot/moisture weathering near plinths
-            albedo *= mix(0.86, 1.0, smoothstep(-0.3, 4.5, vWorldPos.y));
-            if (roughIn < 0.0) rough = mix(0.92, 0.78, blkVar * 0.6 + mortarMask * 0.4);
+            float streaks = vnoise2(vec2(vWorldPos.x + vWorldPos.z, vWorldPos.y * 0.14) * 0.45);
+            float grain = vnoise3(vWorldPos * 8.5);
+            albedo *= (0.88 + 0.16 * blkVar) * (0.91 + 0.15 * streaks) * (0.94 + 0.10 * grain);
+            cavityAO = mix(0.76, 1.0, mortarMask);
+            albedo *= mix(0.84, 1.0, smoothstep(-0.3, 5.0, vWorldPos.y));
+            if (roughIn < 0.0) rough = mix(0.92, 0.78, blkVar * 0.55 + mortarMask * 0.45);
           } else if (surf >= 1.5 && surf < 2.5) {
             // 2: Running-bond Red Brick
             float row = floor(vWorldPos.y * 4.8);
@@ -2756,35 +3202,48 @@
             float h0 = brickHeight(vWorldPos);
             dhT = brickHeight(vWorldPos + T * eps) - h0;
             dhB = brickHeight(vWorldPos + B * eps) - h0;
-            bumpScale = 0.42;
+            bumpScale = 0.36;
             float mortarMask = smoothstep(0.22, 0.62, h0);
             vec3 brickTone = mix(vec3(0.84, 0.78, 0.74), vec3(1.12, 0.96, 0.86), bVar);
             vec3 mortarTint = vec3(0.42, 0.39, 0.35);
             albedo = mix(mortarTint * 0.75, albedo * brickTone, mortarMask);
+            cavityAO = mix(0.82, 1.0, mortarMask);
             if (roughIn < 0.0) rough = mix(0.95, 0.84, mortarMask);
           } else if (surf >= 2.5 && surf < 3.5) {
-            // 3: Welsh Slate & Copper/Lead Roofing
-            float row = floor(vWorldPos.y * 3.4);
-            float colIdx = floor((vWorldPos.x + vWorldPos.z) * 1.45 + mod(row, 2.0) * 0.5);
+            // 3: Welsh Slate & Copper/Lead Roofing (softened normal slope to prevent glare dashes)
+            float row = floor(vWorldPos.y * 3.2);
+            float colIdx = floor((vWorldPos.x + vWorldPos.z) * 1.35 + mod(row, 2.0) * 0.5);
             float sVar = hash21(vec2(colIdx, row));
             float h0 = slateHeight(vWorldPos);
             dhT = slateHeight(vWorldPos + T * eps) - h0;
             dhB = slateHeight(vWorldPos + B * eps) - h0;
-            bumpScale = 0.38;
-            albedo *= 0.85 + 0.22 * sVar;
-            if (roughIn < 0.0) rough = mix(0.58, 0.44, sVar);
+            bumpScale = 0.22;
+            albedo *= 0.86 + 0.22 * sVar;
+            if (roughIn < 0.0) rough = mix(0.60, 0.44, sVar);
           } else if (surf >= 3.5 && surf < 4.5) {
-            // 4: Mullioned Illuminated Glass Windows
+            // 4: Architectural Glass Windows (dark reflective glazing in Day, varied warm rooms at Dusk/Night)
             float mu = fract((vWorldPos.x + vWorldPos.z) * 1.05);
             float mv = fract(vWorldPos.y * 0.72);
             float barX = smoothstep(0.0, 0.08, mu) * smoothstep(1.0, 0.92, mu);
             float barY = smoothstep(0.0, 0.09, mv) * smoothstep(1.0, 0.91, mv);
             float paneMask = barX * barY;
-            float roomCell = hash31(vec3(floor((vWorldPos.x + vWorldPos.z) * 0.55), floor(vWorldPos.y * 0.38), floor((vWorldPos.x - vWorldPos.z) * 0.45)));
-            vec3 frameCol = vec3(0.025, 0.028, 0.034);
-            albedo = mix(frameCol, albedo * (0.72 + 0.45 * roomCell), paneMask);
-            emissive = emissive * paneMask * (0.55 + 0.75 * roomCell);
-            rough = mix(0.48, 0.11, paneMask);
+            vec3 roomId = vec3(floor((vWorldPos.x + vWorldPos.z) * 0.55), floor(vWorldPos.y * 0.38), floor((vWorldPos.x - vWorldPos.z) * 0.45));
+            float occ = hash31(roomId);
+            float tintSel = hash31(roomId + vec3(19.3, 7.1, 11.7));
+            float nightWin = smoothstep(0.18, 0.76, uDialGlow);
+            float isVehicleOrSmall = step(0.68, emissive);
+            float litRoom = mix(step(0.42, occ), step(0.15, occ), isVehicleOrSmall);
+            float vertGrad = 0.72 + 0.42 * (1.0 - mv);
+            vec3 warmTone = mix(vec3(1.0, 0.62, 0.26), vec3(1.0, 0.78, 0.42), smoothstep(0.0, 0.6, tintSel));
+            warmTone = mix(warmTone, vec3(1.0, 0.90, 0.70), smoothstep(0.65, 1.0, tintSel));
+            vec3 glassDarkBase = vec3(0.025, 0.042, 0.068);
+            vec3 frameCol = vec3(0.022, 0.026, 0.032);
+            vec3 litColor = mix(albedo, toLinear(warmTone), 0.78) * vertGrad;
+            vec3 paneCol = mix(glassDarkBase, litColor, nightWin * litRoom);
+            albedo = mix(frameCol, paneCol, paneMask);
+            emissive = emissive * paneMask * nightWin * litRoom * (0.68 + 0.52 * occ) * vertGrad;
+            rough = mix(0.46, 0.07, paneMask);
+            metallic = mix(0.05, 0.12, paneMask);
           } else if (surf >= 4.5 && surf < 5.5) {
             // 5: Damp London Tarmac Asphalt with specular puddles
             float agg1 = vnoise2(vWorldPos.xz * 7.5);
@@ -2794,7 +3253,7 @@
             dhB = (vnoise2((vWorldPos + B * eps).xz * 8.0) - agg1) * (1.0 - puddle * 0.85);
             bumpScale = 0.18;
             albedo *= (0.86 + 0.22 * (agg1 * 0.65 + agg2 * 0.35)) * mix(1.0, 0.72, puddle);
-            rough = mix(roughIn >= 0.0 ? roughIn : 0.76, 0.13, puddle);
+            rough = mix(roughIn >= 0.0 ? roughIn : 0.76, 0.11, puddle);
           } else if (surf >= 5.5 && surf < 6.5) {
             // 6: Yorkstone Flag Paving & Granite Curbs
             vec2 slabId = floor(vWorldPos.xz * vec2(0.82, 1.08));
@@ -2805,16 +3264,29 @@
             bumpScale = 0.26;
             float seamMask = smoothstep(0.18, 0.62, h0);
             albedo *= (0.88 + 0.18 * slabVar) * mix(0.76, 1.0, seamMask);
+            cavityAO = mix(0.84, 1.0, seamMask);
             if (roughIn < 0.0) rough = mix(0.88, 0.72, slabVar * 0.5 + seamMask * 0.5);
-          } else if (surf >= 6.5) {
+          } else if (surf >= 6.5 && surf < 7.5) {
             // 7: Organic Foliage & Turf Grass
             float lf = foliageHeight(vWorldPos);
-            float h0 = lf;
-            dhT = foliageHeight(vWorldPos + T * eps) - h0;
-            dhB = foliageHeight(vWorldPos + B * eps) - h0;
+            dhT = foliageHeight(vWorldPos + T * eps) - lf;
+            dhB = foliageHeight(vWorldPos + B * eps) - lf;
             bumpScale = 0.35;
             albedo *= 0.80 + 0.36 * lf;
             if (roughIn < 0.0) rough = 0.88;
+          } else if (surf >= 7.5) {
+            // 8: Aged Whitechapel Foundry Cast Bell Bronze (lathe rings + subtle verdigris patina)
+            float ringY = sin(vWorldPos.y * 95.0) * 0.5 + 0.5;
+            float mottle = vnoise3(vWorldPos * 5.2);
+            float fineP = vnoise3(vWorldPos * 16.0);
+            float verdigris = smoothstep(0.58, 0.86, mottle) * (1.0 - metallic * 0.18);
+            vec3 patinaCol = toLinear(vec3(0.24, 0.34, 0.28));
+            albedo = mix(albedo * (0.84 + 0.26 * fineP) * (0.94 + 0.08 * ringY), patinaCol, verdigris * 0.22);
+            rough = clamp(mix(0.22, 0.44, mottle * 0.65 + (1.0 - ringY) * 0.35), 0.18, 0.52);
+            float ringUp = sin((vWorldPos.y + eps) * 95.0) * 0.5 + 0.5;
+            dhB = (ringUp - ringY) * 0.45 + (vnoise3((vWorldPos + B * eps) * 14.0) - fineP) * 0.25;
+            dhT = (vnoise3((vWorldPos + T * eps) * 14.0) - fineP) * 0.25;
+            bumpScale = 0.14;
           } else if (uStoneNoise > 0.5 && metallic < 0.25 && emissive < 0.1) {
             float block = hash31(floor(vWorldPos * vec3(0.85, 3.2, 0.85)));
             albedo *= 0.94 + 0.11 * block;
@@ -2828,23 +3300,25 @@
           vec3 keyLin = toLinear(uKeyColor) * uKeyIntensity;
           vec3 ambSkyLin = toLinear(uAmbSky) * uAmbIntensity;
           vec3 ambGndLin = toLinear(uAmbGround) * uAmbIntensity;
+          vec3 zenLin = toLinear(uZenith);
+          vec3 sunLin = toLinear(uSunColor);
           vec3 horizonLin = toLinear(uHorizon);
           vec3 fogLin = toLinear(uFogColor);
 
-          // Ground contact AO near building/curb bases (walls & non-flat faces)
-          float groundAO = 1.0;
+          // Ground contact AO near building/curb bases & procedural cavity AO
+          float groundAO = cavityAO;
           if (abs(N.y) < 0.65 && emissive < 0.1) {
-            groundAO = mix(0.78, 1.0, smoothstep(-0.35, 2.2, vWorldPos.y));
+            groundAO *= mix(0.76, 1.0, smoothstep(-0.35, 2.4, vWorldPos.y));
           }
 
-          // Hemisphere Ambient + Static PCF Shadow Map
+          // Hemisphere Ambient + Static 12-Tap Vogel PCF Shadow Map
           float hemi = N.y * 0.5 + 0.5;
           vec3 amb = mix(ambGndLin, ambSkyLin, hemi) * groundAO;
 
           float rawNdotL = max(dot(N, L), 0.0);
           float shadow = computeShadowPCF(vShadowPos, rawNdotL);
-          // Foliage soft backlit wrap
-          float diffuseTerm = (surf >= 6.5)
+          // Foliage soft backlit wrap (exclude surface 8 bronze bells)
+          float diffuseTerm = (surf >= 6.5 && surf < 7.5)
             ? mix(max(dot(N, L) * 0.62 + 0.38, 0.0) * shadow, rawNdotL * shadow, 0.45)
             : rawNdotL * shadow;
 
@@ -2871,19 +3345,32 @@
           vec3 specBRDF = (D * G * F) / (4.0 * NdotV * NdotL + 0.001);
           vec3 kD = (vec3(1.0) - F) * (1.0 - metallic);
 
-          // IBL Sky / Horizon Reflection
+          // IBL Sky / Horizon Reflection + Directional Sun Specular Lobe
           vec3 R = reflect(-V, N);
           float rH = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
-          vec3 envCol = mix(ambGndLin * 1.15, horizonLin * 0.92, smoothstep(0.25, 0.56, rH));
-          envCol = mix(envCol, ambSkyLin * 1.38, smoothstep(0.54, 0.94, rH));
-          vec3 F_env = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
+          vec3 envCol = mix(ambGndLin * 1.10, horizonLin * 0.96, smoothstep(0.24, 0.54, rH));
+          envCol = mix(envCol, zenLin * 1.45, smoothstep(0.52, 0.92, rH));
           float smoothFactor = (1.0 - rough) * (1.0 - rough);
-          vec3 envSpec = envCol * F_env * mix(0.08 + 0.72 * smoothFactor, 1.05, metallic) * groundAO;
+          float sunLobe = pow(max(dot(R, L), 0.0), mix(12.0, 64.0, 1.0 - rough));
+          envCol += sunLin * sunLobe * (0.25 + 0.75 * smoothFactor) * shadow;
+          vec3 F_env = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
+          vec3 envSpec = envCol * F_env * mix(0.08 + 0.72 * smoothFactor, 1.10, metallic) * groundAO;
 
-          // Warm architectural floodlight shining up Elizabeth Tower
-          float towerProx = exp(-length(vWorldPos.xz) * 0.092) * smoothstep(-1.0, 26.0, vWorldPos.y);
-          float floodN = max(dot(N, normalize(vec3(0.25, -0.65, 0.35))), 0.0) * 0.45 + 0.55;
-          vec3 floodCol = vec3(1.0, 0.52, 0.15) * uFloodLight * towerProx * floodN * 0.85;
+          // Sculpted upward floodlight on tower shaft & clock stage (fades smoothly out into belfry)
+          float towerProx = exp(-length(vWorldPos.xz) * 0.095) * smoothstep(-1.0, 22.0, vWorldPos.y) * smoothstep(39.5, 34.5, vWorldPos.y);
+          float floodN = max(dot(N, normalize(vec3(0.20, -0.72, 0.30))), 0.0) * 0.55 + 0.45;
+          vec3 floodCol = vec3(1.0, 0.54, 0.17) * uFloodLight * towerProx * floodN * 0.88;
+
+          // Steady warm interior belfry work-lantern light revealing iron frame, hammers & bronze bells
+          vec3 workVec = vec3(0.0, 39.35, 0.0) - vWorldPos;
+          float workDist = length(workVec);
+          float workMask = smoothstep(33.6, 35.0, vWorldPos.y) * smoothstep(42.2, 40.4, vWorldPos.y) * exp(-max(0.0, length(vWorldPos.xz) - 2.6) * 0.65);
+          float workAtten = (0.38 + 0.95 * clamp(uDialGlow, 0.0, 1.2)) * workMask / (1.0 + workDist * workDist * 0.11);
+          vec3 wL = workVec / max(workDist, 0.001);
+          float wDiff = max(dot(N, wL), 0.0) * 0.72 + 0.28;
+          vec3 workGlow = vec3(1.0, 0.74, 0.36) * workAtten * wDiff * 0.95;
+          vec3 Hwork = normalize(wL + V);
+          float wSpec = pow(max(dot(N, Hwork), 0.0), mix(18.0, 56.0, metallic)) * workAtten * mix(0.18, 0.85, metallic);
 
           // Dynamic warm golden belfry glow when bells strike
           vec3 belfryVec = uBellLightPos - vWorldPos;
@@ -2898,28 +3385,34 @@
           vec3 lit = albedo * (kD * (amb + keyLin * diffuseTerm + floodCol))
                    + specBRDF * keyLin * NdotL * shadow
                    + envSpec
+                   + workGlow * (albedo + vec3(0.05))
+                   + vec3(1.0, 0.82, 0.46) * wSpec
                    + bellGlow * (albedo + vec3(0.06))
                    + vec3(1.0, 0.74, 0.28) * bSpec;
 
           // Window & Ayrton Light emissive boost (brighter at Dusk/Night)
-          float nightBoost = mix(0.35, 1.65, clamp(uDialGlow, 0.0, 1.2));
+          float nightBoost = mix(0.45, 1.72, clamp(uDialGlow, 0.0, 1.25));
           lit += albedo * emissive * nightBoost * 1.75;
 
           // Bell hover / active resonance highlight
           float fresnel = pow(1.0 - NdotV, 2.2);
           lit += toLinear(uHighlightColor) * uHighlightAmount * (0.38 + 0.95 * fresnel);
 
-          // Exponential London mist fading seamlessly into linear horizon sky
+          // Seamless aerial perspective + low-lying Thames river mist matching sky horizon
+          vec3 viewDir = normalize(vWorldPos - uCamPos);
           float dist = length(uCamPos - vWorldPos);
-          float fog = 1.0 - exp(-pow(dist * uFogDensity, 1.65));
-          vec3 farFog = mix(fogLin, horizonLin, smoothstep(80.0, 210.0, dist));
-          vec3 finalLin = mix(lit, farFog, clamp(fog, 0.0, 1.0));
+          float distFog = 1.0 - exp(-pow(dist * uFogDensity, 1.55));
+          float riverMist = exp(-max(0.0, vWorldPos.y) * 0.14) * smoothstep(25.0, 140.0, dist) * 0.28;
+          float fog = clamp(max(max(distFog, riverMist), smoothstep(145.0, 235.0, dist)), 0.0, 1.0);
+          vec3 horizonTarget = horizonSkyLin(viewDir, horizonLin, sunLin, L);
+          vec3 farFog = mix(fogLin, horizonTarget, smoothstep(55.0, 175.0, dist));
+          vec3 finalLin = mix(lit, farFog, fog);
 
           gl_FragColor = vec4(finishColor(finalLin), 1.0);
         }
       `);
 
-      // 3. Illuminated Clock Dial Shader (Linear / ACES + warm opal glass glow)
+      // 3. Illuminated Clock Dial Shader (Prussian blue contrast + warm 4-bulb opal glass glow + glass specular)
       const dialProg = createProgram(gl, `
         attribute vec3 aPos;
         attribute vec2 aUV;
@@ -2946,10 +3439,12 @@
         uniform sampler2D uTex;
         uniform vec3 uCamPos;
         uniform vec3 uSunDir;
+        uniform vec3 uSunColor;
         uniform vec3 uKeyColor;
         uniform float uKeyIntensity;
         uniform vec3 uAmbSky;
         uniform float uAmbIntensity;
+        uniform vec3 uHorizon;
         uniform vec3 uFogColor;
         uniform float uFogDensity;
         uniform float uDialGlow;
@@ -2958,23 +3453,38 @@
           vec4 texel = texture2D(uTex, vUV);
           vec3 texLin = toLinear(texel.rgb);
           vec3 N = normalize(vNormal);
-          float ndl = max(dot(N, normalize(uSunDir)), 0.0);
-          vec3 dayLit = texLin * (toLinear(uAmbSky) * uAmbIntensity * 0.9 + toLinear(uKeyColor) * uKeyIntensity * ndl * 0.72);
-          // Warm gas/amber backlight shines strongly through opal glass, while dark cast-iron numerals stay crisp
-          float luma = dot(texel.rgb, vec3(0.3, 0.59, 0.11));
-          float glassMask = smoothstep(0.28, 0.80, luma);
-          float radialWarm = 1.0 - smoothstep(0.15, 0.48, length(vUV - vec2(0.5)));
-          vec3 backlight = texLin * vec3(1.18, 0.86, 0.46) * uDialGlow * (0.24 + 1.15 * glassMask) * (0.85 + 0.30 * radialWarm);
-          vec3 colLin = max(dayLit, backlight * 0.95) + dayLit * 0.22;
+          vec3 V = normalize(uCamPos - vWorldPos);
+          vec3 L = normalize(uSunDir);
+          float ndl = max(dot(N, L), 0.0);
+          vec3 H = normalize(L + V);
+          vec3 sunLin = toLinear(uSunColor);
+          float luma = dot(texel.rgb, vec3(0.299, 0.587, 0.114));
+          float glassMask = smoothstep(0.32, 0.80, luma);
+          vec3 dayLit = texLin * (toLinear(uAmbSky) * uAmbIntensity * 0.92 + toLinear(uKeyColor) * uKeyIntensity * ndl * 0.82);
+          dayLit += sunLin * pow(max(dot(N, H), 0.0), 36.0) * 0.14 * (0.25 + 0.75 * glassMask) * step(0.05, ndl);
+          // Warm 4-bulb opal glass backlight pattern at Dusk/Night while keeping Prussian blue tracery crisp
+          vec2 p = vUV - vec2(0.5);
+          float b0 = exp(-dot(p - vec2(-0.18, -0.18), p - vec2(-0.18, -0.18)) * 18.0);
+          float b1 = exp(-dot(p - vec2( 0.18, -0.18), p - vec2( 0.18, -0.18)) * 18.0);
+          float b2 = exp(-dot(p - vec2(-0.18,  0.18), p - vec2(-0.18,  0.18)) * 18.0);
+          float b3 = exp(-dot(p - vec2( 0.18,  0.18), p - vec2( 0.18,  0.18)) * 18.0);
+          float bulbHot = 0.76 + 0.16 * (b0 + b1 + b2 + b3);
+          float radialWarm = 1.0 - smoothstep(0.18, 0.49, length(p));
+          vec3 backlight = texLin * vec3(1.22, 0.88, 0.48) * uDialGlow * (0.14 + 1.18 * glassMask) * bulbHot * (0.86 + 0.24 * radialWarm);
+          vec3 colLin = max(dayLit, backlight * 0.96) + dayLit * 0.20;
 
+          vec3 viewDir = normalize(vWorldPos - uCamPos);
           float dist = length(uCamPos - vWorldPos);
-          float fog = 1.0 - exp(-pow(dist * uFogDensity, 1.65));
-          colLin = mix(colLin, toLinear(uFogColor), clamp(fog, 0.0, 0.95));
+          float distFog = 1.0 - exp(-pow(dist * uFogDensity, 1.55));
+          float fog = clamp(max(distFog, smoothstep(145.0, 235.0, dist)), 0.0, 0.95);
+          vec3 horizonTarget = horizonSkyLin(viewDir, toLinear(uHorizon), sunLin, L);
+          vec3 farFog = mix(toLinear(uFogColor), horizonTarget, smoothstep(55.0, 175.0, dist));
+          colLin = mix(colLin, farFog, fog);
           gl_FragColor = vec4(finishColor(colLin), 1.0);
         }
       `);
 
-      // 4. River Thames Animated Water Shader (5-layer waves + FBM capillary + bridge shadow + ACES)
+      // 4. River Thames Animated Water Shader (domain-warped FBM ripples, sky Fresnel, embankment AO, crisp glints)
       const waterProg = createProgram(gl, `
         attribute vec3 aPos;
         uniform mat4 uViewProj;
@@ -2990,6 +3500,7 @@
         uniform vec3 uCamPos;
         uniform vec3 uSunDir;
         uniform vec3 uSunColor;
+        uniform vec3 uZenith;
         uniform vec3 uHorizon;
         uniform vec3 uFogColor;
         uniform float uFogDensity;
@@ -3012,52 +3523,84 @@
             f.y
           );
         }
+        float wfbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.55;
+          mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+          for (int i = 0; i < 3; i++) {
+            v += a * wnoise(p);
+            p = rot * p * 2.08 + vec2(3.7, 1.9);
+            a *= 0.45;
+          }
+          return v;
+        }
 
         void main() {
           vec2 p = vWorldPos.xz;
           float dist = length(uCamPos - vWorldPos);
-          float detailFade = 1.0 / (1.0 + dist * 0.022);
+          float detailFade = 1.0 / (1.0 + dist * 0.018);
 
-          // 5-layer multi-directional swell + FBM capillary ripples
-          float w1 = sin(p.x * 0.42 + uTime * 1.40 + p.y * 0.16) * 0.030;
-          float w2 = cos(p.y * 0.58 - uTime * 1.75 + p.x * 0.22) * 0.025;
-          float w3 = sin((p.x - p.y) * 1.12 + uTime * 2.35) * 0.015;
-          float w4 = cos((p.x * 0.8 + p.y * 1.35) * 1.65 - uTime * 2.90) * 0.010 * detailFade;
-          float w5 = sin(p.x * 2.40 - p.y * 1.90 + uTime * 3.40) * 0.007 * detailFade;
-          float capX = (wnoise(p * 1.65 + vec2(uTime * 0.55, -uTime * 0.35)) - 0.5) * 0.032 * detailFade;
-          float capZ = (wnoise(p * 2.15 + vec2(-uTime * 0.42, uTime * 0.48)) - 0.5) * 0.032 * detailFade;
-          vec3 N = normalize(vec3(w1 + w3 + w4 + capX, 1.0, w2 - w3 + w5 + capZ));
+          // Domain-warped multi-octave Thames ripples + cross-swell
+          vec2 warp = vec2(wnoise(p * 0.35 + vec2(uTime * 0.22, -uTime * 0.14)), wnoise(p * 0.32 - vec2(uTime * 0.18, uTime * 0.20))) - 0.5;
+          vec2 pw = p + warp * 0.85;
+          float w1 = sin(pw.x * 0.46 + uTime * 1.45 + pw.y * 0.18) * 0.028;
+          float w2 = cos(pw.y * 0.64 - uTime * 1.80 + pw.x * 0.24) * 0.024;
+          float w3 = sin((pw.x - pw.y) * 1.25 + uTime * 2.40) * 0.015 * detailFade;
+          float epsW = 0.18;
+          float f0 = wfbm(pw * 1.35 + vec2(uTime * 0.42, -uTime * 0.26));
+          float fx = wfbm((pw + vec2(epsW, 0.0)) * 1.35 + vec2(uTime * 0.42, -uTime * 0.26));
+          float fz = wfbm((pw + vec2(0.0, epsW)) * 1.35 + vec2(uTime * 0.42, -uTime * 0.26));
+          float capX = (fx - f0) * 0.24 * detailFade;
+          float capZ = (fz - f0) * 0.24 * detailFade;
+          vec3 N = normalize(vec3(w1 + w3 + capX, 1.0, w2 - w3 + capZ));
 
-          // Westminster Bridge deck shadow attenuation (X = 7.6..18.4, Z = 7.4..96)
+          // Westminster Bridge deck shadow attenuation & embankment wall waterline AO
           float bx = smoothstep(7.2, 8.8, vWorldPos.x) * smoothstep(18.8, 17.2, vWorldPos.x);
           float bz = smoothstep(7.2, 9.2, vWorldPos.z) * smoothstep(97.0, 93.0, vWorldPos.z);
           float bridgeShadow = 1.0 - 0.72 * (bx * bz);
+          float bankAO = mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 7.4)))
+                       * mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 96.0)));
 
           vec3 V = normalize(uCamPos - vWorldPos);
-          float NdotV = max(dot(N, V), 0.0);
-          float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 4.4);
-
-          vec3 waterLin = toLinear(uWaterBase) * (0.75 + 0.25 * uAmbIntensity);
+          vec3 sdir = normalize(uSunDir);
+          vec3 sunLin = toLinear(uSunColor);
+          vec3 zenLin = toLinear(uZenith);
           vec3 horLin = toLinear(uHorizon);
-          vec3 skyRef = mix(waterLin, horLin * 0.68 * bridgeShadow, clamp(fresnel * 0.95, 0.0, 1.0));
 
-          // Sun / Moon specular glitter broken across capillary ripples
+          float NdotV = max(dot(N, V), 0.0);
+          float fresnel = 0.025 + 0.975 * pow(1.0 - NdotV, 4.6);
+
           vec3 R = reflect(-V, N);
-          float sunSpec = pow(max(dot(R, normalize(uSunDir)), 0.0), 110.0);
-          skyRef += toLinear(uSunColor) * sunSpec * (0.85 + 0.55 * uKeyIntensity) * bridgeShadow;
+          vec3 horAz = horizonSkyLin(R, horLin, sunLin, sdir);
+          vec3 envSky = mix(horAz, zenLin * 1.15, pow(clamp(R.y, 0.0, 1.0), 0.55));
+          vec3 waterLin = toLinear(uWaterBase) * (0.72 + 0.28 * uAmbIntensity);
+          vec3 skyRef = mix(waterLin, envSky * 0.88, clamp(fresnel * 0.94, 0.0, 1.0)) * bridgeShadow * bankAO;
 
-          // Warm golden reflection columns from Elizabeth Tower, Westminster Bridge & Embankment lamps
-          float rippleBreak = N.x * 2.8;
-          float towerReflect = exp(-abs(vWorldPos.x + rippleBreak) * 0.13) * exp(-max(0.0, vWorldPos.z - 7.0) * 0.026);
+          // Tight sparkling sun / moon specular glitter facets across capillary ripples
+          float rdS = max(dot(R, sdir), 0.0);
+          float sunGlint = pow(rdS, 260.0) * 2.2 + pow(rdS, 32.0) * 0.25;
+          skyRef += sunLin * sunGlint * (0.65 + 0.55 * uKeyIntensity) * bridgeShadow * bankAO;
+
+          // Crisp broken golden shimmer reflections of Elizabeth Tower, clock dial & bridge lamps
+          float rippleBreak = N.x * 3.2;
+          float towerReflect = exp(-abs(vWorldPos.x + rippleBreak) * 0.14) * exp(-max(0.0, vWorldPos.z - 7.0) * 0.024);
+          float dialReflect = exp(-abs(vWorldPos.x + rippleBreak * 0.65) * 0.28) * exp(-pow((vWorldPos.z - 34.0) * 0.06, 2.0));
           float bridgeMask = smoothstep(6.0, 12.0, vWorldPos.z) * smoothstep(98.0, 90.0, vWorldPos.z);
-          float bridgeReflect = exp(-abs(vWorldPos.x - 13.0 + rippleBreak * 0.8) * 0.14) * bridgeMask * (0.45 + 0.55 * sin(vWorldPos.z * 0.35) * sin(vWorldPos.z * 0.35));
-          float bankReflect = exp(-abs(vWorldPos.z - 7.4) * 0.22) * (0.4 + 0.6 * sin(vWorldPos.x * 0.38) * sin(vWorldPos.x * 0.38));
-          float shimmer = 0.58 + 0.42 * sin(p.y * 2.3 + uTime * 3.1 + p.x * 1.4);
-          skyRef += vec3(1.0, 0.50, 0.14) * (towerReflect * 0.42 + bridgeReflect * 0.34 + bankReflect * 0.18) * shimmer * (0.18 + uFloodLight * 0.72);
+          float bridgeReflect = exp(-abs(vWorldPos.x - 13.0 + rippleBreak * 0.85) * 0.14) * bridgeMask * (0.45 + 0.55 * sin(vWorldPos.z * 0.35) * sin(vWorldPos.z * 0.35));
+          float bankReflect = exp(-abs(vWorldPos.z - 7.4) * 0.24) * (0.4 + 0.6 * sin(vWorldPos.x * 0.38) * sin(vWorldPos.x * 0.38));
+          float shimmer = 0.52 + 0.48 * sin(p.y * 2.8 + uTime * 3.3 + p.x * 1.5);
+          float nightAmt = clamp(uFloodLight * 0.85, 0.0, 1.15);
+          skyRef += vec3(1.0, 0.54, 0.16) * (towerReflect * 0.46 + bridgeReflect * 0.38 + bankReflect * 0.22) * shimmer * nightAmt * bankAO;
+          skyRef += vec3(1.0, 0.84, 0.46) * dialReflect * 0.42 * shimmer * nightAmt;
 
-          float fog = 1.0 - exp(-pow(dist * uFogDensity, 1.65));
-          vec3 farFog = mix(toLinear(uFogColor), horLin, smoothstep(80.0, 210.0, dist));
-          gl_FragColor = vec4(finishColor(mix(skyRef, farFog, clamp(fog, 0.0, 1.0))), 1.0);
+          // Seamless aerial perspective + river mist matching mainProg & skyProg horizon
+          vec3 viewDir = normalize(vWorldPos - uCamPos);
+          float distFog = 1.0 - exp(-pow(dist * uFogDensity, 1.55));
+          float riverMist = smoothstep(25.0, 140.0, dist) * 0.28;
+          float fog = clamp(max(max(distFog, riverMist), smoothstep(145.0, 235.0, dist)), 0.0, 1.0);
+          vec3 horizonTarget = horizonSkyLin(viewDir, horLin, sunLin, sdir);
+          vec3 farFog = mix(toLinear(uFogColor), horizonTarget, smoothstep(55.0, 175.0, dist));
+          gl_FragColor = vec4(finishColor(mix(skyRef, farFog, fog)), 1.0);
         }
       `);
 
@@ -3102,6 +3645,46 @@
           gl_FragColor = vec4(uColor, a);
         }
       `);
+
+      // 7. Camera-Facing Additive Halo Glow Sprite Shader (Ayrton Light, belfry lanterns, lamps, signals)
+      const glowProg = createProgram(gl, `
+        attribute vec2 aCorner;
+        uniform vec3 uCenter;
+        uniform float uSize;
+        uniform vec3 uCamRight;
+        uniform vec3 uCamUp;
+        uniform mat4 uViewProj;
+        varying vec2 vUV;
+        void main() {
+          vUV = aCorner;
+          vec3 world = uCenter + (uCamRight * aCorner.x + uCamUp * aCorner.y) * uSize;
+          gl_Position = uViewProj * vec4(world, 1.0);
+        }
+      `, `
+        ${precisionHdr}
+        varying vec2 vUV;
+        uniform vec3 uColor;
+        uniform float uAlpha;
+        void main() {
+          float r2 = dot(vUV, vUV);
+          float g = exp(-r2 * 4.2) * 0.55 + exp(-r2 * 16.0) * 0.65;
+          float mask = smoothstep(1.0, 0.15, r2);
+          gl_FragColor = vec4(uColor, g * mask * uAlpha);
+        }
+      `);
+
+      // Unit quad for additive billboard glow sprites
+      const glowQuadMesh = (() => {
+        const corners = new Float32Array([-1, -1,  1, -1,  1, 1,  -1, 1]);
+        const idx = new Uint16Array([0, 1, 2,  0, 2, 3]);
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+        const ibo = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+        return { vbo, ibo, count: 6 };
+      })();
 
       // 16-segment soft radial decal disc mesh (XZ plane)
       const softDiscMesh = (() => {
@@ -3164,25 +3747,44 @@
         sb.addBox(0, cy + 0.24, 0, 5.96, 0.12, 5.96, gold, 0.85, 0);
       });
 
-      // Recessed lancet window bays on all 4 sides across 5 stages
+      // Recessed lancet window bays with Gothic hood moldings & stone mullions on all 4 sides across 5 stages
       const bayOffsets = [-1.25, 0.0, 1.25];
       const winStages = [5.1, 9.7, 14.3, 18.9, 23.2];
       winStages.forEach((wy) => {
         bayOffsets.forEach((off) => {
           // +Z / -Z
           sb.setSurface(1);
-          sb.addBox(off, wy,  2.73, 0.56, 2.7, 0.14, stoneDark);
-          sb.addBox(off, wy, -2.73, 0.56, 2.7, 0.14, stoneDark);
+          sb.addBox(off, wy,  2.73, 0.58, 2.72, 0.14, stoneDark);
+          sb.addBox(off, wy, -2.73, 0.58, 2.72, 0.14, stoneDark);
+          // Pointed hood molding caps & sills
+          sb.addBox(off, wy + 1.42,  2.80, 0.68, 0.14, 0.16, stoneLight);
+          sb.addBox(off, wy + 1.42, -2.80, 0.68, 0.14, 0.16, stoneLight);
+          sb.addBox(off, wy + 1.54,  2.80, 0.34, 0.12, 0.16, stoneLight);
+          sb.addBox(off, wy + 1.54, -2.80, 0.34, 0.12, 0.16, stoneLight);
+          sb.addBox(off, wy - 1.40,  2.79, 0.64, 0.10, 0.14, stoneLight);
+          sb.addBox(off, wy - 1.40, -2.79, 0.64, 0.10, 0.14, stoneLight);
           sb.setSurface(4);
           sb.addBox(off, wy,  2.77, 0.36, 2.3, 0.10, winWarm, 0.0, 0.65);
           sb.addBox(off, wy, -2.77, 0.36, 2.3, 0.10, winWarm, 0.0, 0.65);
+          sb.setSurface(1);
+          sb.addBox(off, wy,  2.80, 0.05, 2.3, 0.08, stoneLight);
+          sb.addBox(off, wy, -2.80, 0.05, 2.3, 0.08, stoneLight);
           // +X / -X
           sb.setSurface(1);
-          sb.addBox( 2.73, wy, off, 0.14, 2.7, 0.56, stoneDark);
-          sb.addBox(-2.73, wy, off, 0.14, 2.7, 0.56, stoneDark);
+          sb.addBox( 2.73, wy, off, 0.14, 2.72, 0.58, stoneDark);
+          sb.addBox(-2.73, wy, off, 0.14, 2.72, 0.58, stoneDark);
+          sb.addBox( 2.80, wy + 1.42, off, 0.16, 0.14, 0.68, stoneLight);
+          sb.addBox(-2.80, wy + 1.42, off, 0.16, 0.14, 0.68, stoneLight);
+          sb.addBox( 2.80, wy + 1.54, off, 0.16, 0.12, 0.34, stoneLight);
+          sb.addBox(-2.80, wy + 1.54, off, 0.16, 0.12, 0.34, stoneLight);
+          sb.addBox( 2.79, wy - 1.40, off, 0.14, 0.10, 0.64, stoneLight);
+          sb.addBox(-2.79, wy - 1.40, off, 0.14, 0.10, 0.64, stoneLight);
           sb.setSurface(4);
           sb.addBox( 2.77, wy, off, 0.10, 2.3, 0.36, winWarm, 0.0, 0.65);
           sb.addBox(-2.77, wy, off, 0.10, 2.3, 0.36, winWarm, 0.0, 0.65);
+          sb.setSurface(1);
+          sb.addBox( 2.80, wy, off, 0.08, 2.3, 0.05, stoneLight);
+          sb.addBox(-2.80, wy, off, 0.08, 2.3, 0.05, stoneLight);
         });
       });
 
@@ -3193,11 +3795,19 @@
       sb.addBox(0, 26.32, 0, 6.65, 0.24, 6.65, gold, 0.85, 0);
       sb.setSurface(1);
       sb.addBox(0, 30.3, 0, 6.38, 7.9, 6.38, stone);
-      // Gilded inscription frieze below dials
+      // Gilded inscription frieze below dials (Domine Salvam Fac Reginam)
       sb.addBox(0, 27.1, 0, 6.55, 0.62, 6.55, stoneDark);
       sb.setSurface(0, 0.22);
       sb.addBox(0, 27.1, 0, 6.62, 0.28, 6.62, gold, 0.88, 0.06);
-      // Upper clock stage cornice & corner Gothic pinnacles
+      sb.addBox(0, 27.46, 0, 6.66, 0.07, 6.66, gold, 0.90, 0);
+      sb.addBox(0, 26.74, 0, 6.66, 0.07, 6.66, gold, 0.90, 0);
+      for (let q = -2.2; q <= 2.21; q += 0.88) {
+        sb.addBox(q, 27.1,  3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
+        sb.addBox(q, 27.1, -3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
+        sb.addBox( 3.32, 27.1, q, 0.06, 0.18, 0.14, [0.10, 0.20, 0.36], 0.35, 0);
+        sb.addBox(-3.32, 27.1, q, 0.06, 0.18, 0.14, [0.10, 0.20, 0.36], 0.35, 0);
+      }
+      // Upper clock stage cornice & corner Gothic pinnacles with gilded colonnettes
       sb.setSurface(1);
       sb.addBox(0, 34.15, 0, 6.68, 0.45, 6.68, stoneLight);
       sb.setSurface(0, 0.24);
@@ -3205,11 +3815,12 @@
       [[-3.05,-3.05],[3.05,-3.05],[-3.05,3.05],[3.05,3.05]].forEach(([px, pz]) => {
         sb.setSurface(1);
         sb.addBox(px, 30.3, pz, 0.72, 8.2, 0.72, stoneLight);
-        sb.addPyramid(px, 34.4, 35.15, 0.74, 0.74, stoneLight);
+        sb.addPyramid(px, 34.4, 35.25, 0.74, 0.74, stoneLight);
         sb.setSurface(0, 0.20);
-        sb.addSphere(px, 35.22, pz, 0.11, 8, 6, gold, 0.9, 0);
+        sb.addBox(px * 1.06, 30.3, pz * 1.06, 0.12, 7.6, 0.12, gold, 0.88, 0);
+        sb.addSphere(px, 35.32, pz, 0.12, 8, 6, gold, 0.9, 0);
       });
-      // Pointed Gothic Gables above each clock face
+      // Pointed Gothic Gables & gilded cresting finials above each clock face
       for (let f = 0; f < 4; f++) {
         const ang = (f * Math.PI) / 2;
         const ca = Math.cos(ang), sa = Math.sin(ang);
@@ -3218,6 +3829,9 @@
         sb.addBox(gx, 33.6, gz, Math.abs(ca)*4.2 + Math.abs(sa)*0.45, 1.0, Math.abs(sa)*4.2 + Math.abs(ca)*0.45, stoneLight);
         sb.setSurface(0, 0.24);
         sb.addBox(gx, 33.9, gz, Math.abs(ca)*4.4 + Math.abs(sa)*0.52, 0.22, Math.abs(sa)*4.4 + Math.abs(ca)*0.52, gold, 0.88, 0);
+        for (let ci = -1.6; ci <= 1.61; ci += 0.80) {
+          sb.addBox(gx + ca * ci, 34.22, gz - sa * ci, 0.14, 0.26, 0.14, gold, 0.90, 0);
+        }
       }
 
       // 4) Open Belfry Chamber (y = 34.4 .. 40.4) — Authentic Elizabeth Tower Interior & Frame
@@ -3237,28 +3851,16 @@
         sb.addBox(px, 40.3, pz, 0.88, 0.26, 0.88, gold, 0.85, 0);
       });
 
-      // Lower stone balustrade, interior wrought-iron visitor safety railing, Gothic triple-arch columns & spandrels
+      // Lower stone balustrade, interior wrought-iron visitor safety railing & upper cornice lintel
+      // (Gothic mullion screens & angled acoustic louvers live in dynamic belfryScreenMeshes so the near side opens inside)
       [-2.62, 2.62].forEach((bz) => {
         const innerZ = bz > 0 ? bz - 0.28 : bz + 0.28;
         sb.setSurface(1);
         sb.addBox(0, 34.75, bz, 5.2, 0.65, 0.42, stoneDark);
         sb.setSurface(0, 0.25);
         sb.addBox(0, 35.12, bz, 5.2, 0.12, 0.50, gold, 0.8, 0);
-        // Gothic flanking arch columns (keep wide central opening ±1.58 unobstructed)
-        [-1.58, 1.58].forEach((cx) => {
-          sb.setSurface(1);
-          sb.addBox(cx, 37.16, bz, 0.26, 3.85, 0.28, stoneLight);
-          sb.addBox(cx, 35.30, bz, 0.34, 0.18, 0.34, stoneDark);
-          sb.addBox(cx, 39.04, bz, 0.36, 0.20, 0.36, stoneLight);
-        });
-        // Upper lintel, triple-arch voussoir spandrels & central keystone
         sb.setSurface(1);
         sb.addBox(0, 40.05, bz, 5.4, 0.70, 0.56, stoneLight);
-        sb.addBox(-1.92, 39.38, bz, 0.92, 0.64, 0.44, stone);
-        sb.addBox( 1.92, 39.38, bz, 0.92, 0.64, 0.44, stone);
-        sb.addBox(-1.26, 39.46, bz, 0.52, 0.48, 0.42, stone);
-        sb.addBox( 1.26, 39.46, bz, 0.52, 0.48, 0.42, stone);
-        sb.addBox(0, 39.58, bz, 0.44, 0.34, 0.48, stoneLight);
         sb.setSurface(0, 0.24);
         sb.addBox(0, 39.68, bz, 4.9, 0.12, 0.60, gold, 0.85, 0);
         // Dark wrought-iron visitor safety balustrade inside parapet
@@ -3275,19 +3877,8 @@
         sb.addBox(bx, 34.75, 0, 0.42, 0.65, 5.2, stoneDark);
         sb.setSurface(0, 0.25);
         sb.addBox(bx, 35.12, 0, 0.50, 0.12, 5.2, gold, 0.8, 0);
-        [-1.58, 1.58].forEach((cz) => {
-          sb.setSurface(1);
-          sb.addBox(bx, 37.16, cz, 0.28, 3.85, 0.26, stoneLight);
-          sb.addBox(bx, 35.30, cz, 0.34, 0.18, 0.34, stoneDark);
-          sb.addBox(bx, 39.04, cz, 0.36, 0.20, 0.36, stoneLight);
-        });
         sb.setSurface(1);
         sb.addBox(bx, 40.05, 0, 0.56, 0.70, 5.4, stoneLight);
-        sb.addBox(bx, 39.38, -1.92, 0.44, 0.64, 0.92, stone);
-        sb.addBox(bx, 39.38,  1.92, 0.44, 0.64, 0.92, stone);
-        sb.addBox(bx, 39.46, -1.26, 0.42, 0.48, 0.52, stone);
-        sb.addBox(bx, 39.46,  1.26, 0.42, 0.48, 0.52, stone);
-        sb.addBox(bx, 39.58, 0, 0.48, 0.34, 0.44, stoneLight);
         sb.setSurface(0, 0.24);
         sb.addBox(bx, 39.68, 0, 0.60, 0.12, 4.9, gold, 0.85, 0);
         sb.setSurface(0, 0.36);
@@ -3640,6 +4231,7 @@
       /* --- Build City Buildings & Arched Westminster Bridge (Mesh 2) --- */
       const cb = new MeshBuilder();
       const LAMP_POOLS = [];
+      const LAMP_HALOS = [];
       const brickRed   = [0.55, 0.23, 0.18];
       const glassDark  = [0.14, 0.18, 0.24];
       const copperGrn  = [0.24, 0.44, 0.36];
@@ -3689,7 +4281,7 @@
           cb.addQuad([12.9, bridgeY(zm0) + 0.025, zm0], [13.1, bridgeY(zm0) + 0.025, zm0], [13.1, bridgeY(zm1) + 0.025, zm1], [12.9, bridgeY(zm1) + 0.025, zm1], 0, 1, 0, [0.85, 0.83, 0.76]);
         }
       }
-      // 6 Heavy bridge piers + Victorian lamps along bridge
+      // 6 Heavy bridge piers, elliptical cast-iron arch ribs, spandrel medallions & Victorian lamps
       for (let p = 0; p < 6; p++) {
         const t = p / 5;
         const pz = bz0 + (bz1 - bz0) * t;
@@ -3699,11 +4291,35 @@
         cb.setSurface(1);
         cb.addBox(13.0, py * 0.5 - 0.1, pz, 11.4, py + 0.3, 2.2, stone);
         cb.addBox(13.0, py - 0.25, pz, 11.8, 0.45, 2.6, stoneLight);
+        if (p < 5) {
+          const zNext = bz0 + (bz1 - bz0) * ((p + 1) / 5);
+          const spanLen = zNext - pz;
+          for (let s = 0; s < 6; s++) {
+            const u0 = s / 6, u1 = (s + 1) / 6;
+            const z0 = pz + spanLen * u0, z1 = pz + spanLen * u1;
+            const yArch0 = 0.35 + Math.sin(u0 * Math.PI) * (bridgeY(z0) - 1.15);
+            const yArch1 = 0.35 + Math.sin(u1 * Math.PI) * (bridgeY(z1) - 1.15);
+            cb.setSurface(0, 0.30);
+            cb.addQuad([7.62, yArch0 - 0.28, z0], [7.62, yArch0 + 0.12, z0], [7.62, yArch1 + 0.12, z1], [7.62, yArch1 - 0.28, z1], -1, 0, 0, bridgeGrn, 0.65, 0);
+            cb.addQuad([18.38, yArch0 + 0.12, z0], [18.38, yArch0 - 0.28, z0], [18.38, yArch1 - 0.28, z1], [18.38, yArch1 + 0.12, z1], 1, 0, 0, bridgeGrn, 0.65, 0);
+          }
+          // Gilded spandrel medallions flanking each arch crown
+          const zMidA = pz + spanLen * 0.22;
+          const zMidB = pz + spanLen * 0.78;
+          cb.setSurface(0, 0.22);
+          [zMidA, zMidB].forEach((mz) => {
+            const my = bridgeY(mz) - 0.62;
+            cb.addBox(7.52, my, mz, 0.12, 0.42, 0.42, gold, 0.88, 0);
+            cb.addBox(18.48, my, mz, 0.12, 0.42, 0.42, gold, 0.88, 0);
+          });
+        }
         cb.setSurface(0, 0.30);
         cb.addLamppost(7.85, py + 0.16, pz, 2.75);
         cb.addLamppost(18.15, py + 0.16, pz, 2.75);
         LAMP_POOLS.push({ x: 8.6, y: py + 0.18, z: pz, r: 3.6, pitch: deckPitch });
         LAMP_POOLS.push({ x: 17.4, y: py + 0.18, z: pz, r: 3.6, pitch: deckPitch });
+        LAMP_HALOS.push({ x: 7.85, y: py + 0.16 + 2.89, z: pz, size: 1.45, color: [1.0, 0.78, 0.38] });
+        LAMP_HALOS.push({ x: 18.15, y: py + 0.16 + 2.89, z: pz, size: 1.45, color: [1.0, 0.78, 0.38] });
       }
 
       // 2) Portcullis House (X = 21 .. 42, Z = -10.0 .. +2.2)
@@ -3919,6 +4535,20 @@
         cb.addBox(capX, sh * 1.11 + 1.0, sz, 0.2, 0.95, sd * 0.45, winWarm, 0, 0.34);
       });
 
+      // The Shard (iconic slender glass spire far East-Southeast) + distant City skyline towers
+      cb.setSurface(4);
+      cb.addFrustumAt(128.0, 112.0, 1.0, 62.0, 14.0, 14.0, 1.8, 1.8, [0.38, 0.50, 0.64], 0.35, 0.28);
+      cb.addPyramidAt(128.0, 112.0, 62.0, 66.5, 2.0, 2.0, [0.46, 0.60, 0.74], 0.45, 0.35);
+      cb.setSurface(0, 0.16);
+      cb.addSphere(128.0, 66.8, 112.0, 0.36, 6, 5, [1.0, 0.20, 0.14], 0.0, 1.6);
+      cb.setSurface(1);
+      cb.addBox(126.0, 15.0, -90.0, 13.0, 28.0, 13.0, [0.16, 0.19, 0.26]);
+      cb.addBox(142.0, 12.0, -76.0, 11.0, 22.0, 11.0, [0.14, 0.17, 0.23]);
+      cb.setSurface(4);
+      [8.0, 15.0, 22.0].forEach((wy) => {
+        cb.addBox(126.0, wy, -83.4, 9.2, 1.6, 0.2, winWarm, 0, 0.36);
+      });
+
       const cityVertCount = cb.pos.length / 3;
       const cityMesh = cb.upload(gl);
 
@@ -4045,6 +4675,7 @@
       [[-50, 6.4], [-34, 6.4], [-18, 6.4], [-4, 6.4], [6.8, -5.0], [6.8, -22.5], [18.8, -6.0], [29, 6.4], [48, 6.4], [68, 6.4], [88, 6.4], [-10, -10.8], [-28, -10.8]].forEach(([lx, lz]) => {
         lb.addLamppost(lx, 1.88, lz, 3.15);
         LAMP_POOLS.push({ x: lx, y: 1.90, z: lz, r: 4.2, pitch: 0 });
+        LAMP_HALOS.push({ x: lx, y: 1.88 + 3.29, z: lz, size: 1.45, color: [1.0, 0.78, 0.38] });
       });
 
       // Iconic K6 Red Telephone Boxes
@@ -4213,10 +4844,82 @@
       limbB.addBox(0, -0.23, 0, 0.11, 0.46, 0.11, whiteBase);
       const pedLimbMesh = limbB.upload(gl);
 
+      /* --- 4 Authentic Gothic Louvered Belfry Screen Walls (dynamic cutaway for interior view) --- */
+      const louverSlate = [0.13, 0.15, 0.19];
+      const buildBelfryLouverFace = (yaw) => {
+        const fb = new MeshBuilder();
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const addFaceBox = (lx, ly, lz, w, h, d, tiltX, col, met = 0.0, em = 0.0) => {
+          const ct = Math.cos(tiltX), st = Math.sin(tiltX);
+          const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+          const tp = (px, py, pz) => {
+            const ry = py * ct - pz * st;
+            const rz = py * st + pz * ct;
+            const x = lx + px, y = ly + ry, z = lz + rz;
+            return [x * cy + z * sy, y, -x * sy + z * cy];
+          };
+          const tn = (nx, ny, nz) => {
+            const rny = ny * ct - nz * st;
+            const rnz = ny * st + nz * ct;
+            return [nx * cy + rnz * sy, rny, -nx * sy + rnz * cy];
+          };
+          const nPX = tn(1, 0, 0), nMX = tn(-1, 0, 0);
+          const nPY = tn(0, 1, 0), nMY = tn(0, -1, 0);
+          const nPZ = tn(0, 0, 1), nMZ = tn(0, 0, -1);
+          fb.addQuad(tp( hx,-hy, hz), tp( hx,-hy,-hz), tp( hx, hy,-hz), tp( hx, hy, hz), nPX[0], nPX[1], nPX[2], col, met, em);
+          fb.addQuad(tp(-hx,-hy,-hz), tp(-hx,-hy, hz), tp(-hx, hy, hz), tp(-hx, hy,-hz), nMX[0], nMX[1], nMX[2], col, met, em);
+          fb.addQuad(tp(-hx, hy, hz), tp( hx, hy, hz), tp( hx, hy,-hz), tp(-hx, hy,-hz), nPY[0], nPY[1], nPY[2], col, met, em);
+          fb.addQuad(tp(-hx,-hy,-hz), tp( hx,-hy,-hz), tp( hx,-hy, hz), tp(-hx,-hy, hz), nMY[0], nMY[1], nMY[2], col, met, em);
+          fb.addQuad(tp(-hx,-hy, hz), tp( hx,-hy, hz), tp( hx, hy, hz), tp(-hx, hy, hz), nPZ[0], nPZ[1], nPZ[2], col, met, em);
+          fb.addQuad(tp( hx,-hy,-hz), tp(-hx,-hy,-hz), tp(-hx, hy,-hz), tp( hx, hy,-hz), nMZ[0], nMZ[1], nMZ[2], col, met, em);
+        };
+
+        // 4 slender vertical Gothic stone mullions creating 5 authentic narrow lancet bays
+        fb.setSurface(1);
+        [-1.36, -0.46, 0.46, 1.36].forEach((mx) => {
+          addFaceBox(mx, 37.40, 2.66, 0.20, 4.44, 0.28, 0, stoneLight);
+          addFaceBox(mx, 35.28, 2.67, 0.26, 0.18, 0.34, 0, stoneDark);
+          addFaceBox(mx, 39.00, 2.67, 0.26, 0.18, 0.34, 0, stoneLight);
+        });
+
+        // Horizontal Gothic stone transom bar + thin gilded trim strip
+        addFaceBox(0, 37.45, 2.66, 4.50, 0.16, 0.26, 0, stoneLight);
+        fb.setSurface(0, 0.22);
+        addFaceBox(0, 37.45, 2.68, 4.50, 0.06, 0.28, 0, gold, 0.85, 0);
+
+        // Gothic pointed lancet arch heads & gilded trefoil spandrel studs across all 5 bays
+        fb.setSurface(1);
+        addFaceBox(0, 39.42, 2.64, 4.52, 0.46, 0.28, 0, stone);
+        [-1.80, -0.91, 0.00, 0.91, 1.80].forEach((bx) => {
+          fb.setSurface(1);
+          addFaceBox(bx - 0.28, 39.14, 2.65, 0.22, 0.24, 0.28, 0, stoneLight);
+          addFaceBox(bx + 0.28, 39.14, 2.65, 0.22, 0.24, 0.28, 0, stoneLight);
+          fb.setSurface(0, 0.22);
+          addFaceBox(bx, 39.46, 2.79, 0.12, 0.12, 0.05, 0, gold, 0.88, 0);
+        });
+
+        // 14 angled dark cast-iron/lead acoustic louver slats (sheds rain outward, covers bells from outside)
+        fb.setSurface(0, 0.42);
+        for (let i = 0; i < 14; i++) {
+          const ly = 35.34 + i * 0.285;
+          addFaceBox(0, ly, 2.58, 4.46, 0.048, 0.34, 0.698, louverSlate, 0.62, 0);
+        }
+
+        return {
+          mesh: fb.upload(gl),
+          normal: [sy, 0, cy],
+          vertCount: fb.pos.length / 3
+        };
+      };
+
+      const belfryScreenMeshes = [0, Math.PI, Math.PI * 0.5, -Math.PI * 0.5].map(buildBelfryLouverFace);
+      const belfryScreenVertCount = belfryScreenMeshes.reduce((acc, s) => acc + s.vertCount, 0);
+
       const vertexCounts = {
         static: staticVertCount,
         city: cityVertCount,
-        landscape: landscapeVertCount
+        landscape: landscapeVertCount,
+        belfryScreens: belfryScreenVertCount
       };
 
       /* --- Build 5 Dead-Hung Lathe Bell Meshes + 6-Hammer Mechanical Parts --- */
@@ -4343,17 +5046,43 @@
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dialMesh.ibo);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, dialIdx, gl.STATIC_DRAW);
 
-      /* --- 3D Clock Hands (Pivot at origin, pointing +Y) --- */
+      /* --- 3D Sculpted Prussian-Blue & Gilded Gothic Clock Hands (Pivot at origin, pointing +Y) --- */
+      const handBlue = [0.07, 0.16, 0.32];
       const minHandBuilder = new MeshBuilder();
-      minHandBuilder.setSurface(0, 0.24);
-      minHandBuilder.addBox(0, 0.72, 0, 0.11, 1.62, 0.05, [0.09, 0.11, 0.14], 0.6, 0);
-      minHandBuilder.addBox(0, 1.48, 0, 0.05, 0.25, 0.05, gold, 0.9, 0);
+      minHandBuilder.setSurface(0, 0.22);
+      // Gilded center cap & counterweight
+      minHandBuilder.addCylinder(0, 0, 0.02, 0.12, 0.12, 0.06, 10, gold, 0.90, 0);
+      minHandBuilder.addBox(0, -0.20, 0, 0.10, 0.26, 0.05, handBlue, 0.65, 0);
+      minHandBuilder.addBox(0, -0.30, 0.005, 0.15, 0.11, 0.055, gold, 0.90, 0);
+      // Sleek tapered minute spear blade with gilded spear tip
+      minHandBuilder.addQuad([-0.065, 0.0, 0.026], [0.065, 0.0, 0.026], [0.028, 1.56, 0.026], [-0.028, 1.56, 0.026], 0, 0, 1, handBlue, 0.68, 0);
+      minHandBuilder.addQuad([0.065, 0.0, -0.026], [-0.065, 0.0, -0.026], [-0.028, 1.56, -0.026], [0.028, 1.56, -0.026], 0, 0, -1, handBlue, 0.68, 0);
+      minHandBuilder.addQuad([0.065, 0.0, -0.026], [0.065, 0.0, 0.026], [0.028, 1.56, 0.026], [0.028, 1.56, -0.026], 1, 0, 0, handBlue, 0.68, 0);
+      minHandBuilder.addQuad([-0.065, 0.0, 0.026], [-0.065, 0.0, -0.026], [-0.028, 1.56, -0.026], [-0.028, 1.56, 0.026], -1, 0, 0, handBlue, 0.68, 0);
+      minHandBuilder.addBox(0, 0.78, 0.006, 0.032, 1.38, 0.052, gold, 0.90, 0);
+      minHandBuilder.addPyramid(0, 1.54, 1.74, 0.11, 0.055, gold, 0.92, 0);
       const minuteHandMesh = minHandBuilder.upload(gl);
 
       const hrHandBuilder = new MeshBuilder();
-      hrHandBuilder.setSurface(0, 0.24);
-      hrHandBuilder.addBox(0, 0.45, 0, 0.16, 1.05, 0.05, [0.09, 0.11, 0.14], 0.6, 0);
-      hrHandBuilder.addSphere(0, 0.72, 0, 0.13, 8, 6, gold, 0.9, 0);
+      hrHandBuilder.setSurface(0, 0.22);
+      // Gilded center hub & counterweight
+      hrHandBuilder.addCylinder(0, 0, 0.025, 0.145, 0.145, 0.065, 10, gold, 0.90, 0);
+      hrHandBuilder.addBox(0, -0.15, 0, 0.12, 0.22, 0.052, handBlue, 0.65, 0);
+      hrHandBuilder.addBox(0, -0.23, 0.005, 0.17, 0.11, 0.058, gold, 0.90, 0);
+      // Broad Gothic hour blade + gilded pierced trefoil/spade ornament + tapered point
+      hrHandBuilder.addQuad([-0.088, 0.0, 0.026], [0.088, 0.0, 0.026], [0.062, 0.62, 0.026], [-0.062, 0.62, 0.026], 0, 0, 1, handBlue, 0.68, 0);
+      hrHandBuilder.addQuad([0.088, 0.0, -0.026], [-0.088, 0.0, -0.026], [-0.062, 0.62, -0.026], [0.062, 0.62, -0.026], 0, 0, -1, handBlue, 0.68, 0);
+      hrHandBuilder.addQuad([0.088, 0.0, -0.026], [0.088, 0.0, 0.026], [0.062, 0.62, 0.026], [0.062, 0.62, -0.026], 1, 0, 0, handBlue, 0.68, 0);
+      hrHandBuilder.addQuad([-0.088, 0.0, 0.026], [-0.088, 0.0, -0.026], [-0.062, 0.62, -0.026], [-0.062, 0.62, 0.026], -1, 0, 0, handBlue, 0.68, 0);
+      // Ornate pierced trefoil diamond ring around y = 0.72
+      hrHandBuilder.addBox(-0.085, 0.72, 0.004, 0.055, 0.22, 0.056, handBlue, 0.68, 0);
+      hrHandBuilder.addBox( 0.085, 0.72, 0.004, 0.055, 0.22, 0.056, handBlue, 0.68, 0);
+      hrHandBuilder.addBox(0, 0.72, 0.008, 0.20, 0.065, 0.060, gold, 0.90, 0);
+      hrHandBuilder.addBox(0, 0.83, 0.004, 0.19, 0.055, 0.058, gold, 0.90, 0);
+      hrHandBuilder.addBox(0, 0.61, 0.004, 0.19, 0.055, 0.058, gold, 0.90, 0);
+      // Gothic pointed finial tip
+      hrHandBuilder.addPyramid(0, 0.84, 1.15, 0.16, 0.058, handBlue, 0.70, 0);
+      hrHandBuilder.addPyramid(0, 0.94, 1.17, 0.09, 0.064, gold, 0.92, 0);
       const hourHandMesh = hrHandBuilder.upload(gl);
 
       /* --- Sky Dome Inverted Sphere --- */
@@ -4414,13 +5143,14 @@
       const clockTex = createClockDialTexture(gl);
 
       return {
-        skyProg, mainProg, dialProg, waterProg, ringProg, shadowProg, decalProg,
-        shadowFBO, shadowTex, shadowReady, lightVP, softDiscMesh, LAMP_POOLS, HAMMER_SPECS,
+        skyProg, mainProg, dialProg, waterProg, ringProg, shadowProg, decalProg, glowProg,
+        shadowFBO, shadowTex, shadowReady, shadowRes: SHADOW_RES, lightVP,
+        softDiscMesh, glowQuadMesh, LAMP_POOLS, LAMP_HALOS, HAMMER_SPECS,
         staticMesh, cityMesh, landscapeMesh, londonEyeMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
         bellMeshes, hammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
-        skyMesh, waterMesh, ringMesh, clockTex,
+        belfryScreenMeshes, skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, vertexCounts
       };
     }
@@ -4923,6 +5653,7 @@
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
         vertexCounts: scene.vertexCounts,
         shadowReady: scene.shadowReady,
+        shadowRes: scene.shadowRes,
         totalHammers: HAMMER_SPECS.length,
         bell4NextHammer: bellAnim[3].nextHammer,
         hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3))),
@@ -4930,15 +5661,54 @@
         audio: audio.getDebugInfo(),
         autoChimeActive,
         autoChimeCount: autoChimeSchedule.length,
-        autoChimeBells: autoChimeSchedule.map((e) => e.bell)
+        autoChimeBells: autoChimeSchedule.map((e) => e.bell),
+        belfryViewOpen,
+        visibleBelfryScreens,
+        clock: {
+          hours: Math.floor(clockHours) % 24,
+          minutes: Math.floor(clockMinutes) % 60,
+          seconds: Math.floor(clockSeconds) % 60,
+          formatted: clockReadoutEl.textContent,
+          isCustomTime,
+          clockAutoRingEnabled,
+          lastTriggeredChime
+        }
       };
     };
     window.__bigBenDebug.renderBell = (bellIdx, durSec, dist) => audio.renderOffline(bellIdx, durSec, dist);
+    window.__bigBenDebug.setClockTime = (h, m, s = 0) => applyCustomClockTime(h, m, s, true);
+    window.__bigBenDebug.syncLiveClock = () => syncClockToLiveTime();
+    window.__bigBenDebug.projectWorld = (x, y, z) => {
+      const m = lastVPMatrix;
+      const cx = m[0]*x + m[4]*y + m[8]*z + m[12];
+      const cy = m[1]*x + m[5]*y + m[9]*z + m[13];
+      const cz = m[2]*x + m[6]*y + m[10]*z + m[14];
+      const cw = m[3]*x + m[7]*y + m[11]*z + m[15];
+      if (cw <= 0.0001) return { clientX: -1, clientY: -1, inView: false };
+      const ndcX = cx / cw;
+      const ndcY = cy / cw;
+      const ndcZ = cz / cw;
+      const rect = canvas.getBoundingClientRect();
+      return {
+        clientX: rect.left + (ndcX * 0.5 + 0.5) * rect.width,
+        clientY: rect.top + (0.5 - ndcY * 0.5) * rect.height,
+        inView: Math.abs(ndcX) <= 1 && Math.abs(ndcY) <= 1 && ndcZ >= -1 && ndcZ <= 1
+      };
+    };
 
-    // Clock state synced to real local time + auto-chime offset
+    // Belfry exterior/interior cutaway state
+    let belfryViewOpen = false;
+    let visibleBelfryScreens = 4;
+
+    // Clock state synced to real local time + custom clock time & condition-based chiming
     let clockHours = new Date().getHours();
     let clockMinutes = new Date().getMinutes();
     let clockSeconds = new Date().getSeconds();
+    let isCustomTime = false;
+    let clockAutoRingEnabled = true;
+    let lastChimedSlotKey = null;
+    let lastDisplayedSec = -1;
+    let lastTriggeredChime = null;
 
     // Auto-chime scheduler
     let autoChimeTimers = [];
@@ -4969,7 +5739,19 @@
     };
 
     /* --- UI Elements --- */
+    const clockBtnEl = document.getElementById('clock-btn');
     const clockReadoutEl = document.getElementById('clock-readout');
+    const clockModeDotEl = document.getElementById('clock-mode-dot');
+    const clockPopoverEl = document.getElementById('clock-popover');
+    const clockSourceBadgeEl = document.getElementById('clock-source-badge');
+    const clockCloseBtn = document.getElementById('clock-close-btn');
+    const clockFormEl = document.getElementById('clock-form');
+    const clockInH = document.getElementById('clock-in-h');
+    const clockInM = document.getElementById('clock-in-m');
+    const clockInS = document.getElementById('clock-in-s');
+    const clockAutoRingEl = document.getElementById('clock-auto-ring');
+    const clockSyncLiveBtn = document.getElementById('clock-sync-live');
+    const clockStatusMsgEl = document.getElementById('clock-status-msg');
     const hoverPillEl = document.getElementById('hover-pill');
     const srAnnouncer = document.getElementById('sr-announcer');
     const bellButtons = Array.from(document.querySelectorAll('.bell-key'));
@@ -4991,11 +5773,42 @@
       }, 60);
     }
 
+    function formatClockHMS(h, m, s) {
+      return `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Math.floor(m) % 60).padStart(2, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+    }
+
+    function describeNextChime(h, m) {
+      const nextQ = Math.floor(m / 15) * 15 + 15;
+      const nh = nextQ >= 60 ? (h + 1) % 24 : h;
+      const nm = nextQ >= 60 ? 0 : nextQ;
+      const nhStr = String(nh).padStart(2, '0');
+      const nmStr = String(nm).padStart(2, '0');
+      if (nm === 0) {
+        const tolls = (nh % 12) || 12;
+        return `${nhStr}:00 (${tolls} ${tolls === 1 ? 'toll' : 'tolls'})`;
+      }
+      const qLabel = nm === 15 ? 'Quarter Past' : (nm === 30 ? 'Half Past' : 'Three Quarters');
+      return `${nhStr}:${nmStr} (${qLabel})`;
+    }
+
     function updateClockReadout() {
-      const h = String(Math.floor(clockHours) % 24).padStart(2, '0');
-      const m = String(Math.floor(clockMinutes) % 60).padStart(2, '0');
-      clockReadoutEl.textContent = `${h}:${m}`;
-      clockReadoutEl.setAttribute('datetime', `${h}:${m}`);
+      const h = Math.floor(clockHours) % 24;
+      const m = Math.floor(clockMinutes) % 60;
+      const s = Math.floor(clockSeconds) % 60;
+      const hms = formatClockHMS(h, m, s);
+      clockReadoutEl.textContent = hms;
+      clockReadoutEl.setAttribute('datetime', hms);
+      clockModeDotEl.classList.toggle('is-custom', isCustomTime);
+      clockSourceBadgeEl.textContent = isCustomTime ? 'Custom' : 'Live';
+      clockSourceBadgeEl.classList.toggle('is-custom', isCustomTime);
+      if (!autoChimeActive) {
+        clockStatusMsgEl.classList.remove('is-chiming');
+        if (!clockAutoRingEnabled) {
+          clockStatusMsgEl.textContent = 'Automatic clock chiming is off';
+        } else {
+          clockStatusMsgEl.textContent = `Next chime at ${describeNextChime(h, m)}`;
+        }
+      }
     }
     updateClockReadout();
 
@@ -5196,7 +6009,54 @@
       announce(`Chime Challenge complete. Score ${challenge.score}, accuracy ${acc} percent, ${stars} stars.`);
     }
 
-    /* --- Auto-Chime Westminster Quarters + Hour Strike --- */
+    /* --- Authentic Westminster Quarters & Condition-Based Hour Strike Scheduler --- */
+    const WESTMINSTER_CHANGES = {
+      1: [0, 1, 2, 3], // G#4 - F#4 - E4 - B3
+      2: [2, 0, 1, 3], // E4 - G#4 - F#4 - B3
+      3: [2, 1, 0, 2], // E4 - F#4 - G#4 - E4
+      4: [0, 2, 1, 3], // G#4 - E4 - F#4 - B3
+      5: [3, 1, 0, 2]  // B3 - F#4 - G#4 - E4
+    };
+
+    function buildWestminsterSequence(quarterMin, hour24) {
+      let changes = [];
+      let hourCount = 0;
+      let label = '';
+      if (quarterMin === 15) {
+        changes = [1];
+        label = 'Quarter Past';
+      } else if (quarterMin === 30) {
+        changes = [2, 3];
+        label = 'Half Past';
+      } else if (quarterMin === 45) {
+        changes = [4, 5, 1];
+        label = 'Three Quarters';
+      } else if (quarterMin === 0) {
+        changes = [2, 3, 4, 5];
+        hourCount = ((hour24 % 12) || 12);
+        label = `Westminster Quarters + ${hourCount} ${hourCount === 1 ? 'toll' : 'tolls'}`;
+      } else {
+        return { seq: [], hourCount: 0, label: '' };
+      }
+
+      const seq = [];
+      changes.forEach((chIdx, pIdx) => {
+        const phraseStart = pIdx * 4.82;
+        WESTMINSTER_CHANGES[chIdx].forEach((bell, nIdx) => {
+          seq.push([phraseStart + nIdx * 0.96, bell]);
+        });
+      });
+
+      if (hourCount > 0) {
+        // Dramatic pre-hour silence (~3.80s after last quarter note at 17.34s) -> Big Ben strikes every 4.50s
+        const firstTollSec = 21.14;
+        for (let k = 0; k < hourCount; k++) {
+          seq.push([firstTollSec + k * 4.50, 4]);
+        }
+      }
+      return { seq, hourCount, label };
+    }
+
     function stopAutoChime() {
       autoChimeTimers.forEach((id) => clearTimeout(id));
       autoChimeTimers = [];
@@ -5205,6 +6065,103 @@
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'false');
       btn.textContent = 'Auto-Chime';
+      updateClockReadout();
+    }
+
+    function playWestminsterChime(quarterMin, hour24, reason = 'clock') {
+      const { seq, hourCount, label } = buildWestminsterSequence(quarterMin, hour24);
+      if (seq.length === 0) return false;
+
+      stopAutoChime();
+      audio.ensure();
+      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
+      autoChimeActive = true;
+      const btn = document.getElementById('autochime-btn');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = 'Stop Chime';
+
+      const hh = String(Math.floor(hour24) % 24).padStart(2, '0');
+      const mm = String(Math.floor(quarterMin) % 60).padStart(2, '0');
+      lastTriggeredChime = {
+        quarterMin,
+        hour24: Math.floor(hour24) % 24,
+        hourCount,
+        noteCount: seq.length,
+        label,
+        reason,
+        timestamp: `${hh}:${mm}:00`
+      };
+      clockStatusMsgEl.classList.add('is-chiming');
+      clockStatusMsgEl.textContent = `Chiming ${hh}:${mm} — ${label}`;
+      announce(`Chiming ${hh}:${mm}: ${label}`);
+
+      const basePerf = performance.now();
+      autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
+      let tollCounter = 0;
+      seq.forEach(([sec, bell]) => {
+        const myTollNum = (bell === 4 && hourCount > 0) ? ++tollCounter : 0;
+        autoChimeTimers.push(setTimeout(() => {
+          if (!autoChimeActive) return;
+          if (myTollNum > 0) {
+            clockStatusMsgEl.textContent = `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`;
+          }
+          strikeBell(bell, false);
+        }, sec * 1000));
+      });
+      const lastSec = seq[seq.length - 1][0];
+      autoChimeTimers.push(setTimeout(() => {
+        stopAutoChime();
+      }, (lastSec + 5.2) * 1000));
+      return true;
+    }
+
+    function checkClockChimeCondition(fromExplicitSet = false) {
+      if (!clockAutoRingEnabled) return false;
+      if (gameMode === 'challenge' && challenge.running) return false;
+      const h = Math.floor(clockHours) % 24;
+      const m = Math.floor(clockMinutes) % 60;
+      const s = Math.floor(clockSeconds) % 60;
+      if (s !== 0 || (m !== 0 && m !== 15 && m !== 30 && m !== 45)) return false;
+
+      const slotKey = `${h}:${m}`;
+      if (!fromExplicitSet && slotKey === lastChimedSlotKey) return false;
+      lastChimedSlotKey = slotKey;
+      return playWestminsterChime(m, h, fromExplicitSet ? 'custom-set' : 'clock-tick');
+    }
+
+    function applyCustomClockTime(h, m, s = 0, unlockAudio = true) {
+      const nh = ((Math.floor(Number(h) || 0) % 24) + 24) % 24;
+      const nm = ((Math.floor(Number(m) || 0) % 60) + 60) % 60;
+      const ns = ((Math.floor(Number(s) || 0) % 60) + 60) % 60;
+      clockHours = nh;
+      clockMinutes = nm;
+      clockSeconds = ns;
+      isCustomTime = true;
+      lastChimedSlotKey = null;
+      lastDisplayedSec = ns;
+      if (unlockAudio) audio.ensure();
+      updateClockReadout();
+      const chimed = checkClockChimeCondition(true);
+      if (!chimed && autoChimeActive) {
+        stopAutoChime();
+      }
+      if (!chimed) {
+        announce(`Clock set to ${formatClockHMS(nh, nm, ns)}`);
+      }
+      return { hours: nh, minutes: nm, seconds: ns, chimed };
+    }
+
+    function syncClockToLiveTime() {
+      const now = new Date();
+      clockHours = now.getHours();
+      clockMinutes = now.getMinutes();
+      clockSeconds = now.getSeconds();
+      isCustomTime = false;
+      lastChimedSlotKey = null;
+      lastDisplayedSec = clockSeconds;
+      updateClockReadout();
+      checkClockChimeCondition(false);
+      announce(`Clock synced to live time ${formatClockHMS(clockHours, clockMinutes, clockSeconds)}`);
     }
 
     function startAutoChime() {
@@ -5213,41 +6170,20 @@
         announce('Auto-Chime stopped');
         return;
       }
-      audio.ensure();
-      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
-      autoChimeActive = true;
-      const btn = document.getElementById('autochime-btn');
-      btn.setAttribute('aria-pressed', 'true');
-      btn.textContent = 'Stop Chime';
-      announce('Playing Westminster Quarters and Big Ben hour tolls');
-
-      // Cue clock to 21 seconds before the hour so it strikes XX:00 right as Big Ben drops
+      // Cue clock to 21 seconds before the target hour (keeping curH if already right at :00)
+      const curH = Math.floor(clockHours) % 24;
+      const curM = Math.floor(clockMinutes) % 60;
+      const curS = Math.floor(clockSeconds) % 60;
+      const atHour = curM === 0 && curS < 15;
+      const targetHour = atHour ? curH : (curH + 1) % 24;
+      clockHours = (targetHour + 23) % 24;
       clockMinutes = 59;
       clockSeconds = 39;
+      isCustomTime = true;
+      lastDisplayedSec = 39;
       updateClockReadout();
-
-      const seq = [
-        // Change 2: E4 - G#4 - F#4 - B3
-        [0.00, 2], [0.96, 0], [1.92, 1], [2.88, 3],
-        // Change 3: E4 - F#4 - G#4 - E4
-        [4.82, 2], [5.78, 1], [6.74, 0], [7.70, 2],
-        // Change 4: G#4 - E4 - F#4 - B3
-        [9.64, 0], [10.60, 2], [11.56, 1], [12.52, 3],
-        // Change 5: B3 - F#4 - G#4 - E4 (consecutive B3 alternates Bell 4 twin hammers)
-        [14.46, 3], [15.42, 1], [16.38, 0], [17.34, 2],
-        // Dramatic pre-hour silence (~3.80s) -> Big Ben strikes every 4.50s
-        [21.14, 4], [25.64, 4], [30.14, 4], [34.64, 4]
-      ];
-      const basePerf = performance.now();
-      autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
-      seq.forEach(([sec, bell]) => {
-        autoChimeTimers.push(setTimeout(() => {
-          if (autoChimeActive) strikeBell(bell, false);
-        }, sec * 1000));
-      });
-      autoChimeTimers.push(setTimeout(() => {
-        stopAutoChime();
-      }, 39800));
+      playWestminsterChime(0, targetHour, 'Auto-Chime');
+      lastChimedSlotKey = `${targetHour}:0`;
     }
 
     /* --- Camera Presets & Orbit Input --- */
@@ -5307,6 +6243,44 @@
       return hitBell;
     }
 
+    function pickBelfryExterior(clientX, clientY) {
+      const { origin, dir } = screenToRay(clientX, clientY);
+      const min = [-3.15, 34.2, -3.15];
+      const max = [ 3.15, 40.6,  3.15];
+      let tmin = -Infinity;
+      let tmax = Infinity;
+      for (let i = 0; i < 3; i++) {
+        if (Math.abs(dir[i]) < 1e-6) {
+          if (origin[i] < min[i] || origin[i] > max[i]) return false;
+        } else {
+          let t1 = (min[i] - origin[i]) / dir[i];
+          let t2 = (max[i] - origin[i]) / dir[i];
+          if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+          tmin = Math.max(tmin, t1);
+          tmax = Math.min(tmax, t2);
+          if (tmin > tmax) return false;
+        }
+      }
+      return tmax >= Math.max(0.2, tmin);
+    }
+
+    function enterBelfryFromOutside() {
+      activePreset = 'belfry';
+      camera.goalYaw = camera.yaw;
+      camera.goalPitch = 0.04;
+      camera.goalDist = 7.2;
+      camera.goalTargetX = 0.0;
+      camera.goalTargetY = 37.65;
+      camera.goalTargetZ = 0.0;
+      document.querySelectorAll('[data-cam]').forEach((el) => {
+        el.setAttribute('aria-pressed', el.dataset.cam === 'belfry' ? 'true' : 'false');
+      });
+      hoveredBell = -1;
+      canvas.classList.remove('hovering-bell');
+      hoverPillEl.hidden = true;
+      announce('Entered Elizabeth Tower belfry — click any bell to ring it');
+    }
+
     // Pointer Drag / Pinch / Click Handling
     const pointers = new Map();
     let dragStart = null;
@@ -5345,14 +6319,30 @@
           const pts = Array.from(pointers.values());
           const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           if (lastPinchDist > 0) {
-            camera.goalDist = Math.max(5.5, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
+            const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+            camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
           }
           lastPinchDist = d;
         }
         return;
       }
 
-      // Hover detection over 3D bells
+      // Hover detection: exterior belfry entry vs interior 3D bell picking
+      if (!belfryViewOpen) {
+        hoveredBell = -1;
+        if (pickBelfryExterior(e.clientX, e.clientY)) {
+          canvas.classList.add('hovering-bell');
+          hoverPillEl.textContent = 'Elizabeth Tower Belfry · Click to go inside';
+          hoverPillEl.style.left = `${e.clientX}px`;
+          hoverPillEl.style.top = `${e.clientY}px`;
+          hoverPillEl.hidden = false;
+        } else {
+          canvas.classList.remove('hovering-bell');
+          hoverPillEl.hidden = true;
+        }
+        return;
+      }
+
       const hb = pickBell(e.clientX, e.clientY);
       hoveredBell = hb;
       if (hb >= 0) {
@@ -5375,15 +6365,21 @@
       if (pointers.size === 0) {
         canvas.classList.remove('dragging');
         if (wasSingleClick) {
-          const hit = pickBell(e.clientX, e.clientY);
-          if (hit >= 0) {
-            strikeBell(hit, true);
-          } else if (activePreset === 'belfry') {
-            // Clicking central belfry interior if slightly off-bell rings Big Ben
-            const { origin, dir } = screenToRay(e.clientX, e.clientY);
-            const t = (37.8 - origin[1]) / (dir[1] || -0.001);
-            if (t > 0 && Math.hypot(origin[0] + dir[0]*t, origin[2] + dir[2]*t) < 2.2) {
-              strikeBell(4, true);
+          if (!belfryViewOpen) {
+            if (pickBelfryExterior(e.clientX, e.clientY)) {
+              enterBelfryFromOutside();
+            }
+          } else {
+            const hit = pickBell(e.clientX, e.clientY);
+            if (hit >= 0) {
+              strikeBell(hit, true);
+            } else if (activePreset === 'belfry') {
+              // Clicking central belfry interior if slightly off-bell rings Big Ben
+              const { origin, dir } = screenToRay(e.clientX, e.clientY);
+              const t = (37.8 - origin[1]) / (dir[1] || -0.001);
+              if (t > 0 && Math.hypot(origin[0] + dir[0]*t, origin[2] + dir[2]*t) < 2.2) {
+                strikeBell(4, true);
+              }
             }
           }
         }
@@ -5399,7 +6395,8 @@
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      camera.goalDist = Math.max(5.5, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
+      const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+      camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
     }, { passive: false });
 
     /* --- UI Control Listeners --- */
@@ -5508,6 +6505,58 @@
       });
     }
 
+    // Custom Clock Time Popover Controls & Light Dismiss
+    function setClockPopoverOpen(isOpen) {
+      clockPopoverEl.hidden = !isOpen;
+      clockBtnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) {
+        audio.ensure();
+        clockInH.value = String(Math.floor(clockHours) % 24).padStart(2, '0');
+        clockInM.value = String(Math.floor(clockMinutes) % 60).padStart(2, '0');
+        clockInS.value = '00';
+        updateClockReadout();
+        clockInH.focus();
+      }
+    }
+
+    clockBtnEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setClockPopoverOpen(clockPopoverEl.hidden);
+    });
+    clockCloseBtn.addEventListener('click', () => {
+      setClockPopoverOpen(false);
+      clockBtnEl.focus();
+    });
+    clockFormEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyCustomClockTime(parseInt(clockInH.value, 10), parseInt(clockInM.value, 10), parseInt(clockInS.value, 10), true);
+    });
+    clockPopoverEl.querySelectorAll('.clock-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const parts = (btn.dataset.time || '12:00:00').split(':').map((n) => parseInt(n, 10));
+        clockInH.value = String(parts[0]).padStart(2, '0');
+        clockInM.value = String(parts[1]).padStart(2, '0');
+        clockInS.value = String(parts[2]).padStart(2, '0');
+        applyCustomClockTime(parts[0], parts[1], parts[2], true);
+      });
+    });
+    clockSyncLiveBtn.addEventListener('click', () => {
+      syncClockToLiveTime();
+      clockInH.value = String(Math.floor(clockHours) % 24).padStart(2, '0');
+      clockInM.value = String(Math.floor(clockMinutes) % 60).padStart(2, '0');
+      clockInS.value = String(Math.floor(clockSeconds) % 60).padStart(2, '0');
+    });
+    clockAutoRingEl.addEventListener('change', () => {
+      clockAutoRingEnabled = clockAutoRingEl.checked;
+      updateClockReadout();
+      announce(clockAutoRingEnabled ? 'Automatic clock chiming enabled' : 'Automatic clock chiming disabled');
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (clockPopoverEl.hidden) return;
+      if (clockPopoverEl.contains(e.target) || clockBtnEl.contains(e.target)) return;
+      setClockPopoverOpen(false);
+    });
+
     // Global Keyboard Controls
     const KEY_BELL_MAP = {
       'Digit1': 0, 'KeyA': 0,
@@ -5518,6 +6567,11 @@
     };
 
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !clockPopoverEl.hidden) {
+        setClockPopoverOpen(false);
+        clockBtnEl.focus();
+        return;
+      }
       if (helpDialog.open) return;
       if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
 
@@ -5535,7 +6589,10 @@
       if (e.code === 'ArrowRight') { camera.goalYaw -= 0.12; e.preventDefault(); }
       if (e.code === 'ArrowUp')    { camera.goalPitch = Math.min(1.08, camera.goalPitch + 0.08); e.preventDefault(); }
       if (e.code === 'ArrowDown')  { camera.goalPitch = Math.max(-0.24, camera.goalPitch - 0.08); e.preventDefault(); }
-      if (e.key === '+' || e.key === '=') { camera.goalDist = Math.max(5.5, camera.goalDist - 3.0); }
+      if (e.key === '+' || e.key === '=') {
+        const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+        camera.goalDist = Math.max(minZoom, camera.goalDist - 3.0);
+      }
       if (e.key === '-' || e.key === '_') { camera.goalDist = Math.min(105.0, camera.goalDist + 3.0); }
     });
 
@@ -5624,12 +6681,13 @@
     }
 
     const shadowLocs = cacheLocs(scene.shadowProg, ['aPos'], ['uLightVP']);
-    const skyLocs   = cacheLocs(scene.skyProg, ['aPos'], ['uViewProj','uCamPos','uZenith','uHorizon','uSunColor','uSunDir','uTime','uStarAlpha']);
-    const mainLocs  = cacheLocs(scene.mainProg, ['aPos','aNormal','aColor','aMat'], ['uModel','uViewProj','uNormalMat','uLightVP','uShadowMap','uShadowEnabled','uColorTint','uCamPos','uSunDir','uKeyColor','uKeyIntensity','uAmbSky','uAmbGround','uAmbIntensity','uHorizon','uFogColor','uFogDensity','uFloodLight','uDialGlow','uStoneNoise','uHighlightColor','uHighlightAmount','uBellLightPos','uBellLightIntensity']);
-    const dialLocs  = cacheLocs(scene.dialProg, ['aPos','aUV','aNormal'], ['uModel','uViewProj','uNormalMat','uTex','uCamPos','uSunDir','uKeyColor','uKeyIntensity','uAmbSky','uAmbIntensity','uFogColor','uFogDensity','uDialGlow']);
-    const waterLocs = cacheLocs(scene.waterProg, ['aPos'], ['uViewProj','uCamPos','uSunDir','uSunColor','uHorizon','uFogColor','uFogDensity','uTime','uFloodLight','uWaterBase','uKeyIntensity','uAmbIntensity']);
+    const skyLocs   = cacheLocs(scene.skyProg, ['aPos'], ['uViewProj','uCamPos','uZenith','uMidSky','uHorizon','uSunColor','uSunDir','uTime','uStarAlpha']);
+    const mainLocs  = cacheLocs(scene.mainProg, ['aPos','aNormal','aColor','aMat'], ['uModel','uViewProj','uNormalMat','uLightVP','uShadowMap','uShadowEnabled','uShadowTexel','uColorTint','uCamPos','uSunDir','uSunColor','uKeyColor','uKeyIntensity','uAmbSky','uAmbGround','uAmbIntensity','uZenith','uHorizon','uFogColor','uFogDensity','uFloodLight','uDialGlow','uStoneNoise','uHighlightColor','uHighlightAmount','uBellLightPos','uBellLightIntensity']);
+    const dialLocs  = cacheLocs(scene.dialProg, ['aPos','aUV','aNormal'], ['uModel','uViewProj','uNormalMat','uTex','uCamPos','uSunDir','uSunColor','uKeyColor','uKeyIntensity','uAmbSky','uAmbIntensity','uHorizon','uFogColor','uFogDensity','uDialGlow']);
+    const waterLocs = cacheLocs(scene.waterProg, ['aPos'], ['uViewProj','uCamPos','uSunDir','uSunColor','uZenith','uHorizon','uFogColor','uFogDensity','uTime','uFloodLight','uWaterBase','uKeyIntensity','uAmbIntensity']);
     const ringLocs  = cacheLocs(scene.ringProg, ['aPos'], ['uModel','uViewProj','uColor','uAlpha']);
     const decalLocs = cacheLocs(scene.decalProg, ['aPos','aAlpha'], ['uModel','uViewProj','uColor','uOpacity']);
+    const glowLocs  = cacheLocs(scene.glowProg, ['aCorner'], ['uCenter','uSize','uCamRight','uCamUp','uViewProj','uColor','uAlpha']);
 
     const shadowLightView = Mat4.create();
     const shadowLightProj = Mat4.create();
@@ -5645,13 +6703,13 @@
       ];
       const up = Math.abs(sd[1] / slen) > 0.96 ? [0, 0, 1] : [0, 1, 0];
       Mat4.lookAt(shadowLightView, eye, target, up);
-      Mat4.ortho(shadowLightProj, -82, 82, -68, 72, 10, 260);
+      Mat4.ortho(shadowLightProj, -74, 74, -62, 68, 10, 245);
       Mat4.multiply(scene.lightVP, shadowLightProj, shadowLightView);
 
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, scene.shadowFBO);
-      gl.viewport(0, 0, 1024, 1024);
+      gl.viewport(0, 0, scene.shadowRes, scene.shadowRes);
       gl.clearColor(1, 1, 1, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
@@ -5663,7 +6721,7 @@
       gl.uniformMatrix4fv(shadowLocs.uLightVP, false, scene.lightVP);
       resetVertexAttribs([shadowLocs.aPos]);
 
-      [scene.staticMesh, scene.cityMesh, scene.landscapeMesh].forEach((mesh) => {
+      [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh)].forEach((mesh) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
         gl.vertexAttribPointer(shadowLocs.aPos, 3, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
@@ -5793,13 +6851,18 @@
       }
       updatePedestrians(rawDt, ambientActive);
 
-      // Advance live clock readout smoothly
+      // Advance live/custom clock readout smoothly & evaluate automatic chime conditions
       clockSeconds += rawDt;
       if (clockSeconds >= 60) {
         clockSeconds -= 60;
         clockMinutes = (clockMinutes + 1) % 60;
         if (clockMinutes === 0) clockHours = (clockHours + 1) % 24;
+      }
+      const wholeSec = Math.floor(clockSeconds);
+      if (wholeSec !== lastDisplayedSec) {
+        lastDisplayedSec = wholeSec;
         updateClockReadout();
+        checkClockChimeCondition(false);
       }
 
       // Update damped camera
@@ -5986,6 +7049,7 @@
       gl.uniformMatrix4fv(skyLocs.uViewProj, false, vpMat);
       gl.uniform3fv(skyLocs.uCamPos, eye);
       gl.uniform3fv(skyLocs.uZenith, mood.zenith);
+      gl.uniform3fv(skyLocs.uMidSky, mood.midSky);
       gl.uniform3fv(skyLocs.uHorizon, mood.horizon);
       gl.uniform3fv(skyLocs.uSunColor, mood.sunColor);
       gl.uniform3fv(skyLocs.uSunDir, mood.sunDir);
@@ -6006,6 +7070,7 @@
       gl.uniform3fv(waterLocs.uCamPos, eye);
       gl.uniform3fv(waterLocs.uSunDir, mood.sunDir);
       gl.uniform3fv(waterLocs.uSunColor, mood.sunColor);
+      gl.uniform3fv(waterLocs.uZenith, mood.zenith);
       gl.uniform3fv(waterLocs.uHorizon, mood.horizon);
       gl.uniform3fv(waterLocs.uFogColor, mood.fogColor);
       gl.uniform1f(waterLocs.uFogDensity, mood.fogDensity);
@@ -6027,15 +7092,18 @@
       gl.bindTexture(gl.TEXTURE_2D, scene.shadowTex);
       gl.uniform1i(mainLocs.uShadowMap, 1);
       gl.uniform1f(mainLocs.uShadowEnabled, scene.shadowReady ? 1.0 : 0.0);
+      gl.uniform1f(mainLocs.uShadowTexel, 1.0 / scene.shadowRes);
       gl.uniformMatrix4fv(mainLocs.uLightVP, false, scene.lightVP);
       gl.uniformMatrix4fv(mainLocs.uViewProj, false, vpMat);
       gl.uniform3fv(mainLocs.uCamPos, eye);
       gl.uniform3fv(mainLocs.uSunDir, mood.sunDir);
+      gl.uniform3fv(mainLocs.uSunColor, mood.sunColor);
       gl.uniform3fv(mainLocs.uKeyColor, mood.keyColor);
       gl.uniform1f(mainLocs.uKeyIntensity, mood.keyIntensity);
       gl.uniform3fv(mainLocs.uAmbSky, mood.ambientSky);
       gl.uniform3fv(mainLocs.uAmbGround, mood.ambientGround);
       gl.uniform1f(mainLocs.uAmbIntensity, mood.ambIntensity);
+      gl.uniform3fv(mainLocs.uZenith, mood.zenith);
       gl.uniform3fv(mainLocs.uHorizon, mood.horizon);
       gl.uniform3fv(mainLocs.uFogColor, mood.fogColor);
       gl.uniform1f(mainLocs.uFogDensity, mood.fogDensity);
@@ -6048,6 +7116,23 @@
       gl.uniform1f(mainLocs.uStoneNoise, 1.0);
       Mat4.identity(modelMat);
       drawStandardMesh(scene.mainProg, scene.staticMesh, modelMat, [0,0,0], 0.0, mainLocs);
+
+      // 4 Gothic louvered belfry screens: cover belfry outside, open near side(s) inside belfry view
+      const belfryCamDist = Math.hypot(camX, camY - 37.65, camZ);
+      belfryViewOpen = (activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5;
+      const lenXZ = Math.hypot(camX, camZ) || 1;
+      const cxDir = camX / lenXZ;
+      const czDir = camZ / lenXZ;
+      visibleBelfryScreens = 0;
+      for (let i = 0; i < scene.belfryScreenMeshes.length; i++) {
+        const s = scene.belfryScreenMeshes[i];
+        if (!belfryViewOpen || (s.normal[0] * cxDir + s.normal[2] * czDir <= 0.30)) {
+          Mat4.identity(modelMat);
+          drawStandardMesh(scene.mainProg, s.mesh, modelMat, [0,0,0], 0.0, mainLocs);
+          visibleBelfryScreens++;
+        }
+      }
+
       Mat4.identity(modelMat);
       drawStandardMesh(scene.mainProg, scene.cityMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
@@ -6316,10 +7401,12 @@
       gl.uniformMatrix4fv(dialLocs.uViewProj, false, vpMat);
       gl.uniform3fv(dialLocs.uCamPos, eye);
       gl.uniform3fv(dialLocs.uSunDir, mood.sunDir);
+      gl.uniform3fv(dialLocs.uSunColor, mood.sunColor);
       gl.uniform3fv(dialLocs.uKeyColor, mood.keyColor);
       gl.uniform1f(dialLocs.uKeyIntensity, mood.keyIntensity);
       gl.uniform3fv(dialLocs.uAmbSky, mood.ambientSky);
       gl.uniform1f(dialLocs.uAmbIntensity, mood.ambIntensity);
+      gl.uniform3fv(dialLocs.uHorizon, mood.horizon);
       gl.uniform3fv(dialLocs.uFogColor, mood.fogColor);
       gl.uniform1f(dialLocs.uFogDensity, mood.fogDensity);
       gl.uniform1f(dialLocs.uDialGlow, mood.dialGlow + belfryGlowMax * 0.25);
@@ -6449,6 +7536,55 @@
           Mat4.scale(modelMat, 1.35, 1, 2.35);
           gl.uniformMatrix4fv(decalLocs.uModel, false, modelMat);
           gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+
+      /* --- 5b. Atmospheric Additive Halo Sprites (Ayrton Light, Belfry Lanterns, Streetlamps, Signals) --- */
+      if (mood.dialGlow > 0.30) {
+        const camRight = [viewMat[0], viewMat[4], viewMat[8]];
+        const camUp    = [viewMat[1], viewMat[5], viewMat[9]];
+        const haloGain = Math.min(1.0, (mood.dialGlow - 0.25) / 0.75);
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.useProgram(scene.glowProg);
+        gl.uniformMatrix4fv(glowLocs.uViewProj, false, vpMat);
+        gl.uniform3fv(glowLocs.uCamRight, camRight);
+        gl.uniform3fv(glowLocs.uCamUp, camUp);
+
+        resetVertexAttribs([glowLocs.aCorner]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, scene.glowQuadMesh.vbo);
+        gl.vertexAttribPointer(glowLocs.aCorner, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scene.glowQuadMesh.ibo);
+
+        const drawHalo = (cx, cy, cz, size, col, alpha) => {
+          gl.uniform3f(glowLocs.uCenter, cx, cy, cz);
+          gl.uniform1f(glowLocs.uSize, size);
+          gl.uniform3fv(glowLocs.uColor, col);
+          gl.uniform1f(glowLocs.uAlpha, alpha * haloGain);
+          gl.drawElements(gl.TRIANGLES, scene.glowQuadMesh.count, gl.UNSIGNED_SHORT, 0);
+        };
+
+        // Ayrton Light beacon & 4 Belfry Work Lanterns
+        drawHalo(0, 45.2, 0, 3.2, [1.0, 0.84, 0.44], 0.56);
+        [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
+          drawHalo(lx, 39.56, lz, 0.85, [1.0, 0.78, 0.36], 0.42);
+        });
+
+        // Victorian Embankment, Forecourt & Westminster Bridge lampposts
+        for (let i = 0; i < scene.LAMP_HALOS.length; i++) {
+          const lh = scene.LAMP_HALOS[i];
+          drawHalo(lh.x, lh.y, lh.z, lh.size, lh.color, 0.32);
+        }
+
+        // Active traffic signal bulbs
+        for (let i = 0; i < scene.SIGNAL_POLES.length; i++) {
+          const p = scene.SIGNAL_POLES[i];
+          const zSign = p.z < -16 ? -0.25 : 0.25;
+          drawHalo(p.x, SIG_Y[trafficLight.nsState], p.z + zSign, 0.62, SIG_COLORS[trafficLight.nsState], 0.42);
+          const xSign = p.x < 13 ? -0.25 : 0.25;
+          drawHalo(p.x + xSign, SIG_Y[trafficLight.ewState], p.z, 0.62, SIG_COLORS[trafficLight.ewState], 0.42);
         }
       }
 

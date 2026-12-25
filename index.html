@@ -991,6 +991,7 @@
         <button type="button" class="hud-btn" id="cam-westminster" data-cam="westminster" aria-pressed="true">Westminster</button>
         <button type="button" class="hud-btn" id="cam-street" data-cam="street" aria-pressed="false">Street</button>
         <button type="button" class="hud-btn" id="cam-clock" data-cam="clock" aria-pressed="false">Clock</button>
+        <button type="button" class="hud-btn" id="cam-gears" data-cam="gears" aria-pressed="false">Gears</button>
         <button type="button" class="hud-btn" id="cam-belfry" data-cam="belfry" aria-pressed="false">Belfry</button>
         <span class="hud-divider" aria-hidden="true"></span>
         <button type="button" class="hud-btn" id="sky-btn">Sky: Dusk</button>
@@ -1088,7 +1089,7 @@
     </main>
 
     <footer class="bell-console" aria-label="Westminster bell console">
-      <div class="console-hint">Drag to orbit · Scroll to zoom · Click the belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
+      <div class="console-hint">Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
       <div class="console-grid" id="console-grid">
         <button type="button" class="bell-key" data-bell="0" aria-label="Bell 1, note G sharp 4, keys 1 or A">
           <span class="bell-kbd">1 / A</span>
@@ -1125,9 +1126,10 @@
           <ul>
             <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> — Ring Quarter Bells 1–4 (G♯4, F♯4, E4, B3)</li>
             <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E3, 13.7-tonne cracked Great Bell)</li>
+            <li>Click the clock stage (or press <strong>Gears</strong>) to go inside the Great Clock room and inspect the meshed 3-train Victorian gear mechanism</li>
             <li>Click the covered Gothic louvered belfry exterior (or press <strong>Belfry</strong>) to go inside the bell chamber, then click or tap any bell directly</li>
             <li>Watch the 6 top-pivoted curved pendulum hammers (including opposite-side twin hammers on Bell 4), diagonal twin-rod check stirrups with rubber buffers, and actuating pull-cables operate inside the cast-iron belfry frame</li>
-            <li>Click <strong>Set Time</strong> next to the clock readout in the top-left corner to set a custom time and hear authentic automatic chimes at <strong>:15</strong>, <strong>:30</strong>, <strong>:45</strong>, and <strong>:00</strong> (with 1–12 Big Ben hour tolls)</li>
+            <li>Click <strong>Set Time</strong> next to the clock readout in the top-left corner to set a custom time and hear automatic chimes at <strong>:15</strong>, <strong>:30</strong>, <strong>:45</strong>, and <strong>:00</strong> (with 1–12 Big Ben hour tolls)</li>
           </ul>
         </div>
 
@@ -1136,18 +1138,18 @@
           <ul>
             <li>Drag on the 3D scene to orbit · Mouse wheel or pinch to zoom</li>
             <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to orbit · <kbd>+</kbd> / <kbd>-</kbd> to zoom</li>
-            <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, and <strong>Belfry</strong></li>
+            <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, <strong>Gears</strong>, and <strong>Belfry</strong></li>
             <li>Watch pedestrians along Westminster Bridge, Parliament Square, and the Embankment react as each bell's sound wave reaches them</li>
           </ul>
         </div>
 
         <div class="dialog-section">
-          <h3>Authentic Westminster Quarters</h3>
+          <h3>Westminster Quarters</h3>
           <div class="songbook-grid">
             <strong>1st Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4</span>
-            <strong>2nd Quarter:</strong> <span class="songbook-notes">3 - 1 - 2 - 4 · 3 - 2 - 1 - 3</span>
-            <strong>3rd Quarter:</strong> <span class="songbook-notes">1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 · 1 - 2 - 3 - 4</span>
-            <strong>Hour Strike:</strong> <span class="songbook-notes">3 - 1 - 2 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 + Big Ben (Space)</span>
+            <strong>2nd Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3</span>
+            <strong>3rd Quarter:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4</span>
+            <strong>Hour Strike:</strong> <span class="songbook-notes">1 - 2 - 3 - 4 · 3 - 2 - 1 - 3 · 1 - 3 - 2 - 4 · 4 - 2 - 1 - 3 + Big Ben (Space)</span>
           </div>
         </div>
       </div>
@@ -1279,6 +1281,7 @@
       westminster: { yaw: 0.36, pitch:  0.08, dist: 84.0, targetX: 0.0, targetY: 23.0, targetZ:  0.0 },
       street:      { yaw: 0.38, pitch: -0.14, dist: 42.0, targetX: 6.5, targetY: 13.5, targetZ: -6.0 },
       clock:       { yaw: 0.32, pitch:  0.08, dist: 16.5, targetX: 0.0, targetY: 30.2, targetZ:  0.0 },
+      gears:       { yaw: 0.42, pitch:  0.16, dist:  6.45, targetX: 0.0, targetY: 29.30, targetZ: 0.0 },
       belfry:      { yaw: 0.20, pitch:  0.04, dist:  7.2, targetX: 0.0, targetY: 37.65, targetZ:  0.0 }
     };
 
@@ -1310,7 +1313,7 @@
         title: 'Half Past',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 2 }, { t: 0.92, bell: 0 }, { t: 1.84, bell: 1 }, { t: 2.76, bell: 3 },
+          { t: 0.00, bell: 0 }, { t: 0.92, bell: 1 }, { t: 1.84, bell: 2 }, { t: 2.76, bell: 3 },
           { t: 4.60, bell: 2 }, { t: 5.52, bell: 1 }, { t: 6.44, bell: 0 }, { t: 7.36, bell: 2 }
         ]
       },
@@ -1318,16 +1321,16 @@
         title: 'Three Quarters',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 0 }, { t: 0.90, bell: 2 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
-          { t: 4.50, bell: 3 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
-          { t: 9.00, bell: 0 }, { t: 9.90, bell: 1 }, { t: 10.80, bell: 2 }, { t: 11.70, bell: 3 }
+          { t: 0.00, bell: 0 }, { t: 0.90, bell: 1 }, { t: 1.80, bell: 2 }, { t: 2.70, bell: 3 },
+          { t: 4.50, bell: 2 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
+          { t: 9.00, bell: 0 }, { t: 9.90, bell: 2 }, { t: 10.80, bell: 1 }, { t: 11.70, bell: 3 }
         ]
       },
       {
         title: 'Midnight Twelve',
         leadIn: 2.0,
         notes: [
-          { t: 0.00, bell: 2 }, { t: 0.90, bell: 0 }, { t: 1.80, bell: 1 }, { t: 2.70, bell: 3 },
+          { t: 0.00, bell: 0 }, { t: 0.90, bell: 1 }, { t: 1.80, bell: 2 }, { t: 2.70, bell: 3 },
           { t: 4.50, bell: 2 }, { t: 5.40, bell: 1 }, { t: 6.30, bell: 0 }, { t: 7.20, bell: 2 },
           { t: 9.00, bell: 0 }, { t: 9.90, bell: 2 }, { t: 10.80, bell: 1 }, { t: 11.70, bell: 3 },
           { t: 13.50, bell: 3 }, { t: 14.40, bell: 1 }, { t: 15.30, bell: 0 }, { t: 16.20, bell: 2 },
@@ -2533,6 +2536,386 @@
         this.setSurface(prevSurf, prevRough);
       }
 
+      addAxisCylinder(x0, y0, z0, x1, y1, z1, radius, segs, color, metallic = 0.85, emissive = 0.0) {
+        const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+        const len = Math.hypot(dx, dy, dz);
+        if (len < 1e-5) return;
+        const ax = dx / len, ay = dy / len, az = dz / len;
+        let ux = Math.abs(ay) < 0.9 ? 0 : 1;
+        let uy = Math.abs(ay) < 0.9 ? 1 : 0;
+        let uz = 0;
+        let bx = uy * az - uz * ay, by = uz * ax - ux * az, bz = ux * ay - uy * ax;
+        const bl = Math.hypot(bx, by, bz) || 1;
+        bx /= bl; by /= bl; bz /= bl;
+        let cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+        const base = this.pos.length / 3;
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const nx = bx * ca + cx * sa, ny = by * ca + cy * sa, nz = bz * ca + cz * sa;
+          this.addVertex(x0 + nx * radius, y0 + ny * radius, z0 + nz * radius, nx, ny, nz, color[0], color[1], color[2], metallic, emissive);
+          this.addVertex(x1 + nx * radius, y1 + ny * radius, z1 + nz * radius, nx, ny, nz, color[0], color[1], color[2], metallic, emissive);
+        }
+        for (let i = 0; i < segs; i++) {
+          const k = base + i * 2;
+          this.idx.push(k, k + 1, k + 3, k, k + 3, k + 2);
+        }
+        const c0 = this.addVertex(x0, y0, z0, -ax, -ay, -az, color[0], color[1], color[2], metallic, emissive);
+        const c1 = this.addVertex(x1, y1, z1,  ax,  ay,  az, color[0], color[1], color[2], metallic, emissive);
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+          const n0x = (bx * Math.cos(a0) + cx * Math.sin(a0)) * radius;
+          const n0y = (by * Math.cos(a0) + cy * Math.sin(a0)) * radius;
+          const n0z = (bz * Math.cos(a0) + cz * Math.sin(a0)) * radius;
+          const n1x = (bx * Math.cos(a1) + cx * Math.sin(a1)) * radius;
+          const n1y = (by * Math.cos(a1) + cy * Math.sin(a1)) * radius;
+          const n1z = (bz * Math.cos(a1) + cz * Math.sin(a1)) * radius;
+          const p0 = this.addVertex(x0 + n0x, y0 + n0y, z0 + n0z, -ax, -ay, -az, color[0], color[1], color[2], metallic, emissive);
+          const p1 = this.addVertex(x0 + n1x, y0 + n1y, z0 + n1z, -ax, -ay, -az, color[0], color[1], color[2], metallic, emissive);
+          this.idx.push(c0, p1, p0);
+          const q0 = this.addVertex(x1 + n0x, y1 + n0y, z1 + n0z,  ax,  ay,  az, color[0], color[1], color[2], metallic, emissive);
+          const q1 = this.addVertex(x1 + n1x, y1 + n1y, z1 + n1z,  ax,  ay,  az, color[0], color[1], color[2], metallic, emissive);
+          this.idx.push(c1, q0, q1);
+        }
+      }
+
+      addRingZ(cx, cy, cz, rIn, rOut, len, segs, color, metallic = 0.88, emissive = 0.0) {
+        const hz = len * 0.5;
+        const z0 = cz - hz, z1 = cz + hz;
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const c0 = Math.cos(a0), s0 = Math.sin(a0);
+          const c1 = Math.cos(a1), s1 = Math.sin(a1);
+          const am = (a0 + a1) * 0.5;
+          const cm = Math.cos(am), sm = Math.sin(am);
+          this.addQuad(
+            [cx + c0 * rIn,  cy + s0 * rIn,  z1],
+            [cx + c0 * rOut, cy + s0 * rOut, z1],
+            [cx + c1 * rOut, cy + s1 * rOut, z1],
+            [cx + c1 * rIn,  cy + s1 * rIn,  z1],
+            0, 0, 1, color, metallic, emissive
+          );
+          this.addQuad(
+            [cx + c0 * rOut, cy + s0 * rOut, z0],
+            [cx + c0 * rIn,  cy + s0 * rIn,  z0],
+            [cx + c1 * rIn,  cy + s1 * rIn,  z0],
+            [cx + c1 * rOut, cy + s1 * rOut, z0],
+            0, 0, -1, color, metallic, emissive
+          );
+          this.addQuad(
+            [cx + c0 * rOut, cy + s0 * rOut, z0],
+            [cx + c1 * rOut, cy + s1 * rOut, z0],
+            [cx + c1 * rOut, cy + s1 * rOut, z1],
+            [cx + c0 * rOut, cy + s0 * rOut, z1],
+            cm, sm, 0, color, metallic, emissive
+          );
+          this.addQuad(
+            [cx + c1 * rIn, cy + s1 * rIn, z0],
+            [cx + c0 * rIn, cy + s0 * rIn, z0],
+            [cx + c0 * rIn, cy + s0 * rIn, z1],
+            [cx + c1 * rIn, cy + s1 * rIn, z1],
+            -cm, -sm, 0, color, metallic, emissive
+          );
+        }
+      }
+
+      addQuadAuto(p0, p1, p2, p3, color, metallic = 0.88, emissive = 0.0) {
+        const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+        const vx = p3[0] - p0[0], vy = p3[1] - p0[1], vz = p3[2] - p0[2];
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const l = Math.hypot(nx, ny, nz) || 1;
+        this.addQuad(p0, p1, p2, p3, nx / l, ny / l, nz / l, color, metallic, emissive);
+      }
+
+      addSpokeBoxXY(angle, r0, r1, w0, w1, halfTh, color, metallic = 0.88, emissive = 0.0) {
+        const ca = Math.cos(angle), sa = Math.sin(angle);
+        const px = -sa, py = ca;
+        const pt = (r, off, z) => [ca * r + px * off, sa * r + py * off, z];
+        const p0f = pt(r0, -w0,  halfTh), p1f = pt(r1, -w1,  halfTh), p2f = pt(r1,  w1,  halfTh), p3f = pt(r0,  w0,  halfTh);
+        const p0b = pt(r0, -w0, -halfTh), p1b = pt(r1, -w1, -halfTh), p2b = pt(r1,  w1, -halfTh), p3b = pt(r0,  w0, -halfTh);
+        this.addQuad(p0f, p1f, p2f, p3f, 0, 0, 1, color, metallic, emissive);
+        this.addQuad(p3b, p2b, p1b, p0b, 0, 0, -1, color, metallic, emissive);
+        this.addQuadAuto(p0b, p1b, p1f, p0f, color, metallic, emissive);
+        this.addQuadAuto(p2b, p3b, p3f, p2f, color, metallic, emissive);
+      }
+
+      addSpurGear(teeth, pitchR, thickness, hubR, spokeCount, gearCol, hubCol, metallic = 0.88) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        this.setSurface(0, 0.24);
+        const m = (2 * pitchR) / teeth;
+        const rootR = Math.max(hubR + 0.012, pitchR - 0.56 * m);
+        const tipR = pitchR + 0.44 * m;
+        const innerRimR = Math.max(hubR + 0.012, rootR - Math.max(0.024, m * 1.9));
+        const hz = thickness * 0.5;
+        const rimSegs = Math.min(48, Math.max(20, teeth));
+
+        // Outer toothed rim body
+        this.addRingZ(0, 0, 0, innerRimR, rootR, thickness, rimSegs, gearCol, metallic, 0);
+
+        // Extruded involute-style trapezoidal teeth
+        const step = (Math.PI * 2) / teeth;
+        const aRoot = step * 0.29;
+        const aTip = step * 0.165;
+        for (let i = 0; i < teeth; i++) {
+          const a = i * step;
+          const rL = a - aRoot, rR = a + aRoot;
+          const tL = a - aTip,  tR = a + aTip;
+          const p0f = [Math.cos(rL) * rootR, Math.sin(rL) * rootR,  hz];
+          const p1f = [Math.cos(tL) * tipR,  Math.sin(tL) * tipR,   hz];
+          const p2f = [Math.cos(tR) * tipR,  Math.sin(tR) * tipR,   hz];
+          const p3f = [Math.cos(rR) * rootR, Math.sin(rR) * rootR,  hz];
+          const p0b = [p0f[0], p0f[1], -hz];
+          const p1b = [p1f[0], p1f[1], -hz];
+          const p2b = [p2f[0], p2f[1], -hz];
+          const p3b = [p3f[0], p3f[1], -hz];
+          this.addQuad(p0f, p1f, p2f, p3f, 0, 0, 1, gearCol, metallic, 0);
+          this.addQuad(p3b, p2b, p1b, p0b, 0, 0, -1, gearCol, metallic, 0);
+          this.addQuadAuto(p1b, p2b, p2f, p1f, gearCol, metallic, 0);
+          this.addQuadAuto(p0b, p1b, p1f, p0f, gearCol, metallic, 0);
+          this.addQuadAuto(p2b, p3b, p3f, p2f, gearCol, metallic, 0);
+        }
+
+        // Victorian tapered spokes or solid webbed pinion disc
+        if (spokeCount > 0 && innerRimR > hubR + 0.024) {
+          const w0 = Math.max(0.012, hubR * 0.24);
+          const w1 = Math.max(0.008, hubR * 0.14);
+          for (let s = 0; s < spokeCount; s++) {
+            const ang = (s / spokeCount) * Math.PI * 2;
+            this.addSpokeBoxXY(ang, hubR * 0.88, innerRimR * 1.03, w0, w1, hz * 0.72, gearCol, metallic, 0);
+          }
+          // Subtle inner rim fillet collar
+          this.addRingZ(0, 0, 0, innerRimR - 0.010, innerRimR + 0.006, thickness * 1.12, rimSegs, hubCol, metallic, 0);
+        } else if (innerRimR > hubR + 0.004) {
+          this.addRingZ(0, 0, 0, hubR * 0.9, innerRimR + 0.004, thickness * 0.74, 16, gearCol, metallic, 0);
+        }
+
+        // Raised hub boss + steel arbor sleeve + hub bolts on larger wheels
+        this.addAxisCylinder(0, 0, -hz * 1.52, 0, 0, hz * 1.52, hubR, 14, hubCol, metallic, 0);
+        this.setSurface(0, 0.20);
+        this.addAxisCylinder(0, 0, -hz * 1.72, 0, 0, hz * 1.72, hubR * 0.42, 10, [0.66, 0.70, 0.74], 0.92, 0);
+        if (pitchR >= 0.22) {
+          for (let b = 0; b < 4; b++) {
+            const ba = (b / 4) * Math.PI * 2 + Math.PI * 0.25;
+            const bx = Math.cos(ba) * hubR * 0.72, by = Math.sin(ba) * hubR * 0.72;
+            this.addAxisCylinder(bx, by, -hz * 1.66, bx, by, hz * 1.66, 0.0085, 6, [0.76, 0.79, 0.82], 0.92, 0);
+          }
+        }
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addBevelGear(teeth, pitchR, thickness, gearCol, hubCol, metallic = 0.88) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        this.setSurface(0, 0.24);
+        const hz = thickness * 0.5;
+        const rBack = pitchR * 0.98;
+        const rFront = pitchR * 0.58;
+        const segs = Math.min(36, Math.max(18, teeth));
+        // Main frustum cone along Z (back at -hz, narrow front at +hz)
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const c0 = Math.cos(a0), s0 = Math.sin(a0);
+          const c1 = Math.cos(a1), s1 = Math.sin(a1);
+          this.addQuadAuto(
+            [c0 * rBack, s0 * rBack, -hz],
+            [c1 * rBack, s1 * rBack, -hz],
+            [c1 * rFront, s1 * rFront, hz],
+            [c0 * rFront, s0 * rFront, hz],
+            gearCol, metallic, 0
+          );
+          this.addTri([0, 0, -hz], [c1 * rBack, s1 * rBack, -hz], [c0 * rBack, s0 * rBack, -hz], 0, 0, -1, gearCol, metallic, 0);
+          this.addTri([0, 0, hz], [c0 * rFront, s0 * rFront, hz], [c1 * rFront, s1 * rFront, hz], 0, 0, 1, hubCol, metallic, 0);
+        }
+        // 45-degree beveled tooth prisms
+        const step = (Math.PI * 2) / teeth;
+        const aB = step * 0.28, aT = step * 0.16;
+        const hTooth = pitchR * 0.115;
+        const nxOff = 0.707, nzOff = 0.707;
+        for (let i = 0; i < teeth; i++) {
+          const a = i * step;
+          const b0 = a - aB, b1 = a + aB, t0 = a - aT, t1 = a + aT;
+          const pt = (ang, r, z, h) => [Math.cos(ang) * (r + h * nxOff), Math.sin(ang) * (r + h * nxOff), z + h * nzOff];
+          const p0b = pt(b0, rBack,  -hz * 0.85, 0);
+          const p1b = pt(b1, rBack,  -hz * 0.85, 0);
+          const p2b = pt(b1, rFront,  hz * 0.92, 0);
+          const p3b = pt(b0, rFront,  hz * 0.92, 0);
+          const p0t = pt(t0, rBack,  -hz * 0.85, hTooth);
+          const p1t = pt(t1, rBack,  -hz * 0.85, hTooth);
+          const p2t = pt(t1, rFront,  hz * 0.92, hTooth * 0.72);
+          const p3t = pt(t0, rFront,  hz * 0.92, hTooth * 0.72);
+          this.addQuadAuto(p0t, p1t, p2t, p3t, gearCol, metallic, 0);
+          this.addQuadAuto(p0b, p3b, p3t, p0t, gearCol, metallic, 0);
+          this.addQuadAuto(p1b, p1t, p2t, p2b, gearCol, metallic, 0);
+          this.addQuadAuto(p0b, p0t, p1t, p1b, gearCol, metallic, 0);
+          this.addQuadAuto(p3b, p2b, p2t, p3t, gearCol, metallic, 0);
+        }
+        // Hub collar extending backward
+        this.addAxisCylinder(0, 0, -hz - 0.045, 0, 0, hz + 0.02, pitchR * 0.36, 12, hubCol, metallic, 0);
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addGravityEscapeWheel(radius, brassCol, steelCol) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        this.setSurface(0, 0.20);
+        // Two counter-posed 3-legged star plates separated along Z
+        [-0.028, 0.028].forEach((zOff, plateIdx) => {
+          const rotOff = plateIdx === 0 ? 0 : Math.PI / 3;
+          for (let i = 0; i < 3; i++) {
+            const ang = rotOff + (i / 3) * Math.PI * 2;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const px = -sa, py = ca;
+            const pt = (r, off, z) => [ca * r + px * off, sa * r + py * off, zOff + z];
+            const p0f = pt(radius * 0.14, -0.020,  0.008), p1f = pt(radius, -0.004,  0.008), p2f = pt(radius, 0.011,  0.008), p3f = pt(radius * 0.14, 0.022,  0.008);
+            const p0b = pt(radius * 0.14, -0.020, -0.008), p1b = pt(radius, -0.004, -0.008), p2b = pt(radius, 0.011, -0.008), p3b = pt(radius * 0.14, 0.022, -0.008);
+            this.addQuad(p0f, p1f, p2f, p3f, 0, 0, 1, brassCol, 0.90, 0);
+            this.addQuad(p3b, p2b, p1b, p0b, 0, 0, -1, brassCol, 0.90, 0);
+            this.addQuadAuto(p0b, p1b, p1f, p0f, brassCol, 0.90, 0);
+            this.addQuadAuto(p2b, p3b, p3f, p2f, brassCol, 0.90, 0);
+            // Locking tip hook
+            this.addAxisCylinder(pt(radius * 0.96, 0.002, 0)[0], pt(radius * 0.96, 0.002, 0)[1], zOff, pt(radius * 0.99, 0.026, 0)[0], pt(radius * 0.99, 0.026, 0)[1], zOff, 0.006, 6, steelCol, 0.92, 0);
+          }
+          // Lifting pin ring bridging front & back
+          this.addRingZ(0, 0, zOff, radius * 0.22, radius * 0.30, 0.016, 12, brassCol, 0.90, 0);
+        });
+        // 3 brass impulse lifting pins between the twin plates
+        for (let p = 0; p < 3; p++) {
+          const pa = (p / 3) * Math.PI * 2 + Math.PI / 6;
+          const x = Math.cos(pa) * radius * 0.26, y = Math.sin(pa) * radius * 0.26;
+          this.addAxisCylinder(x, y, -0.032, x, y, 0.032, 0.009, 6, brassCol, 0.92, 0);
+        }
+        // Central blued-steel arbor boss
+        this.addAxisCylinder(0, 0, -0.055, 0, 0, 0.055, radius * 0.16, 12, steelCol, 0.92, 0);
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addFlyFan(radius, bladeCount, brassCol, steelCol) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        this.setSurface(0, 0.24);
+        this.addAxisCylinder(0, 0, -0.055, 0, 0, 0.055, 0.036, 10, steelCol, 0.90, 0);
+        const bw = radius * 0.44;
+        const bh = radius * 0.36;
+        for (let i = 0; i < bladeCount; i++) {
+          const ang = (i / bladeCount) * Math.PI * 2;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const px = -sa, py = ca;
+          this.addAxisCylinder(0, 0, 0, ca * radius * 0.96, sa * radius * 0.96, 0, 0.010, 6, steelCol, 0.90, 0);
+          const r0 = radius * 0.38, r1 = radius;
+          const zTilt = bh * 0.30;
+          const p0 = [ca * r0 - px * bw * 0.04, sa * r0 - py * bw * 0.04, -zTilt];
+          const p1 = [ca * r1 - px * bw * 0.04, sa * r1 - py * bw * 0.04, -zTilt];
+          const p2 = [ca * r1 + px * bw * 0.04, sa * r1 + py * bw * 0.04,  zTilt];
+          const p3 = [ca * r0 + px * bw * 0.04, sa * r0 + py * bw * 0.04,  zTilt];
+          const p0b = [p0[0] + px * 0.010, p0[1] + py * 0.010, p0[2]];
+          const p1b = [p1[0] + px * 0.010, p1[1] + py * 0.010, p1[2]];
+          const p2b = [p2[0] + px * 0.010, p2[1] + py * 0.010, p2[2]];
+          const p3b = [p3[0] + px * 0.010, p3[1] + py * 0.010, p3[2]];
+          this.addQuadAuto(p0, p1, p2, p3, brassCol, 0.86, 0);
+          this.addQuadAuto(p3b, p2b, p1b, p0b, brassCol, 0.86, 0);
+          this.addQuadAuto(p0, p0b, p1b, p1, brassCol, 0.86, 0);
+          this.addQuadAuto(p2, p2b, p3b, p3, brassCol, 0.86, 0);
+          this.addQuadAuto(p1, p1b, p2b, p2, brassCol, 0.86, 0);
+        }
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addWindingDrum(radius, length, ironCol, cableCol) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        const hz = length * 0.5;
+        this.setSurface(0, 0.36);
+        // Core drum + heavy iron end flanges
+        this.addAxisCylinder(0, 0, -hz, 0, 0, hz, radius * 0.86, 18, ironCol, 0.78, 0);
+        this.addAxisCylinder(0, 0, -hz - 0.018, 0, 0, -hz + 0.018, radius * 1.12, 20, ironCol, 0.80, 0);
+        this.addAxisCylinder(0, 0,  hz - 0.018, 0, 0,  hz + 0.018, radius * 1.12, 20, ironCol, 0.80, 0);
+        // 10 discrete ribbed wraps of braided dark-steel drive cable
+        this.setSurface(0, 0.52);
+        const coils = 10;
+        for (let c = 0; c < coils; c++) {
+          const cz = -hz + 0.04 + (c / (coils - 1)) * (length - 0.08);
+          this.addRingZ(0, 0, cz, radius * 0.85, radius * 0.99, (length - 0.08) / coils * 0.78, 16, cableCol, 0.72, 0);
+        }
+        // Front brass ratchet collar
+        this.addSpurGear(18, radius * 0.74, 0.032, 0.06, 0, [0.88, 0.68, 0.28], ironCol, 0.88);
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addPinBarrel(radius, length, brassCol, pinCol, ironCol) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        const hz = length * 0.5;
+        this.setSurface(0, 0.26);
+        this.addAxisCylinder(0, 0, -hz, 0, 0, hz, radius, 20, brassCol, 0.88, 0);
+        this.addAxisCylinder(0, 0, -hz - 0.016, 0, 0, -hz + 0.016, radius * 1.14, 20, ironCol, 0.82, 0);
+        this.addAxisCylinder(0, 0,  hz - 0.016, 0, 0,  hz + 0.016, radius * 1.14, 20, ironCol, 0.82, 0);
+        // 4 staggered radial rings of raised brass cam pins (28 pins total)
+        for (let row = 0; row < 4; row++) {
+          const rz = -hz + 0.075 + (row / 3) * (length - 0.15);
+          const pinCount = 7;
+          const phase = row * 0.42;
+          for (let p = 0; p < pinCount; p++) {
+            const a = phase + (p / pinCount) * Math.PI * 2;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            this.addAxisCylinder(ca * radius * 0.94, sa * radius * 0.94, rz, ca * (radius + 0.044), sa * (radius + 0.044), rz, 0.012, 6, pinCol, 0.92, 0);
+          }
+        }
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addStrikeCamWheel(radius, thickness, brassCol, pinCol) {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        this.setSurface(0, 0.26);
+        this.addRingZ(0, 0, 0, radius * 0.72, radius, thickness, 24, brassCol, 0.86, 0);
+        for (let s = 0; s < 5; s++) {
+          this.addSpokeBoxXY((s / 5) * Math.PI * 2, 0.05, radius * 0.75, 0.022, 0.015, thickness * 0.36, brassCol, 0.86, 0);
+        }
+        this.addAxisCylinder(0, 0, -thickness * 0.8, 0, 0, thickness * 0.8, 0.068, 12, pinCol, 0.90, 0);
+        // 10 prominent hardened-steel lifting pins around the front rim face
+        for (let p = 0; p < 10; p++) {
+          const a = (p / 10) * Math.PI * 2;
+          const px = Math.cos(a) * radius * 0.86, py = Math.sin(a) * radius * 0.86;
+          this.addAxisCylinder(px, py, thickness * 0.4, px, py, thickness * 0.5 + 0.075, 0.015, 6, pinCol, 0.94, 0);
+        }
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addPendulumMesh() {
+        const prevSurf = this._surfaceType, prevRough = this._roughness;
+        const steelCol = [0.68, 0.72, 0.76];
+        const zincCol  = [0.56, 0.60, 0.64];
+        const brassCol = [0.90, 0.70, 0.28];
+        const copperCol = [0.76, 0.44, 0.24];
+        const ironCol  = [0.16, 0.18, 0.21];
+
+        this.setSurface(0, 0.22);
+        // Suspension spring strip & top clamp
+        this.addBox(0, -0.09, 0, 0.06, 0.18, 0.012, steelCol, 0.92, 0);
+        this.addBox(0, -0.19, 0, 0.11, 0.05, 0.05, brassCol, 0.90, 0);
+        // Twin zinc-and-steel compensation rods
+        this.addAxisCylinder(-0.022, -0.18, 0, -0.022, -3.14, 0, 0.013, 8, steelCol, 0.92, 0);
+        this.addAxisCylinder( 0.022, -0.18, 0,  0.022, -3.14, 0, 0.013, 8, zincCol, 0.88, 0);
+        // 3 brass tie-clamps
+        [-0.95, -1.62, -2.78].forEach((ty) => {
+          this.addBox(0, ty, 0, 0.095, 0.042, 0.048, brassCol, 0.90, 0);
+        });
+        // Horizontal brass regulation tray at y = -2.25 holding 5 copper regulation pennies
+        this.addBox(0, -2.25, 0, 0.24, 0.024, 0.15, brassCol, 0.90, 0);
+        for (let i = 0; i < 5; i++) {
+          const px = -0.055 + (i % 3) * 0.055;
+          const pz = i >= 3 ? 0.03 : -0.02;
+          const py = -2.225 + (i >= 3 ? 0.012 : 0.0);
+          this.addCylinder(px, py, pz, 0.022, 0.022, 0.010, 8, copperCol, 0.88, 0);
+        }
+        // Heavy cylindrical cast-iron bob with gilded brass bands
+        this.setSurface(0, 0.34);
+        this.addCylinder(0, -3.32, 0, 0.235, 0.235, 0.42, 20, ironCol, 0.78, 0);
+        this.setSurface(0, 0.22);
+        this.addCylinder(0, -3.12, 0, 0.242, 0.242, 0.045, 20, brassCol, 0.90, 0);
+        this.addCylinder(0, -3.52, 0, 0.242, 0.242, 0.045, 20, brassCol, 0.90, 0);
+        // Threaded rating stem & brass regulation nut
+        this.addCylinder(0, -3.56, 0, 0.018, 0.018, 0.14, 8, steelCol, 0.90, 0);
+        this.addCylinder(0, -3.59, 0, 0.056, 0.056, 0.036, 12, brassCol, 0.92, 0);
+        this.setSurface(prevSurf, prevRough);
+      }
+
       upload(gl) {
         if (this.pos.length / 3 >= 65535) {
           throw new Error('Mesh exceeded 65535 vertices for Uint16 indices: ' + (this.pos.length / 3));
@@ -3387,10 +3770,12 @@
           vec3 F_env = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
           vec3 envSpec = envCol * F_env * mix(0.08 + 0.72 * smoothFactor, 1.10, metallic) * groundAO;
 
-          // Sculpted upward floodlight on tower shaft & clock stage (fades smoothly out into belfry)
+          // Sculpted upward floodlight on tower shaft & clock stage (fades smoothly out into belfry & clock room interior)
           float towerProx = exp(-length(vWorldPos.xz) * 0.095) * smoothstep(-1.0, 22.0, vWorldPos.y) * smoothstep(39.5, 34.5, vWorldPos.y);
           float floodN = max(dot(N, normalize(vec3(0.20, -0.72, 0.30))), 0.0) * 0.55 + 0.45;
-          vec3 floodCol = vec3(1.0, 0.54, 0.17) * uFloodLight * towerProx * floodN * 0.88;
+          float inClockInterior = smoothstep(26.3, 26.8, vWorldPos.y) * smoothstep(34.1, 33.6, vWorldPos.y)
+                                * (1.0 - smoothstep(2.45, 3.05, max(abs(vWorldPos.x), abs(vWorldPos.z))));
+          vec3 floodCol = vec3(1.0, 0.54, 0.17) * uFloodLight * towerProx * floodN * 0.88 * (1.0 - inClockInterior * 0.92);
 
           // Steady warm interior belfry work-lantern light revealing iron frame, hammers & bronze bells
           vec3 workVec = vec3(0.0, 39.35, 0.0) - vWorldPos;
@@ -3402,6 +3787,18 @@
           vec3 workGlow = vec3(1.0, 0.74, 0.36) * workAtten * wDiff * 0.95;
           vec3 Hwork = normalize(wL + V);
           float wSpec = pow(max(dot(N, Hwork), 0.0), mix(18.0, 56.0, metallic)) * workAtten * mix(0.18, 0.85, metallic);
+
+          // Warm Victorian clock-room interior lighting revealing brass gear teeth & cast-iron frame
+          vec3 crVec = vec3(0.0, 31.6, 0.4) - vWorldPos;
+          float crDist = length(crVec);
+          float crMask = smoothstep(26.1, 27.0, vWorldPos.y) * smoothstep(34.3, 33.4, vWorldPos.y)
+                       * exp(-max(0.0, length(vWorldPos.xz) - 2.95) * 0.85);
+          float crAtten = 0.92 * crMask / (1.0 + crDist * crDist * 0.09);
+          vec3 crL = crVec / max(crDist, 0.001);
+          float crDiff = max(dot(N, crL), 0.0) * 0.68 + 0.32;
+          vec3 crGlow = vec3(1.0, 0.88, 0.66) * crAtten * crDiff * 1.05;
+          vec3 Hcr = normalize(crL + V);
+          float crSpec = pow(max(dot(N, Hcr), 0.0), mix(16.0, 64.0, metallic)) * crAtten * mix(0.20, 1.05, metallic);
 
           // Dynamic warm golden belfry glow when bells strike
           vec3 belfryVec = uBellLightPos - vWorldPos;
@@ -3418,6 +3815,8 @@
                    + envSpec
                    + workGlow * (albedo + vec3(0.05))
                    + vec3(1.0, 0.82, 0.46) * wSpec
+                   + crGlow * (albedo + vec3(0.05))
+                   + vec3(1.0, 0.90, 0.68) * crSpec
                    + bellGlow * (albedo + vec3(0.06))
                    + vec3(1.0, 0.74, 0.28) * bSpec;
 
@@ -3825,19 +4224,12 @@
       sb.setSurface(0, 0.24);
       sb.addBox(0, 26.32, 0, 6.65, 0.24, 6.65, gold, 0.85, 0);
       sb.setSurface(1);
-      sb.addBox(0, 30.3, 0, 6.38, 7.9, 6.38, stone);
-      // Gilded inscription frieze below dials (Domine Salvam Fac Reginam)
-      sb.addBox(0, 27.1, 0, 6.55, 0.62, 6.55, stoneDark);
-      sb.setSurface(0, 0.22);
-      sb.addBox(0, 27.1, 0, 6.62, 0.28, 6.62, gold, 0.88, 0.06);
-      sb.addBox(0, 27.46, 0, 6.66, 0.07, 6.66, gold, 0.90, 0);
-      sb.addBox(0, 26.74, 0, 6.66, 0.07, 6.66, gold, 0.90, 0);
-      for (let q = -2.2; q <= 2.21; q += 0.88) {
-        sb.addBox(q, 27.1,  3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
-        sb.addBox(q, 27.1, -3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
-        sb.addBox( 3.32, 27.1, q, 0.06, 0.18, 0.14, [0.10, 0.20, 0.36], 0.35, 0);
-        sb.addBox(-3.32, 27.1, q, 0.06, 0.18, 0.14, [0.10, 0.20, 0.36], 0.35, 0);
-      }
+      // Hollow clock stage (4 cutaway walls live in dynamic clockWallMeshes)
+      sb.addBox(0, 26.48, 0, 6.38, 0.28, 6.38, stone);
+      sb.addBox(0, 34.02, 0, 6.38, 0.44, 6.38, stone);
+      [[-2.88,-2.88],[2.88,-2.88],[-2.88,2.88],[2.88,2.88]].forEach(([cx, cz]) => {
+        sb.addBox(cx, 30.25, cz, 0.62, 7.50, 0.62, stone);
+      });
       // Upper clock stage cornice & corner Gothic pinnacles with gilded colonnettes
       sb.setSurface(1);
       sb.addBox(0, 34.15, 0, 6.68, 0.45, 6.68, stoneLight);
@@ -4946,11 +5338,335 @@
       const belfryScreenMeshes = [0, Math.PI, Math.PI * 0.5, -Math.PI * 0.5].map(buildBelfryLouverFace);
       const belfryScreenVertCount = belfryScreenMeshes.reduce((acc, s) => acc + s.vertCount, 0);
 
+      /* --- 4 Cutaway Clock-Stage Walls (backlit opal glass interior backs) --- */
+      const buildClockWallFace = (yaw) => {
+        const wb = new MeshBuilder();
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const addWBox = (lx, ly, lz, w, h, d, col, met = 0.0, em = 0.0) => {
+          const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+          const tp = (px, py, pz) => {
+            const x = lx + px, y = ly + py, z = lz + pz;
+            return [x * cy + z * sy, y, -x * sy + z * cy];
+          };
+          const tn = (nx, ny, nz) => [nx * cy + nz * sy, ny, -nx * sy + nz * cy];
+          const nPX = tn(1, 0, 0), nMX = tn(-1, 0, 0);
+          const nPY = tn(0, 1, 0), nMY = tn(0, -1, 0);
+          const nPZ = tn(0, 0, 1), nMZ = tn(0, 0, -1);
+          wb.addQuad(tp( hx,-hy, hz), tp( hx,-hy,-hz), tp( hx, hy,-hz), tp( hx, hy, hz), nPX[0], nPX[1], nPX[2], col, met, em);
+          wb.addQuad(tp(-hx,-hy,-hz), tp(-hx,-hy, hz), tp(-hx, hy, hz), tp(-hx, hy,-hz), nMX[0], nMX[1], nMX[2], col, met, em);
+          wb.addQuad(tp(-hx, hy, hz), tp( hx, hy, hz), tp( hx, hy,-hz), tp(-hx, hy,-hz), nPY[0], nPY[1], nPY[2], col, met, em);
+          wb.addQuad(tp(-hx,-hy,-hz), tp( hx,-hy,-hz), tp( hx,-hy, hz), tp(-hx,-hy, hz), nMY[0], nMY[1], nMY[2], col, met, em);
+          wb.addQuad(tp(-hx,-hy, hz), tp( hx,-hy, hz), tp( hx, hy, hz), tp(-hx, hy, hz), nPZ[0], nPZ[1], nPZ[2], col, met, em);
+          wb.addQuad(tp( hx,-hy,-hz), tp(-hx,-hy,-hz), tp(-hx, hy,-hz), tp( hx, hy,-hz), nMZ[0], nMZ[1], nMZ[2], col, met, em);
+        };
+        const tpPt = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
+
+        // Exterior Portland stone wall panel (outer z = 3.19 matches tower exterior seamlessly)
+        wb.setSurface(1);
+        addWBox(0, 30.22, 2.985, 5.40, 7.40, 0.41, stone);
+        // Exterior gilded inscription frieze strip (moved out of staticMesh so interior floor is clear)
+        wb.setSurface(1);
+        addWBox(0, 27.10, 3.21, 6.55, 0.62, 0.13, stoneDark);
+        wb.setSurface(0, 0.22);
+        addWBox(0, 27.10, 3.26, 6.62, 0.28, 0.10, gold, 0.88, 0.06);
+        addWBox(0, 27.46, 3.28, 6.66, 0.07, 0.10, gold, 0.90, 0);
+        addWBox(0, 26.74, 3.28, 6.66, 0.07, 0.10, gold, 0.90, 0);
+        for (let q = -2.2; q <= 2.21; q += 0.88) {
+          addWBox(q, 27.10, 3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
+        }
+        // Recessed warm interior stone/brick surround
+        wb.setSurface(1);
+        addWBox(0, 30.22, 2.76, 5.10, 7.10, 0.06, [0.44, 0.36, 0.28]);
+
+        // Backlit circular opal-glass dial bay (r = 1.98) visible from inside the clock room
+        const dialR = 1.96, segs = 24;
+        const innerZ = 2.70;
+        const opalCol = [0.99, 0.89, 0.68];
+        const ironSpider = [0.16, 0.18, 0.21];
+        wb.setSurface(0, 0.18);
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const p0 = tpPt(0, 30.20, innerZ);
+          const p1 = tpPt(Math.cos(a1) * dialR, 30.20 + Math.sin(a1) * dialR, innerZ);
+          const p2 = tpPt(Math.cos(a0) * dialR, 30.20 + Math.sin(a0) * dialR, innerZ);
+          wb.addTri(p0, p1, p2, -sy, 0, -cy, opalCol, 0.0, 0.62);
+        }
+        // Concentric cast-iron dial back rings & 12 radial spider mullions
+        wb.setSurface(0, 0.35);
+        [0.42, 1.18, 1.96].forEach((rr) => {
+          for (let i = 0; i < segs; i++) {
+            const a0 = (i / segs) * Math.PI * 2;
+            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const am = (a0 + a1) * 0.5;
+            const segLen = 2 * rr * Math.sin(Math.PI / segs) + 0.02;
+            const cx = Math.cos(am) * rr, cyL = 30.20 + Math.sin(am) * rr;
+            wb.addAxisCylinder(
+              tpPt(Math.cos(a0) * rr, 30.20 + Math.sin(a0) * rr, 2.67)[0],
+              tpPt(Math.cos(a0) * rr, 30.20 + Math.sin(a0) * rr, 2.67)[1],
+              tpPt(Math.cos(a0) * rr, 30.20 + Math.sin(a0) * rr, 2.67)[2],
+              tpPt(Math.cos(a1) * rr, 30.20 + Math.sin(a1) * rr, 2.67)[0],
+              tpPt(Math.cos(a1) * rr, 30.20 + Math.sin(a1) * rr, 2.67)[1],
+              tpPt(Math.cos(a1) * rr, 30.20 + Math.sin(a1) * rr, 2.67)[2],
+              rr > 1.8 ? 0.055 : 0.032, 6, ironSpider, 0.80, 0
+            );
+          }
+        });
+        for (let m = 0; m < 12; m++) {
+          const a = (m / 12) * Math.PI * 2;
+          const pIn = tpPt(Math.cos(a) * 0.24, 30.20 + Math.sin(a) * 0.24, 2.66);
+          const pOut = tpPt(Math.cos(a) * 1.96, 30.20 + Math.sin(a) * 1.96, 2.66);
+          wb.addAxisCylinder(pIn[0], pIn[1], pIn[2], pOut[0], pOut[1], pOut[2], 0.022, 6, ironSpider, 0.82, 0);
+        }
+        // Central brass dial-back motion-work mount boss
+        const pBoss0 = tpPt(0, 30.20, 2.74);
+        const pBoss1 = tpPt(0, 30.20, 2.52);
+        wb.addAxisCylinder(pBoss0[0], pBoss0[1], pBoss0[2], pBoss1[0], pBoss1[1], pBoss1[2], 0.14, 12, [0.78, 0.60, 0.26], 0.86, 0);
+
+        // Interior wrought-iron inspection gallery shelf along dial back
+        wb.setSurface(0, 0.42);
+        addWBox(0, 28.05, 2.48, 4.90, 0.07, 0.48, ironSpider, 0.78, 0);
+        addWBox(0, 28.72, 2.28, 4.90, 0.04, 0.04, ironSpider, 0.78, 0);
+        for (let gx = -2.2; gx <= 2.21; gx += 0.55) {
+          addWBox(gx, 28.38, 2.28, 0.035, 0.68, 0.035, ironSpider, 0.78, 0);
+        }
+        return {
+          mesh: wb.upload(gl),
+          normal: [sy, 0, cy],
+          vertCount: wb.pos.length / 3
+        };
+      };
+
+      const clockWallMeshes = [0, Math.PI * 0.5, Math.PI, -Math.PI * 0.5].map(buildClockWallFace);
+      const clockWallVertCount = clockWallMeshes.reduce((acc, w) => acc + w.vertCount, 0);
+
+      /* --- Static Victorian Great Clock Room Frame, Bearings, Weight Shafts & Lanterns --- */
+      const crb = new MeshBuilder();
+      const frameGreen = [0.15, 0.28, 0.23];
+      const frameTrim  = [0.22, 0.38, 0.31];
+      const brassBright = [0.89, 0.70, 0.28];
+      const cwBronze    = [0.56, 0.40, 0.18];
+      const steelPol    = [0.68, 0.72, 0.76];
+      const bluedSteel  = [0.22, 0.26, 0.34];
+      const cableDark   = [0.20, 0.22, 0.25];
+      const floorLight  = [0.34, 0.31, 0.27];
+      const floorDark   = [0.20, 0.22, 0.25];
+
+      // Checkered Victorian stone/slate floor deck (y = 26.62)
+      crb.setSurface(6, 0.78);
+      for (let ix = -3; ix < 3; ix++) {
+        for (let iz = -3; iz < 3; iz++) {
+          const isAlt = (ix + iz) & 1;
+          crb.addBox(ix * 0.88 + 0.44, 26.61, iz * 0.88 + 0.44, 0.87, 0.06, 0.87, isAlt ? floorDark : floorLight, 0.08, 0);
+        }
+      }
+      // 3 recessed iron weight-shaft grates + descending taut steel drive-weight cables
+      crb.setSurface(0, 0.42);
+      [-1.58, -0.42, 1.58].forEach((wx) => {
+        crb.addBox(wx, 26.65, -0.22, 0.62, 0.04, 0.56, [0.12, 0.14, 0.16], 0.78, 0);
+        for (let gx = -0.24; gx <= 0.25; gx += 0.12) {
+          crb.addBox(wx + gx, 26.675, -0.22, 0.025, 0.025, 0.52, [0.28, 0.31, 0.35], 0.82, 0);
+        }
+        crb.addAxisCylinder(wx, 26.66, -0.22, wx, 28.48, -0.22, 0.016, 8, cableDark, 0.75, 0);
+        // Brass guide pulley collar on floor shaft
+        crb.addCylinder(wx, 26.74, -0.22, 0.055, 0.055, 0.04, 10, brassBright, 0.88, 0);
+      });
+
+      // Victorian Sage-Green Cast-Iron Flatbed Frame (y = 26.62 .. 28.26)
+      crb.setSurface(0, 0.34);
+      // 4 tapered cast-iron pedestal legs with bolted base plinths
+      [[-1.92, -0.62], [1.92, -0.62], [-1.92, 0.62], [1.92, 0.62]].forEach(([lx, lz]) => {
+        crb.addBox(lx, 26.74, lz, 0.44, 0.20, 0.44, frameGreen, 0.68, 0);
+        crb.addFrustumAt(lx, lz, 26.84, 28.08, 0.32, 0.32, 0.20, 0.20, frameGreen, 0.68, 0);
+        crb.addBox(lx, 28.10, lz, 0.28, 0.08, 0.28, frameTrim, 0.72, 0);
+        // Corner anchor bolts
+        [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]].forEach(([bx, bz]) => {
+          crb.addCylinder(lx + bx, 26.86, lz + bz, 0.022, 0.022, 0.04, 6, steelPol, 0.90, 0);
+        });
+      });
+      // 2 parallel flatbed rails + decorative lip molding (z = ±0.62)
+      [-0.62, 0.62].forEach((rz) => {
+        crb.addBox(0, 28.22, rz, 4.18, 0.22, 0.22, frameGreen, 0.70, 0);
+        crb.addBox(0, 28.34, rz, 4.22, 0.04, 0.25, frameTrim, 0.74, 0);
+        crb.addBox(0, 28.10, rz, 4.22, 0.04, 0.25, frameTrim, 0.74, 0);
+        // Rivet studs along outer rail face
+        const zOut = rz > 0 ? rz + 0.12 : rz - 0.12;
+        for (let rx = -1.9; rx <= 1.91; rx += 0.38) {
+          crb.addBox(rx, 28.22, zOut, 0.036, 0.036, 0.025, brassBright, 0.88, 0);
+        }
+      });
+      // 4 transverse cross-bearers dividing frame into Left (Quarter), Center (Going), Right (Strike) bays
+      [-1.92, -0.68, 0.68, 1.92].forEach((bx) => {
+        crb.addBox(bx, 28.20, 0, 0.16, 0.18, 1.18, frameGreen, 0.70, 0);
+        // Steel tie-rods between front and rear rails
+        crb.addAxisCylinder(bx + (bx > 0 ? -0.18 : 0.18), 27.60, -0.62, bx + (bx > 0 ? -0.18 : 0.18), 27.60, 0.62, 0.022, 8, steelPol, 0.88, 0);
+      });
+      // Rear & front horizontal bearing-support crossbars for upper arbors
+      [-0.50, 0.50].forEach((bz) => {
+        // Left & Right bay upright stanchions
+        [-1.58, -1.12, 1.12, 1.58].forEach((sx) => {
+          const topY = Math.abs(sx) > 1.3 ? 28.62 : 29.52;
+          crb.addBox(sx, (28.34 + topY) * 0.5, bz, 0.085, topY - 28.34, 0.085, frameGreen, 0.72, 0);
+        });
+        crb.addBox(-1.35, 29.48, bz, 0.62, 0.075, 0.095, frameTrim, 0.74, 0);
+        crb.addBox( 1.35, 29.48, bz, 0.62, 0.075, 0.095, frameTrim, 0.74, 0);
+        // Central Gothic A-frame turret & gantry holding escapement & bevel gearbox
+        crb.addAxisCylinder(-0.56, 28.34, bz, -0.24, 30.08, bz, 0.055, 8, frameGreen, 0.72, 0);
+        crb.addAxisCylinder( 0.56, 28.34, bz,  0.24, 30.08, bz, 0.055, 8, frameGreen, 0.72, 0);
+        crb.addBox(0, 29.31, bz, 0.76, 0.08, 0.09, frameTrim, 0.74, 0);
+        crb.addBox(0, 29.88, bz, 0.56, 0.08, 0.09, frameTrim, 0.74, 0);
+        crb.addBox(0, 30.46, bz, 0.58, 0.09, 0.11, frameGreen, 0.72, 0);
+      });
+      // Bevel distribution housing gantry arms connecting front/rear A-frame turrets at y = 30.20
+      [-0.24, 0.24].forEach((gx) => {
+        crb.addBox(gx, 30.46, 0, 0.09, 0.09, 1.08, frameGreen, 0.72, 0);
+        crb.addBox(gx, 29.96, 0, 0.08, 0.08, 1.08, frameGreen, 0.72, 0);
+      });
+      // Central 4-way bevel distribution collar rings at (0, 30.20, 0)
+      crb.setSurface(0, 0.25);
+      crb.addBox(0, 30.20, 0, 0.44, 0.06, 0.44, frameTrim, 0.74, 0);
+      crb.addAxisCylinder(0, 29.92, 0, 0, 30.48, 0, 0.065, 12, frameGreen, 0.74, 0);
+      [[-0.24, 0], [0.24, 0], [0, -0.24], [0, 0.24]].forEach(([bx, bz]) => {
+        crb.addBox(bx, 30.20, bz, Math.abs(bz) > 0 ? 0.11 : 0.055, 0.11, Math.abs(bx) > 0 ? 0.11 : 0.055, brassBright, 0.90, 0);
+      });
+
+      // Brass plummer-block pillow bearings + miniature oiler cups at key arbor points
+      const bearingPoints = [
+        [-1.58, 28.55, -0.50], [-1.58, 28.55, 0.50],
+        [-1.12, 28.80, -0.50], [-1.12, 28.80, 0.50],
+        [-1.25, 29.18, -0.50], [-1.25, 29.18, 0.50],
+        [-1.16, 29.44, -0.50], [-1.16, 29.44, 0.50],
+        [-0.42, 28.55, -0.50], [-0.42, 28.55, 0.50],
+        [ 0.00, 28.86, -0.50], [ 0.00, 28.86, 0.50],
+        [ 0.28, 29.15, -0.50], [ 0.28, 29.15, 0.50],
+        [ 0.00, 29.31, -0.50], [ 0.00, 29.31, 0.50],
+        [ 1.58, 28.55, -0.50], [ 1.58, 28.55, 0.50],
+        [ 1.12, 28.80, -0.50], [ 1.12, 28.80, 0.50],
+        [ 1.25, 29.18, -0.50], [ 1.25, 29.18, 0.50],
+        [ 1.16, 29.44, -0.50], [ 1.16, 29.44, 0.50]
+      ];
+      bearingPoints.forEach(([bx, by, bz]) => {
+        crb.addBox(bx, by, bz, 0.11, 0.10, 0.075, brassBright, 0.89, 0);
+        crb.addCylinder(bx, by + 0.068, bz, 0.016, 0.020, 0.036, 6, brassBright, 0.92, 0);
+      });
+
+      // Open-front protective iron pendulum cage behind frame (z = -0.94) + suspension bracket at y = 30.68
+      crb.setSurface(0, 0.40);
+      [[-0.38, -1.24], [0.38, -1.24], [-0.38, -0.68], [0.38, -0.68]].forEach(([px, pz]) => {
+        crb.addBox(px, 28.68, pz, 0.05, 4.05, 0.05, [0.16, 0.20, 0.22], 0.78, 0);
+      });
+      crb.addBox(0, 30.68, -0.96, 0.86, 0.12, 0.62, frameGreen, 0.72, 0);
+      crb.addBox(0, 30.58, -0.96, 0.24, 0.10, 0.16, brassBright, 0.90, 0);
+      [27.35, 28.35, 29.35].forEach((ry) => {
+        crb.addBox(0, ry, -1.24, 0.78, 0.04, 0.04, frameTrim, 0.74, 0);
+      });
+
+      // Ceiling beams (y = 33.70) & vertical steel bell pull-wires going up toward Belfry chamber
+      crb.setSurface(0, 0.55);
+      [-2.0, -0.85, 0.85, 2.0].forEach((bx) => {
+        crb.addBox(bx, 33.70, 0, 0.20, 0.24, 5.55, [0.22, 0.17, 0.12], 0.25, 0);
+      });
+      // Quarter-chime pull-wires ascending at x ≈ -1.24..-1.00
+      [-1.24, -1.16, -1.08, -1.00].forEach((qx) => {
+        crb.addAxisCylinder(qx, 29.02, -0.26, qx, 33.80, -0.26, 0.010, 6, steelPol, 0.90, 0);
+        crb.addCylinder(qx, 33.78, -0.26, 0.032, 0.032, 0.06, 6, brassBright, 0.90, 0);
+      });
+      // Big Ben hour-strike pull-rod ascending at x = +1.12
+      crb.addAxisCylinder(1.12, 29.02, 0.34, 1.12, 33.80, 0.34, 0.014, 6, steelPol, 0.92, 0);
+      crb.addCylinder(1.12, 33.78, 0.34, 0.040, 0.040, 0.07, 6, brassBright, 0.90, 0);
+
+      // 4 warm glowing Victorian brass caged workshop lanterns suspended at y = 32.35
+      [[-1.85, -1.65], [1.85, -1.65], [-1.85, 1.65], [1.85, 1.65]].forEach(([lx, lz]) => {
+        crb.addAxisCylinder(lx, 32.55, lz, lx, 33.78, lz, 0.016, 6, cableDark, 0.80, 0);
+        crb.addCylinder(lx, 32.52, lz, 0.14, 0.08, 0.10, 8, brassBright, 0.90, 0);
+        crb.setSurface(0, 0.12);
+        crb.addSphere(lx, 32.34, lz, 0.14, 8, 6, [1.0, 0.84, 0.48], 0.0, 1.45);
+        crb.setSurface(0, 0.30);
+        crb.addCylinder(lx, 32.16, lz, 0.09, 0.12, 0.06, 8, brassBright, 0.90, 0);
+      });
+
+      // Wrought-iron corner access ladder against (-2.35, y, -2.05)
+      [-2.48, -2.12].forEach((lx) => {
+        crb.addBox(lx, 30.15, -2.28, 0.045, 7.10, 0.045, [0.16, 0.18, 0.21], 0.78, 0);
+      });
+      for (let ry = 27.0; ry <= 33.4; ry += 0.42) {
+        crb.addBox(-2.30, ry, -2.28, 0.38, 0.032, 0.032, [0.22, 0.25, 0.28], 0.80, 0);
+      }
+
+      const clockRoomVertCount = crb.pos.length / 3;
+      const clockRoomMesh = crb.upload(gl);
+
+      /* --- Reusable Clockwork Gear & Mechanism Meshes --- */
+      const mkCW = (fn) => {
+        const mb = new MeshBuilder();
+        fn(mb);
+        return { mesh: mb.upload(gl), verts: mb.pos.length / 3 };
+      };
+      const cwParts = {
+        gear48:      mkCW((m) => m.addSpurGear(48, 0.420, 0.065, 0.095, 6, cwBronze, brassBright, 0.86)),
+        gear36:      mkCW((m) => m.addSpurGear(36, 0.302, 0.055, 0.075, 5, brassBright, cwBronze, 0.89)),
+        gear30:      mkCW((m) => m.addSpurGear(30, 0.240, 0.048, 0.065, 5, [0.92, 0.73, 0.30], cwBronze, 0.90)),
+        gear24:      mkCW((m) => m.addSpurGear(24, 0.192, 0.044, 0.055, 5, brassBright, cwBronze, 0.89)),
+        gear36Dial:  mkCW((m) => m.addSpurGear(36, 0.235, 0.040, 0.060, 6, [0.76, 0.57, 0.25], cwBronze, 0.86)),
+        pinion12:    mkCW((m) => m.addSpurGear(12, 0.105, 0.078, 0.042, 0, steelPol, bluedSteel, 0.92)),
+        pinion10:    mkCW((m) => m.addSpurGear(10, 0.080, 0.070, 0.036, 0, bluedSteel, steelPol, 0.92)),
+        bevel18:     mkCW((m) => m.addBevelGear(18, 0.195, 0.11, brassBright, cwBronze, 0.89)),
+        bevel14:     mkCW((m) => m.addBevelGear(14, 0.135, 0.08, brassBright, cwBronze, 0.89)),
+        escapeWheel: mkCW((m) => m.addGravityEscapeWheel(0.26, brassBright, bluedSteel)),
+        gravityArm:  mkCW((m) => {
+          m.setSurface(0, 0.22);
+          m.addBox(0, -0.26, 0, 0.022, 0.54, 0.020, steelPol, 0.92, 0);
+          m.addBox(0, -0.52, 0, 0.075, 0.030, 0.028, brassBright, 0.90, 0);
+          m.addAxisCylinder(0, 0, -0.025, 0, 0, 0.025, 0.026, 10, brassBright, 0.92, 0);
+        }),
+        flyFan2:     mkCW((m) => m.addFlyFan(0.24, 2, brassBright, steelPol)),
+        flyFan4:     mkCW((m) => m.addFlyFan(0.30, 4, brassBright, steelPol)),
+        windingDrum: mkCW((m) => m.addWindingDrum(0.24, 0.42, [0.22, 0.24, 0.28], cableDark)),
+        pinBarrel:   mkCW((m) => m.addPinBarrel(0.175, 0.40, brassBright, [0.95, 0.78, 0.34], [0.22, 0.24, 0.28])),
+        strikeCam:   mkCW((m) => m.addStrikeCamWheel(0.22, 0.052, cwBronze, steelPol)),
+        leverArm:    mkCW((m) => {
+          m.setSurface(0, 0.26);
+          m.addBox(0.19, 0, 0, 0.40, 0.032, 0.024, steelPol, 0.90, 0);
+          m.addBox(0.38, 0, 0, 0.055, 0.055, 0.042, brassBright, 0.90, 0);
+          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.028, 10, brassBright, 0.90, 0);
+        }),
+        pendulum:    mkCW((m) => m.addPendulumMesh()),
+        shaft:       mkCW((m) => {
+          m.setSurface(0, 0.20);
+          m.addAxisCylinder(0, 0, -0.5, 0, 0, 0.5, 0.026, 10, steelPol, 0.92, 0);
+        }),
+        regDial:     mkCW((m) => {
+          m.setSurface(0, 0.22);
+          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.24, 24, brassBright, 0.90, 0);
+          m.setSurface(0, 0.16);
+          m.addAxisCylinder(0, 0, 0.028, 0, 0, 0.036, 0.205, 24, [0.96, 0.94, 0.88], 0.0, 0.28);
+          m.setSurface(0, 0.22);
+          for (let h = 0; h < 12; h++) {
+            const a = (h / 12) * Math.PI * 2;
+            m.addBox(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0.040, 0.014, 0.038, 0.008, [0.10, 0.12, 0.15], 0.6, 0);
+          }
+        }),
+        regHand:     mkCW((m) => {
+          m.setSurface(0, 0.20);
+          m.addBox(0, 0.068, 0, 0.016, 0.155, 0.010, [0.09, 0.12, 0.22], 0.82, 0);
+          m.addAxisCylinder(0, 0, -0.012, 0, 0, 0.014, 0.018, 8, brassBright, 0.92, 0);
+        })
+      };
+      const clockwork = {};
+      let clockworkPartsVertCount = 0;
+      Object.keys(cwParts).forEach((k) => {
+        clockwork[k] = cwParts[k].mesh;
+        clockworkPartsVertCount += cwParts[k].verts;
+      });
+
       const vertexCounts = {
         static: staticVertCount,
         city: cityVertCount,
         landscape: landscapeVertCount,
-        belfryScreens: belfryScreenVertCount
+        belfryScreens: belfryScreenVertCount,
+        clockWalls: clockWallVertCount,
+        clockRoom: clockRoomVertCount,
+        clockworkParts: clockworkPartsVertCount
       };
 
       /* --- Build 5 Dead-Hung Lathe Bell Meshes + 6-Hammer Mechanical Parts --- */
@@ -5181,7 +5897,7 @@
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
         bellMeshes, hammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
-        belfryScreenMeshes, skyMesh, waterMesh, ringMesh, clockTex,
+        belfryScreenMeshes, clockWallMeshes, clockRoomMesh, clockwork, skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, vertexCounts
       };
     }
@@ -5696,6 +6412,18 @@
         bigBenStopped,
         belfryViewOpen,
         visibleBelfryScreens,
+        clockRoomOpen,
+        visibleClockWalls,
+        clockwork: {
+          pendulumAngle: Number(clockworkState.pendulumAngle.toFixed(4)),
+          escapeAngle: Number(clockworkState.escapeAngle.toFixed(4)),
+          goingGearAngle: Number(clockworkState.goingGearAngle.toFixed(4)),
+          bevelAngle: Number(clockworkState.bevelAngle.toFixed(4)),
+          quarterTrainSpeed: Number(clockworkState.quarterTrainSpeed.toFixed(3)),
+          strikeTrainSpeed: Number(clockworkState.strikeTrainSpeed.toFixed(3)),
+          strikeLocked: bigBenStopped,
+          gearDrawCount: clockworkState.gearDrawCount
+        },
         clock: {
           hours: Math.floor(clockHours) % 24,
           minutes: Math.floor(clockMinutes) % 60,
@@ -5729,9 +6457,31 @@
       };
     };
 
-    // Belfry exterior/interior cutaway state
+    // Belfry & Clock Room exterior/interior cutaway state
     let belfryViewOpen = false;
     let visibleBelfryScreens = 4;
+    let clockRoomOpen = false;
+    let visibleClockWalls = 4;
+
+    // Live meshed clockwork kinematics state
+    const clockworkState = {
+      time: 0,
+      pendulumAngle: 0,
+      escapeAngle: 0,
+      goingThirdAngle: 0,
+      goingGearAngle: 0,
+      goingGreatAngle: 0,
+      bevelAngle: 0,
+      fly2Angle: 0,
+      gravArmL: 0,
+      gravArmR: 0,
+      quarterTrainAngle: 0,
+      quarterTrainSpeed: 0,
+      strikeTrainAngle: 0,
+      strikeTrainSpeed: 0,
+      strikePawlAngle: 0,
+      gearDrawCount: 0
+    };
 
     // Clock state synced to real local time + custom clock time & condition-based chiming
     let clockHours = new Date().getHours();
@@ -6109,13 +6859,13 @@
         changes = [1];
         label = 'Quarter Past';
       } else if (quarterMin === 30) {
-        changes = [2, 3];
+        changes = [1, 3];
         label = 'Half Past';
       } else if (quarterMin === 45) {
-        changes = [4, 5, 1];
+        changes = [1, 3, 4];
         label = 'Three Quarters';
       } else if (quarterMin === 0) {
-        changes = [2, 3, 4, 5];
+        changes = [1, 3, 4, 5];
         if (bigBenStopped) {
           hourCount = 0;
           label = 'Westminster Quarters (Big Ben stopped)';
@@ -6353,6 +7103,27 @@
       return tmax >= Math.max(0.2, tmin);
     }
 
+    function pickClockExterior(clientX, clientY) {
+      const { origin, dir } = screenToRay(clientX, clientY);
+      const min = [-3.25, 26.4, -3.25];
+      const max = [ 3.25, 34.1,  3.25];
+      let tmin = -Infinity;
+      let tmax = Infinity;
+      for (let i = 0; i < 3; i++) {
+        if (Math.abs(dir[i]) < 1e-6) {
+          if (origin[i] < min[i] || origin[i] > max[i]) return false;
+        } else {
+          let t1 = (min[i] - origin[i]) / dir[i];
+          let t2 = (max[i] - origin[i]) / dir[i];
+          if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+          tmin = Math.max(tmin, t1);
+          tmax = Math.min(tmax, t2);
+          if (tmin > tmax) return false;
+        }
+      }
+      return tmax >= Math.max(0.2, tmin);
+    }
+
     function enterBelfryFromOutside() {
       activePreset = 'belfry';
       camera.goalYaw = camera.yaw;
@@ -6368,6 +7139,23 @@
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
       announce('Entered Elizabeth Tower belfry — click any bell to ring it');
+    }
+
+    function enterClockRoomFromOutside() {
+      activePreset = 'gears';
+      camera.goalYaw = camera.yaw;
+      camera.goalPitch = 0.16;
+      camera.goalDist = 6.45;
+      camera.goalTargetX = 0.0;
+      camera.goalTargetY = 29.30;
+      camera.goalTargetZ = 0.0;
+      document.querySelectorAll('[data-cam]').forEach((el) => {
+        el.setAttribute('aria-pressed', el.dataset.cam === 'gears' ? 'true' : 'false');
+      });
+      hoveredBell = -1;
+      canvas.classList.remove('hovering-bell');
+      hoverPillEl.hidden = true;
+      announce('Entered Elizabeth Tower clock room — inspect the Great Clock gears');
     }
 
     // Pointer Drag / Pinch / Click Handling
@@ -6408,7 +7196,7 @@
           const pts = Array.from(pointers.values());
           const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           if (lastPinchDist > 0) {
-            const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+            const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
             camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
           }
           lastPinchDist = d;
@@ -6416,12 +7204,25 @@
         return;
       }
 
-      // Hover detection: exterior belfry entry vs interior 3D bell picking
+      // Hover detection: exterior belfry/clock entry vs interior 3D bell picking
+      if (clockRoomOpen && !belfryViewOpen) {
+        hoveredBell = -1;
+        canvas.classList.remove('hovering-bell');
+        hoverPillEl.hidden = true;
+        return;
+      }
+
       if (!belfryViewOpen) {
         hoveredBell = -1;
         if (pickBelfryExterior(e.clientX, e.clientY)) {
           canvas.classList.add('hovering-bell');
           hoverPillEl.textContent = 'Elizabeth Tower Belfry · Click to go inside';
+          hoverPillEl.style.left = `${e.clientX}px`;
+          hoverPillEl.style.top = `${e.clientY}px`;
+          hoverPillEl.hidden = false;
+        } else if (pickClockExterior(e.clientX, e.clientY)) {
+          canvas.classList.add('hovering-bell');
+          hoverPillEl.textContent = 'Great Clock Room · Click to go inside gears';
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
@@ -6459,9 +7260,14 @@
       if (pointers.size === 0) {
         canvas.classList.remove('dragging');
         if (wasSingleClick) {
+          if (clockRoomOpen && !belfryViewOpen) {
+            return;
+          }
           if (!belfryViewOpen) {
             if (pickBelfryExterior(e.clientX, e.clientY)) {
               enterBelfryFromOutside();
+            } else if (pickClockExterior(e.clientX, e.clientY)) {
+              enterClockRoomFromOutside();
             }
           } else {
             const hit = pickBell(e.clientX, e.clientY);
@@ -6489,7 +7295,7 @@
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+      const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
       camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
     }, { passive: false });
 
@@ -6693,7 +7499,7 @@
       if (e.code === 'ArrowUp')    { camera.goalPitch = Math.min(1.08, camera.goalPitch + 0.08); e.preventDefault(); }
       if (e.code === 'ArrowDown')  { camera.goalPitch = Math.max(-0.24, camera.goalPitch - 0.08); e.preventDefault(); }
       if (e.key === '+' || e.key === '=') {
-        const minZoom = activePreset === 'belfry' ? 3.4 : 5.5;
+        const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
         camera.goalDist = Math.max(minZoom, camera.goalDist - 3.0);
       }
       if (e.key === '-' || e.key === '_') { camera.goalDist = Math.min(105.0, camera.goalDist + 3.0); }
@@ -6824,7 +7630,7 @@
       gl.uniformMatrix4fv(shadowLocs.uLightVP, false, scene.lightVP);
       resetVertexAttribs([shadowLocs.aPos]);
 
-      [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh)].forEach((mesh) => {
+      [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.clockWallMeshes.map((w) => w.mesh)].forEach((mesh) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
         gl.vertexAttribPointer(shadowLocs.aPos, 3, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
@@ -6835,6 +7641,258 @@
       gl.viewport(0, 0, viewWidth, viewHeight);
     }
     bakeStaticShadowMap(SKY_MOODS[skyIdx]);
+
+    function meshAngle(thetaA, nA, nB, phi) {
+      return -(nA / nB) * thetaA + phi * (1 + nA / nB) + Math.PI - Math.PI / nB;
+    }
+
+    // Exact center-angle geometry matching gear center coordinates in renderClockwork
+    const PHI_ESC_TO_3 = Math.atan2(29.1540 - 29.3089, 0.28 - 0.00);
+    const PHI_3_TO_2   = Math.atan2(28.8645 - 29.1540, 0.00 - 0.28);
+    const PHI_2_TO_1   = Math.atan2(28.5500 - 28.8645, -0.42 - 0.00);
+    const PHI_Q1_TO_2  = Math.atan2(28.8020 - 28.5500, -1.119 - (-1.580));
+    const PHI_Q2_TO_3  = Math.atan2(29.1840 - 28.8020, -1.247 - (-1.119));
+    const PHI_Q3_TO_F  = Math.atan2(29.4420 - 29.1840, -1.161 - (-1.247));
+    const PHI_S1_TO_2  = Math.atan2(28.8020 - 28.5500,  1.119 - 1.580);
+    const PHI_S2_TO_3  = Math.atan2(29.1840 - 28.8020,  1.247 - 1.119);
+    const PHI_S3_TO_F  = Math.atan2(29.4420 - 29.1840,  1.161 - 1.247);
+
+    function updateClockwork(dt, ambientActive) {
+      if (ambientActive) {
+        clockworkState.time += dt;
+      }
+      const t = clockworkState.time;
+      // 4.0s full pendulum period (2.0s beats)
+      clockworkState.pendulumAngle = 0.085 * Math.sin((t * Math.PI * 2) / 4.0);
+
+      // Double 3-legged gravity escapement: crisp 60° (PI/3) step every 2.0s beat
+      const beatVal = t / 2.0;
+      const beatNum = Math.floor(beatVal);
+      const beatFrac = beatVal - beatNum;
+      const u = Math.min(1.0, beatFrac / 0.19);
+      const easedStep = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const escTheta = (beatNum + easedStep) * (Math.PI / 3);
+      clockworkState.escapeAngle = escTheta;
+      clockworkState.fly2Angle = escTheta * 4.0;
+
+      // Twin gravity impulse arms alternate lifting outward on even/odd beats
+      const liftPulse = Math.sin(Math.min(1.0, beatFrac / 0.34) * Math.PI) * 0.115;
+      const evenBeat = (beatNum & 1) === 0;
+      clockworkState.gravArmL = evenBeat ? -liftPulse : 0.0;
+      clockworkState.gravArmR = evenBeat ? 0.0 : liftPulse;
+
+      // Center Going Train (exact tooth-ratio meshing down from escapement)
+      const thirdTheta = meshAngle(escTheta, 10, 30, PHI_ESC_TO_3);
+      const secTheta   = meshAngle(thirdTheta, 12, 36, PHI_3_TO_2);
+      const greatTheta = meshAngle(secTheta, 12, 48, PHI_2_TO_1);
+      clockworkState.goingThirdAngle = thirdTheta;
+      clockworkState.goingGearAngle  = secTheta;
+      clockworkState.goingGreatAngle = greatTheta;
+      clockworkState.bevelAngle      = secTheta * 3.0 + t * 0.28;
+
+      // Left Quarter-Chime Train responds energetically to Quarter Bells 1-4 / Auto-Chime
+      let quarterActive = false;
+      for (let k = 0; k < 4; k++) {
+        if (bellAnim[k].glow > 0.08) quarterActive = true;
+        if (!quarterActive && BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift' || hammerAnim[hi].phase === 'drop')) {
+          quarterActive = true;
+        }
+      }
+      if (!quarterActive && autoChimeActive) {
+        const nowP = performance.now();
+        for (let i = 0; i < autoChimeSchedule.length; i++) {
+          const ev = autoChimeSchedule[i];
+          if (ev.bell < 4 && ev.tPerf >= nowP - 900 && ev.tPerf <= nowP + 600) {
+            quarterActive = true;
+            break;
+          }
+        }
+      }
+      const qTargetSpeed = quarterActive ? 2.2 : 0.0;
+      if (quarterActive) {
+        clockworkState.quarterTrainSpeed += (qTargetSpeed - clockworkState.quarterTrainSpeed) * (1 - Math.exp(-5.0 * dt));
+      } else {
+        clockworkState.quarterTrainSpeed *= Math.exp(-1.8 * dt);
+        if (clockworkState.quarterTrainSpeed < 0.005) clockworkState.quarterTrainSpeed = 0;
+      }
+      clockworkState.quarterTrainAngle += clockworkState.quarterTrainSpeed * dt;
+
+      // Right Hour-Strike Train locked when Stop Big Ben is ON; spins when Big Ben rings
+      const strikePawlTarget = bigBenStopped ? (Math.PI + 0.14) : (Math.PI - 0.34);
+      clockworkState.strikePawlAngle += (strikePawlTarget - clockworkState.strikePawlAngle) * (1 - Math.exp(-9.0 * dt));
+
+      if (bigBenStopped) {
+        clockworkState.strikeTrainSpeed = 0;
+      } else {
+        let strikeActive = bellAnim[4].glow > 0.08 || hammerAnim[5].phase === 'lift' || hammerAnim[5].phase === 'drop';
+        if (!strikeActive && autoChimeActive) {
+          const nowP = performance.now();
+          for (let i = 0; i < autoChimeSchedule.length; i++) {
+            const ev = autoChimeSchedule[i];
+            if (ev.bell === 4 && ev.tPerf >= nowP - 1200 && ev.tPerf <= nowP + 1800) {
+              strikeActive = true;
+              break;
+            }
+          }
+        }
+        const sTargetSpeed = strikeActive ? 2.0 : 0.0;
+        if (strikeActive) {
+          clockworkState.strikeTrainSpeed += (sTargetSpeed - clockworkState.strikeTrainSpeed) * (1 - Math.exp(-4.5 * dt));
+        } else {
+          clockworkState.strikeTrainSpeed *= Math.exp(-1.5 * dt);
+          if (clockworkState.strikeTrainSpeed < 0.005) clockworkState.strikeTrainSpeed = 0;
+        }
+        clockworkState.strikeTrainAngle += clockworkState.strikeTrainSpeed * dt;
+      }
+    }
+
+    function renderClockwork(clockFaceVisible, minuteAngle, hourAngle) {
+      const cw = scene.clockwork;
+      const ZERO = [0, 0, 0];
+      let draws = 0;
+      const drawCW = (mesh, x, y, z, rz = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, hl = 0) => {
+        Mat4.identity(modelMat);
+        Mat4.translate(modelMat, x, y, z);
+        if (ry) Mat4.rotateY(modelMat, ry);
+        if (rx) Mat4.rotateX(modelMat, rx);
+        if (rz) Mat4.rotateZ(modelMat, rz);
+        if (sx !== 1 || sy !== 1 || sz !== 1) Mat4.scale(modelMat, sx, sy, sz);
+        drawStandardMesh(scene.mainProg, mesh, modelMat, [1.0, 0.85, 0.45], hl, mainLocs);
+        draws++;
+      };
+
+      // --- 1. Center Going Train (exact meshing) ---
+      const g1 = clockworkState.goingGreatAngle;
+      const g2 = clockworkState.goingGearAngle;
+      const g3 = clockworkState.goingThirdAngle;
+      const esc = clockworkState.escapeAngle;
+      const bev = clockworkState.bevelAngle;
+
+      // Great wheel (48T) + winding drum + shaft
+      drawCW(cw.gear48, -0.420, 28.550, 0.18, g1);
+      drawCW(cw.windingDrum, -0.420, 28.550, -0.26, g1);
+      drawCW(cw.shaft, -0.420, 28.550, 0.0, 0, 1, 1, 1.04);
+
+      // 2nd arbor (P_go_2 12T + G_go_2 36T + lower bevel + front regulator shaft)
+      drawCW(cw.pinion12, 0.00, 28.8645, 0.18, g2);
+      drawCW(cw.gear36, 0.00, 28.8645, 0.02, g2);
+      drawCW(cw.bevel14, 0.00, 28.8645, -0.14, bev);
+      drawCW(cw.shaft, 0.00, 28.8645, 0.08, 0, 1, 1, 1.20);
+
+      // 3rd arbor (P_go_3 12T + G_go_3 30T + shaft)
+      drawCW(cw.pinion12, 0.28, 29.1540, 0.02, g3, 0.96, 0.96, 1.0);
+      drawCW(cw.gear30, 0.28, 29.1540, -0.22, g3);
+      drawCW(cw.shaft, 0.28, 29.1540, 0.0, 0, 1, 1, 1.04);
+
+      // Escapement arbor (P_esc 10T + double 3-legged gravity wheel + 2-blade fly)
+      drawCW(cw.pinion10, 0.00, 29.3089, -0.22, esc);
+      drawCW(cw.escapeWheel, 0.00, 29.3089, -0.36, esc);
+      drawCW(cw.flyFan2, 0.00, 29.3089, -0.49, clockworkState.fly2Angle);
+      drawCW(cw.shaft, 0.00, 29.3089, -0.02, 0, 1, 1, 1.08);
+
+      // Twin gravity impulse arms swinging from turret cross-bar
+      drawCW(cw.gravityArm, -0.16, 29.88, -0.39, clockworkState.gravArmL);
+      drawCW(cw.gravityArm,  0.16, 29.88, -0.33, clockworkState.gravArmR);
+
+      // 4-meter compensated pendulum + penny tray + iron bob
+      drawCW(cw.pendulum, 0.00, 30.58, -0.96, clockworkState.pendulumAngle);
+
+      // Vertical main drive shaft + Central 4-way Bevel Distribution Gearbox
+      drawCW(cw.bevel14, 0.00, 29.00, 0.00, -bev, 1, 1, 1, Math.PI * 0.5, 0);
+      drawCW(cw.shaft, 0.00, 29.52, 0.00, 0, 1, 1, 1.08, Math.PI * 0.5, 0);
+      drawCW(cw.bevel18, 0.00, 30.005, 0.00, bev, 1, 1, 1, -Math.PI * 0.5, 0);
+
+      // 4 radial bevel pinions + lead-off shafts + Dial-Back Motion Work on visible faces
+      for (let f = 0; f < 4; f++) {
+        const fy = (f * Math.PI) / 2;
+        const sf = Math.sin(fy), cf = Math.cos(fy);
+        // Pinion facing inward toward (0, 30.20, 0)
+        drawCW(cw.bevel18, sf * 0.195, 30.20, cf * 0.195, -bev, 1, 1, 1, 0, fy + Math.PI);
+        if (!clockFaceVisible[f]) continue;
+        // Lead-off steel drive shaft reaching back of backlit opal dial
+        drawCW(cw.shaft, sf * 1.36, 30.20, cf * 1.36, 0, 1, 1, 2.32, 0, fy);
+        // Dial-back 3-gear motion work cluster behind the glowing opal glass
+        const placeFace = (mesh, lx, lz, rz) => {
+          const wx = lx * cf + lz * sf;
+          const wz = -lx * sf + lz * cf;
+          drawCW(mesh, wx, 30.20, wz, rz, 1, 1, 1, 0, fy);
+        };
+        const dialInt = meshAngle(bev, 12, 30, 0);
+        placeFace(cw.pinion12, 0.00, 2.44, bev);
+        placeFace(cw.gear30, 0.34, 2.44, dialInt);
+        placeFace(cw.pinion10, 0.34, 2.52, dialInt);
+        placeFace(cw.gear36Dial, 0.00, 2.52, hourAngle);
+      }
+
+      // Front Master Regulator Dial with live minute & hour hands
+      drawCW(cw.regDial, 0.00, 28.8645, 0.68);
+      drawCW(cw.regHand, 0.00, 28.8645, 0.728, minuteAngle, 0.85, 1.0, 1.0);
+      drawCW(cw.regHand, 0.00, 28.8645, 0.738, hourAngle, 1.15, 0.68, 1.0);
+
+      // --- 2. Left Quarter-Chime Train (x = -1.58 .. -1.12) ---
+      const q1 = clockworkState.quarterTrainAngle;
+      const q2 = meshAngle(q1, 48, 12, PHI_Q1_TO_2);
+      const q3 = meshAngle(q2, 36, 12, PHI_Q2_TO_3);
+      const qf = meshAngle(q3, 24, 10, PHI_Q3_TO_F);
+      const qHL = Math.min(0.4, clockworkState.quarterTrainSpeed * 0.16);
+
+      drawCW(cw.gear48, -1.580, 28.550, 0.20, q1, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.windingDrum, -1.580, 28.550, -0.22, q1);
+      drawCW(cw.shaft, -1.580, 28.550, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion12, -1.119, 28.802, 0.20, q2, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.gear36, -1.119, 28.802, 0.04, q2, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.pinBarrel, -1.119, 28.802, -0.26, q2, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.shaft, -1.119, 28.802, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion12, -1.247, 29.184, 0.04, q3, 0.96, 0.96, 1.0, 0, 0, qHL);
+      drawCW(cw.gear24, -1.247, 29.184, 0.20, q3, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.shaft, -1.247, 29.184, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion10, -1.161, 29.442, 0.20, qf, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.flyFan4, -1.161, 29.442, 0.36, qf, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.shaft, -1.161, 29.442, 0.0, 0, 1, 1, 1.04);
+
+      // 4 rocking Quarter-Chime levers driven by the pin barrel
+      for (let k = 0; k < 4; k++) {
+        const lift = Math.max(
+          BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift') ? 0.22 : 0,
+          bellAnim[k].glow > 0.05 ? bellAnim[k].glow * 0.26 : 0
+        );
+        drawCW(cw.leverArm, -1.52, 29.02, -0.41 + k * 0.10, lift, 0.85, 0.9, 0.85, 0, 0, bellAnim[k].glow * 0.45);
+      }
+
+      // --- 3. Right Hour-Strike Train (x = +1.58 .. +1.12) ---
+      const s1 = clockworkState.strikeTrainAngle;
+      const s2 = meshAngle(s1, 48, 12, PHI_S1_TO_2);
+      const s3 = meshAngle(s2, 36, 12, PHI_S2_TO_3);
+      const sf = meshAngle(s3, 24, 10, PHI_S3_TO_F);
+      const sHL = Math.min(0.4, clockworkState.strikeTrainSpeed * 0.16);
+
+      drawCW(cw.gear48, 1.580, 28.550, 0.20, s1, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.windingDrum, 1.580, 28.550, -0.22, s1);
+      drawCW(cw.shaft, 1.580, 28.550, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion12, 1.119, 28.802, 0.20, s2, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.gear36, 1.119, 28.802, 0.04, s2, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.strikeCam, 1.119, 28.802, 0.34, s2, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, 1.119, 28.802, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion12, 1.247, 29.184, 0.04, s3, 0.96, 0.96, 1.0, 0, 0, sHL);
+      drawCW(cw.gear24, 1.247, 29.184, 0.20, s3, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, 1.247, 29.184, 0.0, 0, 1, 1, 1.04);
+
+      drawCW(cw.pinion10, 1.161, 29.442, 0.20, sf, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.flyFan4, 1.161, 29.442, 0.36, sf, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, 1.161, 29.442, 0.0, 0, 1, 1, 1.04);
+
+      // Heavy Big Ben hour-strike pull lever & physical Stop-Big-Ben locking pawl
+      const sLift = (bellAnim[4].glow > 0.05 && !bigBenStopped) ? -bellAnim[4].glow * 0.24 : 0;
+      drawCW(cw.leverArm, 1.52, 29.02, 0.34, Math.PI + sLift, 1.05, 1.25, 1.2, 0, 0, bellAnim[4].glow * 0.45);
+      drawCW(cw.leverArm, 1.50, 29.38, 0.20, clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, bigBenStopped ? 0.30 : 0.0);
+
+      clockworkState.gearDrawCount = draws;
+    }
 
     let prevTime = performance.now();
     let simTime = 0;
@@ -6969,6 +8027,7 @@
         updateTrafficAndBoats(rawDt);
       }
       updatePedestrians(rawDt, ambientActive);
+      updateClockwork(rawDt, ambientActive);
 
       // Advance live/custom clock readout smoothly & evaluate automatic chime conditions
       clockSeconds += rawDt;
@@ -7148,7 +8207,7 @@
       const eye = [camX, camY, camZ];
       const target = [camera.targetX, camera.targetY, camera.targetZ];
 
-      Mat4.perspective(projMat, 0.78, aspect, 0.4, 340.0);
+      Mat4.perspective(projMat, 0.78, aspect, 0.22, 340.0);
       Mat4.lookAt(viewMat, eye, target, [0, 1, 0]);
       Mat4.multiply(vpMat, projMat, viewMat);
       Mat4.copy(lastViewMatrix, viewMat);
@@ -7238,9 +8297,13 @@
       Mat4.identity(modelMat);
       drawStandardMesh(scene.mainProg, scene.staticMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
+      // Compute clock-room cutaway state first so belfry screens stay closed inside Gears view
+      const clockRoomCamDist = Math.hypot(camX, camY - 29.55, camZ);
+      clockRoomOpen = (activePreset === 'gears' && clockRoomCamDist < 16.5) || (clockRoomCamDist < 9.5 && camY > 25.5 && camY < 34.5);
+
       // 4 Gothic louvered belfry screens: cover belfry outside, open near side(s) inside belfry view
       const belfryCamDist = Math.hypot(camX, camY - 37.65, camZ);
-      belfryViewOpen = (activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5;
+      belfryViewOpen = !clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5);
       const lenXZ = Math.hypot(camX, camZ) || 1;
       const cxDir = camX / lenXZ;
       const czDir = camZ / lenXZ;
@@ -7251,6 +8314,20 @@
           Mat4.identity(modelMat);
           drawStandardMesh(scene.mainProg, s.mesh, modelMat, [0,0,0], 0.0, mainLocs);
           visibleBelfryScreens++;
+        }
+      }
+
+      // 4 cutaway clock-stage walls: cover clock room outside, open near side(s) in Gears view
+      visibleClockWalls = 0;
+      const clockFaceVisible = [true, true, true, true];
+      for (let f = 0; f < scene.clockWallMeshes.length; f++) {
+        const w = scene.clockWallMeshes[f];
+        const vis = !clockRoomOpen || (w.normal[0] * cxDir + w.normal[2] * czDir <= 0.25);
+        clockFaceVisible[f] = vis;
+        if (vis) {
+          Mat4.identity(modelMat);
+          drawStandardMesh(scene.mainProg, w.mesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+          visibleClockWalls++;
         }
       }
 
@@ -7497,7 +8574,16 @@
       const minuteAngle = -((clockMinutes + clockSeconds / 60) / 60) * Math.PI * 2;
       const hourAngle   = -(((clockHours % 12) + clockMinutes / 60) / 12) * Math.PI * 2;
 
+      if (clockRoomOpen) {
+        Mat4.identity(modelMat);
+        drawStandardMesh(scene.mainProg, scene.clockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+        renderClockwork(clockFaceVisible, minuteAngle, hourAngle);
+      } else {
+        clockworkState.gearDrawCount = 0;
+      }
+
       for (let f = 0; f < 4; f++) {
+        if (!clockFaceVisible[f]) continue;
         const faceYaw = (f * Math.PI) / 2;
 
         // Minute hand
@@ -7550,6 +8636,7 @@
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scene.dialMesh.ibo);
 
       for (let f = 0; f < 4; f++) {
+        if (!clockFaceVisible[f]) continue;
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, 0, 30.2, 0);
         Mat4.rotateY(modelMat, (f * Math.PI) / 2);

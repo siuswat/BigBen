@@ -359,6 +359,12 @@
       margin-bottom: 8px;
     }
 
+    .clock-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .clock-toggle {
       display: flex;
       align-items: center;
@@ -991,6 +997,7 @@
         <button type="button" class="hud-btn" id="autochime-btn" aria-pressed="false">Auto-Chime</button>
         <button type="button" class="hud-btn" id="motion-btn">Pause Motion</button>
         <button type="button" class="hud-btn" id="mute-btn" aria-pressed="false">Audio: On</button>
+        <button type="button" class="hud-btn" id="bigben-stop-btn" aria-pressed="true" title="Stop Big Ben (Great Bell) from ringing for any reason">Stop Big Ben: On</button>
         <button type="button" class="hud-btn" id="help-btn" aria-label="Controls and Westminster songbook">?</button>
       </div>
     </header>
@@ -1019,10 +1026,16 @@
         <button type="button" class="clock-preset-btn" data-time="11:59:55">5s to 12:00</button>
       </div>
       <div class="clock-footer">
-        <label class="clock-toggle" for="clock-auto-ring">
-          <input type="checkbox" id="clock-auto-ring" checked>
-          <span>Ring automatically at :15, :30, :45 &amp; :00</span>
-        </label>
+        <div class="clock-toggles">
+          <label class="clock-toggle" for="clock-auto-ring">
+            <input type="checkbox" id="clock-auto-ring" checked>
+            <span>Ring automatically at :15, :30, :45 &amp; :00</span>
+          </label>
+          <label class="clock-toggle" for="clock-stop-bigben">
+            <input type="checkbox" id="clock-stop-bigben" checked>
+            <span>Stop Big Ben bell from ringing</span>
+          </label>
+        </div>
         <button type="button" id="clock-sync-live" class="clock-sync-btn">Sync Live Time</button>
       </div>
       <p id="clock-status-msg" class="clock-status">Next chime at 12:15 (Quarter Past)</p>
@@ -1688,6 +1701,7 @@
         this.convolver = null;
         this.compressor = null;
         this.muted = false;
+        this.bigBenStopped = true;
         this._lastDist = 84.0;
         this.activeVoices = [];
         this._noiseCache = new WeakMap();
@@ -1895,6 +1909,36 @@
         }
       }
 
+      setBigBenStopped(stopped) {
+        this.bigBenStopped = Boolean(stopped);
+        if (this.bigBenStopped) {
+          this.stopBell(4);
+        }
+      }
+
+      stopBell(bellIndex) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const remaining = [];
+        for (let i = 0; i < this.activeVoices.length; i++) {
+          const v = this.activeVoices[i];
+          if (v.bellIndex === bellIndex) {
+            try {
+              v.voiceBus.gain.cancelScheduledValues(now);
+              v.voiceBus.gain.setValueAtTime(Math.max(0.0001, v.voiceBus.gain.value), now);
+              v.voiceBus.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+              v.voiceBus.gain.linearRampToValueAtTime(0.0, now + 0.045);
+            } catch (_) {}
+            setTimeout(() => {
+              try { v.voiceBus.disconnect(); } catch (_) {}
+            }, 65);
+          } else if (v.endTime > now) {
+            remaining.push(v);
+          }
+        }
+        this.activeVoices = remaining;
+      }
+
       _triggerVoice(ctx, dryDest, wetDest, now, bellIndex, velocity = 1.0, hammerSlot = 0, deterministic = false) {
         const spec = BELL_ACOUSTICS[bellIndex];
         const info = BELL_INFO[bellIndex];
@@ -2001,7 +2045,7 @@
       }
 
       strike(bellIndex, velocity = 1.0, hammerSlot = 0) {
-        if (this.muted) return;
+        if (this.muted || (bellIndex === 4 && this.bigBenStopped)) return;
         const ctx = this.ensure();
         if (!ctx) return;
 
@@ -2021,7 +2065,7 @@
         }
 
         const voice = this._triggerVoice(ctx, this.dryFilter, this.wetFilter, now, bellIndex, velocity, hammerSlot, false);
-        if (voice) this.activeVoices.push(voice);
+        if (voice) this.activeVoices.push({ ...voice, bellIndex });
       }
 
       async renderOffline(bellIndex, durationSec = 4.0, dist = 12.0) {
@@ -2075,6 +2119,7 @@
           initialized: Boolean(this.ctx),
           state: this.ctx ? this.ctx.state : 'uninitialized',
           muted: this.muted,
+          bigBenStopped: this.bigBenStopped,
           activeVoices: activeCount,
           listenerDist: Number(this._lastDist.toFixed(2)),
           tunings: BELL_ACOUSTICS.map((a, idx) => ({
@@ -5648,6 +5693,7 @@
         autoChimeActive,
         autoChimeCount: autoChimeSchedule.length,
         autoChimeBells: autoChimeSchedule.map((e) => e.bell),
+        bigBenStopped,
         belfryViewOpen,
         visibleBelfryScreens,
         clock: {
@@ -5664,6 +5710,7 @@
     window.__bigBenDebug.renderBell = (bellIdx, durSec, dist) => audio.renderOffline(bellIdx, durSec, dist);
     window.__bigBenDebug.setClockTime = (h, m, s = 0) => applyCustomClockTime(h, m, s, true);
     window.__bigBenDebug.syncLiveClock = () => syncClockToLiveTime();
+    window.__bigBenDebug.setBigBenStopped = (v) => setBigBenStopped(Boolean(v));
     window.__bigBenDebug.projectWorld = (x, y, z) => {
       const m = lastVPMatrix;
       const cx = m[0]*x + m[4]*y + m[8]*z + m[12];
@@ -5692,6 +5739,7 @@
     let clockSeconds = new Date().getSeconds();
     let isCustomTime = false;
     let clockAutoRingEnabled = true;
+    let bigBenStopped = true;
     let lastChimedSlotKey = null;
     let lastDisplayedSec = -1;
     let lastTriggeredChime = null;
@@ -5736,6 +5784,8 @@
     const clockInM = document.getElementById('clock-in-m');
     const clockInS = document.getElementById('clock-in-s');
     const clockAutoRingEl = document.getElementById('clock-auto-ring');
+    const bigBenStopBtn = document.getElementById('bigben-stop-btn');
+    const clockStopBigBenEl = document.getElementById('clock-stop-bigben');
     const clockSyncLiveBtn = document.getElementById('clock-sync-live');
     const clockStatusMsgEl = document.getElementById('clock-status-msg');
     const hoverPillEl = document.getElementById('hover-pill');
@@ -5770,6 +5820,7 @@
       const nhStr = String(nh).padStart(2, '0');
       const nmStr = String(nm).padStart(2, '0');
       if (nm === 0) {
+        if (bigBenStopped) return `${nhStr}:00 (Quarters · Big Ben stopped)`;
         const tolls = (nh % 12) || 12;
         return `${nhStr}:00 (${tolls} ${tolls === 1 ? 'toll' : 'tolls'})`;
       }
@@ -5798,8 +5849,51 @@
     }
     updateClockReadout();
 
+    function setBigBenStopped(nextStopped, shouldAnnounce = true) {
+      bigBenStopped = Boolean(nextStopped);
+      audio.setBigBenStopped(bigBenStopped);
+      if (bigBenStopBtn) {
+        bigBenStopBtn.setAttribute('aria-pressed', bigBenStopped ? 'true' : 'false');
+        bigBenStopBtn.textContent = bigBenStopped ? 'Stop Big Ben: On' : 'Stop Big Ben: Off';
+      }
+      if (clockStopBigBenEl) {
+        clockStopBigBenEl.checked = bigBenStopped;
+      }
+      if (bigBenStopped) {
+        BELL_INFO[4].hammerIndices.forEach((hIdx) => {
+          const h = hammerAnim[hIdx];
+          if (!h) return;
+          h.pendingImpact = false;
+          h.queuedStrikes = 0;
+          h.strikeGlow = 0;
+          if (h.phase === 'lift' || h.phase === 'drop') {
+            h.phase = 'idle';
+            h.liftVel = 0;
+          }
+        });
+        bellAnim[4].vibAmp = 0;
+        bellAnim[4].glow = 0;
+        bellAnim[4].cueGlow = 0;
+        if (autoChimeSchedule.length > 0) {
+          autoChimeSchedule = autoChimeSchedule.filter((ev) => ev.bell !== 4);
+          const nowP = performance.now();
+          if (autoChimeActive && !autoChimeSchedule.some((ev) => ev.tPerf > nowP)) {
+            stopAutoChime();
+          }
+        }
+        if (challenge.running) {
+          challenge.notes = challenge.notes.filter((n) => n.bell !== 4 || n.state !== 'pending');
+        }
+      }
+      updateClockReadout();
+      if (shouldAnnounce) {
+        announce(bigBenStopped ? 'Big Ben bell ringing stopped' : 'Big Ben bell ringing allowed');
+      }
+    }
+
     /* --- Triggering a Bell Strike --- */
     function triggerBellImpact(bellIdx, hammerSlot, hIdx) {
+      if (bellIdx === 4 && bigBenStopped) return;
       const info = BELL_INFO[bellIdx];
       if (!info) return;
 
@@ -5851,6 +5945,7 @@
     }
 
     function strikeBell(bellIdx, fromChallengeUser = true) {
+      if (bellIdx === 4 && bigBenStopped) return;
       const info = BELL_INFO[bellIdx];
       if (!info) return;
 
@@ -5962,7 +6057,9 @@
       challenge.leadIn = piece.leadIn;
       challenge.startPerf = performance.now();
       challenge.elapsed = -piece.leadIn;
-      challenge.notes = piece.notes.map((n) => ({ t: n.t, bell: n.bell, state: 'pending' }));
+      challenge.notes = piece.notes
+        .filter((n) => !(bigBenStopped && n.bell === 4))
+        .map((n) => ({ t: n.t, bell: n.bell, state: 'pending' }));
       challenge.score = 0;
       challenge.streak = 0;
       challenge.maxStreak = 0;
@@ -6019,8 +6116,13 @@
         label = 'Three Quarters';
       } else if (quarterMin === 0) {
         changes = [2, 3, 4, 5];
-        hourCount = ((hour24 % 12) || 12);
-        label = `Westminster Quarters + ${hourCount} ${hourCount === 1 ? 'toll' : 'tolls'}`;
+        if (bigBenStopped) {
+          hourCount = 0;
+          label = 'Westminster Quarters (Big Ben stopped)';
+        } else {
+          hourCount = ((hour24 % 12) || 12);
+          label = `Westminster Quarters + ${hourCount} ${hourCount === 1 ? 'toll' : 'tolls'}`;
+        }
       } else {
         return { seq: [], hourCount: 0, label: '' };
       }
@@ -6088,6 +6190,7 @@
         const myTollNum = (bell === 4 && hourCount > 0) ? ++tollCounter : 0;
         autoChimeTimers.push(setTimeout(() => {
           if (!autoChimeActive) return;
+          if (bell === 4 && bigBenStopped) return;
           if (myTollNum > 0) {
             clockStatusMsgEl.textContent = `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`;
           }
@@ -6330,11 +6433,16 @@
       }
 
       const hb = pickBell(e.clientX, e.clientY);
-      hoveredBell = hb;
+      hoveredBell = (hb === 4 && bigBenStopped) ? -1 : hb;
       if (hb >= 0) {
-        canvas.classList.add('hovering-bell');
         const info = BELL_INFO[hb];
-        hoverPillEl.textContent = `${info.name} · ${info.note} (${info.keyLabel})`;
+        if (hb === 4 && bigBenStopped) {
+          canvas.classList.remove('hovering-bell');
+          hoverPillEl.textContent = `${info.name} · ${info.note} (Stopped)`;
+        } else {
+          canvas.classList.add('hovering-bell');
+          hoverPillEl.textContent = `${info.name} · ${info.note} (${info.keyLabel})`;
+        }
         hoverPillEl.style.left = `${e.clientX}px`;
         hoverPillEl.style.top = `${e.clientY}px`;
         hoverPillEl.hidden = false;
@@ -6458,6 +6566,10 @@
       announce(nextMuted ? 'Audio muted' : 'Audio enabled');
     });
 
+    bigBenStopBtn.addEventListener('click', () => {
+      setBigBenStopped(!bigBenStopped, true);
+    });
+
     challengeStartBtn.addEventListener('click', () => {
       audio.ensure();
       startChallenge(Number(pieceSelect.value));
@@ -6537,6 +6649,9 @@
       updateClockReadout();
       announce(clockAutoRingEnabled ? 'Automatic clock chiming enabled' : 'Automatic clock chiming disabled');
     });
+    clockStopBigBenEl.addEventListener('change', () => {
+      setBigBenStopped(clockStopBigBenEl.checked, true);
+    });
     document.addEventListener('pointerdown', (e) => {
       if (clockPopoverEl.hidden) return;
       if (clockPopoverEl.contains(e.target) || clockBtnEl.contains(e.target)) return;
@@ -6563,10 +6678,12 @@
 
       if (e.code in KEY_BELL_MAP) {
         if (e.repeat) return;
+        const bellIdx = KEY_BELL_MAP[e.code];
+        if (bellIdx === 4 && bigBenStopped) return;
         // Prevent Space from double-triggering focused toolbar buttons
         if (e.code === 'Space') e.preventDefault();
         audio.ensure();
-        strikeBell(KEY_BELL_MAP[e.code], true);
+        strikeBell(bellIdx, true);
         return;
       }
 
@@ -6776,6 +6893,7 @@
       for (let i = 0; i < challenge.notes.length; i++) {
         const n = challenge.notes[i];
         if (n.state !== 'pending') continue;
+        if (bigBenStopped && n.bell === 4) continue;
         const dt = n.t - nowElapsed;
         if (dt > travelSec) continue;
         if (dt < -0.30) {
@@ -6902,6 +7020,7 @@
         for (let i = 0; i < autoChimeSchedule.length; i++) {
           const ev = autoChimeSchedule[i];
           const bIdx = ev.bell;
+          if (bIdx === 4 && bigBenStopped) continue;
           const isBig = bIdx === 4;
           const maxWin = isBig ? 2.15 : 0.70;
           const dtSec = (ev.tPerf - nowPerf) * 0.001;
@@ -6922,6 +7041,7 @@
           const n = challenge.notes[i];
           if (n.state !== 'pending') continue;
           const bIdx = n.bell;
+          if (bIdx === 4 && bigBenStopped) continue;
           const isBig = bIdx === 4;
           const maxWin = isBig ? 1.45 : 0.65;
           const dtSec = n.t - tNowCh;

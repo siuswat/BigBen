@@ -700,9 +700,9 @@
 
     .console-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.38fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      width: min(96vw, 760px);
+      width: min(96vw, 600px);
       pointer-events: auto;
     }
 
@@ -729,15 +729,6 @@
     .bell-key:hover {
       border-color: var(--brass-bright);
       background: linear-gradient(180deg, rgba(64, 50, 32, 0.95) 0%, rgba(28, 30, 39, 0.96) 100%);
-    }
-
-    .bell-key.bell-bigben {
-      border-color: rgba(245, 212, 130, 0.62);
-      background: linear-gradient(180deg, rgba(84, 58, 25, 0.95) 0%, rgba(34, 24, 15, 0.96) 100%);
-    }
-
-    .bell-key.bell-bigben:hover {
-      background: linear-gradient(180deg, rgba(108, 74, 30, 0.96) 0%, rgba(44, 30, 17, 0.97) 100%);
     }
 
     .bell-key.is-cued {
@@ -1105,11 +1096,6 @@
           <span class="bell-kbd">4 / F</span>
           <span class="bell-name">Bell 4</span>
           <span class="bell-note">B3</span>
-        </button>
-        <button type="button" class="bell-key bell-bigben" data-bell="4" aria-label="Big Ben Great Bell, note E 3, keys Space, 5, or G">
-          <span class="bell-kbd">Space / G</span>
-          <span class="bell-name">BIG BEN</span>
-          <span class="bell-note">E3 · Great Bell</span>
         </button>
       </div>
     </footer>
@@ -6738,7 +6724,7 @@
 
     function drawNoteHighway(nowElapsed) {
       highwayCtx.clearRect(0, 0, highwayCanvas.width, highwayCanvas.height);
-      if (gameMode !== 'challenge') return;
+      if (gameMode !== 'challenge' || !bellButtons.length) return;
 
       const stageRect = highwayCanvas.getBoundingClientRect();
       const chBarEl = document.querySelector('.challenge-bar');
@@ -6747,7 +6733,7 @@
       const hitLineY = bellButtons[0].getBoundingClientRect().top - 10;
       const travelSec = 2.05;
 
-      // Compute exact lane centers & widths aligned to the 5 brass buttons
+      // Compute exact lane centers & widths aligned to the 4 quarter-bell buttons
       const lanes = bellButtons.map((btn) => {
         const r = btn.getBoundingClientRect();
         return {
@@ -6756,23 +6742,29 @@
           cx: (r.left + r.width * 0.5 - stageRect.left) * dpr
         };
       });
+      const spanLeft = lanes[0].x;
+      const spanRight = lanes[lanes.length - 1].x + lanes[lanes.length - 1].w;
+      const bigBenLane = {
+        x: spanLeft,
+        w: spanRight - spanLeft,
+        cx: (spanLeft + spanRight) * 0.5
+      };
 
       const yTop = topLimitY * dpr;
       const yHit = hitLineY * dpr;
       const laneHeightPx = Math.max(10, yHit - yTop);
 
       // Subtle translucent dark lane guide tracks
-      lanes.forEach((ln, idx) => {
-        const isBig = idx === 4;
+      lanes.forEach((ln) => {
         const grad = highwayCtx.createLinearGradient(0, yTop, 0, yHit);
         grad.addColorStop(0, 'rgba(12, 16, 24, 0.0)');
-        grad.addColorStop(0.25, isBig ? 'rgba(42, 30, 15, 0.34)' : 'rgba(15, 20, 29, 0.30)');
-        grad.addColorStop(1, isBig ? 'rgba(64, 45, 20, 0.55)' : 'rgba(18, 24, 34, 0.50)');
+        grad.addColorStop(0.25, 'rgba(15, 20, 29, 0.30)');
+        grad.addColorStop(1, 'rgba(18, 24, 34, 0.50)');
         highwayCtx.fillStyle = grad;
         highwayCtx.fillRect(ln.x + 2 * dpr, yTop, ln.w - 4 * dpr, laneHeightPx);
 
         // Hit target bar right above each bell key
-        highwayCtx.fillStyle = isBig ? 'rgba(245, 212, 130, 0.45)' : 'rgba(226, 180, 86, 0.32)';
+        highwayCtx.fillStyle = 'rgba(226, 180, 86, 0.32)';
         highwayCtx.fillRect(ln.x + 4 * dpr, yHit - 2 * dpr, ln.w - 8 * dpr, 3 * dpr);
       });
 
@@ -6797,10 +6789,10 @@
 
         const progress = 1 - dt / travelSec;
         const ny = yTop + progress * laneHeightPx;
-        const ln = lanes[n.bell];
         const isBig = n.bell === 4;
+        const ln = lanes[n.bell] || bigBenLane;
         const barW = ln.w - 14 * dpr;
-        const barH = (isBig ? 18 : 14) * dpr;
+        const barH = (isBig ? 22 : 14) * dpr;
         const barX = ln.cx - barW * 0.5;
         const barY = ny - barH * 0.5;
 
@@ -6822,12 +6814,21 @@
         highwayCtx.lineWidth = 1.5 * dpr;
         highwayCtx.strokeStyle = 'rgba(255, 248, 224, 0.85)';
         highwayCtx.stroke();
+        if (isBig) {
+          highwayCtx.fillStyle = '#1b1307';
+          highwayCtx.font = `700 ${Math.round(11 * dpr)}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+          highwayCtx.textAlign = 'center';
+          highwayCtx.textBaseline = 'middle';
+          highwayCtx.fillText('BIG BEN · SPACE', ln.cx, ny + 0.5 * dpr);
+        }
         highwayCtx.restore();
       }
 
       for (let b = 0; b < 5; b++) {
         bellAnim[b].cueGlow = cueFlags[b];
-        bellButtons[b].classList.toggle('is-cued', cueFlags[b] > 0.25);
+        if (bellButtons[b]) {
+          bellButtons[b].classList.toggle('is-cued', cueFlags[b] > 0.25);
+        }
       }
 
       // Check completion

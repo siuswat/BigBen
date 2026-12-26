@@ -756,6 +756,25 @@
       cursor: not-allowed;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
+    .console-grid.hk-mode {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(92vw, 340px);
+    }
+
+    .bell-key.bell-hk {
+      border-color: rgba(235, 168, 118, 0.68);
+      background: linear-gradient(180deg, rgba(112, 46, 36, 0.95) 0%, rgba(42, 22, 20, 0.96) 100%);
+    }
+
+    .bell-key.bell-hk:hover:not(:disabled) {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, rgba(138, 58, 44, 0.96) 0%, rgba(56, 28, 24, 0.97) 100%);
+    }
+
     .bell-key.is-cued {
       border-color: var(--brass-bright);
       box-shadow: 0 0 0 2px rgba(245, 212, 130, 0.45), 0 6px 18px rgba(226, 180, 86, 0.3);
@@ -993,12 +1012,17 @@
   <div class="app-shell">
     <header class="hud-top">
       <div class="brand-group">
-        <h1>Big Ben</h1>
+        <h1 id="brand-title">Big Ben</h1>
         <button type="button" id="clock-btn" class="clock-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="clock-popover" title="Set custom clock time">
           <time id="clock-readout" class="clock-readout" aria-label="Westminster clock time" datetime="12:00:00">12:00:00</time>
           <span id="clock-mode-dot" class="clock-mode-dot" aria-hidden="true"></span>
           <span class="clock-edit-label" aria-hidden="true">Set Time</span>
         </button>
+      </div>
+
+      <div class="hud-panel" role="group" aria-label="Clock tower location">
+        <button type="button" class="hud-btn" id="tower-london" data-tower="london" aria-pressed="true">Big Ben</button>
+        <button type="button" class="hud-btn" id="tower-hongkong" data-tower="hongkong" aria-pressed="false">Hong Kong</button>
       </div>
 
       <div class="hud-panel" role="group" aria-label="Game mode">
@@ -1024,7 +1048,7 @@
 
     <section id="clock-popover" class="clock-popover" role="dialog" aria-label="Set Westminster clock time" hidden>
       <div class="clock-popover-head">
-        <h2 class="clock-popover-title">Westminster Clock <span id="clock-source-badge" class="clock-badge">Live</span></h2>
+        <h2 class="clock-popover-title"><span id="clock-popover-name">Westminster Clock</span> <span id="clock-source-badge" class="clock-badge">Live</span></h2>
         <button type="button" id="clock-close-btn" class="clock-close-btn" aria-label="Close clock settings">&times;</button>
       </div>
       <form id="clock-form" class="clock-form">
@@ -1049,9 +1073,9 @@
         <div class="clock-toggles">
           <label class="clock-toggle" for="clock-auto-ring">
             <input type="checkbox" id="clock-auto-ring" checked>
-            <span>Ring automatically at :15, :30, :45 &amp; :00</span>
+            <span id="clock-auto-ring-label">Ring automatically at :15, :30, :45 &amp; :00</span>
           </label>
-          <label class="clock-toggle" for="clock-stop-bigben">
+          <label class="clock-toggle" id="clock-stop-bigben-row" for="clock-stop-bigben">
             <input type="checkbox" id="clock-stop-bigben" checked>
             <span>Stop Big Ben bell from ringing</span>
           </label>
@@ -1108,7 +1132,7 @@
     </main>
 
     <footer class="bell-console" aria-label="Westminster bell console">
-      <div class="console-hint">Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
+      <div class="console-hint" id="console-hint">Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
       <div class="console-grid" id="console-grid">
         <button type="button" class="bell-key" data-bell="0" aria-label="Bell 1, note G sharp 4, keys 1 or A">
           <span class="bell-kbd">1 / A</span>
@@ -1134,6 +1158,11 @@
           <span class="bell-kbd">Space / G</span>
           <span class="bell-name">BIG BEN</span>
           <span class="bell-note">E3 · Stopped</span>
+        </button>
+        <button type="button" class="bell-key bell-hk" id="hk-bell-btn" data-hk-bell="5" hidden aria-label="Hong Kong Clock Tower 1919 Great Bell, note E flat, keys Space, 1, or G">
+          <span class="bell-kbd">Space / 1</span>
+          <span class="bell-name">HK CLOCK TOWER BELL</span>
+          <span class="bell-note">E♭ · 1919 John Taylor Bell</span>
         </button>
       </div>
     </footer>
@@ -1163,6 +1192,7 @@
             <li>Drag on the 3D scene to orbit · Mouse wheel or pinch to zoom</li>
             <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to orbit · <kbd>+</kbd> / <kbd>-</kbd> to zoom</li>
             <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, <strong>Gears</strong>, and <strong>Belfry</strong></li>
+            <li>Use the <strong>Big Ben / Hong Kong</strong> switcher to visit the 1915 Former KCR Clock Tower in Tsim Sha Tsui, with the 1919 John Taylor 1-tonne E♭ bell restored inside the top open octagonal belfry, surrounded by the Cultural Centre, Reflecting Pool, Space Museum, Star Ferry Pier, Victoria Harbour, and the Hong Kong Island skyline</li>
             <li>Watch pedestrians along Westminster Bridge, Parliament Square, and the Embankment react as each bell's sound wave reaches them</li>
           </ul>
         </div>
@@ -1241,6 +1271,56 @@
       });
     });
 
+    const HK_BELL_INFO = {
+      id: 5,
+      name: 'HK Clock Tower Bell',
+      note: 'E♭',
+      freq: 311.1,
+      keyLabel: 'Space / 1',
+      radius: 0.88,
+      height: 1.48,
+      pos: [0.0, 31.15, 0.0],
+      color: [0.56, 0.43, 0.25],
+      decay: 23.0
+    };
+
+    const HK_HAMMER_SPEC = (() => {
+      const R = HK_BELL_INFO.radius;
+      const H = HK_BELL_INFO.height;
+      const azimuth = 0.25;
+      const dirX = Math.cos(azimuth);
+      const dirZ = Math.sin(azimuth);
+      const pivot = [
+        HK_BELL_INFO.pos[0] + dirX * (0.14 * R),
+        HK_BELL_INFO.pos[1] + 0.08 * H,
+        HK_BELL_INFO.pos[2] + dirZ * (0.14 * R)
+      ];
+      const lugLocal0 = [0.96 * R, -1.36 * R];
+      const sheaveLocal = [1.72 * R, -1.04 * R];
+      const bufferLocal = [0.76 * R, -1.33 * R];
+      const anchorOut = 1.70 * R;
+      const restA = 0.055;
+      const cosR = Math.cos(restA), sinR = Math.sin(restA);
+      const rx = lugLocal0[0] * cosR - lugLocal0[1] * sinR;
+      const ry = lugLocal0[0] * sinR + lugLocal0[1] * cosR;
+      const restCableLen = Math.hypot(sheaveLocal[0] - rx, sheaveLocal[1] - ry);
+      return {
+        bellId: 5,
+        azimuth,
+        dirX,
+        dirZ,
+        R,
+        H,
+        pivot,
+        floorY: 28.50,
+        lugLocal0,
+        sheaveLocal,
+        bufferLocal,
+        anchorOut,
+        restCableLen
+      };
+    })();
+
     const SKY_MOODS = [
       {
         name: 'Dusk',
@@ -1307,6 +1387,14 @@
       clock:       { yaw: 0.32, pitch:  0.08, dist: 16.5, targetX: 0.0, targetY: 30.2, targetZ:  0.0 },
       gears:       { yaw: 0.42, pitch:  0.16, dist:  6.45, targetX: 0.0, targetY: 29.30, targetZ: 0.0 },
       belfry:      { yaw: 0.20, pitch:  0.04, dist:  7.2, targetX: 0.0, targetY: 37.65, targetZ:  0.0 }
+    };
+
+    const CAM_PRESETS_HK = {
+      westminster: { yaw: 0.44, pitch: 0.10, dist: 76.0, targetX: 4.5, targetY: 17.5, targetZ: -2.0 },
+      street:      { yaw: 3.30, pitch: 0.03, dist: 48.0, targetX: 0.5, targetY: 18.8, targetZ:  2.0 },
+      clock:       { yaw: 0.34, pitch: 0.06, dist: 14.2, targetX: 0.0, targetY: 23.6, targetZ:  0.0 },
+      gears:       { yaw: 0.46, pitch: 0.22, dist:  5.8, targetX: 0.0, targetY: 22.35, targetZ: 0.0 },
+      belfry:      { yaw: 0.02, pitch: 0.03, dist:  6.4, targetX: 0.0, targetY: 30.25, targetZ: 0.0 }
     };
 
     function bridgeY(z) {
@@ -1714,6 +1802,35 @@
           [2785.00, 0.075, 0.65, 0.0015, 0.0035],
           [3420.00, 0.045, 0.35, 0.0015, 0.0035]
         ]
+      },
+      {
+        name: 'Hong Kong Clock Tower (1919 John Taylor Bell)',
+        note: 'E♭',
+        strikeHz: 311.1,
+        nominalHz: 622.3,
+        voiceGain: 0.44,
+        wetSend: 0.96,
+        impact: [
+          { freq: 260.0, q: 1.4, amp: 0.48, dec: 0.068, shaper: false },
+          { freq: 1180.0, q: 3.1, amp: 0.38, dec: 0.046, shaper: false },
+          { freq: 2480.0, q: 2.5, amp: 0.24, dec: 0.026, shaper: true }
+        ],
+        partials: [
+          [155.56, 0.56, 22.0, 0.030, 0],
+          [155.82, 0.22, 20.5, 0.030, 0],
+          [311.13, 0.86, 17.5, 0.009, 0],
+          [311.65, 0.34, 16.5, 0.009, 0],
+          [369.99, 0.44, 18.0, 0.011, 0],
+          [370.85, 0.16, 16.0, 0.011, 0],
+          [466.16, 0.26, 11.5, 0.008, 0],
+          [622.25, 0.94, 13.5, 0.004, 0.0030],
+          [623.60, 0.52, 12.2, 0.004, 0.0030],
+          [933.40, 0.54, 8.2, 0.003, 0.0032],
+          [1244.50, 0.38, 5.4, 0.0025, 0.0032],
+          [1661.20, 0.22, 3.1, 0.002, 0.0032],
+          [2080.00, 0.14, 1.8, 0.0018, 0.0032],
+          [2630.00, 0.08, 0.95, 0.0015, 0.0032]
+        ]
       }
     ];
 
@@ -1968,7 +2085,7 @@
 
       _triggerVoice(ctx, dryDest, wetDest, now, bellIndex, velocity = 1.0, hammerSlot = 0, deterministic = false) {
         const spec = BELL_ACOUSTICS[bellIndex];
-        const info = BELL_INFO[bellIndex];
+        const info = bellIndex === 5 ? HK_BELL_INFO : BELL_INFO[bellIndex];
         if (!spec || !info) return null;
 
         const vel = Math.min(1.15, Math.max(0.5, velocity));
@@ -1977,7 +2094,7 @@
 
         const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
         if (panner) {
-          let pan = bellIndex === 4 ? 0 : info.pos[0] * 0.22;
+          let pan = (bellIndex === 4 || bellIndex === 5) ? 0 : info.pos[0] * 0.22;
           if (bellIndex === 3) {
             pan += (hammerSlot % 2 === 0 ? -0.09 : 0.09);
           }
@@ -2129,7 +2246,7 @@
         }
         return {
           bellIndex,
-          note: Array.isArray(bellIndex) ? 'CHORD' : BELL_INFO[bellIndex]?.note,
+          note: Array.isArray(bellIndex) ? 'CHORD' : (bellIndex === 5 ? HK_BELL_INFO : BELL_INFO[bellIndex])?.note,
           sampleRate: buf.sampleRate,
           length: buf.length,
           peak,
@@ -2382,6 +2499,53 @@
         this.addSphere(cx + canopyR * 0.16, cy + canopyR * 0.02, cz + canopyR * 0.50, canopyR * 0.66, 8, 6, shadeD);
         this.addSphere(cx - canopyR * 0.24, cy + canopyR * 0.06, cz - canopyR * 0.46, canopyR * 0.65, 8, 6, shadeB);
         this.addSphere(cx + canopyR * 0.08, cy + canopyR * 0.46, cz + canopyR * 0.14, canopyR * 0.64, 8, 6, shadeC);
+        this.setSurface(prevSurf, prevRough);
+      }
+
+      addPalmTree(cx, yBase, cz, height = 8.4) {
+        const prevSurf = this._surfaceType;
+        const prevRough = this._roughness;
+        const curbCol = [0.74, 0.72, 0.68];
+        const soilCol = [0.22, 0.17, 0.12];
+        const trunkCol = [0.49, 0.46, 0.41];
+        const crownCol = [0.18, 0.42, 0.20];
+        const frondA = [0.14, 0.40, 0.18];
+        const frondB = [0.20, 0.48, 0.21];
+
+        this.setSurface(6, 0.84);
+        this.addCylinder(cx, yBase + 0.08, cz, 0.78, 0.82, 0.16, 6, curbCol);
+        this.setSurface(0, 0.96);
+        this.addCylinder(cx, yBase + 0.10, cz, 0.58, 0.58, 0.12, 6, soilCol);
+
+        // Slender Royal Palm trunk + smooth green crownshaft
+        const t1 = height * 0.46;
+        const t2 = height * 0.36;
+        const csH = height * 0.18;
+        this.setSurface(0, 0.88);
+        this.addCylinder(cx, yBase + t1 * 0.5, cz, 0.28, 0.22, t1, 6, trunkCol);
+        this.addCylinder(cx, yBase + t1 + t2 * 0.5, cz, 0.22, 0.16, t2, 6, trunkCol);
+        this.setSurface(7, 0.78);
+        const topY = yBase + t1 + t2;
+        this.addCylinder(cx, topY + csH * 0.42, cz, 0.17, 0.13, csH, 6, crownCol);
+
+        // 7 radiating arched emerald-green palm fronds (double-sided tapered quads)
+        const crownY = topY + csH * 0.78;
+        const frondLen = height * 0.34;
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2 + (cx * 0.13);
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const px = -sa, pz = ca;
+          const col = i % 2 === 0 ? frondA : frondB;
+          const p0L = [cx + px * 0.10, crownY, cz + pz * 0.10];
+          const p0R = [cx - px * 0.10, crownY, cz - pz * 0.10];
+          const p1L = [cx + ca * frondLen * 0.52 + px * 0.38, crownY + 0.48, cz + sa * frondLen * 0.52 + pz * 0.38];
+          const p1R = [cx + ca * frondLen * 0.52 - px * 0.38, crownY + 0.48, cz + sa * frondLen * 0.52 - pz * 0.38];
+          const p2  = [cx + ca * frondLen, crownY - 0.58, cz + sa * frondLen];
+          this.addQuad(p0L, p0R, p1R, p1L, 0, 1, 0, col);
+          this.addQuad(p1L, p0L, p0R, p1R, 0, -1, 0, col);
+          this.addTri(p1L, p1R, p2, 0, 0.8, 0, col);
+          this.addTri(p1R, p1L, p2, 0, -0.8, 0, col);
+        }
         this.setSurface(prevSurf, prevRough);
       }
 
@@ -3223,6 +3387,110 @@
       return tex;
     }
 
+    function createHKClockDialTexture(gl) {
+      const size = 1024;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const g = c.getContext('2d');
+      const cx = size * 0.5, cy = size * 0.5;
+      const rOuter = size * 0.48;
+
+      // Pale grey Kowloon granite spandrel surround
+      g.fillStyle = '#c8c4bc';
+      g.fillRect(0, 0, size, size);
+      g.strokeStyle = 'rgba(54, 50, 44, 0.35)';
+      g.lineWidth = 10;
+      g.strokeRect(5, 5, size - 10, size - 10);
+
+      // Dark cast-iron circular bezel ring
+      g.beginPath();
+      g.arc(cx, cy, rOuter, 0, Math.PI * 2);
+      g.fillStyle = '#1e2022';
+      g.fill();
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.96, 0, Math.PI * 2);
+      g.strokeStyle = '#3a3d40';
+      g.lineWidth = 8;
+      g.stroke();
+
+      // Luminous cream-white opal clock face
+      const opal = g.createRadialGradient(cx, cy, 16, cx, cy, rOuter * 0.91);
+      opal.addColorStop(0, '#fffdf6');
+      opal.addColorStop(0.68, '#f5efe2');
+      opal.addColorStop(1, '#e4dcc8');
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.91, 0, Math.PI * 2);
+      g.fillStyle = opal;
+      g.fill();
+
+      // Sharp outer railway minute track rings
+      g.strokeStyle = '#121316';
+      g.lineWidth = 10;
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.885, 0, Math.PI * 2);
+      g.stroke();
+      g.lineWidth = 5;
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.825, 0, Math.PI * 2);
+      g.stroke();
+
+      // 60 sharp black minute ticks (bolder at 5-minute marks)
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
+        const isFive = i % 5 === 0;
+        const r0 = rOuter * (isFive ? 0.812 : 0.826);
+        const r1 = rOuter * 0.885;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+        g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        g.strokeStyle = '#121316';
+        g.lineWidth = isFive ? 12 : 5;
+        g.stroke();
+      }
+
+      // Bold classical black serif Roman numerals with authentic IIII (per LCSD)
+      const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+      g.fillStyle = '#101215';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = '700 84px Georgia, "Times New Roman", serif';
+      numerals.forEach((num, idx) => {
+        const a = (idx / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.save();
+        g.translate(cx + Math.cos(a) * rOuter * 0.67, cy + Math.sin(a) * rOuter * 0.67);
+        g.rotate(a + Math.PI * 0.5);
+        g.fillText(num, 0, 2);
+        g.restore();
+      });
+
+      // Thin inner chapter ring & subtle dark center boss
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.51, 0, Math.PI * 2);
+      g.strokeStyle = '#1a1c20';
+      g.lineWidth = 4;
+      g.stroke();
+
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.055, 0, Math.PI * 2);
+      g.fillStyle = '#1a1c20';
+      g.fill();
+      g.lineWidth = 4;
+      g.strokeStyle = '#5a4e38';
+      g.stroke();
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      return tex;
+    }
+
     /* =========================================================================
        6. SHADERS & WEBGL 1 RENDERING ENGINE
        ========================================================================= */
@@ -3712,6 +3980,23 @@
             bumpScale = 0.35;
             albedo *= 0.80 + 0.36 * lf;
             if (roughIn < 0.0) rough = 0.88;
+          } else if (surf >= 8.5) {
+            // 9: Modern Hong Kong Curtain-Wall Glass Skyscraper (reflective glazing + spandrel bands + sparse lit offices)
+            float cu = fract((vWorldPos.x + vWorldPos.z) * 0.65);
+            float cv = fract(vWorldPos.y * 0.42);
+            float paneMask = step(0.28, cv) * smoothstep(0.0, 0.06, cu) * smoothstep(1.0, 0.94, cu);
+            vec3 offId = vec3(floor((vWorldPos.x + vWorldPos.z) * 0.32), floor(vWorldPos.y * 0.42), floor((vWorldPos.x - vWorldPos.z) * 0.28));
+            float offOcc = hash31(offId);
+            float offTint = hash31(offId + vec3(13.7, 5.3, 21.1));
+            float nightWin = smoothstep(0.18, 0.76, uDialGlow);
+            float litOffice = step(0.74, offOcc) * nightWin;
+            vec3 offCol = mix(vec3(0.84, 0.93, 1.0), vec3(1.0, 0.84, 0.52), smoothstep(0.35, 0.85, offTint));
+            vec3 spandrelCol = albedo * 0.28;
+            vec3 glassCol = mix(albedo * 0.46, toLinear(offCol), litOffice * 0.86);
+            albedo = mix(spandrelCol, glassCol, paneMask);
+            emissive = emissive * paneMask * litOffice * (0.44 + 0.42 * offOcc);
+            rough = mix(0.34, 0.08, paneMask);
+            metallic = mix(0.42, 0.26, paneMask);
           } else if (surf >= 7.5) {
             // 8: Aged Whitechapel Foundry Cast Bell Bronze (lathe rings + subtle verdigris patina)
             float ringY = sin(vWorldPos.y * 95.0) * 0.5 + 0.5;
@@ -3963,6 +4248,7 @@
         uniform vec3 uWaterBase;
         uniform float uKeyIntensity;
         uniform float uAmbIntensity;
+        uniform float uSceneMode;
 
         float whash(vec2 p) {
           return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -3994,7 +4280,7 @@
           float dist = length(uCamPos - vWorldPos);
           float detailFade = 1.0 / (1.0 + dist * 0.018);
 
-          // Domain-warped multi-octave Thames ripples + cross-swell
+          // Domain-warped multi-octave ripples + cross-swell
           vec2 warp = vec2(wnoise(p * 0.35 + vec2(uTime * 0.22, -uTime * 0.14)), wnoise(p * 0.32 - vec2(uTime * 0.18, uTime * 0.20))) - 0.5;
           vec2 pw = p + warp * 0.85;
           float w1 = sin(pw.x * 0.46 + uTime * 1.45 + pw.y * 0.18) * 0.028;
@@ -4008,12 +4294,19 @@
           float capZ = (fz - f0) * 0.24 * detailFade;
           vec3 N = normalize(vec3(w1 + w3 + capX, 1.0, w2 - w3 + capZ));
 
-          // Westminster Bridge deck shadow attenuation & embankment wall waterline AO
-          float bx = smoothstep(7.2, 8.8, vWorldPos.x) * smoothstep(18.8, 17.2, vWorldPos.x);
-          float bz = smoothstep(7.2, 9.2, vWorldPos.z) * smoothstep(97.0, 93.0, vWorldPos.z);
-          float bridgeShadow = 1.0 - 0.72 * (bx * bz);
-          float bankAO = mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 7.4)))
-                       * mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 96.0)));
+          // Waterline AO & bridge shadow (London Thames vs Hong Kong Victoria Harbour)
+          float bridgeShadow = 1.0;
+          float bankAO = 1.0;
+          if (uSceneMode < 0.5) {
+            float bx = smoothstep(7.2, 8.8, vWorldPos.x) * smoothstep(18.8, 17.2, vWorldPos.x);
+            float bz = smoothstep(7.2, 9.2, vWorldPos.z) * smoothstep(97.0, 93.0, vWorldPos.z);
+            bridgeShadow = 1.0 - 0.72 * (bx * bz);
+            bankAO = mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 7.4)))
+                   * mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 96.0)));
+          } else {
+            bankAO = mix(0.50, 1.0, smoothstep(0.0, 3.4, abs(vWorldPos.z - 12.0)))
+                   * mix(0.50, 1.0, smoothstep(0.0, 3.8, abs(vWorldPos.z - 126.0)));
+          }
 
           vec3 V = normalize(uCamPos - vWorldPos);
           vec3 sdir = normalize(uSunDir);
@@ -4035,17 +4328,44 @@
           float sunGlint = pow(rdS, 260.0) * 2.2 + pow(rdS, 32.0) * 0.25;
           skyRef += sunLin * sunGlint * (0.65 + 0.55 * uKeyIntensity) * bridgeShadow * bankAO;
 
-          // Crisp broken golden shimmer reflections of Elizabeth Tower, clock dial & bridge lamps
+          // Night/Dusk shimmer reflections
           float rippleBreak = N.x * 3.2;
-          float towerReflect = exp(-abs(vWorldPos.x + rippleBreak) * 0.14) * exp(-max(0.0, vWorldPos.z - 7.0) * 0.024);
-          float dialReflect = exp(-abs(vWorldPos.x + rippleBreak * 0.65) * 0.28) * exp(-pow((vWorldPos.z - 34.0) * 0.06, 2.0));
-          float bridgeMask = smoothstep(6.0, 12.0, vWorldPos.z) * smoothstep(98.0, 90.0, vWorldPos.z);
-          float bridgeReflect = exp(-abs(vWorldPos.x - 13.0 + rippleBreak * 0.85) * 0.14) * bridgeMask * (0.45 + 0.55 * sin(vWorldPos.z * 0.35) * sin(vWorldPos.z * 0.35));
-          float bankReflect = exp(-abs(vWorldPos.z - 7.4) * 0.24) * (0.4 + 0.6 * sin(vWorldPos.x * 0.38) * sin(vWorldPos.x * 0.38));
           float shimmer = 0.52 + 0.48 * sin(p.y * 2.8 + uTime * 3.3 + p.x * 1.5);
           float nightAmt = clamp(uFloodLight * 0.85, 0.0, 1.15);
-          skyRef += vec3(1.0, 0.54, 0.16) * (towerReflect * 0.46 + bridgeReflect * 0.38 + bankReflect * 0.22) * shimmer * nightAmt * bankAO;
-          skyRef += vec3(1.0, 0.84, 0.46) * dialReflect * 0.42 * shimmer * nightAmt;
+          if (uSceneMode < 0.5) {
+            float towerReflect = exp(-abs(vWorldPos.x + rippleBreak) * 0.14) * exp(-max(0.0, vWorldPos.z - 7.0) * 0.024);
+            float dialReflect = exp(-abs(vWorldPos.x + rippleBreak * 0.65) * 0.28) * exp(-pow((vWorldPos.z - 34.0) * 0.06, 2.0));
+            float bridgeMask = smoothstep(6.0, 12.0, vWorldPos.z) * smoothstep(98.0, 90.0, vWorldPos.z);
+            float bridgeReflect = exp(-abs(vWorldPos.x - 13.0 + rippleBreak * 0.85) * 0.14) * bridgeMask * (0.45 + 0.55 * sin(vWorldPos.z * 0.35) * sin(vWorldPos.z * 0.35));
+            float bankReflect = exp(-abs(vWorldPos.z - 7.4) * 0.24) * (0.4 + 0.6 * sin(vWorldPos.x * 0.38) * sin(vWorldPos.x * 0.38));
+            skyRef += vec3(1.0, 0.54, 0.16) * (towerReflect * 0.46 + bridgeReflect * 0.38 + bankReflect * 0.22) * shimmer * nightAmt * bankAO;
+            skyRef += vec3(1.0, 0.84, 0.46) * dialReflect * 0.42 * shimmer * nightAmt;
+          } else {
+            // Organic harbour shimmer (avoids diagonal sine striping across Victoria Harbour)
+            float hkRip = 0.58 + 0.42 * wnoise(vec2(p.x * 0.45 + rippleBreak * 0.5, p.y * 1.15 - uTime * 1.6));
+            float hkFine = 0.70 + 0.30 * wnoise(vec2(p.x * 1.3 - uTime * 0.7, p.y * 2.6 + uTime * 2.1));
+            float hkShimmer = hkRip * hkFine;
+            // Warm terracotta-gold reflection of Hong Kong Clock Tower & Star Ferry Pier emerald-white lights
+            float hkTowerRef = exp(-abs(vWorldPos.x + rippleBreak) * 0.16) * exp(-max(0.0, vWorldPos.z - 12.0) * 0.028);
+            float pierRef = exp(-abs(vWorldPos.x + 21.8 + rippleBreak * 0.8) * 0.11) * exp(-max(0.0, vWorldPos.z - 26.0) * 0.045);
+            float klnPromRef = exp(-abs(vWorldPos.z - 12.2) * 0.22) * (0.45 + 0.55 * sin(vWorldPos.x * 0.35) * sin(vWorldPos.x * 0.35));
+            skyRef += vec3(1.0, 0.56, 0.22) * (hkTowerRef * 0.46 + klnPromRef * 0.26) * hkShimmer * nightAmt * bankAO;
+            skyRef += vec3(0.32, 0.94, 0.64) * pierRef * 0.36 * hkShimmer * nightAmt * bankAO;
+
+            // Vibrant multi-colored Victoria Harbour Central / Wan Chai skyline ribbons (z = 52 .. 126)
+            float hkBand = smoothstep(48.0, 74.0, vWorldPos.z) * smoothstep(130.0, 122.0, vWorldPos.z);
+            float xR = vWorldPos.x + rippleBreak * 1.15;
+            float rGold = exp(-pow(sin(xR * 0.068) * 2.2, 2.0));
+            float rCyan = exp(-pow(sin(xR * 0.095 + 1.2) * 2.4, 2.0));
+            float rRose = exp(-pow(sin(xR * 0.082 + 2.7) * 2.6, 2.0));
+            float rEmer = exp(-pow(sin(xR * 0.112 + 4.1) * 2.5, 2.0));
+            float harbDepth = smoothstep(48.0, 122.0, vWorldPos.z);
+            vec3 skylineRef = vec3(1.0, 0.78, 0.32) * rGold
+                            + vec3(0.24, 0.88, 1.0) * rCyan
+                            + vec3(1.0, 0.32, 0.56) * rRose
+                            + vec3(0.26, 0.94, 0.66) * rEmer;
+            skyRef += skylineRef * hkBand * (0.12 + 0.26 * harbDepth) * hkShimmer * nightAmt * bankAO;
+          }
 
           // Seamless aerial perspective + river mist matching mainProg & skyProg horizon
           vec3 viewDir = normalize(vWorldPos - uCamPos);
@@ -5911,13 +6231,879 @@
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ringMesh.ibo);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(rIdx), gl.STATIC_DRAW);
 
+      /* =======================================================================
+         HONG KONG CLOCK TOWER (1915 Former KCR Terminus) & TSIM SHA TSUI
+         ======================================================================= */
+      const HK_LAMP_POOLS = [];
+      const HK_LAMP_HALOS = [];
+      const HK_HALOS = [];
+      const hkGranite    = [0.81, 0.79, 0.75];
+      const hkGranLight  = [0.87, 0.85, 0.81];
+      const hkGranDark   = [0.58, 0.56, 0.52];
+      const hkBrick      = [0.64, 0.25, 0.19];
+      const hkBrickDark  = [0.48, 0.18, 0.14];
+      const hkCopper     = [0.25, 0.45, 0.38];
+      const hkBronzeDk   = [0.24, 0.18, 0.13];
+      const hkTeak       = [0.29, 0.17, 0.10];
+      const hkEmerald    = [0.08, 0.42, 0.24];
+      const hkPinkTile   = [0.78, 0.67, 0.62];
+      const hkPinkDark   = [0.60, 0.50, 0.46];
+      const hkWhite      = [0.92, 0.92, 0.90];
+      const hkGlassBlue  = [0.30, 0.44, 0.58];
+      const hkGlassDark  = [0.14, 0.20, 0.28];
+      const hkAsphalt    = [0.17, 0.18, 0.20];
+      const hkPave       = [0.68, 0.66, 0.62];
+      const hkPeakCol    = [0.10, 0.21, 0.15];
+
+      // Small helper to draw an octagonal prism or frustum (8 sides aligned to flats facing +/-X, +/-Z)
+      const addOctFrustum = (mb, cx, cz, y0, y1, r0, r1, col, met = 0.0, em = 0.0) => {
+        const segs = 8;
+        const rot = Math.PI / 8;
+        const base = mb.pos.length / 3;
+        const slope = (r0 - r1) / ((y1 - y0) || 1);
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2 + rot;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const nl = Math.hypot(1, slope) || 1;
+          mb.addVertex(cx + ca * r0, y0, cz + sa * r0, ca / nl, slope / nl, sa / nl, col[0], col[1], col[2], met, em);
+          mb.addVertex(cx + ca * r1, y1, cz + sa * r1, ca / nl, slope / nl, sa / nl, col[0], col[1], col[2], met, em);
+        }
+        for (let i = 0; i < segs; i++) {
+          const a = base + i * 2;
+          mb.idx.push(a, a + 1, a + 3, a, a + 3, a + 2);
+        }
+        const topC = mb.addVertex(cx, y1, cz, 0, 1, 0, col[0], col[1], col[2], met, em);
+        const botC = mb.addVertex(cx, y0, cz, 0, -1, 0, col[0], col[1], col[2], met, em);
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2 + rot;
+          const a1 = ((i + 1) / segs) * Math.PI * 2 + rot;
+          const t0 = mb.addVertex(cx + Math.cos(a0) * r1, y1, cz + Math.sin(a0) * r1, 0, 1, 0, col[0], col[1], col[2], met, em);
+          const t1 = mb.addVertex(cx + Math.cos(a1) * r1, y1, cz + Math.sin(a1) * r1, 0, 1, 0, col[0], col[1], col[2], met, em);
+          mb.idx.push(topC, t1, t0);
+          const b0 = mb.addVertex(cx + Math.cos(a0) * r0, y0, cz + Math.sin(a0) * r0, 0, -1, 0, col[0], col[1], col[2], met, em);
+          const b1 = mb.addVertex(cx + Math.cos(a1) * r0, y0, cz + Math.sin(a1) * r0, 0, -1, 0, col[0], col[1], col[2], met, em);
+          mb.idx.push(botC, b0, b1);
+        }
+      };
+
+      // --- 1) HK Static Tower Mesh (44 m Edwardian Red-Brick & Granite Clock Tower + 7 m Lightning Rod) ---
+      const hkb = new MeshBuilder();
+      // Stepped granite podium (Y = 1.88 .. 2.38)
+      hkb.setSurface(1);
+      hkb.addBox(0, 1.96, 0, 9.0, 0.16, 9.0, hkGranDark);
+      hkb.addBox(0, 2.12, 0, 8.2, 0.16, 8.2, hkGranite);
+      hkb.addBox(0, 2.29, 0, 7.4, 0.18, 7.4, hkGranLight);
+
+      // Rusticated granite ground floor (Y = 2.38 .. 7.4)
+      hkb.setSurface(1);
+      hkb.addBox(0, 4.89, 0, 6.0, 5.02, 6.0, hkGranite);
+      // Rusticated horizontal band grooves
+      for (let ry = 2.95; ry <= 6.85; ry += 0.65) {
+        hkb.addBox(0, ry, 0, 6.12, 0.12, 6.12, hkGranLight);
+      }
+      // Projecting ground floor classical cornice
+      hkb.addBox(0, 7.36, 0, 6.60, 0.34, 6.60, hkGranLight);
+      hkb.addBox(0, 7.62, 0, 6.12, 0.18, 6.12, hkGranDark);
+
+      // Arched doorways (+Z / -Z) with keystones, teak double doors & bronze lanterns
+      [1, -1].forEach((sz) => {
+        hkb.setSurface(1);
+        hkb.addBox(0, 4.10, sz * 3.06, 2.15, 3.25, 0.24, hkGranLight);
+        hkb.addBox(0, 5.82, sz * 3.12, 2.35, 0.26, 0.30, hkGranLight);
+        hkb.addBox(0, 6.08, sz * 3.16, 0.42, 0.42, 0.34, hkGranLight); // keystone
+        hkb.setSurface(0, 0.65);
+        hkb.addBox(0, 3.92, sz * 3.02, 1.48, 2.86, 0.14, hkTeak);
+        hkb.setSurface(0, 0.24);
+        hkb.addBox(-0.18, 3.85, sz * 3.11, 0.06, 0.28, 0.06, gold, 0.85, 0);
+        hkb.addBox( 0.18, 3.85, sz * 3.11, 0.06, 0.28, 0.06, gold, 0.85, 0);
+        // Glowing bronze porch sconces
+        [-1.35, 1.35].forEach((lx) => {
+          hkb.addBox(lx, 4.75, sz * 3.16, 0.22, 0.38, 0.22, hkBronzeDk, 0.72, 0);
+          hkb.addSphere(lx, 4.78, sz * 3.22, 0.12, 6, 5, winWarm, 0.0, 1.05);
+        });
+      });
+      // Commemorative bronze heritage plaque on +Z face
+      hkb.setSurface(0, 0.28);
+      hkb.addBox(1.85, 3.72, 3.08, 0.72, 0.52, 0.08, hkBronzeDk, 0.82, 0);
+      // Pedimented windows (+X / -X) on ground floor
+      [1, -1].forEach((sx) => {
+        hkb.setSurface(1);
+        hkb.addBox(sx * 3.06, 4.45, 0, 0.22, 2.35, 1.72, hkGranLight);
+        hkb.addBox(sx * 3.12, 3.22, 0, 0.28, 0.18, 1.92, hkGranLight);
+        hkb.addBox(sx * 3.14, 5.70, 0, 0.32, 0.22, 2.02, hkGranLight);
+        hkb.addBox(sx * 3.16, 5.95, 0, 0.28, 0.26, 1.25, hkGranLight);
+        hkb.addBox(sx * 3.16, 6.18, 0, 0.24, 0.20, 0.56, hkGranLight);
+        hkb.setSurface(4);
+        hkb.addBox(sx * 3.03, 4.45, 0, 0.14, 1.96, 1.26, winWarm, 0.0, 0.72);
+      });
+
+      // Red-brick main shaft (Y = 7.4 .. 20.4) with pale granite corner quoins
+      hkb.setSurface(2);
+      hkb.addBox(0, 13.9, 0, 5.2, 13.0, 5.2, hkBrick);
+      // Alternating long/short interlocking white-granite corner quoins
+      hkb.setSurface(1);
+      for (let qi = 0; qi < 15; qi++) {
+        const qy = 7.95 + qi * 0.84;
+        const longX = (qi % 2) === 0;
+        const wx = longX ? 0.96 : 0.62;
+        const wz = longX ? 0.62 : 0.96;
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+          hkb.addBox(sx * (2.64 - wx * 0.32), qy, sz * (2.64 - wz * 0.32), wx, 0.52, wz, hkGranLight);
+        });
+      }
+      // Horizontal granite stringcourses
+      [11.6, 16.0, 20.15].forEach((sy) => {
+        hkb.addBox(0, sy, 0, 5.62, 0.28, 5.62, hkGranLight);
+        hkb.addBox(0, sy - 0.18, 0, 5.42, 0.12, 5.42, hkGranDark);
+      });
+      // Staircase windows with white granite architraves, sills & keystones
+      [9.55, 13.8, 18.0].forEach((wy) => {
+        [-1.05, 1.05].forEach((off) => {
+          [1, -1].forEach((s) => {
+            // +/- Z
+            hkb.setSurface(1);
+            hkb.addBox(off, wy, s * 2.62, 0.92, 1.92, 0.14, hkGranLight);
+            hkb.addBox(off, wy - 1.02, s * 2.68, 1.12, 0.16, 0.22, hkGranLight);
+            hkb.addBox(off, wy + 1.04, s * 2.68, 1.08, 0.18, 0.22, hkGranLight);
+            hkb.addBox(off, wy + 1.16, s * 2.72, 0.28, 0.28, 0.24, hkGranLight);
+            hkb.setSurface(4);
+            hkb.addBox(off, wy, s * 2.66, 0.58, 1.54, 0.10, winWarm, 0.0, 0.58);
+            // +/- X
+            hkb.setSurface(1);
+            hkb.addBox(s * 2.62, wy, off, 0.14, 1.92, 0.92, hkGranLight);
+            hkb.addBox(s * 2.68, wy - 1.02, off, 0.22, 0.16, 1.12, hkGranLight);
+            hkb.addBox(s * 2.68, wy + 1.04, off, 0.22, 0.18, 1.08, hkGranLight);
+            hkb.addBox(s * 2.72, wy + 1.16, off, 0.24, 0.28, 0.28, hkGranLight);
+            hkb.setSurface(4);
+            hkb.addBox(s * 2.66, wy, off, 0.10, 1.54, 0.58, winWarm, 0.0, 0.58);
+          });
+        });
+      });
+
+      // Hollow Clock Stage frame (Y = 20.4 .. 27.0, dial center Y = 23.6) + 4 curved balconies
+      hkb.setSurface(1);
+      hkb.addBox(0, 20.60, 0, 6.18, 0.42, 6.18, hkGranLight);
+      hkb.addBox(0, 20.28, 0, 5.76, 0.26, 5.76, hkGranDark);
+      // Dentil brackets under lower clock cornice
+      for (let d = -2.4; d <= 2.41; d += 0.6) {
+        hkb.addBox(d, 20.36,  2.92, 0.22, 0.24, 0.24, hkGranLight);
+        hkb.addBox(d, 20.36, -2.92, 0.22, 0.24, 0.24, hkGranLight);
+        hkb.addBox( 2.92, 20.36, d, 0.24, 0.24, 0.22, hkGranLight);
+        hkb.addBox(-2.92, 20.36, d, 0.24, 0.24, 0.22, hkGranLight);
+      }
+      // 4 semi-circular projecting granite balconies with balusters
+      for (let f = 0; f < 4; f++) {
+        const ang = (f * Math.PI) / 2;
+        const fx = Math.sin(ang), fz = Math.cos(ang);
+        const rx = Math.cos(ang), rz = -Math.sin(ang);
+        const bcx = fx * 2.86, bcz = fz * 2.86;
+        hkb.addCylinder(bcx, 20.78, bcz, 1.38, 1.48, 0.24, 12, hkGranLight);
+        hkb.addCylinder(bcx, 20.52, bcz, 0.72, 1.24, 0.30, 10, hkGranDark);
+        for (let bi = 0; bi <= 6; bi++) {
+          const ba = -Math.PI * 0.46 + (bi / 6) * Math.PI * 0.92;
+          const bx = bcx + fx * Math.cos(ba) * 1.26 + rx * Math.sin(ba) * 1.26;
+          const bz = bcz + fz * Math.cos(ba) * 1.26 + rz * Math.sin(ba) * 1.26;
+          hkb.addCylinder(bx, 21.30, bz, 0.08, 0.08, 0.80, 6, hkGranLight);
+          if (bi < 6) {
+            const ba2 = -Math.PI * 0.46 + ((bi + 1) / 6) * Math.PI * 0.92;
+            const bx2 = bcx + fx * Math.cos(ba2) * 1.26 + rx * Math.sin(ba2) * 1.26;
+            const bz2 = bcz + fz * Math.cos(ba2) * 1.26 + rz * Math.sin(ba2) * 1.26;
+            hkb.addAxisCylinder(bx, 21.72, bz, bx2, 21.72, bz2, 0.085, 6, hkGranLight);
+          }
+        }
+      }
+
+      // Hollow Clock Stage floor, ceiling & 4 corner red-brick + granite-quoin piers
+      hkb.setSurface(1);
+      hkb.addBox(0, 20.92, 0, 5.42, 0.28, 5.42, hkGranite);
+      hkb.addBox(0, 26.36, 0, 5.42, 0.36, 5.42, hkGranite);
+      [[-2.42, -2.42], [2.42, -2.42], [-2.42, 2.42], [2.42, 2.42]].forEach(([px, pz]) => {
+        hkb.setSurface(2);
+        hkb.addBox(px, 23.62, pz, 0.64, 5.40, 0.64, hkBrick);
+        hkb.setSurface(1);
+        for (let q = 0; q < 6; q++) {
+          hkb.addBox(px, 21.4 + q * 0.90, pz, 0.72, 0.36, 0.72, hkGranLight);
+        }
+      });
+
+      // Heavy upper entablature cornice (Y = 26.5 .. 27.15) + 4 corner scroll buttresses & stone urn finials
+      hkb.setSurface(1);
+      hkb.addBox(0, 26.78, 0, 6.38, 0.44, 6.38, hkGranLight);
+      hkb.addBox(0, 27.08, 0, 5.88, 0.20, 5.88, hkGranite);
+      [[-2.48, -2.48], [2.48, -2.48], [-2.48, 2.48], [2.48, 2.48]].forEach(([cx, cz]) => {
+        // Scroll buttress stepping inward toward octagonal belfry drum
+        hkb.addBox(cx, 27.72, cz, 0.78, 1.15, 0.78, hkGranLight);
+        hkb.addBox(cx * 0.86, 27.95, cz * 0.86, 0.66, 1.70, 0.66, hkGranite);
+        hkb.addSphere(cx, 28.56, cz, 0.28, 8, 6, hkGranLight);
+        hkb.addCylinder(cx, 28.88, cz, 0.16, 0.08, 0.36, 6, hkGranLight);
+      });
+
+      // 2-Storey Open Octagonal Belfry Cupola (Y = 27.0 .. 32.8)
+      hkb.setSurface(2);
+      addOctFrustum(hkb, 0, 0, 27.05, 28.25, 2.46, 2.44, hkBrick);
+      hkb.setSurface(1);
+      addOctFrustum(hkb, 0, 0, 28.22, 28.50, 2.66, 2.66, hkGranLight);
+      // Low octagonal open parapet balustrade (leaving wide sightline to hanging bell)
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        const a2 = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
+        const p1x = Math.cos(a) * 2.46, p1z = Math.sin(a) * 2.46;
+        const p2x = Math.cos(a2) * 2.46, p2z = Math.sin(a2) * 2.46;
+        hkb.addAxisCylinder(p1x, 28.98, p1z, p2x, 28.98, p2z, 0.09, 6, hkGranLight);
+        hkb.addCylinder((p1x + p2x) * 0.5, 28.72, (p1z + p2z) * 0.5, 0.08, 0.08, 0.44, 6, hkGranLight);
+      }
+
+      // Open dark grating belfry floor (Y = 28.50)
+      hkb.setSurface(0, 0.48);
+      addOctFrustum(hkb, 0, 0, 28.36, 28.50, 2.24, 2.24, [0.22, 0.22, 0.24], 0.45, 0);
+
+      // 8 pale-granite Tuscan columns on octagon (r = 2.14, Y = 28.4 .. 31.65) + open arch lintels
+      hkb.setSurface(1);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        const a2 = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
+        const colX = Math.cos(a) * 2.14;
+        const colZ = Math.sin(a) * 2.14;
+        // Square plinth, torus base, tapered Tuscan shaft, necking & capital
+        hkb.addBox(colX, 28.62, colZ, 0.42, 0.28, 0.42, hkGranLight);
+        hkb.addCylinder(colX, 28.82, colZ, 0.20, 0.16, 0.16, 10, hkGranLight);
+        hkb.addCylinder(colX, 30.18, colZ, 0.175, 0.145, 2.60, 10, hkGranLight);
+        hkb.addCylinder(colX, 31.52, colZ, 0.16, 0.22, 0.16, 10, hkGranLight);
+        hkb.addBox(colX, 31.66, colZ, 0.44, 0.16, 0.44, hkGranLight);
+        // Open arched granite lintel beam spanning between adjacent column capitals
+        const colX2 = Math.cos(a2) * 2.14;
+        const colZ2 = Math.sin(a2) * 2.14;
+        const mx = (colX + colX2) * 0.5, mz = (colZ + colZ2) * 0.5;
+        hkb.addAxisCylinder(colX, 31.78, colZ, colX2, 31.78, colZ2, 0.16, 6, hkGranLight);
+        hkb.addAxisCylinder(colX, 32.02, colZ, colX2, 32.02, colZ2, 0.18, 6, hkGranite);
+        // Arch shoulder spandrel haunches
+        hkb.addAxisCylinder(colX, 31.48, colZ, mx * 0.85 + colX * 0.15, 31.76, mz * 0.85 + colZ * 0.15, 0.085, 6, hkGranLight);
+        hkb.addAxisCylinder(colX2, 31.48, colZ2, mx * 0.85 + colX2 * 0.15, 31.76, mz * 0.85 + colZ2 * 0.15, 0.085, 6, hkGranLight);
+      }
+
+      // Interior dark-teak & cast-iron bell frame beams supporting the hanging 1919 bell
+      hkb.setSurface(0, 0.45);
+      hkb.addBox(0, 31.52, 0, 3.60, 0.26, 0.34, hkTeak, 0.18, 0);
+      hkb.addBox(0, 31.52, 0, 0.34, 0.26, 3.60, hkTeak, 0.18, 0);
+      hkb.addBox(0, 31.34, 0, 2.10, 0.18, 0.26, [0.16, 0.17, 0.20], 0.78, 0);
+      [[-0.95, 0], [0.95, 0]].forEach(([bx, bz]) => {
+        hkb.addAxisCylinder(bx, 31.48, bz, bx * 1.48, 30.82, bz, 0.075, 6, [0.16, 0.17, 0.20], 0.78, 0);
+      });
+      // Stationary brass turning sheave & check stirrup brackets matching HK_HAMMER_SPEC
+      {
+        const sp = HK_HAMMER_SPEC;
+        const swx = sp.pivot[0] + sp.dirX * sp.sheaveLocal[0];
+        const swy = sp.pivot[1] + sp.sheaveLocal[1];
+        const swz = sp.pivot[2] + sp.dirZ * sp.sheaveLocal[0];
+        hkb.setSurface(0, 0.22);
+        hkb.addCylinder(swx, swy, swz, 0.11, 0.11, 0.08, 12, gold, 0.88, 0);
+        hkb.addAxisCylinder(swx, swy, swz, swx + sp.dirX * 0.42, sp.floorY, swz + sp.dirZ * 0.42, 0.045, 6, [0.16, 0.17, 0.20], 0.8, 0);
+        const stx = sp.pivot[0] + sp.dirX * sp.bufferLocal[0];
+        const sty = sp.pivot[1] + sp.bufferLocal[1];
+        const stz = sp.pivot[2] + sp.dirZ * sp.bufferLocal[0];
+        hkb.addAxisCylinder(stx, sty - 0.12, stz, stx + sp.dirX * 0.55, sp.floorY, stz + sp.dirZ * 0.55, 0.042, 6, [0.16, 0.17, 0.20], 0.8, 0);
+      }
+
+      // Octagonal copper-verdigris ribbed dome (Y = 32.2 .. 35.4), lantern & 7 m lightning rod
+      hkb.setSurface(1);
+      addOctFrustum(hkb, 0, 0, 32.15, 32.72, 2.52, 2.38, hkGranLight);
+      hkb.setSurface(3, 0.42);
+      const domeRings = [
+        [32.72, 2.24], [33.25, 2.16], [33.80, 1.94],
+        [34.34, 1.56], [34.86, 1.06], [35.38, 0.46]
+      ];
+      for (let ri = 0; ri < domeRings.length - 1; ri++) {
+        const [y0, r0] = domeRings[ri];
+        const [y1, r1] = domeRings[ri + 1];
+        addOctFrustum(hkb, 0, 0, y0, y1, r0, r1, hkCopper, 0.42, 0);
+      }
+      // 8 raised dark-bronze meridian ribs along octagonal dome corners
+      hkb.setSurface(0, 0.30);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        for (let ri = 0; ri < domeRings.length - 1; ri++) {
+          const [y0, r0] = domeRings[ri];
+          const [y1, r1] = domeRings[ri + 1];
+          hkb.addAxisCylinder(ca * (r0 + 0.04), y0, sa * (r0 + 0.04), ca * (r1 + 0.04), y1, sa * (r1 + 0.04), 0.055, 6, hkBronzeDk, 0.78, 0);
+        }
+      }
+      // Cupola lantern & 7 m lightning rod (top at Y = 40.8)
+      addOctFrustum(hkb, 0, 0, 35.36, 35.58, 0.62, 0.62, hkGranLight);
+      hkb.setSurface(0, 0.14);
+      addOctFrustum(hkb, 0, 0, 35.58, 36.18, 0.38, 0.38, winWarm, 0.0, 1.15);
+      hkb.setSurface(3, 0.38);
+      addOctFrustum(hkb, 0, 0, 36.18, 36.68, 0.56, 0.16, hkCopper, 0.46, 0);
+      hkb.setSurface(0, 0.24);
+      hkb.addSphere(0, 36.82, 0, 0.20, 8, 6, gold, 0.90, 0);
+      hkb.addCylinder(0, 38.80, 0, 0.075, 0.022, 4.0, 6, hkBronzeDk, 0.85, 0);
+      hkb.addSphere(0, 40.84, 0, 0.09, 6, 5, gold, 0.92, 0);
+
+      const hkStaticVertCount = hkb.pos.length / 3;
+      const hkStaticMesh = hkb.upload(gl);
+
+      // --- 2) HK Cutaway Clock-Stage Walls (4 faces with circular granite bezel, pilasters & pediment) ---
+      const hkClockWallMeshes = [];
+      let hkClockWallVertCount = 0;
+      const hkFaceDefs = [
+        { nx: 0, nz:  1, yaw: 0 },
+        { nx: 1, nz:  0, yaw: Math.PI * 0.5 },
+        { nx: 0, nz: -1, yaw: Math.PI },
+        { nx: -1, nz: 0, yaw: -Math.PI * 0.5 }
+      ];
+      hkFaceDefs.forEach((fd) => {
+        const wb = new MeshBuilder();
+        const tp = (lx, ly, lz) => {
+          const cf = Math.cos(fd.yaw), sf = Math.sin(fd.yaw);
+          return [lx * cf + lz * sf, ly, -lx * sf + lz * cf];
+        };
+        const addLocalBox = (lx, ly, lz, sx, sy, sz, col, met = 0, em = 0) => {
+          if (Math.abs(fd.nz) > 0.5) {
+            wb.addBox(lx * fd.nz, ly, fd.nz * lz, sx, sy, sz, col, met, em);
+          } else {
+            wb.addBox(fd.nx * lz, ly, -lx * fd.nx, sz, sy, sx, col, met, em);
+          }
+        };
+        // Red-brick exterior surround panel
+        wb.setSurface(2);
+        addLocalBox(0, 23.62, 2.52, 4.30, 5.10, 0.34, hkBrick);
+        // Paired pale-granite pilasters flanking the dial
+        wb.setSurface(1);
+        [-1.88, 1.88].forEach((px) => {
+          addLocalBox(px, 23.62, 2.66, 0.42, 4.96, 0.24, hkGranLight);
+          addLocalBox(px, 21.22, 2.72, 0.56, 0.28, 0.30, hkGranLight);
+          addLocalBox(px, 25.98, 2.72, 0.56, 0.28, 0.30, hkGranLight);
+        });
+        // Triangular classical granite pediment above the clock dial
+        addLocalBox(0, 25.86, 2.74, 4.20, 0.24, 0.30, hkGranLight);
+        addLocalBox(0, 26.18, 2.76, 2.55, 0.28, 0.30, hkGranLight);
+        addLocalBox(0, 26.46, 2.76, 1.15, 0.26, 0.30, hkGranLight);
+        // Circular white granite bezel ring with 4 keystones around dial (r = 1.48)
+        for (let bi = 0; bi < 16; bi++) {
+          const a0 = (bi / 16) * Math.PI * 2;
+          const a1 = ((bi + 1) / 16) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * 1.54, 23.6 + Math.sin(a0) * 1.54, 2.72);
+          const p1 = tp(Math.cos(a1) * 1.54, 23.6 + Math.sin(a1) * 1.54, 2.72);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.14, 6, hkGranLight);
+        }
+        [[0, 1.58], [0, -1.58], [1.58, 0], [-1.58, 0]].forEach(([kx, ky]) => {
+          addLocalBox(kx, 23.6 + ky, 2.76, kx === 0 ? 0.34 : 0.26, ky === 0 ? 0.34 : 0.26, 0.18, hkGranLight);
+        });
+        // Warm frosted circular opal backing disc inside the clock room (surfaceType 0 so no mullion grid)
+        wb.setSurface(0, 0.22);
+        const opalIn = [0.95, 0.90, 0.78];
+        const discR = 1.38;
+        const discZ = 2.34;
+        const discSegs = 20;
+        const cIn = tp(0, 23.6, discZ);
+        for (let di = 0; di < discSegs; di++) {
+          const a0 = (di / discSegs) * Math.PI * 2;
+          const a1 = ((di + 1) / discSegs) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * discR, 23.6 + Math.sin(a0) * discR, discZ);
+          const p1 = tp(Math.cos(a1) * discR, 23.6 + Math.sin(a1) * discR, discZ);
+          wb.addTri(cIn, p1, p0, -fd.nx, 0, -fd.nz, opalIn, 0.0, 0.34);
+          wb.addTri(cIn, p0, p1, fd.nx, 0, fd.nz, opalIn, 0.0, 0.34);
+        }
+        wb.setSurface(0, 0.35);
+        for (let di = 0; di < 16; di++) {
+          const a0 = (di / 16) * Math.PI * 2;
+          const a1 = ((di + 1) / 16) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * discR, 23.6 + Math.sin(a0) * discR, discZ - 0.02);
+          const p1 = tp(Math.cos(a1) * discR, 23.6 + Math.sin(a1) * discR, discZ - 0.02);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.045, 5, hkBronzeDk, 0.72, 0);
+        }
+        for (let ri = 0; ri < 4; ri++) {
+          const ra = (ri * Math.PI) / 4;
+          const p0 = tp(Math.cos(ra) * discR, 23.6 + Math.sin(ra) * discR, discZ - 0.02);
+          const p1 = tp(-Math.cos(ra) * discR, 23.6 - Math.sin(ra) * discR, discZ - 0.02);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.025, 4, hkBronzeDk, 0.72, 0);
+        }
+
+        hkClockWallVertCount += wb.pos.length / 3;
+        hkClockWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
+      });
+
+      // --- 3) HK Clock Room Interior (white walls, teak wainscoting, wooden stairs, 2-train clockbed frame) ---
+      const hkrm = new MeshBuilder();
+      hkrm.setSurface(0, 0.84);
+      hkrm.addBox(0, 21.08, 0, 4.96, 0.08, 4.96, hkTeak);
+      hkrm.addBox(0, 26.20, 0, 4.96, 0.08, 4.96, [0.88, 0.86, 0.82]);
+      // Cast-iron 2-train clockbed gantry frame scaled cleanly for cwScale = 0.80 around Y = 23.6
+      hkrm.setSurface(0, 0.38);
+      const cwIron = [0.16, 0.22, 0.20];
+      [[-0.86, -0.58], [0.86, -0.58], [1.52, -0.58], [-0.86, 0.58], [0.86, 0.58], [1.52, 0.58]].forEach(([gx, gz]) => {
+        hkrm.addBox(gx, 22.12, gz, 0.11, 2.02, 0.11, cwIron, 0.76, 0);
+      });
+      hkrm.addBox(0.32, 23.02, -0.58, 2.52, 0.11, 0.11, cwIron, 0.76, 0);
+      hkrm.addBox(0.32, 23.02,  0.58, 2.52, 0.11, 0.11, cwIron, 0.76, 0);
+      hkrm.addBox(0.32, 21.46,  0.00, 2.66, 0.12, 1.32, [0.22, 0.24, 0.26], 0.72, 0);
+      // Teak wooden staircase descending along rear lower corner (clear of leading-off rods)
+      hkrm.setSurface(0, 0.76);
+      for (let st = 0; st < 6; st++) {
+        hkrm.addBox(-1.82 + st * 0.24, 21.20 + st * 0.24, -1.88, 0.26, 0.07, 0.56, hkTeak);
+      }
+      hkrm.addAxisCylinder(-1.82, 21.48, -1.62, -0.58, 22.68, -1.62, 0.036, 6, hkBronzeDk, 0.6, 0);
+      const hkClockRoomVertCount = hkrm.pos.length / 3;
+      const hkClockRoomMesh = hkrm.upload(gl);
+
+      // --- 4) HK Bell, Dial Quad & Hands ---
+      const hkBellBuilder = new MeshBuilder();
+      hkBellBuilder.setSurface(0, 0.28);
+      hkBellBuilder.addBell(HK_BELL_INFO.radius, HK_BELL_INFO.height, 28, HK_BELL_INFO.color, [0.92, 0.74, 0.34], false);
+      const hkBellMesh = hkBellBuilder.upload(gl);
+
+      const hkDP = new Float32Array([-1.43,-1.43,0,  1.43,-1.43,0,  1.43,1.43,0,  -1.43,1.43,0]);
+      const hkDialMesh = {
+        vboPos: gl.createBuffer(), vboUV: gl.createBuffer(),
+        vboNorm: gl.createBuffer(), ibo: gl.createBuffer(), count: 6
+      };
+      gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboPos);
+      gl.bufferData(gl.ARRAY_BUFFER, hkDP, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboUV);
+      gl.bufferData(gl.ARRAY_BUFFER, dialUV, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboNorm);
+      gl.bufferData(gl.ARRAY_BUFFER, dialNorm, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, hkDialMesh.ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, dialIdx, gl.STATIC_DRAW);
+
+      const hkHandCol = [0.08, 0.09, 0.11];
+      const hkMHB = new MeshBuilder();
+      hkMHB.setSurface(0, 0.25);
+      hkMHB.addCylinder(0, 0, 0.015, 0.09, 0.09, 0.045, 10, hkBronzeDk, 0.85, 0);
+      hkMHB.addBox(0, -0.18, 0, 0.08, 0.26, 0.036, hkHandCol, 0.72, 0);
+      hkMHB.addQuad([-0.055, 0, 0.018], [0.055, 0, 0.018], [0.022, 1.08, 0.018], [-0.022, 1.08, 0.018], 0, 0, 1, hkHandCol, 0.74, 0);
+      hkMHB.addQuad([0.055, 0, -0.018], [-0.055, 0, -0.018], [-0.022, 1.08, -0.018], [0.022, 1.08, -0.018], 0, 0, -1, hkHandCol, 0.74, 0);
+      hkMHB.addPyramid(0, 1.06, 1.20, 0.085, 0.038, hkHandCol, 0.75, 0);
+      const hkMinuteHandMesh = hkMHB.upload(gl);
+
+      const hkHHB = new MeshBuilder();
+      hkHHB.setSurface(0, 0.25);
+      hkHHB.addCylinder(0, 0, 0.018, 0.11, 0.11, 0.052, 10, hkBronzeDk, 0.85, 0);
+      hkHHB.addBox(0, -0.14, 0, 0.095, 0.22, 0.040, hkHandCol, 0.72, 0);
+      hkHHB.addQuad([-0.072, 0, 0.020], [0.072, 0, 0.020], [0.042, 0.62, 0.020], [-0.042, 0.62, 0.020], 0, 0, 1, hkHandCol, 0.74, 0);
+      hkHHB.addQuad([0.072, 0, -0.020], [-0.072, 0, -0.020], [-0.042, 0.62, -0.020], [0.042, 0.62, -0.020], 0, 0, -1, hkHandCol, 0.74, 0);
+      hkHHB.addSphere(0, 0.56, 0.018, 0.08, 8, 6, hkHandCol, 0.75, 0);
+      hkHHB.addPyramid(0, 0.60, 0.84, 0.10, 0.042, hkHandCol, 0.75, 0);
+      const hkHourHandMesh = hkHHB.upload(gl);
+
+      // --- 5) HK Landscape: TST Promenade, Reflecting Pool, Royal Palms, Star Ferry Pier, Salisbury Rd ---
+      const hklb = new MeshBuilder();
+      // Seawall & Kowloon waterfront slab (Z = -140 .. +12.0)
+      hklb.setSurface(1);
+      hklb.addBox(18.5, 0.88, 11.4, 253.0, 1.88, 1.4, hkGranDark);
+      hklb.setSurface(6);
+      hklb.addBox(18.5, 1.62, -17.0, 253.0, 0.52, 58.0, hkPave);
+      hklb.addBox(18.5, 1.62, -92.0, 253.0, 0.52, 96.0, [0.52, 0.50, 0.48]); // deeper Kowloon slab
+      // Harbourfront promenade safety railing along Z = +11.6
+      hklb.setSurface(0, 0.30);
+      for (let rx = -102; rx <= 140; rx += 6.0) {
+        if (rx > -32 && rx < -11) continue; // opening to Star Ferry Pier
+        hklb.addCylinder(rx, 2.38, 11.65, 0.05, 0.05, 1.0, 5, [0.22, 0.25, 0.28], 0.78, 0);
+        if (rx < 138 && !(rx + 6 > -32 && rx + 6 < -11)) {
+          hklb.addAxisCylinder(rx, 2.86, 11.65, rx + 6, 2.86, 11.65, 0.045, 5, [0.68, 0.71, 0.74], 0.82, 0);
+        }
+      }
+
+      // Salisbury Road (Z = -34 .. -45) & Star Ferry Bus Terminus (X = -46 .. -12, Z = -14 .. +10)
+      hklb.setSurface(5);
+      hklb.addBox(10.0, 1.72, -39.5, 250.0, 0.16, 11.0, hkAsphalt);
+      hklb.addBox(-29.0, 1.72, -2.0, 34.0, 0.16, 24.0, hkAsphalt);
+      // White lane dashes & zebra crossings
+      hklb.setSurface(0, 0.82);
+      for (let dx = -106; dx <= 126; dx += 9.0) {
+        hklb.addBox(dx, 1.815, -39.5, 3.6, 0.02, 0.22, hkWhite);
+      }
+      for (let zx = -8; zx <= -2; zx += 1.0) {
+        hklb.addBox(zx, 1.815, -39.5, 0.45, 0.02, 9.2, hkWhite);
+      }
+      // Star Ferry Bus Terminus covered bay canopies
+      hklb.setSurface(0, 0.36);
+      [-8.5, -1.5, 5.5].forEach((bz) => {
+        hklb.addBox(-29.0, 4.35, bz, 26.0, 0.24, 3.2, hkWhite, 0.2, 0);
+        [-40, -29, -18].forEach((px) => {
+          hklb.addCylinder(px, 3.08, bz, 0.14, 0.14, 2.55, 6, hkGranDark, 0.5, 0);
+        });
+      });
+
+      // Cultural Centre Reflecting Pool & Piazza (X = +7.5 .. +36.0, Z = -8.0 .. +8.5)
+      hklb.setSurface(1);
+      hklb.addBox(21.75, 2.02, -8.25, 29.2, 0.34, 0.65, hkGranLight);
+      hklb.addBox(21.75, 2.02,  8.75, 29.2, 0.34, 0.65, hkGranLight);
+      hklb.addBox( 7.35, 2.02,  0.25,  0.65, 0.34, 17.6, hkGranLight);
+      hklb.addBox(36.15, 2.02,  0.25,  0.65, 0.34, 17.6, hkGranLight);
+      // Glossy dark-teal reflecting water basin
+      hklb.setSurface(0, 0.22);
+      hklb.addBox(21.75, 2.00, 0.25, 28.2, 0.10, 16.4, [0.09, 0.34, 0.48], 0.08, 0.18);
+      // Stepped stone fountain blocks & subtle underwater warm edge glow
+      hklb.setSurface(1);
+      hklb.addBox(14.5, 2.24, 0.25, 2.4, 0.48, 2.4, hkGranLight);
+      hklb.addBox(21.75, 2.34, 0.25, 3.0, 0.68, 3.0, hkGranLight);
+      hklb.addBox(29.0, 2.24, 0.25, 2.4, 0.48, 2.4, hkGranLight);
+      hklb.setSurface(0, 0.16);
+      hklb.addBox(21.75, 2.07, -7.8, 26.8, 0.04, 0.14, [0.78, 0.90, 1.0], 0.0, 0.42);
+      hklb.addBox(21.75, 2.07,  8.3, 26.8, 0.04, 0.14, [0.78, 0.90, 1.0], 0.0, 0.42);
+
+      // 18 Royal Palm trees lining the Reflecting Pool, Clock Tower forecourt & waterfront
+      const palmCoords = [
+        [ 6.2, -9.8, 8.2], [12.5, -9.8, 9.0], [18.8, -9.8, 8.6], [25.2, -9.8, 9.2], [31.5, -9.8, 8.4], [37.4, -9.8, 8.8],
+        [ 6.2, 10.1, 8.5], [12.5, 10.1, 9.1], [18.8, 10.1, 8.3], [25.2, 10.1, 8.9], [31.5, 10.1, 8.6], [37.4, 10.1, 9.0],
+        [-6.6,  8.8, 9.4], [-8.8,  2.2, 8.4], [-8.8, -6.2, 8.8],
+        [42.0,  9.8, 8.6], [54.0,  9.8, 9.0], [66.0,  9.8, 8.2]
+      ];
+      palmCoords.forEach(([px, pz, ph]) => hklb.addPalmTree(px, 1.88, pz, ph));
+
+      // Tsim Sha Tsui Star Ferry Pier (X = -32.0 .. -11.5, Z = +11.5 .. +28.5)
+      hklb.setSurface(1);
+      hklb.addBox(-21.75, 1.56, 20.0, 20.5, 0.68, 17.0, hkPave);
+      // Concrete marine pilings
+      [[-30, 16], [-22, 16], [-14, 16], [-30, 24], [-22, 24], [-14, 24], [-30, 27.6], [-14, 27.6]].forEach(([px, pz]) => {
+        hklb.addCylinder(px, 0.6, pz, 0.45, 0.45, 1.6, 6, hkGranDark);
+      });
+      // Iconic 1957 white cantilevered pier canopy, emerald-green fascia band & glowing signage strip
+      hklb.setSurface(0, 0.34);
+      hklb.addBox(-21.75, 4.95, 19.6, 22.0, 0.38, 14.5, hkWhite, 0.1, 0);
+      hklb.addBox(-21.75, 5.28, 19.6, 19.6, 0.32, 11.8, hkWhite, 0.1, 0);
+      hklb.addBox(-21.75, 4.66, 26.85, 22.0, 0.62, 0.36, hkEmerald, 0.15, 0);
+      hklb.addBox(-21.75, 4.66, 12.35, 22.0, 0.62, 0.36, hkEmerald, 0.15, 0);
+      hklb.addBox(-21.75, 4.68, 27.08, 11.2, 0.32, 0.10, [0.98, 0.96, 0.88], 0.0, 0.92);
+      hklb.addBox(-21.75, 4.68, 12.12, 11.2, 0.32, 0.10, [0.98, 0.96, 0.88], 0.0, 0.92);
+      // Warm glass concourse & double-deck ferry boarding ramps
+      hklb.setSurface(4);
+      hklb.addBox(-21.75, 3.25, 18.8, 16.5, 2.6, 10.5, winWarm, 0.05, 0.65);
+      hklb.setSurface(0, 0.38);
+      hklb.addBox(-27.2, 2.7, 29.2, 4.2, 0.25, 3.6, hkEmerald, 0.2, 0);
+      hklb.addBox(-16.2, 2.7, 29.2, 4.2, 0.25, 3.6, hkEmerald, 0.2, 0);
+
+      // Ocean Terminal Cruise Pier extending west (X = -96 .. -38, Z = +12 .. +26)
+      hklb.setSurface(1);
+      hklb.addBox(-67.0, 1.56, 19.0, 58.0, 0.72, 14.0, hkGranDark);
+      hklb.setSurface(0, 0.30);
+      hklb.addBox(-67.0, 4.80, 19.0, 56.0, 5.8, 11.2, hkWhite, 0.15, 0);
+      hklb.setSurface(4);
+      hklb.addBox(-67.0, 5.20, 24.7, 52.0, 2.8, 0.20, winWarm, 0.1, 0.58);
+
+      // Waterfront & Salisbury Rd lampposts
+      hklb.setSurface(0, 0.30);
+      [[-50, 10.6], [-36, 10.6], [-8, 10.6], [6, 10.6], [22, 10.6], [38, 10.6], [56, 10.6], [76, 10.6], [96, 10.6],
+       [-18, -33.2], [4, -33.2], [28, -33.2], [52, -33.2], [76, -33.2]].forEach(([lx, lz]) => {
+        hklb.addLamppost(lx, 1.88, lz, 3.25);
+        HK_LAMP_POOLS.push({ x: lx, y: 1.90, z: lz, r: 4.4, pitch: 0 });
+        HK_LAMP_HALOS.push({ x: lx, y: 1.88 + 3.39, z: lz, size: 1.45, color: [1.0, 0.84, 0.52] });
+      });
+
+      const hkLandscapeVertCount = hklb.pos.length / 3;
+      const hkLandscapeMesh = hklb.upload(gl);
+
+      // --- 6) HK City Landmarks: Cultural Centre, Space Museum, MoA, Peninsula, 1881, Central Skyline & Peak ---
+      const hkcb = new MeshBuilder();
+
+      // a) Hong Kong Cultural Centre (X = +18 .. +68, Z = -34 .. -10): pink-beige tiled sweeping saddle roofs
+      hkcb.setSurface(1);
+      hkcb.addBox(43.0, 7.6, -21.5, 48.0, 11.4, 20.5, hkPinkTile);
+      // Signature concave sweeping ski-jump roof segments (solid stepped curved walls rising east & west)
+      for (let rs = 0; rs < 8; rs++) {
+        const u0 = rs / 7;
+        const rH = 13.4 + Math.pow(Math.abs(u0 - 0.5) * 2.0, 1.85) * 6.4;
+        const rx = 20.0 + rs * 6.55;
+        const yBot = 12.2;
+        hkcb.addBox(rx, (yBot + rH) * 0.5, -21.5, 6.8, rH - yBot, 21.8, hkPinkDark);
+        hkcb.addBox(rx, rH + 0.22, -21.5, 6.95, 0.44, 22.8, hkGranLight);
+      }
+      // Ground-level triangular colonnade arcade & warm foyer glass
+      hkcb.setSurface(4);
+      hkcb.addBox(43.0, 3.6, -11.0, 44.0, 3.4, 0.35, winWarm, 0.05, 0.65);
+      hkcb.setSurface(1);
+      for (let col = 20.0; col <= 66.0; col += 4.6) {
+        hkcb.addBox(col, 3.6, -10.4, 0.95, 3.6, 1.4, hkPinkTile);
+      }
+      // The Flying Frenchman bronze sculpture on piazza plinth (X = +22, Z = -9.5)
+      hkcb.setSurface(1);
+      hkcb.addBox(22.0, 2.25, -9.5, 1.8, 0.74, 1.8, hkGranDark);
+      hkcb.setSurface(0, 0.30);
+      hkcb.addBox(22.0, 3.55, -9.5, 0.62, 1.95, 0.52, hkBronzeDk, 0.80, 0);
+      hkcb.addSphere(22.25, 4.72, -9.45, 0.30, 7, 6, hkBronzeDk, 0.82, 0);
+      hkcb.addAxisCylinder(21.7, 3.8, -9.5, 22.9, 4.8, -9.2, 0.14, 6, hkBronzeDk, 0.80, 0);
+
+      // b) Hong Kong Space Museum (X = +72 .. +92, Z = -18 .. +2): unmistakable white geodesic hemisphere "egg"
+      hkcb.setSurface(0, 0.34);
+      hkcb.addBox(82.0, 4.6, -8.0, 20.0, 5.4, 18.0, hkWhite, 0.06, 0);
+      // Hemisphere egg dome (only upper half rings)
+      {
+        const dSegs = 16, dRings = 8, dr = 8.6;
+        const base = hkcb.pos.length / 3;
+        for (let r = 0; r <= dRings; r++) {
+          const phi = (r / dRings) * (Math.PI * 0.52);
+          const sp = Math.sin(phi), cp = Math.cos(phi);
+          for (let s = 0; s <= dSegs; s++) {
+            const th = (s / dSegs) * Math.PI * 2;
+            const nx = sp * Math.cos(th), ny = cp, nz = sp * Math.sin(th);
+            hkcb.addVertex(82.0 + nx * dr, 6.8 + ny * (dr * 0.90), -8.0 + nz * dr, nx, ny, nz, 0.95, 0.94, 0.90, 0.05, 0.0);
+          }
+        }
+        const stride = dSegs + 1;
+        for (let r = 0; r < dRings; r++) {
+          for (let s = 0; s < dSegs; s++) {
+            const i0 = base + r * stride + s;
+            const i1 = i0 + stride;
+            hkcb.idx.push(i0, i1, i0 + 1, i0 + 1, i1, i1 + 1);
+          }
+        }
+      }
+
+      // c) Hong Kong Museum of Art (X = +74 .. +104, Z = +3 .. +11): sleek cantilevered grey & glass block
+      hkcb.setSurface(0, 0.32);
+      hkcb.addBox(89.0, 7.6, 6.6, 28.0, 11.4, 8.2, [0.76, 0.78, 0.80], 0.25, 0);
+      hkcb.addBox(91.0, 12.2, 7.4, 30.0, 3.6, 9.6, [0.68, 0.71, 0.74], 0.35, 0);
+      hkcb.setSurface(4);
+      hkcb.addBox(89.0, 5.2, 10.8, 25.0, 4.4, 0.25, winWarm, 0.2, 0.55);
+
+      // d) K11 Musea & Rosewood Hong Kong (X = +106 .. +134, Z = -36 .. -4)
+      hkcb.setSurface(1);
+      hkcb.addBox(120.0, 8.2, -16.0, 26.0, 12.6, 22.0, [0.66, 0.52, 0.38]);
+      hkcb.setSurface(9);
+      hkcb.addBox(120.0, 8.8, -4.8, 22.0, 8.5, 0.3, winWarm, 0.25, 0.42);
+      hkcb.addBox(122.0, 34.0, -24.0, 14.0, 58.0, 13.0, [0.28, 0.36, 0.48], 0.45, 0.42);
+
+      // e) Star House, Harbour City & distant ICC (west Kowloon)
+      hkcb.setSurface(0, 0.38);
+      hkcb.addBox(-52.0, 14.0, -22.0, 24.0, 24.2, 16.0, [0.78, 0.79, 0.78], 0.15, 0);
+      hkcb.setSurface(9);
+      hkcb.addBox(-52.0, 14.2, -13.9, 21.0, 21.0, 0.25, [0.46, 0.56, 0.66], 0.25, 0.36);
+      hkcb.addBox(-78.0, 12.8, -22.0, 26.0, 21.8, 18.0, [0.48, 0.56, 0.66], 0.32, 0.34);
+      // Distant supertall ICC (West Kowloon)
+      hkcb.setSurface(9);
+      hkcb.addBox(-115.0, 42.8, -82.0, 19.0, 82.0, 19.0, [0.36, 0.50, 0.68], 0.48, 0.46);
+      hkcb.setSurface(0, 0.20);
+      hkcb.addBox(-115.0, 84.4, -82.0, 17.5, 1.4, 17.5, [0.85, 0.92, 1.0], 0.0, 0.95);
+
+      // f) 1881 Heritage (Former Marine Police HQ, X = -34 .. -12, Z = -52 .. -68)
+      hkcb.setSurface(1);
+      hkcb.addBox(-23.0, 4.2, -60.0, 26.0, 4.8, 16.0, hkGranDark);
+      hkcb.addBox(-23.0, 9.4, -60.0, 21.0, 5.8, 11.5, [0.91, 0.87, 0.78]);
+      hkcb.addCylinder(-13.5, 12.8, -56.0, 2.2, 2.0, 8.2, 10, hkWhite);
+      hkcb.setSurface(3, 0.40);
+      hkcb.addCylinder(-13.5, 17.4, -56.0, 2.3, 0.5, 1.8, 10, hkCopper, 0.4, 0);
+
+      // g) The Peninsula Hong Kong (X = +16 .. +52, Z = -52 .. -76)
+      hkcb.setSurface(1);
+      hkcb.addBox(34.0, 9.6, -60.0, 34.0, 15.6, 12.0, [0.89, 0.85, 0.75]);
+      hkcb.addBox(21.0, 9.6, -54.0, 8.5, 15.6, 9.0, [0.89, 0.85, 0.75]);
+      hkcb.addBox(47.0, 9.6, -54.0, 8.5, 15.6, 9.0, [0.89, 0.85, 0.75]);
+      hkcb.setSurface(4);
+      hkcb.addBox(34.0, 9.8, -53.9, 16.0, 10.5, 0.25, winWarm, 0.1, 0.44);
+      // Modern symmetrical Peninsula Tower rising behind
+      hkcb.setSurface(1);
+      hkcb.addBox(34.0, 28.0, -72.0, 22.0, 52.0, 13.0, [0.86, 0.82, 0.74]);
+      hkcb.setSurface(9);
+      hkcb.addBox(34.0, 28.8, -65.4, 18.0, 46.0, 0.28, [0.46, 0.52, 0.60], 0.25, 0.36);
+
+      // h) Kowloon / Nathan Road dense skyline backdrop (Z = -86 .. -132)
+      const klnTowers = [
+        [-90, -104, 18, 48, 16], [-64, -98, 20, 42, 16], [-38, -108, 18, 56, 18],
+        [-10, -100, 22, 46, 16], [18, -108, 20, 52, 16], [48, -102, 22, 44, 18],
+        [76, -98, 18, 58, 16], [104, -104, 22, 46, 18], [-22, -124, 24, 62, 18],
+        [30, -126, 22, 54, 18], [66, -120, 20, 48, 16]
+      ];
+      klnTowers.forEach(([tx, tz, tw, th, td], idx) => {
+        hkcb.setSurface(9);
+        hkcb.addBox(tx, 1.88 + th * 0.5, tz, tw, th, td, idx % 2 === 0 ? hkGlassBlue : [0.28, 0.32, 0.38], 0.38, 0.42);
+        hkcb.setSurface(0, 0.22);
+        hkcb.addBox(tx, 1.88 + th + 0.6, tz, tw * 0.82, 1.0, td * 0.82, [0.95, 0.84, 0.56], 0.2, idx % 3 === 0 ? 0.65 : 0.0);
+      });
+
+      // i) Across Victoria Harbour (Z = +124 .. +165): Iconic Hong Kong Island Skyline
+      hkcb.setSurface(1);
+      hkcb.addBox(8.0, 0.9, 148.0, 310.0, 2.2, 46.0, hkGranDark); // HK Island seawall & ground slab
+
+      // IFC Two (X = -46, Z = +140, h = 84): silver-blue tapered skyscraper with notched crown fins
+      hkcb.setSurface(9);
+      hkcb.addBox(-46.0, 43.8, 140.0, 15.6, 84.0, 15.6, [0.42, 0.58, 0.76], 0.55, 0.48);
+      hkcb.setSurface(0, 0.22);
+      hkcb.addBox(-46.0, 86.8, 140.0, 13.8, 2.8, 13.8, [0.80, 0.88, 0.96], 0.65, 0.72);
+      for (let fi = -1; fi <= 1; fi += 2) {
+        hkcb.addBox(-46.0 + fi * 6.8, 44.0, 132.0, 1.1, 86.0, 0.9, [0.82, 0.86, 0.92], 0.65, 0.0);
+        hkcb.addBox(-46.0 + fi * 5.8, 88.2, 132.2, 1.0, 4.4, 0.8, [0.92, 0.96, 1.0], 0.70, 0.85);
+      }
+      HK_HALOS.push({ x: -46.0, y: 89.2, z: 138.0, size: 7.5, color: [0.70, 0.88, 1.0], alpha: 0.44 });
+
+      // HSBC Main Building (X = -14, Z = +144, h = 52): grey steel exoskeleton cross-trusses
+      hkcb.setSurface(9);
+      hkcb.addBox(-14.0, 27.8, 144.0, 18.0, 52.0, 12.0, [0.38, 0.46, 0.54], 0.52, 0.44);
+      hkcb.setSurface(0, 0.28);
+      for (let lv = 14; lv <= 50; lv += 12) {
+        hkcb.addBox(-14.0, lv, 137.8, 18.8, 1.1, 0.9, [0.74, 0.77, 0.80], 0.65, 0.0);
+      }
+      [-21, -14, -7].forEach((mx) => {
+        hkcb.addBox(mx, 28.0, 137.8, 1.0, 52.5, 1.0, [0.72, 0.75, 0.78], 0.65, 0.0);
+      });
+
+      // Bank of China Tower (X = +10, Z = +146, h = 78): stepped glass prisms + glowing white X-bracing & spires
+      hkcb.setSurface(9);
+      hkcb.addBox(10.0, 31.0, 146.0, 15.2, 58.0, 15.2, [0.30, 0.48, 0.68], 0.55, 0.44);
+      hkcb.addBox( 6.4, 58.0, 146.0,  8.0, 32.0, 15.0, [0.34, 0.54, 0.74], 0.55, 0.46);
+      hkcb.addBox(13.6, 48.0, 146.0,  8.0, 20.0, 15.0, [0.32, 0.52, 0.72], 0.55, 0.44);
+      // Glowing diagonal X-bracing ribs on harbour-facing facade
+      hkcb.setSurface(0, 0.16);
+      const bocWhite = [0.94, 0.97, 1.0];
+      [[10, 16, 10, 38], [10, 38, 10, 60]].forEach(([, y0, , y1]) => {
+        hkcb.addAxisCylinder( 2.4, y0, 138.2, 17.6, y1, 138.2, 0.42, 6, bocWhite, 0.2, 1.05);
+        hkcb.addAxisCylinder(17.6, y0, 138.2,  2.4, y1, 138.2, 0.42, 6, bocWhite, 0.2, 1.05);
+      });
+      hkcb.addAxisCylinder( 2.4, 60, 138.2, 10.4, 76, 138.2, 0.40, 6, bocWhite, 0.2, 1.05);
+      hkcb.addAxisCylinder(10.4, 60, 138.2,  2.4, 76, 138.2, 0.40, 6, bocWhite, 0.2, 1.05);
+      // Twin spires
+      hkcb.addCylinder( 5.8, 81.0, 146.0, 0.32, 0.08, 14.5, 6, bocWhite, 0.5, 1.05);
+      hkcb.addCylinder(14.2, 74.0, 146.0, 0.32, 0.08, 14.5, 6, bocWhite, 0.5, 1.05);
+      HK_HALOS.push({ x: 5.8, y: 88.2, z: 146.0, size: 6.2, color: [0.85, 0.95, 1.0], alpha: 0.46 });
+
+      // Central Plaza (X = +56, Z = +144, h = 76): warm gold-lit stepped pyramid crown & neon spire
+      hkcb.setSurface(9);
+      hkcb.addBox(56.0, 35.8, 144.0, 14.8, 68.0, 14.8, [0.46, 0.44, 0.38], 0.48, 0.48);
+      hkcb.setSurface(0, 0.18);
+      hkcb.addFrustumAt(56.0, 144.0, 69.8, 76.4, 13.8, 13.8, 4.4, 4.4, [1.0, 0.84, 0.48], 0.35, 0.92);
+      hkcb.addCylinder(56.0, 81.5, 144.0, 0.36, 0.09, 10.5, 6, [1.0, 0.55, 0.48], 0.3, 1.05);
+      HK_HALOS.push({ x: 56.0, y: 78.0, z: 142.0, size: 7.0, color: [1.0, 0.78, 0.42], alpha: 0.45 });
+
+      // Hong Kong Convention & Exhibition Centre (HKCEC) gull-wing roofs (X = +54, Z = +124)
+      hkcb.setSurface(0, 0.28);
+      hkcb.addBox(54.0, 5.2, 126.0, 36.0, 8.2, 14.0, [0.68, 0.72, 0.76], 0.38, 0);
+      for (let gw = 0; gw < 5; gw++) {
+        const gwx = 38.0 + gw * 8.0;
+        const gwy = 10.2 + (gw % 2) * 1.4;
+        hkcb.addFrustumAt(gwx, 124.0, gwy - 0.8, gwy + 1.8, 7.6, 13.6, 2.2, 16.5, [0.84, 0.88, 0.92], 0.58, 0);
+      }
+
+      // ~22 surrounding Central & Wan Chai skyscrapers + neon crown ribbons
+      const hkIslandTowers = [
+        [-102, 142, 16, 42, 16, [0.22, 0.85, 0.95]], [-84, 146, 15, 56, 14, [0.98, 0.34, 0.56]],
+        [-66, 138, 14, 48, 14, [1.0, 0.82, 0.38]],   [-30, 148, 13, 64, 14, [0.36, 0.96, 0.72]],
+        [ -2, 152, 14, 44, 13, [0.96, 0.52, 0.28]],  [ 26, 142, 14, 58, 14, [0.34, 0.72, 1.0]],
+        [ 38, 150, 13, 46, 14, [0.98, 0.32, 0.36]],  [ 74, 142, 15, 54, 14, [0.26, 0.92, 0.76]],
+        [ 92, 148, 16, 46, 15, [1.0, 0.76, 0.32]],   [112, 142, 16, 52, 16, [0.76, 0.42, 1.0]],
+        [-94, 156, 18, 62, 16, [0.30, 0.78, 1.0]],   [-72, 158, 16, 40, 14, [1.0, 0.72, 0.30]],
+        [-54, 158, 16, 52, 15, [0.95, 0.30, 0.52]],  [-22, 160, 16, 48, 14, [0.30, 0.95, 0.78]],
+        [  2, 160, 14, 44, 14, [1.0, 0.88, 0.42]],   [ 18, 158, 15, 62, 14, [0.40, 0.72, 1.0]],
+        [ 44, 158, 15, 54, 14, [0.98, 0.46, 0.26]],  [ 68, 160, 16, 48, 15, [0.28, 0.88, 0.95]],
+        [ 86, 160, 16, 60, 15, [0.95, 0.36, 0.62]],  [106, 158, 16, 42, 14, [0.36, 0.96, 0.64]],
+        [-38, 134, 12, 34, 12, [0.92, 0.94, 0.98]],  [ 80, 132, 12, 30, 12, [0.24, 0.84, 1.0]]
+      ];
+      hkIslandTowers.forEach(([tx, tz, tw, th, td, neon], idx) => {
+        hkcb.setSurface(9);
+        hkcb.addBox(tx, 1.88 + th * 0.5, tz, tw, th, td, idx % 3 === 0 ? hkGlassBlue : (idx % 3 === 1 ? [0.26, 0.36, 0.48] : [0.34, 0.38, 0.46]), 0.45, 0.46);
+        // Subtle vibrant harbourfront neon/LED crown accent strip (surfaceType 0!)
+        hkcb.setSurface(0, 0.16);
+        hkcb.addBox(tx, 1.88 + th + 0.55, tz - td * 0.5 + 0.2, tw * 0.96, 0.95, 0.45, neon, 0.1, 0.95);
+        if (idx % 4 === 0) {
+          HK_HALOS.push({ x: tx, y: 1.88 + th + 1.0, z: tz - td * 0.5, size: 5.5, color: neon, alpha: 0.28 });
+        }
+      });
+
+      // j) Victoria Peak Mountain Ridge (Z = +168 .. +222, rising to Y = 78 behind Central) + Peak Tower
+      hkcb.setSurface(7, 0.94);
+      const peakCols = [
+        [-135, 198, 76, 42, 44], [-86, 196, 90, 56, 48], [-32, 198, 108, 76, 52],
+        [ 18, 200, 96, 66, 48],  [ 72, 196, 94, 58, 46], [126, 198, 86, 46, 44],
+        [-58, 206, 68, 70, 36],  [ -8, 208, 72, 78, 38], [ 46, 206, 68, 64, 36]
+      ];
+      peakCols.forEach(([px, pz, pw, ph, pd]) => {
+        hkcb.addPyramidAt(px, pz, 0.0, ph, pw, pd, hkPeakCol);
+      });
+      // Wok-shaped Peak Tower on ridge crest (X = -16, Y = 64, Z = +176)
+      hkcb.setSurface(0, 0.30);
+      hkcb.addBox(-16.0, 59.5, 176.0, 12.0, 6.0, 7.0, [0.58, 0.62, 0.68], 0.35, 0);
+      hkcb.addFrustumAt(-16.0, 176.0, 62.5, 67.2, 10.2, 6.5, 19.2, 10.2, [0.84, 0.88, 0.92], 0.45, 0.12);
+      // Scattered warm Mid-Levels hillside window glows
+      hkcb.setSurface(0, 0.18);
+      for (let ml = 0; ml < 18; ml++) {
+        const mx = -72 + (ml * 9.3) % 150;
+        const my = 18 + (ml * 7.1) % 24;
+        const mz = 172 + (ml % 3) * 4;
+        hkcb.addBox(mx, my, mz, 2.2, 1.1, 1.2, winWarm, 0.0, 0.85);
+      }
+
+      const hkCityVertCount = hkcb.pos.length / 3;
+      const hkCityMesh = hkcb.upload(gl);
+
+      // --- 7) HK Dynamic Vehicle & Harbour Craft Meshes ---
+      // a) Classic Green-and-White Double-Ended Star Ferry (aligned along +Z, hull bottom at Y = 0)
+      const sfb = new MeshBuilder();
+      sfb.setSurface(0, 0.32);
+      sfb.addBox(0, 0.55, 0, 2.55, 1.10, 7.80, [0.07, 0.38, 0.21], 0.18, 0);
+      sfb.addPyramidAt(0,  4.4, 0.0, 1.12, 2.55, 1.35, [0.07, 0.38, 0.21], 0.18, 0);
+      sfb.addPyramidAt(0, -4.4, 0.0, 1.12, 2.55, 1.35, [0.07, 0.38, 0.21], 0.18, 0);
+      sfb.addBox(0, 1.18, 0, 2.66, 0.20, 8.20, hkWhite, 0.12, 0);
+      sfb.addBox(0, 2.02, 0, 2.40, 1.48, 6.80, hkWhite, 0.12, 0);
+      sfb.addBox(0, 2.86, 0, 2.54, 0.20, 7.15, hkWhite, 0.15, 0);
+      // Warm lit upper & lower passenger cabins
+      sfb.setSurface(0, 0.18);
+      sfb.addBox(0, 1.56, 0, 2.44, 0.42, 5.40, winWarm, 0.0, 0.72);
+      sfb.addBox(0, 2.28, 0, 2.44, 0.46, 5.80, winWarm, 0.0, 0.76);
+      // Twin symmetrical wheelhouses & golden-and-green funnel
+      sfb.setSurface(0, 0.28);
+      sfb.addBox(0, 3.22,  2.45, 1.10, 0.62, 1.05, hkWhite, 0.15, 0);
+      sfb.addBox(0, 3.22, -2.45, 1.10, 0.62, 1.05, hkWhite, 0.15, 0);
+      sfb.addCylinder(0, 3.48, 0, 0.34, 0.30, 1.25, 8, [0.92, 0.74, 0.22], 0.32, 0);
+      sfb.addCylinder(0, 3.92, 0, 0.31, 0.30, 0.34, 8, [0.07, 0.38, 0.21], 0.25, 0);
+      const starFerryMesh = sfb.upload(gl);
+
+      // b) Traditional Crimson-Sailed Junk Boat (Aqua Luna style)
+      const jkb = new MeshBuilder();
+      jkb.setSurface(0, 0.56);
+      jkb.addBox(0, 0.55, 0, 2.35, 1.12, 7.20, [0.24, 0.14, 0.09], 0.1, 0);
+      jkb.addBox(0, 1.48, -0.4, 2.00, 0.90, 3.20, [0.30, 0.17, 0.11], 0.1, 0);
+      jkb.setSurface(0, 0.22);
+      jkb.addBox(0, 1.48, -0.4, 2.06, 0.36, 2.40, winWarm, 0.0, 0.72);
+      // 3 wooden masts & ribbed crimson lug sails
+      const sailRed = [0.74, 0.12, 0.10];
+      [-1.9, 0.2, 2.1].forEach((mz, mi) => {
+        const sh = mi === 1 ? 5.6 : 4.4;
+        jkb.setSurface(0, 0.72);
+        jkb.addCylinder(0, 1.0 + sh * 0.5, mz, 0.09, 0.06, sh, 6, hkTeak);
+        jkb.setSurface(0, 0.64);
+        jkb.addBox(0.18, 1.85 + sh * 0.42, mz, 0.12, sh * 0.72, 1.95 - (mi === 0 ? 0.3 : 0), sailRed, 0.0, 0.16);
+      });
+      const junkBoatMesh = jkb.upload(gl);
+
+      // c) Classic Hong Kong Red Urban Taxi with silver roof & glowing TAXI sign
+      const txb = new MeshBuilder();
+      const hkTaxiRed = [0.78, 0.08, 0.10];
+      const hkTaxiRoof = [0.78, 0.80, 0.82];
+      txb.setSurface(0, 0.26);
+      txb.addBox(0, 0.64, 0, 1.56, 0.64, 3.45, hkTaxiRed, 0.38, 0);
+      txb.addBox(0, 1.18, -0.1, 1.38, 0.52, 1.85, hkTaxiRoof, 0.42, 0);
+      txb.setSurface(4);
+      txb.addBox(0, 1.18, -0.1, 1.42, 0.36, 1.52, hkGlassDark, 0.45, 0);
+      txb.setSurface(0, 0.18);
+      txb.addBox(0, 1.54, 0.18, 0.42, 0.16, 0.16, [1.0, 0.96, 0.85], 0.0, 1.15); // glowing TAXI sign
+      txb.addBox(-0.48, 0.60, 1.74, 0.22, 0.14, 0.05, headLight, 0, 1.2);
+      txb.addBox( 0.48, 0.60, 1.74, 0.22, 0.14, 0.05, headLight, 0, 1.2);
+      txb.addBox(-0.48, 0.62, -1.74, 0.22, 0.14, 0.05, tailLight, 0, 1.1);
+      txb.addBox( 0.48, 0.62, -1.74, 0.22, 0.14, 0.05, tailLight, 0, 1.1);
+      txb.setSurface(0, 0.88);
+      [[-0.72, 1.05], [0.72, 1.05], [-0.72, -1.05], [0.72, -1.05]].forEach(([wx, wz]) => {
+        txb.addBox(wx, 0.28, wz, 0.22, 0.56, 0.56, tireCol);
+      });
+      const hkTaxiMesh = txb.upload(gl);
+
+      vertexCounts.hk = {
+        static: hkStaticVertCount,
+        city: hkCityVertCount,
+        landscape: hkLandscapeVertCount,
+        clockWalls: hkClockWallVertCount,
+        clockRoom: hkClockRoomVertCount
+      };
+
       const clockTex = createClockDialTexture(gl);
+      const hkClockTex = createHKClockDialTexture(gl);
 
       return {
         skyProg, mainProg, dialProg, waterProg, ringProg, shadowProg, decalProg, glowProg,
         shadowFBO, shadowTex, shadowReady, shadowRes: SHADOW_RES, lightVP,
-        softDiscMesh, glowQuadMesh, LAMP_POOLS, LAMP_HALOS, HAMMER_SPECS,
+        softDiscMesh, glowQuadMesh, LAMP_POOLS, LAMP_HALOS, HK_LAMP_POOLS, HK_LAMP_HALOS, HK_HALOS, HAMMER_SPECS,
         staticMesh, cityMesh, landscapeMesh, londonEyeMesh,
+        hkStaticMesh, hkCityMesh, hkLandscapeMesh, hkClockWallMeshes, hkClockRoomMesh,
+        hkBellMesh, hkDialMesh, hkMinuteHandMesh, hkHourHandMesh, hkClockTex,
+        starFerryMesh, junkBoatMesh, hkTaxiMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
         bellMeshes, hammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
@@ -5948,6 +7134,7 @@
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let motionPaused = false;
     let skyIdx = 0; // Dusk default
+    let activeTower = 'london'; // 'london' | 'hongkong'
     let activePreset = 'westminster';
 
     const camera = {
@@ -5989,6 +7176,21 @@
       bufferSquash: 0,
       strikeGlow: 0
     }));
+
+    const hkBellAnim = { vibAmp: 0, vibPhase: 0, glow: 0, cueGlow: 0 };
+    const hkHammerAnim = {
+      phase: 'idle',
+      liftAngle: 0.055,
+      liftVel: 0,
+      liftStartAngle: 0.055,
+      liftTarget: 0.36,
+      liftElapsed: 0,
+      liftDur: 0.85,
+      bufferSquash: 0,
+      strikeGlow: 0,
+      pendingImpact: false,
+      queuedStrikes: 0
+    };
 
     const shockwaves = [];
 
@@ -6140,21 +7342,173 @@
     }
     initTrafficAndCrowds();
 
+    /* --- Hong Kong Tsim Sha Tsui Traffic, Star Ferries & Waterfront Crowd --- */
+    const HK_LANES = {
+      sal_east: { axis: 'x', dir:  1, fixed: -37.2, min: -115, max: 135, yaw: Math.PI * 0.5 },
+      sal_west: { axis: 'x', dir: -1, fixed: -41.8, min: -115, max: 135, yaw: -Math.PI * 0.5 }
+    };
+    const hkVehicles = [];
+    const hkBoats = [
+      // 4 emerald-and-white Star Ferries crossing Victoria Harbour (TST Star Ferry Pier <-> Central/Wan Chai)
+      { x: -18.5, z:  42.0, vx: -0.05, vz:  1.0, yaw: 0.0, dir:  1, speed: 3.8, bobPhase: 0.4, type: 'ferry', minZ: 30.0, maxZ: 112.0 },
+      { x: -24.5, z:  94.0, vx:  0.05, vz: -1.0, yaw: Math.PI, dir: -1, speed: 3.5, bobPhase: 2.1, type: 'ferry', minZ: 30.0, maxZ: 112.0 },
+      { x:  14.0, z:  64.0, vx:  0.42, vz:  0.9, yaw: Math.atan2(0.42, 0.9), dir:  1, speed: 3.3, bobPhase: 1.2, type: 'ferry', minZ: 28.0, maxZ: 112.0 },
+      { x:  38.0, z:  82.0, vx: -0.35, vz: -0.9, yaw: Math.atan2(-0.35, -0.9), dir: -1, speed: 3.6, bobPhase: 3.5, type: 'ferry', minZ: 28.0, maxZ: 112.0 },
+      // Traditional crimson-sailed Victoria Harbour junk boat (Aqua Luna style)
+      { x: -10.0, z:  54.0, vx:  1.0, vz:  0.0, yaw: Math.PI * 0.5, dir:  1, speed: 2.6, bobPhase: 0.8, type: 'junk', minX: -95.0, maxX: 115.0 }
+    ];
+    const hkPedestrians = [];
+
+    function initHKTrafficAndCrowds() {
+      let seed = 1915;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const hkLaneSpecs = [
+        ['sal_east', [-96, -58, -22, 16, 52, 88, 120]],
+        ['sal_west', [-82, -40,  -4, 34, 68, 104]]
+      ];
+      hkLaneSpecs.forEach(([laneKey, positions]) => {
+        positions.forEach((pos, idx) => {
+          const r = rand();
+          const type = idx % 3 === 0 ? 'bus' : (r < 0.62 ? 'taxi' : 'car');
+          hkVehicles.push({
+            laneKey,
+            pos,
+            speed: type === 'bus' ? 4.6 : 6.2,
+            maxSpeed: type === 'bus' ? 5.6 : (type === 'taxi' ? 7.6 : 7.4),
+            halfLen: type === 'bus' ? 2.95 : 1.45,
+            type,
+            tint: type === 'bus' ? [0.88, 0.78, 0.58] : (type === 'car' ? CAR_TINTS[(idx + Math.floor(rand() * 5)) % CAR_TINTS.length] : null),
+            glanceSlowTimer: 0
+          });
+        });
+      });
+
+      const hkPaths = [
+        // Waterfront Tsim Sha Tsui Promenade overlooking Victoria Harbour
+        { pts: [[-56, 9.6], [-22, 9.6], [8, 9.6], [42, 9.6], [74, 9.6]], count: 14 },
+        // Clock Tower forecourt & Star Ferry Pier approach
+        { pts: [[-18, 6.2], [-6, 5.2], [5.8, 5.2]], count: 8 },
+        { pts: [[-20, 12.2], [-20, 21.0]], count: 5 },
+        // Reflecting Pool & Royal Palm walkways
+        { pts: [[6.8, -9.2], [22, -9.2], [37.5, -9.2]], count: 7 },
+        { pts: [[6.8, 9.0], [37.5, 9.0]], count: 6 },
+        // Cultural Centre piazza & north apron
+        { pts: [[-12, -13.5], [14, -13.5], [40, -13.5]], count: 6 }
+      ];
+
+      let pedId = 100;
+      hkPaths.forEach((zp) => {
+        for (let c = 0; c < zp.count; c++) {
+          const frac = (c + 0.25 + rand() * 0.5) / zp.count;
+          const totalSegs = zp.pts.length - 1;
+          const segF = Math.min(totalSegs - 0.001, Math.max(0, frac * totalSegs));
+          const segIdx = Math.floor(segF);
+          const localT = segF - segIdx;
+          const pA = zp.pts[segIdx], pB = zp.pts[segIdx + 1];
+          const x = pA[0] + (pB[0] - pA[0]) * localT;
+          const z = pA[1] + (pB[1] - pA[1]) * localT;
+          const dir = (c % 2 === 0) ? 1 : -1;
+          const wpIdx = dir > 0 ? segIdx + 1 : segIdx;
+          const tgt = zp.pts[wpIdx];
+          hkPedestrians.push({
+            id: pedId++,
+            x, z,
+            yaw: Math.atan2(tgt[0] - x, tgt[1] - z),
+            path: zp.pts,
+            wpIdx,
+            wpDir: dir,
+            speed: 1.2 + rand() * 0.45,
+            walkPhase: rand() * Math.PI * 2,
+            scale: 0.94 + rand() * 0.14,
+            archetype: ARCHETYPES[(pedId + Math.floor(rand() * 2)) % ARCHETYPES.length],
+            coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+            pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+            skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+            hasHat: rand() < 0.22,
+            state: 'walk',
+            stateTimer: 0,
+            stateDur: 0,
+            pendingReaction: null,
+            headPitch: 0,
+            leftArmPitch: 0,
+            rightArmPitch: 0,
+            leftArmRoll: 0,
+            rightArmRoll: 0,
+            jumpY: 0,
+            jumpVel: 0,
+            hurryBoost: 0
+          });
+        }
+      });
+    }
+    initHKTrafficAndCrowds();
+
+    function updateHKTrafficAndBoats(dt) {
+      for (let i = 0; i < hkVehicles.length; i++) {
+        const v = hkVehicles[i];
+        const lane = HK_LANES[v.laneKey];
+        const span = lane.max - lane.min;
+        if (v.glanceSlowTimer > 0) v.glanceSlowTimer = Math.max(0, v.glanceSlowTimer - dt);
+        let targetSpeed = v.maxSpeed;
+        if (v.glanceSlowTimer > 0) targetSpeed *= 0.5;
+        let minClearGap = Infinity;
+        for (let j = 0; j < hkVehicles.length; j++) {
+          if (i === j || hkVehicles[j].laneKey !== v.laneKey) continue;
+          const other = hkVehicles[j];
+          let gap = (other.pos - v.pos) * lane.dir;
+          if (gap <= 0) gap += span;
+          const clear = gap - (v.halfLen + other.halfLen);
+          if (clear < minClearGap) minClearGap = clear;
+        }
+        if (minClearGap < 2.2) targetSpeed = 0;
+        else if (minClearGap < 7.0) targetSpeed = Math.min(targetSpeed, v.maxSpeed * ((minClearGap - 2.2) / 4.8));
+        const accel = targetSpeed > v.speed ? 4.2 : 9.0;
+        v.speed += (targetSpeed - v.speed) * Math.min(1, accel * dt);
+        v.pos += lane.dir * v.speed * dt;
+        if (v.pos > lane.max) v.pos -= span;
+        if (v.pos < lane.min) v.pos += span;
+      }
+
+      for (let i = 0; i < hkBoats.length; i++) {
+        const b = hkBoats[i];
+        b.bobPhase += dt * 1.85;
+        if (b.type === 'junk') {
+          b.x += b.dir * b.speed * dt;
+          if (b.dir > 0 && b.x > b.maxX) b.x = b.minX;
+          if (b.dir < 0 && b.x < b.minX) b.x = b.maxX;
+        } else {
+          const step = b.speed * dt;
+          b.x += b.vx * step;
+          b.z += b.vz * step;
+          if (b.z > b.maxZ || b.z < b.minZ) {
+            b.vx = -b.vx;
+            b.vz = -b.vz;
+            b.yaw = Math.atan2(b.vx, b.vz);
+            b.z = Math.max(b.minZ, Math.min(b.maxZ, b.z));
+          }
+        }
+      }
+    }
+
     function triggerPedestrianReaction(bellIdx) {
       const nowMs = performance.now();
       recentBellStrikes.push(nowMs);
       while (recentBellStrikes.length > 0 && nowMs - recentBellStrikes[0] > 3500) {
         recentBellStrikes.shift();
       }
-      const isBigBen = bellIdx === 4;
+      const isBigBen = bellIdx === 4 || bellIdx === 5;
       const combo = recentBellStrikes.length >= 3;
       const reduced = motionPaused || prefersReducedMotion.matches;
+      const pList = activeTower === 'hongkong' ? hkPedestrians : pedestrians;
 
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < pList.length; i++) {
+        const ped = pList[i];
         const dist = Math.hypot(ped.x, ped.z);
         if (dist > 110) continue;
-        // Authentic acoustic wave delay (~36 units/sec visual speed across Westminster)
+        // Authentic acoustic wave delay (~36 units/sec visual speed)
         const delay = reduced ? 0 : Math.min(2.0, dist / 36.0 + Math.random() * 0.12);
         ped.pendingReaction = {
           triggerAt: reactionClock + delay,
@@ -6166,12 +7520,14 @@
       }
 
       if (isBigBen) {
-        for (let i = 0; i < vehicles.length; i++) {
-          const v = vehicles[i];
-          const lane = LANES[v.laneKey];
+        const vList = activeTower === 'hongkong' ? hkVehicles : vehicles;
+        const lMap = activeTower === 'hongkong' ? HK_LANES : LANES;
+        for (let i = 0; i < vList.length; i++) {
+          const v = vList[i];
+          const lane = lMap[v.laneKey];
           const vx = lane.axis === 'x' ? v.pos : lane.fixed;
           const vz = lane.axis === 'z' ? v.pos : lane.fixed;
-          if (Math.hypot(vx, vz) < 34) {
+          if (Math.hypot(vx, vz) < 38) {
             v.glanceSlowTimer = 1.65;
           }
         }
@@ -6244,9 +7600,9 @@
       }
     }
 
-    function updatePedestrians(dt, ambientActive) {
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+    function updatePedestrians(dt, ambientActive, pedList = pedestrians) {
+      for (let i = 0; i < pedList.length; i++) {
+        const ped = pedList[i];
 
         // Trigger incoming acoustic wave reaction
         if (ped.pendingReaction && reactionClock >= ped.pendingReaction.triggerAt) {
@@ -6406,21 +7762,29 @@
       const stateCounts = {};
       let reactingCount = 0;
       let pendingReactions = 0;
-      for (let i = 0; i < pedestrians.length; i++) {
-        const p = pedestrians[i];
+      const activePedList = activeTower === 'hongkong' ? hkPedestrians : pedestrians;
+      for (let i = 0; i < activePedList.length; i++) {
+        const p = activePedList[i];
         stateCounts[p.state] = (stateCounts[p.state] || 0) + 1;
         if (p.state !== 'walk') reactingCount++;
         if (p.pendingReaction) pendingReactions++;
       }
       return {
+        activeTower,
         activePreset,
-        pedestrians: pedestrians.length,
+        pedestrians: activePedList.length,
         reactingCount,
         pendingReactions,
         stateCounts,
         vehicles: vehicles.length,
         vehicleSample: vehicles.slice(0, 4).map((v) => ({ lane: v.laneKey, type: v.type, pos: Number(v.pos.toFixed(2)), speed: Number(v.speed.toFixed(2)) })),
         boats: boats.length,
+        hkFerries: hkBoats.length,
+        hkVehicles: hkVehicles.length,
+        hkPedestrians: hkPedestrians.length,
+        hkBellPhase: hkHammerAnim.phase,
+        hkBellGlow: Number(hkBellAnim.glow.toFixed(3)),
+        hkVertexCounts: scene.vertexCounts.hk,
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
         vertexCounts: scene.vertexCounts,
         shadowReady: scene.shadowReady,
@@ -6445,7 +7809,7 @@
           bevelAngle: Number(clockworkState.bevelAngle.toFixed(4)),
           quarterTrainSpeed: Number(clockworkState.quarterTrainSpeed.toFixed(3)),
           strikeTrainSpeed: Number(clockworkState.strikeTrainSpeed.toFixed(3)),
-          strikeLocked: bigBenStopped,
+          strikeLocked: activeTower === 'hongkong' ? false : bigBenStopped,
           gearDrawCount: clockworkState.gearDrawCount
         },
         clock: {
@@ -6463,6 +7827,7 @@
     window.__bigBenDebug.setClockTime = (h, m, s = 0) => applyCustomClockTime(h, m, s, true);
     window.__bigBenDebug.syncLiveClock = () => syncClockToLiveTime();
     window.__bigBenDebug.setBigBenStopped = (v) => setBigBenStopped(Boolean(v));
+    window.__bigBenDebug.setTower = (t) => setActiveTower(t, false);
     window.__bigBenDebug.projectWorld = (x, y, z) => {
       const m = lastVPMatrix;
       const cx = m[0]*x + m[4]*y + m[8]*z + m[12];
@@ -6547,10 +7912,12 @@
     };
 
     /* --- UI Elements --- */
+    const brandTitleEl = document.getElementById('brand-title');
     const clockBtnEl = document.getElementById('clock-btn');
     const clockReadoutEl = document.getElementById('clock-readout');
     const clockModeDotEl = document.getElementById('clock-mode-dot');
     const clockPopoverEl = document.getElementById('clock-popover');
+    const clockPopoverNameEl = document.getElementById('clock-popover-name');
     const clockSourceBadgeEl = document.getElementById('clock-source-badge');
     const clockCloseBtn = document.getElementById('clock-close-btn');
     const clockFormEl = document.getElementById('clock-form');
@@ -6558,13 +7925,19 @@
     const clockInM = document.getElementById('clock-in-m');
     const clockInS = document.getElementById('clock-in-s');
     const clockAutoRingEl = document.getElementById('clock-auto-ring');
+    const clockAutoRingLabelEl = document.getElementById('clock-auto-ring-label');
     const bigBenStopBtn = document.getElementById('bigben-stop-btn');
     const clockStopBigBenEl = document.getElementById('clock-stop-bigben');
+    const clockStopBigBenRowEl = document.getElementById('clock-stop-bigben-row');
     const clockSyncLiveBtn = document.getElementById('clock-sync-live');
     const clockStatusMsgEl = document.getElementById('clock-status-msg');
     const hoverPillEl = document.getElementById('hover-pill');
     const srAnnouncer = document.getElementById('sr-announcer');
-    const bellButtons = Array.from(document.querySelectorAll('.bell-key'));
+    const consoleGridEl = document.getElementById('console-grid');
+    const consoleHintEl = document.getElementById('console-hint');
+    const bellButtons = Array.from(document.querySelectorAll('.bell-key[data-bell]'));
+    const hkBellBtn = document.getElementById('hk-bell-btn');
+    const modeChallengeBtn = document.getElementById('mode-challenge');
     const challengeHud = document.getElementById('challenge-hud');
     const pieceSelect = document.getElementById('piece-select');
     const challengeStartBtn = document.getElementById('challenge-start-btn');
@@ -6588,6 +7961,12 @@
     }
 
     function describeNextChime(h, m) {
+      if (activeTower === 'hongkong') {
+        const nh = (h + 1) % 24;
+        const nhStr = String(nh).padStart(2, '0');
+        const tolls = (nh % 12) || 12;
+        return `${nhStr}:00 (${tolls} ${tolls === 1 ? 'toll' : 'tolls'})`;
+      }
       const nextQ = Math.floor(m / 15) * 15 + 15;
       const nh = nextQ >= 60 ? (h + 1) % 24 : h;
       const nm = nextQ >= 60 ? 0 : nextQ;
@@ -6622,6 +8001,127 @@
       }
     }
     updateClockReadout();
+
+    function triggerHKBellImpact() {
+      hkBellAnim.vibAmp = 1.0;
+      hkBellAnim.glow = 1.0;
+      audio.strike(5, 1.0, 0);
+      hkHammerAnim.strikeGlow = 1.0;
+
+      shockwaves.push({
+        x: HK_BELL_INFO.pos[0],
+        y: HK_BELL_INFO.pos[1] - HK_BELL_INFO.height * 0.65,
+        z: HK_BELL_INFO.pos[2],
+        r: HK_BELL_INFO.radius * 1.15,
+        maxR: 15.0,
+        speed: 11.0,
+        alpha: 0.90,
+        color: [1.0, 0.84, 0.44]
+      });
+
+      if (!motionPaused && !prefersReducedMotion.matches) {
+        camera.impulse = 0.11;
+      }
+      triggerPedestrianReaction(5);
+    }
+
+    function beginHKHammerLift() {
+      const h = hkHammerAnim;
+      h.phase = 'lift';
+      h.liftVel = 0;
+      h.liftStartAngle = h.liftAngle;
+      h.liftTarget = 0.36;
+      const fullSpan = h.liftTarget - 0.055;
+      const remFrac = Math.max(0.35, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
+      h.liftDur = 0.85 * remFrac;
+      h.liftElapsed = 0;
+      h.pendingImpact = true;
+    }
+
+    function strikeHKBell(fromUser = true) {
+      audio.ensure();
+      if (hkBellBtn) {
+        hkBellBtn.classList.add('is-struck');
+        clearTimeout(hkBellBtn._strikeTimer);
+        hkBellBtn._strikeTimer = setTimeout(() => hkBellBtn.classList.remove('is-struck'), 190);
+      }
+      const h = hkHammerAnim;
+      if (!fromUser) {
+        h.pendingImpact = false;
+        h.queuedStrikes = 0;
+        triggerHKBellImpact();
+        h.phase = 'drop';
+        h.liftAngle = Math.max(h.liftAngle, 0.34);
+        h.liftVel = -4.2;
+      } else if (h.phase === 'lift' || (h.phase === 'drop' && h.pendingImpact)) {
+        h.queuedStrikes = Math.min(3, h.queuedStrikes + 1);
+      } else {
+        beginHKHammerLift();
+      }
+    }
+
+    function setActiveTower(nextTower, shouldAnnounce = true) {
+      const normalized = nextTower === 'hongkong' ? 'hongkong' : 'london';
+      if (normalized === activeTower) return;
+      activeTower = normalized;
+      const isHK = activeTower === 'hongkong';
+
+      stopAutoChime();
+      shockwaves.length = 0;
+      hoveredBell = -1;
+      canvas.classList.remove('hovering-bell');
+      hoverPillEl.hidden = true;
+
+      if (isHK && gameMode === 'challenge') {
+        gameMode = 'free';
+        challenge.running = false;
+        challengeHud.hidden = true;
+        summaryEl.hidden = true;
+        document.body.classList.remove('mode-challenge');
+        document.querySelectorAll('[data-mode]').forEach((el) => {
+          el.setAttribute('aria-pressed', el.dataset.mode === 'free' ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('[data-tower]').forEach((el) => {
+        el.setAttribute('aria-pressed', el.dataset.tower === activeTower ? 'true' : 'false');
+      });
+
+      if (brandTitleEl) brandTitleEl.textContent = isHK ? 'HK Clock Tower' : 'Big Ben';
+      if (clockPopoverNameEl) clockPopoverNameEl.textContent = isHK ? 'Tsim Sha Tsui Clock' : 'Westminster Clock';
+      if (clockAutoRingLabelEl) {
+        clockAutoRingLabelEl.textContent = isHK
+          ? 'Ring automatically on the hour (:00)'
+          : 'Ring automatically at :15, :30, :45 & :00';
+      }
+      if (clockStopBigBenRowEl) clockStopBigBenRowEl.hidden = isHK;
+      if (bigBenStopBtn) bigBenStopBtn.hidden = isHK;
+      if (modeChallengeBtn) modeChallengeBtn.hidden = isHK;
+
+      const camWestBtn = document.getElementById('cam-westminster');
+      const camStreetBtn = document.getElementById('cam-street');
+      if (camWestBtn) camWestBtn.textContent = isHK ? 'Harbour' : 'Westminster';
+      if (camStreetBtn) camStreetBtn.textContent = isHK ? 'Piazza' : 'Street';
+
+      if (consoleGridEl) consoleGridEl.classList.toggle('hk-mode', isHK);
+      bellButtons.forEach((btn) => { btn.hidden = isHK; });
+      if (hkBellBtn) hkBellBtn.hidden = !isHK;
+      if (consoleHintEl) {
+        consoleHintEl.textContent = isHK
+          ? 'Drag to orbit · Scroll to zoom · Click the clock or belfry cupola · Press Space or 1 to ring the 1919 John Taylor Bell'
+          : 'Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 & Space';
+      }
+
+      const presetName = getActivePresets()[activePreset] ? activePreset : 'westminster';
+      setCameraPreset(presetName, false);
+      bakeStaticShadowMap(SKY_MOODS[skyIdx]);
+      updateClockReadout();
+      if (shouldAnnounce) {
+        announce(isHK
+          ? 'Switched to Hong Kong Clock Tower, Tsim Sha Tsui — 1919 John Taylor bell hanging in top belfry'
+          : 'Switched to Big Ben, Palace of Westminster, London');
+      }
+    }
 
     function setBigBenStopped(nextStopped, shouldAnnounce = true) {
       bigBenStopped = Boolean(nextStopped);
@@ -6891,6 +8391,20 @@
     };
 
     function buildWestminsterSequence(quarterMin, hour24) {
+      if (activeTower === 'hongkong') {
+        if (quarterMin !== 0) return { seq: [], hourCount: 0, label: '' };
+        const hourCount = ((hour24 % 12) || 12);
+        const seq = [];
+        for (let k = 0; k < hourCount; k++) {
+          seq.push([k * 3.20, 5]);
+        }
+        return {
+          seq,
+          hourCount,
+          label: `HK Clock Tower · ${hourCount} ${hourCount === 1 ? 'toll' : 'tolls'}`
+        };
+      }
+
       let changes = [];
       let hourCount = 0;
       let label = '';
@@ -6952,11 +8466,13 @@
       stopAutoChime();
       audio.ensure();
       hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
+      hkHammerAnim.queuedStrikes = 0;
       autoChimeActive = true;
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'true');
       btn.textContent = 'Stop Chime';
 
+      const isHK = activeTower === 'hongkong';
       const hh = String(Math.floor(hour24) % 24).padStart(2, '0');
       const mm = String(Math.floor(quarterMin) % 60).padStart(2, '0');
       lastTriggeredChime = {
@@ -6976,20 +8492,23 @@
       autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
       let tollCounter = 0;
       seq.forEach(([sec, bell]) => {
-        const myTollNum = (bell === 4 && hourCount > 0) ? ++tollCounter : 0;
+        const myTollNum = ((bell === 4 || bell === 5) && hourCount > 0) ? ++tollCounter : 0;
         autoChimeTimers.push(setTimeout(() => {
           if (!autoChimeActive) return;
-          if (bell === 4 && bigBenStopped) return;
+          if (!isHK && bell === 4 && bigBenStopped) return;
           if (myTollNum > 0) {
-            clockStatusMsgEl.textContent = `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`;
+            clockStatusMsgEl.textContent = isHK
+              ? `Chiming ${hh}:00 — HK Clock Tower toll ${myTollNum} of ${hourCount}`
+              : `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`;
           }
-          strikeBell(bell, false);
+          if (bell === 5) strikeHKBell(false);
+          else strikeBell(bell, false);
         }, sec * 1000));
       });
       const lastSec = seq[seq.length - 1][0];
       autoChimeTimers.push(setTimeout(() => {
         stopAutoChime();
-      }, (lastSec + 5.2) * 1000));
+      }, (lastSec + (isHK ? 4.2 : 5.2)) * 1000));
       return true;
     }
 
@@ -6999,9 +8518,13 @@
       const h = Math.floor(clockHours) % 24;
       const m = Math.floor(clockMinutes) % 60;
       const s = Math.floor(clockSeconds) % 60;
-      if (s !== 0 || (m !== 0 && m !== 15 && m !== 30 && m !== 45)) return false;
+      if (activeTower === 'hongkong') {
+        if (s !== 0 || m !== 0) return false;
+      } else {
+        if (s !== 0 || (m !== 0 && m !== 15 && m !== 30 && m !== 45)) return false;
+      }
 
-      const slotKey = `${h}:${m}`;
+      const slotKey = `${activeTower}:${h}:${m}`;
       if (!fromExplicitSet && slotKey === lastChimedSlotKey) return false;
       lastChimedSlotKey = slotKey;
       return playWestminsterChime(m, h, fromExplicitSet ? 'custom-set' : 'clock-tick');
@@ -7048,25 +8571,37 @@
         announce('Auto-Chime stopped');
         return;
       }
-      // Cue clock to 21 seconds before the target hour (keeping curH if already right at :00)
       const curH = Math.floor(clockHours) % 24;
       const curM = Math.floor(clockMinutes) % 60;
       const curS = Math.floor(clockSeconds) % 60;
       const atHour = curM === 0 && curS < 15;
       const targetHour = atHour ? curH : (curH + 1) % 24;
-      clockHours = (targetHour + 23) % 24;
-      clockMinutes = 59;
-      clockSeconds = 39;
-      isCustomTime = true;
-      lastDisplayedSec = 39;
+      if (activeTower === 'hongkong') {
+        clockHours = targetHour;
+        clockMinutes = 0;
+        clockSeconds = 0;
+        isCustomTime = true;
+        lastDisplayedSec = 0;
+      } else {
+        // Cue clock to 21 seconds before the target hour (keeping curH if already right at :00)
+        clockHours = (targetHour + 23) % 24;
+        clockMinutes = 59;
+        clockSeconds = 39;
+        isCustomTime = true;
+        lastDisplayedSec = 39;
+      }
       updateClockReadout();
       playWestminsterChime(0, targetHour, 'Auto-Chime');
-      lastChimedSlotKey = `${targetHour}:0`;
+      lastChimedSlotKey = `${activeTower}:${targetHour}:0`;
     }
 
     /* --- Camera Presets & Orbit Input --- */
+    function getActivePresets() {
+      return activeTower === 'hongkong' ? CAM_PRESETS_HK : CAM_PRESETS;
+    }
+
     function setCameraPreset(name, shouldAnnounce = true) {
-      const p = CAM_PRESETS[name];
+      const p = getActivePresets()[name];
       if (!p) return;
       activePreset = name;
       camera.goalYaw = p.yaw;
@@ -7078,10 +8613,15 @@
       document.querySelectorAll('[data-cam]').forEach((el) => {
         el.setAttribute('aria-pressed', el.dataset.cam === name ? 'true' : 'false');
       });
-      if (shouldAnnounce) announce(`Camera preset: ${name}`);
+      if (shouldAnnounce) {
+        const label = activeTower === 'hongkong'
+          ? (name === 'westminster' ? 'harbour' : (name === 'street' ? 'piazza' : name))
+          : name;
+        announce(`Camera preset: ${label}`);
+      }
     }
 
-    /* --- 3D Raycasting Against the 5 Bells --- */
+    /* --- 3D Raycasting Against the Bells --- */
     function screenToRay(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -7095,16 +8635,17 @@
 
     function pickBell(clientX, clientY) {
       const { origin, dir } = screenToRay(clientX, clientY);
+      const list = activeTower === 'hongkong' ? [HK_BELL_INFO] : BELL_INFO;
       let hitBell = -1;
       let bestT = Infinity;
 
-      for (let i = 0; i < BELL_INFO.length; i++) {
-        const info = BELL_INFO[i];
+      for (let i = 0; i < list.length; i++) {
+        const info = list[i];
         // Bell center sits half-height below crown pivot
         const cx = info.pos[0];
         const cy = info.pos[1] - info.height * 0.52;
         const cz = info.pos[2];
-        const r = info.radius * 1.32;
+        const r = info.radius * 1.38;
 
         const ocx = origin[0] - cx, ocy = origin[1] - cy, ocz = origin[2] - cz;
         const b = ocx * dir[0] + ocy * dir[1] + ocz * dir[2];
@@ -7114,7 +8655,7 @@
           const t = -b - Math.sqrt(disc);
           if (t > 0.2 && t < bestT) {
             bestT = t;
-            hitBell = i;
+            hitBell = info.id;
           }
         }
       }
@@ -7123,8 +8664,9 @@
 
     function pickBelfryExterior(clientX, clientY) {
       const { origin, dir } = screenToRay(clientX, clientY);
-      const min = [-3.15, 34.2, -3.15];
-      const max = [ 3.15, 40.6,  3.15];
+      const isHK = activeTower === 'hongkong';
+      const min = isHK ? [-2.65, 27.6, -2.65] : [-3.15, 34.2, -3.15];
+      const max = isHK ? [ 2.65, 32.8,  2.65] : [ 3.15, 40.6,  3.15];
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -7144,8 +8686,9 @@
 
     function pickClockExterior(clientX, clientY) {
       const { origin, dir } = screenToRay(clientX, clientY);
-      const min = [-3.25, 26.4, -3.25];
-      const max = [ 3.25, 34.1,  3.25];
+      const isHK = activeTower === 'hongkong';
+      const min = isHK ? [-2.85, 20.6, -2.85] : [-3.25, 26.4, -3.25];
+      const max = isHK ? [ 2.85, 26.8,  2.85] : [ 3.25, 34.1,  3.25];
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -7164,37 +8707,43 @@
     }
 
     function enterBelfryFromOutside() {
+      const p = getActivePresets().belfry;
       activePreset = 'belfry';
       camera.goalYaw = camera.yaw;
-      camera.goalPitch = 0.04;
-      camera.goalDist = 7.2;
-      camera.goalTargetX = 0.0;
-      camera.goalTargetY = 37.65;
-      camera.goalTargetZ = 0.0;
+      camera.goalPitch = p.pitch;
+      camera.goalDist = p.dist;
+      camera.goalTargetX = p.targetX;
+      camera.goalTargetY = p.targetY;
+      camera.goalTargetZ = p.targetZ;
       document.querySelectorAll('[data-cam]').forEach((el) => {
         el.setAttribute('aria-pressed', el.dataset.cam === 'belfry' ? 'true' : 'false');
       });
       hoveredBell = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
-      announce('Entered Elizabeth Tower belfry — click any bell to ring it');
+      announce(activeTower === 'hongkong'
+        ? 'Entered Hong Kong Clock Tower belfry — click the 1919 John Taylor bell to ring it'
+        : 'Entered Elizabeth Tower belfry — click any bell to ring it');
     }
 
     function enterClockRoomFromOutside() {
+      const p = getActivePresets().gears;
       activePreset = 'gears';
       camera.goalYaw = camera.yaw;
-      camera.goalPitch = 0.16;
-      camera.goalDist = 6.45;
-      camera.goalTargetX = 0.0;
-      camera.goalTargetY = 29.30;
-      camera.goalTargetZ = 0.0;
+      camera.goalPitch = p.pitch;
+      camera.goalDist = p.dist;
+      camera.goalTargetX = p.targetX;
+      camera.goalTargetY = p.targetY;
+      camera.goalTargetZ = p.targetZ;
       document.querySelectorAll('[data-cam]').forEach((el) => {
         el.setAttribute('aria-pressed', el.dataset.cam === 'gears' ? 'true' : 'false');
       });
       hoveredBell = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
-      announce('Entered Elizabeth Tower clock room — inspect the Great Clock gears');
+      announce(activeTower === 'hongkong'
+        ? 'Entered Hong Kong Clock Tower clock room — inspect the 2-train Edwardian clockwork'
+        : 'Entered Elizabeth Tower clock room — inspect the Great Clock gears');
     }
 
     // Pointer Drag / Pinch / Click Handling
@@ -7251,17 +8800,22 @@
         return;
       }
 
+      const isHK = activeTower === 'hongkong';
       if (!belfryViewOpen) {
         hoveredBell = -1;
         if (pickBelfryExterior(e.clientX, e.clientY)) {
           canvas.classList.add('hovering-bell');
-          hoverPillEl.textContent = 'Elizabeth Tower Belfry · Click to go inside';
+          hoverPillEl.textContent = isHK
+            ? 'HK Clock Tower Belfry · Click to inspect hanging 1919 bell'
+            : 'Elizabeth Tower Belfry · Click to go inside';
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
         } else if (pickClockExterior(e.clientX, e.clientY)) {
           canvas.classList.add('hovering-bell');
-          hoverPillEl.textContent = 'Great Clock Room · Click to go inside gears';
+          hoverPillEl.textContent = isHK
+            ? 'HK Clock Tower Room · Click to inspect 2-train gears'
+            : 'Great Clock Room · Click to go inside gears';
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
@@ -7273,10 +8827,10 @@
       }
 
       const hb = pickBell(e.clientX, e.clientY);
-      hoveredBell = (hb === 4 && bigBenStopped) ? -1 : hb;
+      hoveredBell = (!isHK && hb === 4 && bigBenStopped) ? -1 : hb;
       if (hb >= 0) {
-        const info = BELL_INFO[hb];
-        if (hb === 4 && bigBenStopped) {
+        const info = hb === 5 ? HK_BELL_INFO : BELL_INFO[hb];
+        if (!isHK && hb === 4 && bigBenStopped) {
           canvas.classList.remove('hovering-bell');
           hoverPillEl.textContent = `${info.name} · ${info.note} (Stopped)`;
         } else {
@@ -7302,6 +8856,7 @@
           if (clockRoomOpen && !belfryViewOpen) {
             return;
           }
+          const isHK = activeTower === 'hongkong';
           if (!belfryViewOpen) {
             if (pickBelfryExterior(e.clientX, e.clientY)) {
               enterBelfryFromOutside();
@@ -7310,14 +8865,16 @@
             }
           } else {
             const hit = pickBell(e.clientX, e.clientY);
-            if (hit >= 0) {
+            if (hit === 5) {
+              strikeHKBell(true);
+            } else if (hit >= 0) {
               strikeBell(hit, true);
             } else if (activePreset === 'belfry') {
-              // Clicking central belfry interior if slightly off-bell rings Big Ben
               const { origin, dir } = screenToRay(e.clientX, e.clientY);
-              const t = (37.8 - origin[1]) / (dir[1] || -0.001);
+              const t = ((isHK ? 30.3 : 37.8) - origin[1]) / (dir[1] || -0.001);
               if (t > 0 && Math.hypot(origin[0] + dir[0]*t, origin[2] + dir[2]*t) < 2.2) {
-                strikeBell(4, true);
+                if (isHK) strikeHKBell(true);
+                else strikeBell(4, true);
               }
             }
           }
@@ -7355,10 +8912,31 @@
       });
     });
 
+    if (hkBellBtn) {
+      hkBellBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        audio.ensure();
+        strikeHKBell(true);
+      });
+      hkBellBtn.addEventListener('click', (e) => {
+        if (e.detail === 0) {
+          audio.ensure();
+          strikeHKBell(true);
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-tower]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveTower(btn.dataset.tower, true);
+      });
+    });
+
     document.querySelectorAll('[data-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.mode;
         if (nextMode === gameMode) return;
+        if (nextMode === 'challenge' && activeTower === 'hongkong') return;
         gameMode = nextMode;
         document.body.classList.toggle('mode-challenge', nextMode === 'challenge');
         document.querySelectorAll('[data-mode]').forEach((el) => {
@@ -7523,6 +9101,15 @@
 
       if (e.code in KEY_BELL_MAP) {
         if (e.repeat) return;
+        if (activeTower === 'hongkong') {
+          if (e.code === 'Space' || e.code === 'Digit1' || e.code === 'Digit5' || e.code === 'KeyG') {
+            if (e.code === 'Space') e.preventDefault();
+            audio.ensure();
+            strikeHKBell(true);
+            return;
+          }
+          return;
+        }
         const bellIdx = KEY_BELL_MAP[e.code];
         if (bellIdx === 4 && bigBenStopped) return;
         // Prevent Space from double-triggering focused toolbar buttons
@@ -7632,7 +9219,7 @@
     const skyLocs   = cacheLocs(scene.skyProg, ['aPos'], ['uViewProj','uCamPos','uZenith','uMidSky','uHorizon','uSunColor','uSunDir','uTime','uStarAlpha']);
     const mainLocs  = cacheLocs(scene.mainProg, ['aPos','aNormal','aColor','aMat'], ['uModel','uViewProj','uNormalMat','uLightVP','uShadowMap','uShadowEnabled','uShadowTexel','uColorTint','uCamPos','uSunDir','uSunColor','uKeyColor','uKeyIntensity','uAmbSky','uAmbGround','uAmbIntensity','uZenith','uHorizon','uFogColor','uFogDensity','uFloodLight','uDialGlow','uStoneNoise','uHighlightColor','uHighlightAmount','uBellLightPos','uBellLightIntensity']);
     const dialLocs  = cacheLocs(scene.dialProg, ['aPos','aUV','aNormal'], ['uModel','uViewProj','uNormalMat','uTex','uCamPos','uSunDir','uSunColor','uKeyColor','uKeyIntensity','uAmbSky','uAmbIntensity','uHorizon','uFogColor','uFogDensity','uDialGlow']);
-    const waterLocs = cacheLocs(scene.waterProg, ['aPos'], ['uViewProj','uCamPos','uSunDir','uSunColor','uZenith','uHorizon','uFogColor','uFogDensity','uTime','uFloodLight','uWaterBase','uKeyIntensity','uAmbIntensity']);
+    const waterLocs = cacheLocs(scene.waterProg, ['aPos'], ['uViewProj','uCamPos','uSunDir','uSunColor','uZenith','uHorizon','uFogColor','uFogDensity','uTime','uFloodLight','uWaterBase','uKeyIntensity','uAmbIntensity','uSceneMode']);
     const ringLocs  = cacheLocs(scene.ringProg, ['aPos'], ['uModel','uViewProj','uColor','uAlpha']);
     const decalLocs = cacheLocs(scene.decalProg, ['aPos','aAlpha'], ['uModel','uViewProj','uColor','uOpacity']);
     const glowLocs  = cacheLocs(scene.glowProg, ['aCorner'], ['uCenter','uSize','uCamRight','uCamUp','uViewProj','uColor','uAlpha']);
@@ -7669,7 +9256,10 @@
       gl.uniformMatrix4fv(shadowLocs.uLightVP, false, scene.lightVP);
       resetVertexAttribs([shadowLocs.aPos]);
 
-      [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.clockWallMeshes.map((w) => w.mesh)].forEach((mesh) => {
+      const shadowMeshes = activeTower === 'hongkong'
+        ? [scene.hkStaticMesh, scene.hkCityMesh, scene.hkLandscapeMesh, ...scene.hkClockWallMeshes.map((w) => w.mesh)]
+        : [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.clockWallMeshes.map((w) => w.mesh)];
+      shadowMeshes.forEach((mesh) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
         gl.vertexAttribPointer(shadowLocs.aPos, 3, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
@@ -7729,21 +9319,24 @@
       clockworkState.goingGreatAngle = greatTheta;
       clockworkState.bevelAngle      = secTheta * 3.0 + t * 0.28;
 
-      // Left Quarter-Chime Train responds energetically to Quarter Bells 1-4 / Auto-Chime
+      const isHK = activeTower === 'hongkong';
+      // Left Quarter-Chime Train responds energetically to Quarter Bells 1-4 / Auto-Chime (London only)
       let quarterActive = false;
-      for (let k = 0; k < 4; k++) {
-        if (bellAnim[k].glow > 0.08) quarterActive = true;
-        if (!quarterActive && BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift' || hammerAnim[hi].phase === 'drop')) {
-          quarterActive = true;
-        }
-      }
-      if (!quarterActive && autoChimeActive) {
-        const nowP = performance.now();
-        for (let i = 0; i < autoChimeSchedule.length; i++) {
-          const ev = autoChimeSchedule[i];
-          if (ev.bell < 4 && ev.tPerf >= nowP - 900 && ev.tPerf <= nowP + 600) {
+      if (!isHK) {
+        for (let k = 0; k < 4; k++) {
+          if (bellAnim[k].glow > 0.08) quarterActive = true;
+          if (!quarterActive && BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift' || hammerAnim[hi].phase === 'drop')) {
             quarterActive = true;
-            break;
+          }
+        }
+        if (!quarterActive && autoChimeActive) {
+          const nowP = performance.now();
+          for (let i = 0; i < autoChimeSchedule.length; i++) {
+            const ev = autoChimeSchedule[i];
+            if (ev.bell < 4 && ev.tPerf >= nowP - 900 && ev.tPerf <= nowP + 600) {
+              quarterActive = true;
+              break;
+            }
           }
         }
       }
@@ -7756,19 +9349,22 @@
       }
       clockworkState.quarterTrainAngle += clockworkState.quarterTrainSpeed * dt;
 
-      // Right Hour-Strike Train locked when Stop Big Ben is ON; spins when Big Ben rings
-      const strikePawlTarget = bigBenStopped ? (Math.PI + 0.14) : (Math.PI - 0.34);
+      // Right Hour-Strike Train locked when Stop Big Ben is ON (London only); spins when active bell rings
+      const strikeLocked = !isHK && bigBenStopped;
+      const strikePawlTarget = strikeLocked ? (Math.PI + 0.14) : (Math.PI - 0.34);
       clockworkState.strikePawlAngle += (strikePawlTarget - clockworkState.strikePawlAngle) * (1 - Math.exp(-9.0 * dt));
 
-      if (bigBenStopped) {
+      if (strikeLocked) {
         clockworkState.strikeTrainSpeed = 0;
       } else {
-        let strikeActive = bellAnim[4].glow > 0.08 || hammerAnim[5].phase === 'lift' || hammerAnim[5].phase === 'drop';
+        let strikeActive = isHK
+          ? (hkBellAnim.glow > 0.08 || hkHammerAnim.phase === 'lift' || hkHammerAnim.phase === 'drop')
+          : (bellAnim[4].glow > 0.08 || hammerAnim[5].phase === 'lift' || hammerAnim[5].phase === 'drop');
         if (!strikeActive && autoChimeActive) {
           const nowP = performance.now();
           for (let i = 0; i < autoChimeSchedule.length; i++) {
             const ev = autoChimeSchedule[i];
-            if (ev.bell === 4 && ev.tPerf >= nowP - 1200 && ev.tPerf <= nowP + 1800) {
+            if (ev.bell === (isHK ? 5 : 4) && ev.tPerf >= nowP - 1200 && ev.tPerf <= nowP + 1800) {
               strikeActive = true;
               break;
             }
@@ -7785,17 +9381,19 @@
       }
     }
 
-    function renderClockwork(clockFaceVisible, minuteAngle, hourAngle) {
+    function renderClockwork(clockFaceVisible, minuteAngle, hourAngle, isHK = false) {
       const cw = scene.clockwork;
-      const ZERO = [0, 0, 0];
+      const cwScale = isHK ? 0.80 : 1.0;
+      const cwBaseY = isHK ? 23.6 : 30.2;
       let draws = 0;
       const drawCW = (mesh, x, y, z, rz = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, hl = 0) => {
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, x, y, z);
+        Mat4.translate(modelMat, x * cwScale, cwBaseY + (y - 30.2) * cwScale, z * cwScale);
         if (ry) Mat4.rotateY(modelMat, ry);
         if (rx) Mat4.rotateX(modelMat, rx);
         if (rz) Mat4.rotateZ(modelMat, rz);
-        if (sx !== 1 || sy !== 1 || sz !== 1) Mat4.scale(modelMat, sx, sy, sz);
+        const fsx = sx * cwScale, fsy = sy * cwScale, fsz = sz * cwScale;
+        if (fsx !== 1 || fsy !== 1 || fsz !== 1) Mat4.scale(modelMat, fsx, fsy, fsz);
         drawStandardMesh(scene.mainProg, mesh, modelMat, [1.0, 0.85, 0.45], hl, mainLocs);
         draws++;
       };
@@ -7833,7 +9431,7 @@
       drawCW(cw.gravityArm, -0.16, 29.88, -0.39, clockworkState.gravArmL);
       drawCW(cw.gravityArm,  0.16, 29.88, -0.33, clockworkState.gravArmR);
 
-      // 4-meter compensated pendulum + penny tray + iron bob
+      // Compensated pendulum + penny tray + iron bob
       drawCW(cw.pendulum, 0.00, 30.58, -0.96, clockworkState.pendulumAngle);
 
       // Vertical main drive shaft + Central 4-way Bevel Distribution Gearbox
@@ -7868,37 +9466,39 @@
       drawCW(cw.regHand, 0.00, 28.8645, 0.728, minuteAngle, 0.85, 1.0, 1.0);
       drawCW(cw.regHand, 0.00, 28.8645, 0.738, hourAngle, 1.15, 0.68, 1.0);
 
-      // --- 2. Left Quarter-Chime Train (x = -1.58 .. -1.12) ---
-      const q1 = clockworkState.quarterTrainAngle;
-      const q2 = meshAngle(q1, 48, 12, PHI_Q1_TO_2);
-      const q3 = meshAngle(q2, 36, 12, PHI_Q2_TO_3);
-      const qf = meshAngle(q3, 24, 10, PHI_Q3_TO_F);
-      const qHL = Math.min(0.4, clockworkState.quarterTrainSpeed * 0.16);
+      // --- 2. Left Quarter-Chime Train (London 3-train clock only; HK uses 2-train hour-strike clock) ---
+      if (!isHK) {
+        const q1 = clockworkState.quarterTrainAngle;
+        const q2 = meshAngle(q1, 48, 12, PHI_Q1_TO_2);
+        const q3 = meshAngle(q2, 36, 12, PHI_Q2_TO_3);
+        const qf = meshAngle(q3, 24, 10, PHI_Q3_TO_F);
+        const qHL = Math.min(0.4, clockworkState.quarterTrainSpeed * 0.16);
 
-      drawCW(cw.gear48, -1.580, 28.550, 0.20, q1, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.windingDrum, -1.580, 28.550, -0.22, q1);
-      drawCW(cw.shaft, -1.580, 28.550, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.gear48, -1.580, 28.550, 0.20, q1, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.windingDrum, -1.580, 28.550, -0.22, q1);
+        drawCW(cw.shaft, -1.580, 28.550, 0.0, 0, 1, 1, 1.04);
 
-      drawCW(cw.pinion12, -1.119, 28.802, 0.20, q2, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.gear36, -1.119, 28.802, 0.04, q2, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.pinBarrel, -1.119, 28.802, -0.26, q2, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.shaft, -1.119, 28.802, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion12, -1.119, 28.802, 0.20, q2, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.gear36, -1.119, 28.802, 0.04, q2, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.pinBarrel, -1.119, 28.802, -0.26, q2, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.shaft, -1.119, 28.802, 0.0, 0, 1, 1, 1.04);
 
-      drawCW(cw.pinion12, -1.247, 29.184, 0.04, q3, 0.96, 0.96, 1.0, 0, 0, qHL);
-      drawCW(cw.gear24, -1.247, 29.184, 0.20, q3, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.shaft, -1.247, 29.184, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion12, -1.247, 29.184, 0.04, q3, 0.96, 0.96, 1.0, 0, 0, qHL);
+        drawCW(cw.gear24, -1.247, 29.184, 0.20, q3, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.shaft, -1.247, 29.184, 0.0, 0, 1, 1, 1.04);
 
-      drawCW(cw.pinion10, -1.161, 29.442, 0.20, qf, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.flyFan4, -1.161, 29.442, 0.36, qf, 1, 1, 1, 0, 0, qHL);
-      drawCW(cw.shaft, -1.161, 29.442, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion10, -1.161, 29.442, 0.20, qf, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.flyFan4, -1.161, 29.442, 0.36, qf, 1, 1, 1, 0, 0, qHL);
+        drawCW(cw.shaft, -1.161, 29.442, 0.0, 0, 1, 1, 1.04);
 
-      // 4 rocking Quarter-Chime levers driven by the pin barrel
-      for (let k = 0; k < 4; k++) {
-        const lift = Math.max(
-          BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift') ? 0.22 : 0,
-          bellAnim[k].glow > 0.05 ? bellAnim[k].glow * 0.26 : 0
-        );
-        drawCW(cw.leverArm, -1.52, 29.02, -0.41 + k * 0.10, lift, 0.85, 0.9, 0.85, 0, 0, bellAnim[k].glow * 0.45);
+        // 4 rocking Quarter-Chime levers driven by the pin barrel
+        for (let k = 0; k < 4; k++) {
+          const lift = Math.max(
+            BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift') ? 0.22 : 0,
+            bellAnim[k].glow > 0.05 ? bellAnim[k].glow * 0.26 : 0
+          );
+          drawCW(cw.leverArm, -1.52, 29.02, -0.41 + k * 0.10, lift, 0.85, 0.9, 0.85, 0, 0, bellAnim[k].glow * 0.45);
+        }
       }
 
       // --- 3. Right Hour-Strike Train (x = +1.58 .. +1.12) ---
@@ -7925,10 +9525,12 @@
       drawCW(cw.flyFan4, 1.161, 29.442, 0.36, sf, 1, 1, 1, 0, 0, sHL);
       drawCW(cw.shaft, 1.161, 29.442, 0.0, 0, 1, 1, 1.04);
 
-      // Heavy Big Ben hour-strike pull lever & physical Stop-Big-Ben locking pawl
-      const sLift = (bellAnim[4].glow > 0.05 && !bigBenStopped) ? -bellAnim[4].glow * 0.24 : 0;
-      drawCW(cw.leverArm, 1.52, 29.02, 0.34, Math.PI + sLift, 1.05, 1.25, 1.2, 0, 0, bellAnim[4].glow * 0.45);
-      drawCW(cw.leverArm, 1.50, 29.38, 0.20, clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, bigBenStopped ? 0.30 : 0.0);
+      // Heavy hour-strike pull lever & physical Stop-Big-Ben locking pawl (unlocked in HK mode)
+      const activeStrikeGlow = isHK ? hkBellAnim.glow : bellAnim[4].glow;
+      const strikeLocked = !isHK && bigBenStopped;
+      const sLift = (activeStrikeGlow > 0.05 && !strikeLocked) ? -activeStrikeGlow * 0.24 : 0;
+      drawCW(cw.leverArm, 1.52, 29.02, 0.34, Math.PI + sLift, 1.05, 1.25, 1.2, 0, 0, activeStrikeGlow * 0.45);
+      drawCW(cw.leverArm, 1.50, 29.38, 0.20, clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, strikeLocked ? 0.30 : 0.0);
 
       clockworkState.gearDrawCount = draws;
     }
@@ -8060,15 +9662,20 @@
       requestAnimationFrame(frame);
       const rawDt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
       prevTime = now;
+      const isHK = activeTower === 'hongkong';
 
       const ambientActive = !motionPaused && !prefersReducedMotion.matches;
       reactionClock += rawDt;
       if (ambientActive) {
         simTime += rawDt;
-        londonEyeAngle += rawDt * 0.08;
-        updateTrafficAndBoats(rawDt);
+        if (isHK) {
+          updateHKTrafficAndBoats(rawDt);
+        } else {
+          londonEyeAngle += rawDt * 0.08;
+          updateTrafficAndBoats(rawDt);
+        }
       }
-      updatePedestrians(rawDt, ambientActive);
+      updatePedestrians(rawDt, ambientActive, isHK ? hkPedestrians : pedestrians);
       updateClockwork(rawDt, ambientActive);
 
       // Advance live/custom clock readout smoothly & evaluate automatic chime conditions
@@ -8097,72 +9704,32 @@
 
       // Update bell recoil springs & hammer returns
       let belfryGlowMax = 0;
-      let belfryGlowPos = [0, 38.2, 0];
+      let belfryGlowPos = isHK ? [0, 30.35, 0] : [0, 38.2, 0];
       const nowPerf = performance.now();
 
-      bellAnim.forEach((st, idx) => {
-        const isBig = idx === 4;
-        st.vibPhase += rawDt * (isBig ? 26.0 : 42.0);
-        st.vibAmp *= Math.exp(-(isBig ? 0.85 : 1.35) * rawDt);
-        if (st.vibAmp < 0.001) st.vibAmp = 0;
-        st.glow *= Math.exp(-(isBig ? 0.55 : 0.95) * rawDt);
+      if (isHK) {
+        hkBellAnim.vibPhase += rawDt * 30.0;
+        hkBellAnim.vibAmp *= Math.exp(-1.05 * rawDt);
+        if (hkBellAnim.vibAmp < 0.001) hkBellAnim.vibAmp = 0;
+        hkBellAnim.glow *= Math.exp(-0.72 * rawDt);
+        belfryGlowMax = hkBellAnim.glow;
+        belfryGlowPos = [HK_BELL_INFO.pos[0], HK_BELL_INFO.pos[1] - 0.72, HK_BELL_INFO.pos[2]];
 
-        if (st.glow > belfryGlowMax) {
-          belfryGlowMax = st.glow;
-          const p = BELL_INFO[idx].pos;
-          belfryGlowPos = [p[0], p[1] - 0.8, p[2]];
-        }
-      });
-
-      // Pre-cock upcoming hammers smoothly outward ahead of scheduled strikes (Big Ben cocks ~2.15s early in Auto-Chime)
-      const cockTargets = new Float32Array(HAMMER_SPECS.length);
-      const bellCockCount = [0, 0, 0, 0, 0];
-      if (autoChimeActive && autoChimeSchedule.length > 0) {
-        for (let i = 0; i < autoChimeSchedule.length; i++) {
-          const ev = autoChimeSchedule[i];
-          const bIdx = ev.bell;
-          if (bIdx === 4 && bigBenStopped) continue;
-          const isBig = bIdx === 4;
-          const maxWin = isBig ? 2.15 : 0.70;
-          const dtSec = (ev.tPerf - nowPerf) * 0.001;
-          if (dtSec >= 0.02 && dtSec <= maxWin) {
-            const bInfo = BELL_INFO[bIdx];
-            const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
-            bellCockCount[bIdx]++;
-            const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
-            const cockMax = isBig ? 0.36 : 0.28;
-            const target = 0.055 + prog * (cockMax - 0.055);
-            if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
+        // Pre-cock Hong Kong striker hammer ahead of scheduled hourly tolls
+        let hkCock = 0;
+        if (autoChimeActive && autoChimeSchedule.length > 0) {
+          for (let i = 0; i < autoChimeSchedule.length; i++) {
+            const ev = autoChimeSchedule[i];
+            if (ev.bell !== 5) continue;
+            const dtSec = (ev.tPerf - nowPerf) * 0.001;
+            if (dtSec >= 0.02 && dtSec <= 1.55) {
+              const prog = Math.min(1.0, Math.max(0.0, (1.55 - dtSec) / (1.55 - 0.12)));
+              const target = 0.055 + prog * (0.34 - 0.055);
+              if (target > hkCock) hkCock = target;
+            }
           }
         }
-      }
-      if (gameMode === 'challenge' && challenge.running) {
-        const tNowCh = (nowPerf - challenge.startPerf) * 0.001 - challenge.leadIn;
-        for (let i = 0; i < challenge.notes.length; i++) {
-          const n = challenge.notes[i];
-          if (n.state !== 'pending') continue;
-          const bIdx = n.bell;
-          if (bIdx === 4 && bigBenStopped) continue;
-          const isBig = bIdx === 4;
-          const maxWin = isBig ? 1.45 : 0.65;
-          const dtSec = n.t - tNowCh;
-          if (dtSec >= 0.02 && dtSec <= maxWin) {
-            const bInfo = BELL_INFO[bIdx];
-            const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
-            bellCockCount[bIdx]++;
-            const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
-            const cockMax = isBig ? 0.36 : 0.28;
-            const target = 0.055 + prog * (cockMax - 0.055);
-            if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
-          }
-        }
-      }
-
-      // 6 top-pivoted pendulum hammer arms + rubber buffer physics (restAngle = 0.055)
-      hammerAnim.forEach((h, idx) => {
-        const isBig = HAMMER_SPECS[idx].bellId === 4;
-        const cock = cockTargets[idx];
-
+        const h = hkHammerAnim;
         if (h.phase === 'lift') {
           h.liftElapsed += rawDt;
           const u = Math.min(1.0, h.liftElapsed / Math.max(0.05, h.liftDur));
@@ -8172,30 +9739,28 @@
           if (u >= 1.0) {
             h.liftAngle = h.liftTarget;
             h.phase = 'drop';
-            h.liftVel = isBig ? -0.8 : -1.2;
+            h.liftVel = -0.9;
           }
         } else if (h.phase === 'drop') {
-          const grav = isBig ? -18.0 : -28.0;
-          h.liftVel += grav * rawDt;
+          h.liftVel += -20.0 * rawDt;
           h.liftAngle += h.liftVel * rawDt;
           if (h.liftAngle <= 0.0) {
             h.liftAngle = 0.0;
             if (h.pendingImpact) {
               h.pendingImpact = false;
-              triggerBellImpact(h.pendingBellIdx, h.pendingHammerSlot, idx);
+              triggerHKBellImpact();
             }
-            h.liftVel = isBig ? 1.35 : 1.70;
+            h.liftVel = 1.45;
             h.bufferSquash = 1.0;
             h.phase = 'rebound';
           }
         } else if (h.phase === 'rebound') {
-          const recGrav = isBig ? -9.5 : -13.0;
-          h.liftVel += recGrav * rawDt;
+          h.liftVel += -10.5 * rawDt;
           h.liftAngle += h.liftVel * rawDt;
           if (h.queuedStrikes > 0 && h.liftAngle <= 0.08 && h.liftVel <= 0) {
             h.queuedStrikes--;
-            beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
-          } else if (cock > 0.065 && h.liftVel <= 0.4) {
+            beginHKHammerLift();
+          } else if (hkCock > 0.065 && h.liftVel <= 0.4) {
             h.phase = 'idle';
             h.liftVel = 0;
           } else if (h.liftAngle <= 0.055 && h.liftVel < 0) {
@@ -8212,18 +9777,142 @@
         } else {
           if (h.queuedStrikes > 0) {
             h.queuedStrikes--;
-            beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+            beginHKHammerLift();
           } else {
-            const target = cock > 0.055 ? cock : 0.055;
+            const target = hkCock > 0.055 ? hkCock : 0.055;
             const rate = target > h.liftAngle ? 5.5 : 8.0;
             h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
             h.liftVel = 0;
           }
         }
-
         h.bufferSquash *= Math.exp(-9.5 * rawDt);
-        h.strikeGlow *= Math.exp(-(isBig ? 1.1 : 1.6) * rawDt);
-      });
+        h.strikeGlow *= Math.exp(-1.25 * rawDt);
+      } else {
+        bellAnim.forEach((st, idx) => {
+          const isBig = idx === 4;
+          st.vibPhase += rawDt * (isBig ? 26.0 : 42.0);
+          st.vibAmp *= Math.exp(-(isBig ? 0.85 : 1.35) * rawDt);
+          if (st.vibAmp < 0.001) st.vibAmp = 0;
+          st.glow *= Math.exp(-(isBig ? 0.55 : 0.95) * rawDt);
+
+          if (st.glow > belfryGlowMax) {
+            belfryGlowMax = st.glow;
+            const p = BELL_INFO[idx].pos;
+            belfryGlowPos = [p[0], p[1] - 0.8, p[2]];
+          }
+        });
+
+        // Pre-cock upcoming hammers smoothly outward ahead of scheduled strikes (Big Ben cocks ~2.15s early in Auto-Chime)
+        const cockTargets = new Float32Array(HAMMER_SPECS.length);
+        const bellCockCount = [0, 0, 0, 0, 0];
+        if (autoChimeActive && autoChimeSchedule.length > 0) {
+          for (let i = 0; i < autoChimeSchedule.length; i++) {
+            const ev = autoChimeSchedule[i];
+            const bIdx = ev.bell;
+            if (bIdx >= 5 || (bIdx === 4 && bigBenStopped)) continue;
+            const isBig = bIdx === 4;
+            const maxWin = isBig ? 2.15 : 0.70;
+            const dtSec = (ev.tPerf - nowPerf) * 0.001;
+            if (dtSec >= 0.02 && dtSec <= maxWin) {
+              const bInfo = BELL_INFO[bIdx];
+              const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
+              bellCockCount[bIdx]++;
+              const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const cockMax = isBig ? 0.36 : 0.28;
+              const target = 0.055 + prog * (cockMax - 0.055);
+              if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
+            }
+          }
+        }
+        if (gameMode === 'challenge' && challenge.running) {
+          const tNowCh = (nowPerf - challenge.startPerf) * 0.001 - challenge.leadIn;
+          for (let i = 0; i < challenge.notes.length; i++) {
+            const n = challenge.notes[i];
+            if (n.state !== 'pending') continue;
+            const bIdx = n.bell;
+            if (bIdx === 4 && bigBenStopped) continue;
+            const isBig = bIdx === 4;
+            const maxWin = isBig ? 1.45 : 0.65;
+            const dtSec = n.t - tNowCh;
+            if (dtSec >= 0.02 && dtSec <= maxWin) {
+              const bInfo = BELL_INFO[bIdx];
+              const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
+              bellCockCount[bIdx]++;
+              const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const cockMax = isBig ? 0.36 : 0.28;
+              const target = 0.055 + prog * (cockMax - 0.055);
+              if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
+            }
+          }
+        }
+
+        // 6 top-pivoted pendulum hammer arms + rubber buffer physics (restAngle = 0.055)
+        hammerAnim.forEach((h, idx) => {
+          const isBig = HAMMER_SPECS[idx].bellId === 4;
+          const cock = cockTargets[idx];
+
+          if (h.phase === 'lift') {
+            h.liftElapsed += rawDt;
+            const u = Math.min(1.0, h.liftElapsed / Math.max(0.05, h.liftDur));
+            const eased = u < 0.5 ? 2.0 * u * u : 1.0 - Math.pow(-2.0 * u + 2.0, 2) * 0.5;
+            h.liftAngle = h.liftStartAngle + (h.liftTarget - h.liftStartAngle) * eased;
+            h.liftVel = 0;
+            if (u >= 1.0) {
+              h.liftAngle = h.liftTarget;
+              h.phase = 'drop';
+              h.liftVel = isBig ? -0.8 : -1.2;
+            }
+          } else if (h.phase === 'drop') {
+            const grav = isBig ? -18.0 : -28.0;
+            h.liftVel += grav * rawDt;
+            h.liftAngle += h.liftVel * rawDt;
+            if (h.liftAngle <= 0.0) {
+              h.liftAngle = 0.0;
+              if (h.pendingImpact) {
+                h.pendingImpact = false;
+                triggerBellImpact(h.pendingBellIdx, h.pendingHammerSlot, idx);
+              }
+              h.liftVel = isBig ? 1.35 : 1.70;
+              h.bufferSquash = 1.0;
+              h.phase = 'rebound';
+            }
+          } else if (h.phase === 'rebound') {
+            const recGrav = isBig ? -9.5 : -13.0;
+            h.liftVel += recGrav * rawDt;
+            h.liftAngle += h.liftVel * rawDt;
+            if (h.queuedStrikes > 0 && h.liftAngle <= 0.08 && h.liftVel <= 0) {
+              h.queuedStrikes--;
+              beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+            } else if (cock > 0.065 && h.liftVel <= 0.4) {
+              h.phase = 'idle';
+              h.liftVel = 0;
+            } else if (h.liftAngle <= 0.055 && h.liftVel < 0) {
+              if (Math.abs(h.liftVel) > 0.55) {
+                h.bufferSquash = Math.max(h.bufferSquash, Math.min(0.45, Math.abs(h.liftVel) * 0.22));
+                h.liftAngle = 0.055;
+                h.liftVel = -h.liftVel * 0.32;
+              } else {
+                h.liftAngle = 0.055;
+                h.liftVel = 0;
+                h.phase = 'idle';
+              }
+            }
+          } else {
+            if (h.queuedStrikes > 0) {
+              h.queuedStrikes--;
+              beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+            } else {
+              const target = cock > 0.055 ? cock : 0.055;
+              const rate = target > h.liftAngle ? 5.5 : 8.0;
+              h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
+              h.liftVel = 0;
+            }
+          }
+
+          h.bufferSquash *= Math.exp(-9.5 * rawDt);
+          h.strikeGlow *= Math.exp(-(isBig ? 1.1 : 1.6) * rawDt);
+        });
+      }
 
       // Update acoustic shockwaves
       for (let i = shockwaves.length - 1; i >= 0; i--) {
@@ -8249,7 +9938,7 @@
       const eye = [camX, camY, camZ];
       const target = [camera.targetX, camera.targetY, camera.targetZ];
 
-      Mat4.perspective(projMat, 0.78, aspect, 0.22, 340.0);
+      Mat4.perspective(projMat, 0.78, aspect, 0.24, 430.0);
       Mat4.lookAt(viewMat, eye, target, [0, 1, 0]);
       Mat4.multiply(vpMat, projMat, viewMat);
       Mat4.copy(lastViewMatrix, viewMat);
@@ -8284,7 +9973,7 @@
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scene.skyMesh.ibo);
       gl.drawElements(gl.TRIANGLES, scene.skyMesh.count, gl.UNSIGNED_SHORT, 0);
 
-      /* --- 2. River Thames Water --- */
+      /* --- 2. River Thames / Victoria Harbour Water --- */
       gl.enable(gl.DEPTH_TEST);
       gl.depthMask(true);
       gl.useProgram(scene.waterProg);
@@ -8301,6 +9990,7 @@
       gl.uniform3fv(waterLocs.uWaterBase, mood.waterBase);
       gl.uniform1f(waterLocs.uKeyIntensity, mood.keyIntensity);
       gl.uniform1f(waterLocs.uAmbIntensity, mood.ambIntensity);
+      gl.uniform1f(waterLocs.uSceneMode, isHK ? 1.0 : 0.0);
 
       resetVertexAttribs([waterLocs.aPos]);
       gl.bindBuffer(gl.ARRAY_BUFFER, scene.waterMesh.vboPos);
@@ -8334,36 +10024,45 @@
       gl.uniform3fv(mainLocs.uBellLightPos, belfryGlowPos);
       gl.uniform1f(mainLocs.uBellLightIntensity, belfryGlowMax * 3.8);
 
-      // Static stone architecture (with subtle ashlar masonry variation)
+      // Static tower architecture (with subtle ashlar/brick masonry variation)
       gl.uniform1f(mainLocs.uStoneNoise, 1.0);
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, scene.staticMesh, modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(scene.mainProg, isHK ? scene.hkStaticMesh : scene.staticMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
-      // Compute clock-room cutaway state first so belfry screens stay closed inside Gears view
-      const clockRoomCamDist = Math.hypot(camX, camY - 29.55, camZ);
-      clockRoomOpen = (activePreset === 'gears' && clockRoomCamDist < 16.5) || (clockRoomCamDist < 9.5 && camY > 25.5 && camY < 34.5);
+      // Compute clock-room cutaway state first
+      const clkCenterY = isHK ? 23.6 : 29.55;
+      const belfCenterY = isHK ? 30.25 : 37.65;
+      const clockRoomCamDist = Math.hypot(camX, camY - clkCenterY, camZ);
+      clockRoomOpen = (activePreset === 'gears' && clockRoomCamDist < 16.5) ||
+        (isHK ? (clockRoomCamDist < 8.5 && camY > 20.5 && camY < 27.0) : (clockRoomCamDist < 9.5 && camY > 25.5 && camY < 34.5));
 
-      // 4 Gothic louvered belfry screens: cover belfry outside, open near side(s) inside belfry view
-      const belfryCamDist = Math.hypot(camX, camY - 37.65, camZ);
-      belfryViewOpen = !clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5);
       const lenXZ = Math.hypot(camX, camZ) || 1;
       const cxDir = camX / lenXZ;
       const czDir = camZ / lenXZ;
+
+      // Belfry screens: London has 4 Gothic louvered screens; HK octagonal belfry is open!
+      const belfryCamDist = Math.hypot(camX, camY - belfCenterY, camZ);
+      belfryViewOpen = isHK
+        ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 14.5) || belfryCamDist < 10.5))
+        : (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5));
       visibleBelfryScreens = 0;
-      for (let i = 0; i < scene.belfryScreenMeshes.length; i++) {
-        const s = scene.belfryScreenMeshes[i];
-        if (!belfryViewOpen || (s.normal[0] * cxDir + s.normal[2] * czDir <= 0.30)) {
-          Mat4.identity(modelMat);
-          drawStandardMesh(scene.mainProg, s.mesh, modelMat, [0,0,0], 0.0, mainLocs);
-          visibleBelfryScreens++;
+      if (!isHK) {
+        for (let i = 0; i < scene.belfryScreenMeshes.length; i++) {
+          const s = scene.belfryScreenMeshes[i];
+          if (!belfryViewOpen || (s.normal[0] * cxDir + s.normal[2] * czDir <= 0.30)) {
+            Mat4.identity(modelMat);
+            drawStandardMesh(scene.mainProg, s.mesh, modelMat, [0,0,0], 0.0, mainLocs);
+            visibleBelfryScreens++;
+          }
         }
       }
 
       // 4 cutaway clock-stage walls: cover clock room outside, open near side(s) in Gears view
+      const activeClockWalls = isHK ? scene.hkClockWallMeshes : scene.clockWallMeshes;
       visibleClockWalls = 0;
       const clockFaceVisible = [true, true, true, true];
-      for (let f = 0; f < scene.clockWallMeshes.length; f++) {
-        const w = scene.clockWallMeshes[f];
+      for (let f = 0; f < activeClockWalls.length; f++) {
+        const w = activeClockWalls[f];
         const vis = !clockRoomOpen || (w.normal[0] * cxDir + w.normal[2] * czDir <= 0.25);
         clockFaceVisible[f] = vis;
         if (vis) {
@@ -8374,79 +10073,124 @@
       }
 
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, scene.cityMesh, modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(scene.mainProg, isHK ? scene.hkCityMesh : scene.cityMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
-      // Landscape terrain, roads, gardens, London Eye & dynamic entities (no masonry noise)
+      // Landscape terrain, roads, gardens & dynamic entities (no masonry noise)
       gl.uniform1f(mainLocs.uStoneNoise, 0.0);
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, scene.landscapeMesh, modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(scene.mainProg, isHK ? scene.hkLandscapeMesh : scene.landscapeMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
-      Mat4.identity(modelMat);
-      Mat4.translate(modelMat, 74.0, 26.0, 99.5);
-      Mat4.rotateZ(modelMat, londonEyeAngle);
-      drawStandardMesh(scene.mainProg, scene.londonEyeMesh, modelMat, [0,0,0], 0.0, mainLocs);
-
-      // Active Traffic Signal Bulbs
       const SIG_COLORS = { red: [1.0, 0.14, 0.10], amber: [1.0, 0.72, 0.08], green: [0.12, 0.96, 0.34] };
       const SIG_Y = { red: 5.52, amber: 5.15, green: 4.78 };
-      bindStandardMesh(scene.signalBulbMesh, mainLocs);
-      for (let i = 0; i < scene.SIGNAL_POLES.length; i++) {
-        const p = scene.SIGNAL_POLES[i];
-        const zSign = p.z < -16 ? -0.25 : 0.25;
+      if (!isHK) {
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, p.x, SIG_Y[trafficLight.nsState], p.z + zSign);
-        drawBoundMesh(scene.signalBulbMesh, modelMat, SIG_COLORS[trafficLight.nsState], [0,0,0], 0.0, mainLocs);
+        Mat4.translate(modelMat, 74.0, 26.0, 99.5);
+        Mat4.rotateZ(modelMat, londonEyeAngle);
+        drawStandardMesh(scene.mainProg, scene.londonEyeMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
-        const xSign = p.x < 13 ? -0.25 : 0.25;
-        Mat4.identity(modelMat);
-        Mat4.translate(modelMat, p.x + xSign, SIG_Y[trafficLight.ewState], p.z);
-        drawBoundMesh(scene.signalBulbMesh, modelMat, SIG_COLORS[trafficLight.ewState], [0,0,0], 0.0, mainLocs);
+        // Active Traffic Signal Bulbs
+        bindStandardMesh(scene.signalBulbMesh, mainLocs);
+        for (let i = 0; i < scene.SIGNAL_POLES.length; i++) {
+          const p = scene.SIGNAL_POLES[i];
+          const zSign = p.z < -16 ? -0.25 : 0.25;
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, p.x, SIG_Y[trafficLight.nsState], p.z + zSign);
+          drawBoundMesh(scene.signalBulbMesh, modelMat, SIG_COLORS[trafficLight.nsState], [0,0,0], 0.0, mainLocs);
+
+          const xSign = p.x < 13 ? -0.25 : 0.25;
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, p.x + xSign, SIG_Y[trafficLight.ewState], p.z);
+          drawBoundMesh(scene.signalBulbMesh, modelMat, SIG_COLORS[trafficLight.ewState], [0,0,0], 0.0, mainLocs);
+        }
       }
 
       // Dynamic Road Vehicles (batched by mesh type)
-      const VEHICLE_MESHES = { bus: scene.busMesh, cab: scene.cabMesh, car: scene.carMesh };
-      ['bus', 'cab', 'car'].forEach((vType) => {
-        const vMesh = VEHICLE_MESHES[vType];
-        bindStandardMesh(vMesh, mainLocs);
-        for (let i = 0; i < vehicles.length; i++) {
-          const v = vehicles[i];
-          if (v.type !== vType) continue;
-          const lane = LANES[v.laneKey];
-          const vx = lane.axis === 'x' ? v.pos : lane.fixed;
-          const vz = lane.axis === 'z' ? v.pos : lane.fixed;
-          const onBridge = vz > 7.4 && vz < 96.0;
-          const vy = onBridge ? bridgeY(vz) : 1.72;
-          const slope = onBridge ? bridgeSlope(vz) : 0;
+      if (isHK) {
+        const HK_VEH_MESHES = { bus: scene.busMesh, taxi: scene.hkTaxiMesh, car: scene.carMesh };
+        ['bus', 'taxi', 'car'].forEach((vType) => {
+          const vMesh = HK_VEH_MESHES[vType];
+          bindStandardMesh(vMesh, mainLocs);
+          for (let i = 0; i < hkVehicles.length; i++) {
+            const v = hkVehicles[i];
+            if (v.type !== vType) continue;
+            const lane = HK_LANES[v.laneKey];
+            const vx = lane.axis === 'x' ? v.pos : lane.fixed;
+            const vz = lane.axis === 'z' ? v.pos : lane.fixed;
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, vx, 1.72, vz);
+            Mat4.rotateY(modelMat, lane.yaw);
+            drawBoundMesh(vMesh, modelMat, v.tint, [0,0,0], 0.0, mainLocs);
+          }
+        });
+      } else {
+        const VEHICLE_MESHES = { bus: scene.busMesh, cab: scene.cabMesh, car: scene.carMesh };
+        ['bus', 'cab', 'car'].forEach((vType) => {
+          const vMesh = VEHICLE_MESHES[vType];
+          bindStandardMesh(vMesh, mainLocs);
+          for (let i = 0; i < vehicles.length; i++) {
+            const v = vehicles[i];
+            if (v.type !== vType) continue;
+            const lane = LANES[v.laneKey];
+            const vx = lane.axis === 'x' ? v.pos : lane.fixed;
+            const vz = lane.axis === 'z' ? v.pos : lane.fixed;
+            const onBridge = vz > 7.4 && vz < 96.0;
+            const vy = onBridge ? bridgeY(vz) : 1.72;
+            const slope = onBridge ? bridgeSlope(vz) : 0;
 
-          Mat4.identity(modelMat);
-          Mat4.translate(modelMat, vx, vy, vz);
-          Mat4.rotateY(modelMat, lane.yaw);
-          if (slope !== 0) Mat4.rotateX(modelMat, -Math.atan(slope * lane.dir));
-          drawBoundMesh(vMesh, modelMat, v.tint, [0,0,0], 0.0, mainLocs);
-        }
-      });
-
-      // River Thames Sightseeing Boats
-      bindStandardMesh(scene.boatMesh, mainLocs);
-      for (let i = 0; i < boats.length; i++) {
-        const b = boats[i];
-        Mat4.identity(modelMat);
-        Mat4.translate(modelMat, b.x, Math.sin(b.bobPhase) * 0.07, b.z);
-        Mat4.rotateY(modelMat, b.dir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5);
-        Mat4.rotateZ(modelMat, Math.sin(b.bobPhase * 0.8) * 0.025);
-        drawBoundMesh(scene.boatMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, vx, vy, vz);
+            Mat4.rotateY(modelMat, lane.yaw);
+            if (slope !== 0) Mat4.rotateX(modelMat, -Math.atan(slope * lane.dir));
+            drawBoundMesh(vMesh, modelMat, v.tint, [0,0,0], 0.0, mainLocs);
+          }
+        });
       }
 
-      // Animated Westminster Pedestrians (batched by body part mesh)
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
-        ped._gy = pedGroundY(ped.x, ped.z) + ped.jumpY;
+      // Boats / Harbour Ferries
+      if (isHK) {
+        bindStandardMesh(scene.starFerryMesh, mainLocs);
+        for (let i = 0; i < hkBoats.length; i++) {
+          const b = hkBoats[i];
+          if (b.type !== 'ferry') continue;
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, Math.sin(b.bobPhase) * 0.08, b.z);
+          Mat4.rotateY(modelMat, b.yaw);
+          Mat4.rotateZ(modelMat, Math.sin(b.bobPhase * 0.75) * 0.022);
+          drawBoundMesh(scene.starFerryMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
+        bindStandardMesh(scene.junkBoatMesh, mainLocs);
+        for (let i = 0; i < hkBoats.length; i++) {
+          const b = hkBoats[i];
+          if (b.type !== 'junk') continue;
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, Math.sin(b.bobPhase) * 0.09, b.z);
+          Mat4.rotateY(modelMat, b.yaw);
+          Mat4.rotateZ(modelMat, Math.sin(b.bobPhase * 0.85) * 0.032);
+          drawBoundMesh(scene.junkBoatMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
+      } else {
+        bindStandardMesh(scene.boatMesh, mainLocs);
+        for (let i = 0; i < boats.length; i++) {
+          const b = boats[i];
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, Math.sin(b.bobPhase) * 0.07, b.z);
+          Mat4.rotateY(modelMat, b.dir > 0 ? Math.PI * 0.5 : -Math.PI * 0.5);
+          Mat4.rotateZ(modelMat, Math.sin(b.bobPhase * 0.8) * 0.025);
+          drawBoundMesh(scene.boatMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
+      }
+
+      // Animated Pedestrians (batched by body part mesh)
+      const renderPeds = isHK ? hkPedestrians : pedestrians;
+      for (let i = 0; i < renderPeds.length; i++) {
+        const ped = renderPeds[i];
+        ped._gy = (isHK ? 1.88 : pedGroundY(ped.x, ped.z)) + ped.jumpY;
       }
 
       // Ped Torsos
       bindStandardMesh(scene.pedTorsoMesh, mainLocs);
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < renderPeds.length; i++) {
+        const ped = renderPeds[i];
         const sc = ped.scale;
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
@@ -8457,8 +10201,8 @@
 
       // Ped Heads (without hat) & Heads (with hat)
       bindStandardMesh(scene.pedHeadMesh, mainLocs);
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < renderPeds.length; i++) {
+        const ped = renderPeds[i];
         if (ped.hasHat) continue;
         const sc = ped.scale;
         Mat4.identity(modelMat);
@@ -8469,8 +10213,8 @@
         drawBoundMesh(scene.pedHeadMesh, modelMat, ped.skinColor, [0,0,0], 0.0, mainLocs);
       }
       bindStandardMesh(scene.pedHatHeadMesh, mainLocs);
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < renderPeds.length; i++) {
+        const ped = renderPeds[i];
         if (!ped.hasHat) continue;
         const sc = ped.scale;
         Mat4.identity(modelMat);
@@ -8481,10 +10225,10 @@
         drawBoundMesh(scene.pedHatHeadMesh, modelMat, ped.skinColor, [0,0,0], 0.0, mainLocs);
       }
 
-      // Ped Legs & Arms (1 shared VBO bind for all 52 pedestrians)
+      // Ped Legs & Arms
       bindStandardMesh(scene.pedLimbMesh, mainLocs);
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < renderPeds.length; i++) {
+        const ped = renderPeds[i];
         const sc = ped.scale;
         const walking = ped.state === 'walk' || (ped.state === 'react_hurry' && ped.stateTimer >= 1.1);
         const legSwing = walking ? Math.sin(ped.walkPhase) * 0.56 : 0.0;
@@ -8528,31 +10272,26 @@
         drawBoundMesh(scene.pedLimbMesh, modelMat, ped.coatColor, [0,0,0], 0.0, mainLocs);
       }
 
-      // 5 Dead-Hung Bolted Bells (radial acoustic micro-vibration only, no swinging)
+      // Hanging Dead-Hung Bell(s) & External Striker Hammer(s)
       gl.uniform1f(mainLocs.uStoneNoise, 0.0);
-      BELL_INFO.forEach((info, idx) => {
-        const st = bellAnim[idx];
-        const isHovered = hoveredBell === idx;
-        const hlAmount = Math.max(st.glow * 0.95, st.cueGlow * 0.85, isHovered ? 0.65 : 0.0);
-        const hlColor = st.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.78, 0.38];
-        const vibScale = 1.0 + st.vibAmp * 0.009 * Math.sin(st.vibPhase);
-
+      if (isHK) {
+        // Historic 1919 John Taylor & Co. 1-tonne E♭ bell restored up inside the open octagonal belfry
+        const isHovered = hoveredBell === 5;
+        const hlAmount = Math.max(hkBellAnim.glow * 0.95, hkBellAnim.cueGlow * 0.85, isHovered ? 0.65 : 0.0);
+        const hlColor = [1.0, 0.82, 0.42];
+        const vibScale = 1.0 + hkBellAnim.vibAmp * 0.010 * Math.sin(hkBellAnim.vibPhase);
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, info.pos[0], info.pos[1], info.pos[2]);
+        Mat4.translate(modelMat, HK_BELL_INFO.pos[0], HK_BELL_INFO.pos[1], HK_BELL_INFO.pos[2]);
         Mat4.scale(modelMat, vibScale, 1.0, vibScale);
-        drawStandardMesh(scene.mainProg, scene.bellMeshes[idx], modelMat, hlColor, hlAmount, mainLocs);
-      });
+        drawStandardMesh(scene.mainProg, scene.hkBellMesh, modelMat, hlColor, hlAmount, mainLocs);
 
-      // 6 Top-Pivoted Curved Pendulum Hammers, Vulcanized Buffers & 2-Segment Pull-Cables
-      HAMMER_SPECS.forEach((spec, idx) => {
-        const h = hammerAnim[idx];
-        const bSt = bellAnim[spec.bellId];
-        const isBellHovered = hoveredBell === spec.bellId;
-        const hHighlight = Math.max(h.strikeGlow * 0.72, bSt.cueGlow * 0.55, isBellHovered ? 0.35 : 0.0);
-        const hTint = bSt.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.80, 0.42];
+        // Single external curved pendulum hammer, buffer & 2-segment pull cable
+        const spec = HK_HAMMER_SPEC;
+        const h = hkHammerAnim;
+        const hHighlight = Math.max(h.strikeGlow * 0.72, isHovered ? 0.35 : 0.0);
+        const hTint = [1.0, 0.82, 0.44];
         const [px, py, pz] = spec.pivot;
 
-        // a) Top-pivoted curved light-grey swan-neck hammer swinging outward by +liftAngle
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, px, py, pz);
         Mat4.rotateY(modelMat, -spec.azimuth);
@@ -8560,7 +10299,6 @@
         Mat4.scale(modelMat, spec.R, spec.R, spec.R);
         drawStandardMesh(scene.mainProg, scene.hammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
 
-        // b) Vulcanized rubber rebound buffer inside diagonal check stirrup inner throat
         const squashX = Math.max(0.52, 1.0 - 0.44 * h.bufferSquash);
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, px, py, pz);
@@ -8568,9 +10306,8 @@
         Mat4.translate(modelMat, spec.bufferLocal[0], spec.bufferLocal[1], 0);
         Mat4.rotateZ(modelMat, 0.55);
         Mat4.scale(modelMat, spec.R * squashX, spec.R, spec.R);
-        drawStandardMesh(scene.mainProg, scene.bufferPadMesh, modelMat, [1.0, 0.80, 0.42], h.bufferSquash * 0.35, mainLocs);
+        drawStandardMesh(scene.mainProg, scene.bufferPadMesh, modelMat, hTint, h.bufferSquash * 0.35, mainLocs);
 
-        // c) Segment 1 angled pull-cable: moving hammer cable lug -> stationary brass turning sheave
         const cosA = Math.cos(h.liftAngle);
         const sinA = Math.sin(h.liftAngle);
         const lx = spec.lugLocal0[0] * cosA - spec.lugLocal0[1] * sinA;
@@ -8590,13 +10327,12 @@
         Mat4.scale(modelMat, wireXZ, spanLen, wireXZ);
         drawStandardMesh(scene.mainProg, scene.cableSpanMesh, modelMat, hTint, pullGlow, mainLocs);
 
-        // d) Segment 2 vertical drop-cable + sliding brass turnbuckle: turning sheave -> floor ferrule (Y = 34.70)
         const pullDelta = Math.max(0, spec.restCableLen - spanLen);
         const swx = px + spec.dirX * sx;
         const swy = py + sy;
         const swz = pz + spec.dirZ * sx;
-        const ty = Math.max(35.30, swy - pullDelta);
-        const wireLen = Math.max(0.25, ty - 34.70);
+        const ty = Math.max(spec.floorY + 0.45, swy - pullDelta);
+        const wireLen = Math.max(0.25, ty - spec.floorY);
 
         if (pullDelta > 0.008) {
           Mat4.identity(modelMat);
@@ -8610,7 +10346,84 @@
         Mat4.rotateY(modelMat, -spec.azimuth);
         Mat4.scale(modelMat, wireXZ, wireLen, wireXZ);
         drawStandardMesh(scene.mainProg, scene.pullWireMesh, modelMat, hTint, pullGlow, mainLocs);
-      });
+      } else {
+        BELL_INFO.forEach((info, idx) => {
+          const st = bellAnim[idx];
+          const isHovered = hoveredBell === idx;
+          const hlAmount = Math.max(st.glow * 0.95, st.cueGlow * 0.85, isHovered ? 0.65 : 0.0);
+          const hlColor = st.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.78, 0.38];
+          const vibScale = 1.0 + st.vibAmp * 0.009 * Math.sin(st.vibPhase);
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, info.pos[0], info.pos[1], info.pos[2]);
+          Mat4.scale(modelMat, vibScale, 1.0, vibScale);
+          drawStandardMesh(scene.mainProg, scene.bellMeshes[idx], modelMat, hlColor, hlAmount, mainLocs);
+        });
+
+        HAMMER_SPECS.forEach((spec, idx) => {
+          const h = hammerAnim[idx];
+          const bSt = bellAnim[spec.bellId];
+          const isBellHovered = hoveredBell === spec.bellId;
+          const hHighlight = Math.max(h.strikeGlow * 0.72, bSt.cueGlow * 0.55, isBellHovered ? 0.35 : 0.0);
+          const hTint = bSt.cueGlow > 0.2 ? [1.0, 0.92, 0.55] : [1.0, 0.80, 0.42];
+          const [px, py, pz] = spec.pivot;
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, px, py, pz);
+          Mat4.rotateY(modelMat, -spec.azimuth);
+          Mat4.rotateZ(modelMat, h.liftAngle);
+          Mat4.scale(modelMat, spec.R, spec.R, spec.R);
+          drawStandardMesh(scene.mainProg, scene.hammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
+
+          const squashX = Math.max(0.52, 1.0 - 0.44 * h.bufferSquash);
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, px, py, pz);
+          Mat4.rotateY(modelMat, -spec.azimuth);
+          Mat4.translate(modelMat, spec.bufferLocal[0], spec.bufferLocal[1], 0);
+          Mat4.rotateZ(modelMat, 0.55);
+          Mat4.scale(modelMat, spec.R * squashX, spec.R, spec.R);
+          drawStandardMesh(scene.mainProg, scene.bufferPadMesh, modelMat, [1.0, 0.80, 0.42], h.bufferSquash * 0.35, mainLocs);
+
+          const cosA = Math.cos(h.liftAngle);
+          const sinA = Math.sin(h.liftAngle);
+          const lx = spec.lugLocal0[0] * cosA - spec.lugLocal0[1] * sinA;
+          const ly = spec.lugLocal0[0] * sinA + spec.lugLocal0[1] * cosA;
+          const [sx, sy] = spec.sheaveLocal;
+          const dx = sx - lx;
+          const dy = sy - ly;
+          const spanLen = Math.max(0.05, Math.hypot(dx, dy));
+          const wireXZ = 0.65 + spec.R * 0.45;
+          const pullGlow = Math.max(hHighlight * 0.6, h.phase === 'lift' ? 0.38 : (h.liftAngle > 0.09 ? 0.25 : 0.0));
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, px, py, pz);
+          Mat4.rotateY(modelMat, -spec.azimuth);
+          Mat4.translate(modelMat, lx, ly, 0);
+          Mat4.rotateZ(modelMat, Math.atan2(dx, -dy));
+          Mat4.scale(modelMat, wireXZ, spanLen, wireXZ);
+          drawStandardMesh(scene.mainProg, scene.cableSpanMesh, modelMat, hTint, pullGlow, mainLocs);
+
+          const pullDelta = Math.max(0, spec.restCableLen - spanLen);
+          const swx = px + spec.dirX * sx;
+          const swy = py + sy;
+          const swz = pz + spec.dirZ * sx;
+          const ty = Math.max(35.30, swy - pullDelta);
+          const wireLen = Math.max(0.25, ty - 34.70);
+
+          if (pullDelta > 0.008) {
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, swx, swy, swz);
+            Mat4.rotateY(modelMat, -spec.azimuth);
+            Mat4.scale(modelMat, wireXZ, swy - ty + 0.02, wireXZ);
+            drawStandardMesh(scene.mainProg, scene.cableSpanMesh, modelMat, hTint, pullGlow, mainLocs);
+          }
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, swx, ty, swz);
+          Mat4.rotateY(modelMat, -spec.azimuth);
+          Mat4.scale(modelMat, wireXZ, wireLen, wireXZ);
+          drawStandardMesh(scene.mainProg, scene.pullWireMesh, modelMat, hTint, pullGlow, mainLocs);
+        });
+      }
 
       // 8 Animated 3D Clock Hands (mounted proud of the 4 dials)
       const minuteAngle = -((clockMinutes + clockSeconds / 60) / 60) * Math.PI * 2;
@@ -8618,34 +10431,40 @@
 
       if (clockRoomOpen) {
         Mat4.identity(modelMat);
-        drawStandardMesh(scene.mainProg, scene.clockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
-        renderClockwork(clockFaceVisible, minuteAngle, hourAngle);
+        drawStandardMesh(scene.mainProg, isHK ? scene.hkClockRoomMesh : scene.clockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+        renderClockwork(clockFaceVisible, minuteAngle, hourAngle, isHK);
       } else {
         clockworkState.gearDrawCount = 0;
       }
 
+      const dialY = isHK ? 23.6 : 30.2;
+      const handMinZ = isHK ? 2.80 : 3.29;
+      const handHrZ  = isHK ? 2.84 : 3.33;
+      const activeMinHand = isHK ? scene.hkMinuteHandMesh : scene.minuteHandMesh;
+      const activeHrHand  = isHK ? scene.hkHourHandMesh : scene.hourHandMesh;
       for (let f = 0; f < 4; f++) {
         if (!clockFaceVisible[f]) continue;
         const faceYaw = (f * Math.PI) / 2;
 
-        // Minute hand
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, 0, 30.2, 0);
+        Mat4.translate(modelMat, 0, dialY, 0);
         Mat4.rotateY(modelMat, faceYaw);
-        Mat4.translate(modelMat, 0, 0, 3.29);
+        Mat4.translate(modelMat, 0, 0, handMinZ);
         Mat4.rotateZ(modelMat, minuteAngle);
-        drawStandardMesh(scene.mainProg, scene.minuteHandMesh, modelMat, [0,0,0], 0, mainLocs);
+        drawStandardMesh(scene.mainProg, activeMinHand, modelMat, [0,0,0], 0, mainLocs);
 
-        // Hour hand
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, 0, 30.2, 0);
+        Mat4.translate(modelMat, 0, dialY, 0);
         Mat4.rotateY(modelMat, faceYaw);
-        Mat4.translate(modelMat, 0, 0, 3.33);
+        Mat4.translate(modelMat, 0, 0, handHrZ);
         Mat4.rotateZ(modelMat, hourAngle);
-        drawStandardMesh(scene.mainProg, scene.hourHandMesh, modelMat, [0,0,0], 0, mainLocs);
+        drawStandardMesh(scene.mainProg, activeHrHand, modelMat, [0,0,0], 0, mainLocs);
       }
 
       /* --- 4. Illuminated Clock Dials (4 sides) --- */
+      const activeDialMesh = isHK ? scene.hkDialMesh : scene.dialMesh;
+      const activeDialTex  = isHK ? scene.hkClockTex : scene.clockTex;
+      const dialZ = isHK ? 2.74 : 3.23;
       gl.useProgram(scene.dialProg);
       gl.uniformMatrix4fv(dialLocs.uViewProj, false, vpMat);
       gl.uniform3fv(dialLocs.uCamPos, eye);
@@ -8661,35 +10480,41 @@
       gl.uniform1f(dialLocs.uDialGlow, mood.dialGlow + belfryGlowMax * 0.25);
 
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, scene.clockTex);
+      gl.bindTexture(gl.TEXTURE_2D, activeDialTex);
       gl.uniform1i(dialLocs.uTex, 0);
 
       resetVertexAttribs([dialLocs.aPos, dialLocs.aUV, dialLocs.aNormal]);
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, scene.dialMesh.vboPos);
+      gl.bindBuffer(gl.ARRAY_BUFFER, activeDialMesh.vboPos);
       gl.vertexAttribPointer(dialLocs.aPos, 3, gl.FLOAT, false, 0, 0);
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, scene.dialMesh.vboUV);
+      gl.bindBuffer(gl.ARRAY_BUFFER, activeDialMesh.vboUV);
       gl.vertexAttribPointer(dialLocs.aUV, 2, gl.FLOAT, false, 0, 0);
 
-      gl.bindBuffer(gl.ARRAY_BUFFER, scene.dialMesh.vboNorm);
+      gl.bindBuffer(gl.ARRAY_BUFFER, activeDialMesh.vboNorm);
       gl.vertexAttribPointer(dialLocs.aNormal, 3, gl.FLOAT, false, 0, 0);
 
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, scene.dialMesh.ibo);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, activeDialMesh.ibo);
 
       for (let f = 0; f < 4; f++) {
         if (!clockFaceVisible[f]) continue;
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, 0, 30.2, 0);
+        Mat4.translate(modelMat, 0, dialY, 0);
         Mat4.rotateY(modelMat, (f * Math.PI) / 2);
-        Mat4.translate(modelMat, 0, 0, 3.23);
+        Mat4.translate(modelMat, 0, 0, dialZ);
         gl.uniformMatrix4fv(dialLocs.uModel, false, modelMat);
         Mat4.normalFromMat4(normalMat, modelMat);
         gl.uniformMatrix3fv(dialLocs.uNormalMat, false, normalMat);
-        gl.drawElements(gl.TRIANGLES, scene.dialMesh.count, gl.UNSIGNED_SHORT, 0);
+        gl.drawElements(gl.TRIANGLES, activeDialMesh.count, gl.UNSIGNED_SHORT, 0);
       }
 
       /* --- 5. Grounded Contact Shadows & Warm Headlight / Streetlamp Pools --- */
+      const activeVehs = isHK ? hkVehicles : vehicles;
+      const activeLanes = isHK ? HK_LANES : LANES;
+      const activePeds = isHK ? hkPedestrians : pedestrians;
+      const activeLampPools = isHK ? scene.HK_LAMP_POOLS : scene.LAMP_POOLS;
+      const activeLampHalos = isHK ? scene.HK_LAMP_HALOS : scene.LAMP_HALOS;
+
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
@@ -8707,16 +10532,16 @@
       const shadowOpacityVeh = mood.floodLight > 0.5 ? 0.36 : 0.48;
       gl.uniform3f(decalLocs.uColor, 0.02, 0.025, 0.04);
       gl.uniform1f(decalLocs.uOpacity, shadowOpacityVeh);
-      for (let i = 0; i < vehicles.length; i++) {
-        const v = vehicles[i];
-        const lane = LANES[v.laneKey];
+      for (let i = 0; i < activeVehs.length; i++) {
+        const v = activeVehs[i];
+        const lane = activeLanes[v.laneKey];
         const vx = lane.axis === 'x' ? v.pos : lane.fixed;
         const vz = lane.axis === 'z' ? v.pos : lane.fixed;
-        const onBridge = vz > 7.4 && vz < 96.0;
+        const onBridge = !isHK && vz > 7.4 && vz < 96.0;
         const vy = (onBridge ? bridgeY(vz) : 1.72) + 0.022;
         const slope = onBridge ? bridgeSlope(vz) : 0;
         const sx = v.type === 'bus' ? 1.25 : 0.95;
-        const sz = v.type === 'bus' ? 3.25 : (v.type === 'cab' ? 1.65 : 1.52);
+        const sz = v.type === 'bus' ? 3.25 : ((v.type === 'cab' || v.type === 'taxi') ? 1.65 : 1.52);
 
         Mat4.identity(modelMat);
         Mat4.translate(modelMat, vx, vy, vz);
@@ -8728,10 +10553,10 @@
       }
 
       // Ground contact shadows under pedestrians (stay anchored on ground plane even during jump reactions)
-      for (let i = 0; i < pedestrians.length; i++) {
-        const ped = pedestrians[i];
+      for (let i = 0; i < activePeds.length; i++) {
+        const ped = activePeds[i];
         const groundY = ped._gy - ped.jumpY;
-        const onBr = ped.z > 7.4 && ped.z < 96.0 && ped.x >= 7.6 && ped.x <= 18.4;
+        const onBr = !isHK && ped.z > 7.4 && ped.z < 96.0 && ped.x >= 7.6 && ped.x <= 18.4;
         const pSlope = onBr ? bridgeSlope(ped.z) : 0;
         const pOp = Math.max(0.14, 0.42 - ped.jumpY * 0.55);
         const r = 0.36 * ped.scale;
@@ -8745,15 +10570,15 @@
         gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
       }
 
-      // Warm additive pools from Victorian lampposts & vehicle headlights at Dusk/Night
+      // Warm additive pools from lampposts & vehicle headlights at Dusk/Night
       if (mood.floodLight > 0.35) {
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
 
-        // Victorian streetlamp & bridge lamp pools
-        gl.uniform3f(decalLocs.uColor, 1.0, 0.68, 0.28);
+        // Streetlamp & promenade lamp pools
+        gl.uniform3f(decalLocs.uColor, 1.0, 0.72, 0.34);
         gl.uniform1f(decalLocs.uOpacity, 0.18 * mood.floodLight);
-        for (let i = 0; i < scene.LAMP_POOLS.length; i++) {
-          const lp = scene.LAMP_POOLS[i];
+        for (let i = 0; i < activeLampPools.length; i++) {
+          const lp = activeLampPools[i];
           Mat4.identity(modelMat);
           Mat4.translate(modelMat, lp.x, lp.y + 0.015, lp.z);
           if (lp.pitch) Mat4.rotateX(modelMat, lp.pitch);
@@ -8765,9 +10590,9 @@
         // Vehicle forward headlight cones projected onto road
         gl.uniform3f(decalLocs.uColor, 1.0, 0.88, 0.56);
         gl.uniform1f(decalLocs.uOpacity, 0.22 * mood.floodLight);
-        for (let i = 0; i < vehicles.length; i++) {
-          const v = vehicles[i];
-          const lane = LANES[v.laneKey];
+        for (let i = 0; i < activeVehs.length; i++) {
+          const v = activeVehs[i];
+          const lane = activeLanes[v.laneKey];
           const vx = lane.axis === 'x' ? v.pos : lane.fixed;
           const vz = lane.axis === 'z' ? v.pos : lane.fixed;
           const fwdX = Math.sin(lane.yaw);
@@ -8775,7 +10600,7 @@
           const fwdOff = v.type === 'bus' ? 4.1 : 2.7;
           const hx = vx + fwdX * fwdOff;
           const hz = vz + fwdZ * fwdOff;
-          const hOnBridge = hz > 7.4 && hz < 96.0;
+          const hOnBridge = !isHK && hz > 7.4 && hz < 96.0;
           const hy = (hOnBridge ? bridgeY(hz) : 1.72) + 0.028;
           const hSlope = hOnBridge ? bridgeSlope(hz) : 0;
 
@@ -8789,7 +10614,7 @@
         }
       }
 
-      /* --- 5b. Atmospheric Additive Halo Sprites (Ayrton Light, Belfry Lanterns, Streetlamps, Signals) --- */
+      /* --- 5b. Atmospheric Additive Halo Sprites --- */
       if (mood.dialGlow > 0.30) {
         const camRight = [viewMat[0], viewMat[4], viewMat[8]];
         const camUp    = [viewMat[1], viewMat[5], viewMat[9]];
@@ -8816,25 +10641,37 @@
           gl.drawElements(gl.TRIANGLES, scene.glowQuadMesh.count, gl.UNSIGNED_SHORT, 0);
         };
 
-        // Ayrton Light beacon & 4 Belfry Work Lanterns
-        drawHalo(0, 45.2, 0, 3.2, [1.0, 0.84, 0.44], 0.56);
-        [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
-          drawHalo(lx, 39.56, lz, 0.85, [1.0, 0.78, 0.36], 0.42);
-        });
+        if (isHK) {
+          // Hong Kong Clock Tower cupola lantern beacon, belfry uplights & skyline/harbour beacons
+          drawHalo(0, 35.95, 0, 2.5, [1.0, 0.86, 0.48], 0.50);
+          drawHalo(0, 30.30, 0, 2.8, [1.0, 0.76, 0.36], 0.24 + hkBellAnim.glow * 0.34);
+          for (let i = 0; i < scene.HK_HALOS.length; i++) {
+            const h = scene.HK_HALOS[i];
+            drawHalo(h.x, h.y, h.z, h.size, h.color, h.alpha);
+          }
+        } else {
+          // Ayrton Light beacon & 4 Belfry Work Lanterns
+          drawHalo(0, 45.2, 0, 3.2, [1.0, 0.84, 0.44], 0.56);
+          [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
+            drawHalo(lx, 39.56, lz, 0.85, [1.0, 0.78, 0.36], 0.42);
+          });
+        }
 
-        // Victorian Embankment, Forecourt & Westminster Bridge lampposts
-        for (let i = 0; i < scene.LAMP_HALOS.length; i++) {
-          const lh = scene.LAMP_HALOS[i];
+        // Lampposts
+        for (let i = 0; i < activeLampHalos.length; i++) {
+          const lh = activeLampHalos[i];
           drawHalo(lh.x, lh.y, lh.z, lh.size, lh.color, 0.32);
         }
 
-        // Active traffic signal bulbs
-        for (let i = 0; i < scene.SIGNAL_POLES.length; i++) {
-          const p = scene.SIGNAL_POLES[i];
-          const zSign = p.z < -16 ? -0.25 : 0.25;
-          drawHalo(p.x, SIG_Y[trafficLight.nsState], p.z + zSign, 0.62, SIG_COLORS[trafficLight.nsState], 0.42);
-          const xSign = p.x < 13 ? -0.25 : 0.25;
-          drawHalo(p.x + xSign, SIG_Y[trafficLight.ewState], p.z, 0.62, SIG_COLORS[trafficLight.ewState], 0.42);
+        // Active traffic signal bulbs (London intersection)
+        if (!isHK) {
+          for (let i = 0; i < scene.SIGNAL_POLES.length; i++) {
+            const p = scene.SIGNAL_POLES[i];
+            const zSign = p.z < -16 ? -0.25 : 0.25;
+            drawHalo(p.x, SIG_Y[trafficLight.nsState], p.z + zSign, 0.62, SIG_COLORS[trafficLight.nsState], 0.42);
+            const xSign = p.x < 13 ? -0.25 : 0.25;
+            drawHalo(p.x + xSign, SIG_Y[trafficLight.ewState], p.z, 0.62, SIG_COLORS[trafficLight.ewState], 0.42);
+          }
         }
       }
 

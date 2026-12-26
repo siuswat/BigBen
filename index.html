@@ -6339,47 +6339,52 @@
       hlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
       const hammerLeverMesh = hlb.upload(gl);
 
-      // 1b) Hong Kong Clock Tower Round Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
+      // 1b) Hong Kong Clock Tower Circular Disc Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
       const hkhlb = new MeshBuilder();
       // Cylindrical top crown pivot axle, round hub collar & twin brass bearing collars
       hkhlb.setSurface(0, 0.28);
       hkhlb.addAxisCylinder(0, 0, -0.095, 0, 0, 0.095, 0.032, 12, steelBright, 0.88, 0);
       hkhlb.setSurface(0, 0.40);
-      hkhlb.addAxisCylinder(0, 0, -0.038, 0, 0, 0.038, 0.072, 14, spliceSteel, 0.42, 0);
+      hkhlb.addAxisCylinder(0, 0, -0.038, 0, 0, 0.038, 0.072, 14, spliceSteel, 0.28, 0);
       hkhlb.setSurface(0, 0.22);
       hkhlb.addAxisCylinder(0, 0, -0.058, 0, 0, -0.038, 0.064, 14, brassPin, 0.88, 0);
       hkhlb.addAxisCylinder(0, 0,  0.038, 0, 0,  0.058, 0.064, 14, brassPin, 0.88, 0);
 
-      // Smooth round forged-steel swan-neck hammer shank
-      hkhlb.setSurface(0, 0.40);
+      // Smooth forged-steel swan-neck hammer shank (matte low-metallic iron)
+      hkhlb.setSurface(0, 0.46);
       const hkArmPts = [
         [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
         [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [0.95, -1.50]
       ];
       for (let i = 0; i < hkArmPts.length - 1; i++) {
-        hkhlb.addAxisCylinder(hkArmPts[i][0], hkArmPts[i][1], 0, hkArmPts[i + 1][0], hkArmPts[i + 1][1], 0, 0.044, 10, armSteel, 0.42, 0);
-        hkhlb.addSphere(hkArmPts[i + 1][0], hkArmPts[i + 1][1], 0, 0.046, 10, 8, armSteel, 0.42, 0);
+        hkhlb.addAxisCylinder(hkArmPts[i][0], hkArmPts[i][1], 0, hkArmPts[i + 1][0], hkArmPts[i + 1][1], 0, 0.042, 10, armSteel, 0.28, 0);
+        hkhlb.addSphere(hkArmPts[i + 1][0], hkArmPts[i + 1][1], 0, 0.042, 10, 8, armSteel, 0.28, 0);
       }
 
-      // Rounded cable clevis collar + brass pin at lugLocal0 [0.96, -1.36, 0]
-      hkhlb.addAxisCylinder(0.84, -1.36, 0, 0.99, -1.36, 0, 0.040, 10, spliceSteel, 0.42, 0);
-      hkhlb.addSphere(0.96, -1.36, 0, 0.048, 10, 8, spliceSteel, 0.42, 0);
+      // Flat-sided circular cable clevis boss + brass pin at lugLocal0 [0.96, -1.36, 0]
+      hkhlb.addAxisCylinder(0.84, -1.36, 0, 0.99, -1.36, 0, 0.038, 10, spliceSteel, 0.28, 0);
+      hkhlb.addAxisCylinder(0.96, -1.36, -0.044, 0.96, -1.36, 0.044, 0.050, 14, spliceSteel, 0.28, 0);
       hkhlb.setSurface(0, 0.22);
       hkhlb.addAxisCylinder(0.96, -1.36, -0.065, 0.96, -1.36, 0.065, 0.020, 8, brassPin, 0.88, 0);
 
-      // Tapered forged neck collar connecting shank smoothly into the round ball head
-      hkhlb.setSurface(0, 0.40);
-      hkhlb.addAxisCylinder(0.91, -1.44, 0, 0.955, -1.62, 0, 0.068, 12, spliceSteel, 0.42, 0);
+      // Tapered forged neck collar connecting shank cleanly into top edge of circular disc
+      hkhlb.setSurface(0, 0.44);
+      hkhlb.addAxisCylinder(0.915, -1.41, 0, 0.945, -1.52, 0, 0.054, 14, spliceSteel, 0.28, 0);
+      hkhlb.setSurface(0, 0.26);
+      hkhlb.addAxisCylinder(0.928, -1.465, 0, 0.936, -1.435, 0, 0.064, 16, brassPin, 0.84, 0);
 
-      // Prominent ROUND spherical cast-iron ball hammer head + striking dome + counterweight knob
-      hkhlb.setSurface(0, 0.48);
-      hkhlb.addSphere(0.955, -1.66, 0, 0.205, 18, 14, headDark, 0.32, 0);
-      hkhlb.setSurface(0, 0.36);
-      hkhlb.addSphere(0.84, -1.63, 0, 0.108, 14, 10, [0.38, 0.41, 0.45], 0.38, 0);
+      // Flat-sided circular cast-iron disc hammer head (circle/disc along Z, not a spherical ball)
+      hkhlb.setSurface(0, 0.58);
+      hkhlb.addAxisCylinder(0.955, -1.66, -0.066, 0.955, -1.66, 0.066, 0.205, 32, headDark, 0.16, 0);
+      // Raised machined steel circular bezel rings on both flat +Z and -Z faces
+      hkhlb.setSurface(0, 0.42);
+      hkhlb.addRingZ(0.955, -1.66,  0.068, 0.166, 0.204, 0.012, 32, [0.36, 0.39, 0.43], 0.28, 0);
+      hkhlb.addRingZ(0.955, -1.66, -0.068, 0.166, 0.204, 0.012, 32, [0.36, 0.39, 0.43], 0.28, 0);
+      // Concentric flat circular center hub & brass bolt cap on both faces
+      hkhlb.setSurface(0, 0.44);
+      hkhlb.addAxisCylinder(0.955, -1.66, -0.076, 0.955, -1.66, 0.076, 0.072, 24, spliceSteel, 0.26, 0);
       hkhlb.setSurface(0, 0.24);
-      hkhlb.addAxisCylinder(0.935, -1.52, 0, 0.945, -1.49, 0, 0.088, 14, brassPin, 0.86, 0);
-      hkhlb.setSurface(0, 0.40);
-      hkhlb.addSphere(1.165, -1.68, 0, 0.056, 10, 8, spliceSteel, 0.42, 0);
+      hkhlb.addAxisCylinder(0.955, -1.66, -0.084, 0.955, -1.66, 0.084, 0.032, 16, brassPin, 0.84, 0);
       const hkHammerLeverMesh = hkhlb.upload(gl);
 
       // 2) Vulcanized Rubber Rebound Buffer Pad (inside diagonal stirrup inner throat; +X pad thickness)

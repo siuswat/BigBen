@@ -1242,7 +1242,7 @@
         const py = info.pos[1] + 0.08 * H;
         const pz = info.pos[2] + dirZ * (0.14 * R);
 
-        const lugLocal0 = [0.96 * R, -1.36 * R];
+        const lugLocal0 = info.id === 4 ? [0.96 * R, -1.36 * R] : [1.04 * R, -1.26 * R];
         const sheaveLocal = [hc.sheaveOut * R, (info.id === 4 ? -1.08 : -1.04) * R];
         const bufferLocal = [0.76 * R, -1.33 * R];
         const anchorOut = hc.anchorOut * R;
@@ -6339,6 +6339,131 @@
       hlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
       const hammerLeverMesh = hlb.upload(gl);
 
+      // 1a) Elizabeth Tower Quarter Bells Domed Barrel Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
+      const qhlb = new MeshBuilder();
+      // Top crown pivot axle, hub & brass bearing collars matching existing static yoke
+      qhlb.setSurface(0, 0.30);
+      qhlb.addBox(0, 0, 0, 0.060, 0.060, 0.19, steelBright, 0.88, 0);
+      qhlb.addBox(0, 0, 0, 0.145, 0.145, 0.075, spliceSteel, 0.36, 0);
+      qhlb.setSurface(0, 0.22);
+      qhlb.addBox(0, 0, -0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
+      qhlb.addBox(0, 0,  0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
+
+      // Curved grey steel swan-neck upper shank (clears diagonal check stirrup slot)
+      qhlb.setSurface(0, 0.36);
+      const qArmPts = [
+        [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
+        [0.55, -0.52], [0.66, -0.92], [0.85, -1.21], [1.08, -1.33]
+      ];
+      for (let i = 0; i < qArmPts.length - 1; i++) {
+        addXYBeam(qhlb, qArmPts[i][0], qArmPts[i][1], qArmPts[i + 1][0], qArmPts[i + 1][1], 0, 0.105 - i * 0.002, 0.048, armSteel, 0.38, 0.032);
+      }
+      addXYBeam(qhlb, 0.66, -0.93, 0.81, -1.16, 0, 0.125, 0.068, spliceSteel, 0.38, 0.0);
+      [[-0.024, 0.042], [0.024, 0.060], [-0.024, -0.050], [0.024, -0.032]].forEach(([dx, dy]) => {
+        [-0.040, 0.040].forEach((bz) => {
+          qhlb.addBox(0.735 + dx, -1.045 + dy, bz, 0.026, 0.026, 0.018, steelBright, 0.84, 0);
+        });
+      });
+
+      // Barrel-local frame anchored at bottom center, tilted to match quarter bell waist flare
+      const qOx = 1.045, qOy = -1.73, qTilt = 0.2676;
+      const ux = Math.cos(qTilt), uy = Math.sin(qTilt);
+      const ax = -uy, ay = ux;
+      const bPt = (lu, lh, lz) => [qOx + lu * ux + lh * ax, qOy + lu * uy + lh * ay, lz];
+      const addBBox = (lu, lh, lz, su, sh, sz, col, met) => {
+        const p = bPt(lu, lh, lz);
+        addTiltZBox(qhlb, p[0], p[1], p[2], su, sh, sz, qTilt, col, met, 0);
+      };
+
+      // Upright domed black cast-iron cylindrical barrel head (revolved lathe)
+      const qBarrelCol = [0.12, 0.13, 0.15];
+      const qCapCol = [0.09, 0.10, 0.12];
+      const qBarrelProfile = [
+        [0.000, -0.025, false],
+        [0.105, -0.020, false],
+        [0.152, -0.005, false],
+        [0.172,  0.022, false],
+        [0.172,  0.372, false],
+        [0.164,  0.394, true],
+        [0.140,  0.416, true],
+        [0.095,  0.432, true],
+        [0.042,  0.440, true],
+        [0.000,  0.442, true]
+      ];
+      const qSegs = 24;
+      for (let p = 0; p < qBarrelProfile.length - 1; p++) {
+        const [r0, h0] = qBarrelProfile[p];
+        const [r1, h1, isCap] = qBarrelProfile[p + 1];
+        const col = isCap ? qCapCol : qBarrelCol;
+        const met = isCap ? 0.34 : 0.24;
+        qhlb.setSurface(0, isCap ? 0.28 : 0.52);
+        const dr = r1 - r0, dh = h1 - h0;
+        const nl = Math.hypot(dr, dh) || 1;
+        const nr = dh / nl, na = -dr / nl;
+        const base = qhlb.pos.length / 3;
+        for (let s = 0; s <= qSegs; s++) {
+          const ang = (s / qSegs) * Math.PI * 2;
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const nx = nr * ca * ux + na * ax;
+          const ny = nr * ca * uy + na * ay;
+          const nz = nr * sa;
+          const p0 = bPt(r0 * ca, h0, r0 * sa);
+          const p1 = bPt(r1 * ca, h1, r1 * sa);
+          qhlb.addVertex(p0[0], p0[1], p0[2], nx, ny, nz, col[0], col[1], col[2], met, 0);
+          qhlb.addVertex(p1[0], p1[1], p1[2], nx, ny, nz, col[0], col[1], col[2], met, 0);
+        }
+        for (let s = 0; s < qSegs; s++) {
+          const k = base + s * 2;
+          qhlb.idx.push(k, k + 1, k + 3, k, k + 3, k + 2);
+        }
+      }
+
+      // Heavy cast-iron split-collar clamp band, 4 vertical bolt lugs & rear saddle block
+      const qCollarCol = [0.22, 0.24, 0.27];
+      const qBoltCol = [0.36, 0.38, 0.42];
+      qhlb.setSurface(0, 0.54);
+      const colBot = bPt(0, 0.095, 0), colTop = bPt(0, 0.215, 0);
+      qhlb.addAxisCylinder(colBot[0], colBot[1], colBot[2], colTop[0], colTop[1], colTop[2], 0.194, 24, qCollarCol, 0.28, 0);
+      [-1, 1].forEach((zSide) => {
+        qhlb.setSurface(0, 0.54);
+        addBBox(-0.088, 0.155, zSide * 0.184, 0.068, 0.155, 0.056, qCollarCol, 0.28);
+        addBBox( 0.092, 0.155, zSide * 0.184, 0.068, 0.155, 0.056, qCollarCol, 0.28);
+        addBBox( 0.002, 0.155, zSide * 0.192, 0.16,  0.048, 0.024, [0.18, 0.20, 0.23], 0.28);
+        qhlb.setSurface(0, 0.36);
+        addBBox(-0.118, 0.155, zSide * 0.165, 0.052, 0.036, 0.036, qBoltCol, 0.44);
+        addBBox( 0.132, 0.155, zSide * 0.175, 0.062, 0.038, 0.038, qBoltCol, 0.44);
+      });
+      qhlb.setSurface(0, 0.50);
+      addBBox(0.21, 0.155, 0, 0.12, 0.145, 0.255, qCollarCol, 0.30);
+      qhlb.setSurface(0, 0.36);
+      addBBox(0.22, 0.115, 0, 0.040, 0.040, 0.305, qBoltCol, 0.46);
+      addBBox(0.22, 0.195, 0, 0.040, 0.040, 0.305, qBoltCol, 0.46);
+
+      // Heavy twin bolted grey fork cheek plates, inner spacer, 4 clamp bolts & pale vertical rod
+      const qCheekCol = [0.40, 0.43, 0.47];
+      const qSpacerCol = [0.24, 0.26, 0.30];
+      const qRodCol = [0.74, 0.73, 0.70];
+      qhlb.setSurface(0, 0.48);
+      addBBox(0.268, 0.27, -0.095, 0.142, 0.42, 0.036, qCheekCol, 0.30);
+      addBBox(0.268, 0.27,  0.095, 0.142, 0.42, 0.036, qCheekCol, 0.30);
+      addBBox(0.282, 0.27,  0.000, 0.11,  0.38, 0.154, qSpacerCol, 0.28);
+      qhlb.setSurface(0, 0.36);
+      [0.11, 0.21, 0.31, 0.41].forEach((lh) => {
+        addBBox(0.288, lh, 0, 0.044, 0.044, 0.265, qBoltCol, 0.46);
+        addBBox(0.358, lh, -0.072, 0.056, 0.034, 0.034, qBoltCol, 0.46);
+        addBBox(0.358, lh,  0.072, 0.056, 0.034, 0.034, qBoltCol, 0.46);
+      });
+      qhlb.setSurface(0, 0.56);
+      const rodBot = bPt(0.185, 0.24, 0), rodTop = bPt(0.185, 0.51, 0);
+      qhlb.addAxisCylinder(rodBot[0], rodBot[1], rodBot[2], rodTop[0], rodTop[1], rodTop[2], 0.036, 12, qRodCol, 0.12, 0);
+
+      // Forged cable clevis ear & brass pin at quarter bell lugLocal0 [1.04, -1.26, 0]
+      qhlb.setSurface(0, 0.40);
+      qhlb.addBox(1.04, -1.26, 0, 0.095, 0.072, 0.10, spliceSteel, 0.36, 0);
+      qhlb.setSurface(0, 0.22);
+      qhlb.addBox(1.04, -1.26, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
+      const quarterHammerLeverMesh = qhlb.upload(gl);
+
       // 1b) Hong Kong Clock Tower Circular Disc Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
       const hkhlb = new MeshBuilder();
       // Cylindrical top crown pivot axle, round hub collar & twin brass bearing collars
@@ -7527,7 +7652,7 @@
         starFerryMesh, junkBoatMesh, hkTaxiMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
-        bellMeshes, hammerLeverMesh, hkHammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
+        bellMeshes, hammerLeverMesh, quarterHammerLeverMesh, hkHammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
         belfryScreenMeshes, clockWallMeshes, clockRoomMesh, clockwork, skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, vertexCounts
       };
@@ -11189,7 +11314,7 @@
           Mat4.rotateY(modelMat, -spec.azimuth);
           Mat4.rotateZ(modelMat, h.liftAngle);
           Mat4.scale(modelMat, spec.R, spec.R, spec.R);
-          drawStandardMesh(scene.mainProg, scene.hammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
+          drawStandardMesh(scene.mainProg, spec.bellId === 4 ? scene.hammerLeverMesh : scene.quarterHammerLeverMesh, modelMat, hTint, hHighlight, mainLocs);
 
           const squashX = Math.max(0.52, 1.0 - 0.44 * h.bufferSquash);
           Mat4.identity(modelMat);

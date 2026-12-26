@@ -1159,10 +1159,10 @@
           <span class="bell-name">BIG BEN</span>
           <span class="bell-note">E3 · Stopped</span>
         </button>
-        <button type="button" class="bell-key bell-hk" id="hk-bell-btn" data-hk-bell="5" hidden aria-label="Hong Kong Clock Tower 1919 Great Bell, note E flat, keys Space, 1, or G">
+        <button type="button" class="bell-key bell-hk" id="hk-bell-btn" data-hk-bell="5" hidden aria-label="Hong Kong Clock Tower 1919 Great Bell, rings 5 times, note E flat, keys Space, 1, or G">
           <span class="bell-kbd">Space / 1</span>
           <span class="bell-name">HK CLOCK TOWER BELL</span>
-          <span class="bell-note">E♭ · 1919 John Taylor Bell</span>
+          <span class="bell-note">E♭ · 1919 John Taylor Bell · 5×</span>
         </button>
       </div>
     </footer>
@@ -7544,7 +7544,11 @@
       bufferSquash: 0,
       strikeGlow: 0,
       pendingImpact: false,
-      queuedStrikes: 0
+      queuedStrikes: 0,
+      nextLiftDelay: 0,
+      manualTotal: 0,
+      manualDone: 0,
+      strikeCount: 0
     };
 
     const shockwaves = [];
@@ -8317,6 +8321,11 @@
         hkPedestrians: hkPedestrians.length,
         hkBellPhase: hkHammerAnim.phase,
         hkHammerLiftDur: Number(hkHammerAnim.liftDur.toFixed(3)),
+        hkQueuedStrikes: hkHammerAnim.queuedStrikes,
+        hkStrikeCount: hkHammerAnim.strikeCount,
+        hkManualTotal: hkHammerAnim.manualTotal,
+        hkManualDone: hkHammerAnim.manualDone,
+        hkNextLiftDelay: Number(hkHammerAnim.nextLiftDelay.toFixed(3)),
         hkBellGlow: Number(hkBellAnim.glow.toFixed(3)),
         hkVertexCounts: scene.vertexCounts.hk,
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
@@ -8537,11 +8546,41 @@
     }
     updateClockReadout();
 
+    function updateHKBellButtonLabel() {
+      if (!hkBellBtn) return;
+      const noteEl = hkBellBtn.querySelector('.bell-note');
+      if (!noteEl) return;
+      if (hkHammerAnim.manualTotal > 0 && (hkHammerAnim.pendingImpact || hkHammerAnim.queuedStrikes > 0)) {
+        noteEl.textContent = `Ringing ${Math.min(hkHammerAnim.manualTotal, hkHammerAnim.manualDone + 1)} / ${hkHammerAnim.manualTotal}…`;
+      } else {
+        noteEl.textContent = 'E♭ · 1919 John Taylor Bell · 5×';
+      }
+    }
+
     function triggerHKBellImpact() {
       hkBellAnim.vibAmp = 1.0;
       hkBellAnim.glow = 1.0;
       audio.strike(5, 1.0, 0);
       hkHammerAnim.strikeGlow = 1.0;
+      hkHammerAnim.strikeCount++;
+
+      if (hkBellBtn) {
+        hkBellBtn.classList.add('is-struck');
+        clearTimeout(hkBellBtn._strikeTimer);
+        hkBellBtn._strikeTimer = setTimeout(() => hkBellBtn.classList.remove('is-struck'), 190);
+      }
+
+      if (hkHammerAnim.manualTotal > 0) {
+        hkHammerAnim.manualDone++;
+        if (hkHammerAnim.queuedStrikes > 0) {
+          hkHammerAnim.nextLiftDelay = 0.95;
+        } else {
+          hkHammerAnim.manualTotal = 0;
+          hkHammerAnim.manualDone = 0;
+          hkHammerAnim.nextLiftDelay = 0;
+        }
+        updateHKBellButtonLabel();
+      }
 
       shockwaves.push({
         x: HK_BELL_INFO.pos[0],
@@ -8584,14 +8623,30 @@
       if (!fromUser) {
         h.pendingImpact = false;
         h.queuedStrikes = 0;
+        h.nextLiftDelay = 0;
+        h.manualTotal = 0;
+        h.manualDone = 0;
+        updateHKBellButtonLabel();
         triggerHKBellImpact();
         h.phase = 'drop';
         h.liftAngle = Math.max(h.liftAngle, 0.34);
         h.liftVel = -4.2;
-      } else if (h.phase === 'lift' || (h.phase === 'drop' && h.pendingImpact)) {
-        h.queuedStrikes = Math.min(3, h.queuedStrikes + 1);
       } else {
-        beginHKHammerLift();
+        if (autoChimeActive) stopAutoChime();
+        const MANUAL_TOLLS = 5;
+        if (h.phase === 'lift' || (h.phase === 'drop' && h.pendingImpact)) {
+          h.manualTotal = MANUAL_TOLLS;
+          h.manualDone = 0;
+          h.queuedStrikes = MANUAL_TOLLS - 1;
+          h.nextLiftDelay = 0;
+        } else {
+          h.manualTotal = MANUAL_TOLLS;
+          h.manualDone = 0;
+          h.queuedStrikes = MANUAL_TOLLS - 1;
+          h.nextLiftDelay = 0;
+          beginHKHammerLift();
+        }
+        updateHKBellButtonLabel();
       }
     }
 
@@ -8602,6 +8657,17 @@
       const isHK = activeTower === 'hongkong';
 
       stopAutoChime();
+      hkHammerAnim.queuedStrikes = 0;
+      hkHammerAnim.nextLiftDelay = 0;
+      hkHammerAnim.manualTotal = 0;
+      hkHammerAnim.manualDone = 0;
+      hkHammerAnim.pendingImpact = false;
+      if (!isHK) {
+        hkHammerAnim.phase = 'idle';
+        hkHammerAnim.liftAngle = 0.055;
+        hkHammerAnim.liftVel = 0;
+      }
+      updateHKBellButtonLabel();
       shockwaves.length = 0;
       hoveredBell = -1;
       canvas.classList.remove('hovering-bell');
@@ -8643,7 +8709,7 @@
       if (hkBellBtn) hkBellBtn.hidden = !isHK;
       if (consoleHintEl) {
         consoleHintEl.textContent = isHK
-          ? 'Drag to orbit · Scroll to zoom · Click the clock or belfry cupola · Press Space or 1 to ring the 1919 John Taylor Bell'
+          ? 'Drag to orbit · Scroll to zoom · Click the clock or belfry cupola · Press Space or 1 to ring the 1919 John Taylor Bell (5×)'
           : 'Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 & Space';
       }
 
@@ -9002,6 +9068,10 @@
       audio.ensure();
       hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
       hkHammerAnim.queuedStrikes = 0;
+      hkHammerAnim.nextLiftDelay = 0;
+      hkHammerAnim.manualTotal = 0;
+      hkHammerAnim.manualDone = 0;
+      updateHKBellButtonLabel();
       autoChimeActive = true;
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'true');
@@ -10294,10 +10364,7 @@
         } else if (h.phase === 'rebound') {
           h.liftVel += -10.5 * rawDt;
           h.liftAngle += h.liftVel * rawDt;
-          if (h.queuedStrikes > 0 && h.liftAngle <= 0.08 && h.liftVel <= 0) {
-            h.queuedStrikes--;
-            beginHKHammerLift();
-          } else if (hkCock > 0.065 && h.liftVel <= 0.4) {
+          if (hkCock > 0.065 && h.liftVel <= 0.4) {
             h.phase = 'idle';
             h.liftVel = 0;
           } else if (h.liftAngle <= 0.055 && h.liftVel < 0) {
@@ -10313,8 +10380,15 @@
           }
         } else {
           if (h.queuedStrikes > 0) {
-            h.queuedStrikes--;
-            beginHKHammerLift();
+            if (h.nextLiftDelay > 0) {
+              h.nextLiftDelay = Math.max(0, h.nextLiftDelay - rawDt);
+              h.liftAngle += (0.055 - h.liftAngle) * (1 - Math.exp(-6.5 * rawDt));
+              h.liftVel = 0;
+            } else {
+              h.queuedStrikes--;
+              beginHKHammerLift();
+              updateHKBellButtonLabel();
+            }
           } else {
             const target = hkCock > 0.055 ? hkCock : 0.055;
             const rate = target > h.liftAngle ? 3.2 : 6.5;

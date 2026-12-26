@@ -6353,7 +6353,7 @@
       qhlb.setSurface(0, 0.28);
       const qArmPts = [
         [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
-        [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [1.02, -1.58]
+        [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [1.00, -1.60]
       ];
       for (let i = 0; i < qArmPts.length - 1; i++) {
         addXYBeam(qhlb, qArmPts[i][0], qArmPts[i][1], qArmPts[i + 1][0], qArmPts[i + 1][1], 0, 0.115 - i * 0.002, 0.052, armSteel, 0.80, 0.032);
@@ -6367,8 +6367,8 @@
         });
       });
 
-      // Barrel-local frame anchored at bottom center, tilted slightly to kiss quarter bell soundbow
-      const qOx = 1.072, qOy = -1.815, qTilt = 0.22;
+      // Barrel-local frame anchored at striking end, angled so domed top points outward-and-upward
+      const qOx = 0.895, qOy = -1.745, qTilt = -0.72;
       const ux = Math.cos(qTilt), uy = Math.sin(qTilt);
       const ax = -uy, ay = ux;
       const bPt = (lu, lh, lz) => [qOx + lu * ux + lh * ax, qOy + lu * uy + lh * ay, lz];
@@ -6377,20 +6377,20 @@
         addTiltZBox(qhlb, p[0], p[1], p[2], su, sh, sz, qTilt, col, met, 0);
       };
 
-      // Clean upright domed black cast-iron cylindrical barrel head (revolved lathe, 24 segs)
+      // Clean domed black cast-iron cylindrical barrel head (revolved lathe, 24 segs)
       const qBarrelCol = [0.12, 0.13, 0.15];
       const qCapCol = [0.09, 0.10, 0.12];
       const qBarrelProfile = [
         [0.000, -0.022, false],
-        [0.110, -0.018, false],
-        [0.158, -0.004, false],
-        [0.175,  0.020, false],
-        [0.175,  0.320, false],
-        [0.166,  0.345, true],
-        [0.142,  0.368, true],
-        [0.098,  0.384, true],
-        [0.045,  0.392, true],
-        [0.000,  0.395, true]
+        [0.105, -0.018, false],
+        [0.150, -0.004, false],
+        [0.165,  0.020, false],
+        [0.165,  0.312, false],
+        [0.157,  0.336, true],
+        [0.134,  0.359, true],
+        [0.092,  0.375, true],
+        [0.042,  0.383, true],
+        [0.000,  0.385, true]
       ];
       const qSegs = 24;
       for (let p = 0; p < qBarrelProfile.length - 1; p++) {
@@ -6420,21 +6420,21 @@
         }
       }
 
-      // Tight waist clamp collar, slim vertical side lugs, small side bolts & compact rear cheek bracket
+      // Tight waist clamp collar, slim vertical side lugs, small side bolts & arm-side cheek tabs
       const qCollarCol = [0.20, 0.22, 0.25];
       const qBoltCol = [0.34, 0.36, 0.40];
       qhlb.setSurface(0, 0.54);
-      const colBot = bPt(0, 0.09, 0), colTop = bPt(0, 0.19, 0);
-      qhlb.addAxisCylinder(colBot[0], colBot[1], colBot[2], colTop[0], colTop[1], colTop[2], 0.184, 24, qCollarCol, 0.26, 0);
+      const colBot = bPt(0, 0.09, 0), colTop = bPt(0, 0.20, 0);
+      qhlb.addAxisCylinder(colBot[0], colBot[1], colBot[2], colTop[0], colTop[1], colTop[2], 0.176, 24, qCollarCol, 0.26, 0);
       [-1, 1].forEach((zSide) => {
         qhlb.setSurface(0, 0.54);
-        addBBox(-0.075, 0.14, zSide * 0.175, 0.048, 0.130, 0.036, qCollarCol, 0.26);
-        addBBox( 0.075, 0.14, zSide * 0.175, 0.048, 0.130, 0.036, qCollarCol, 0.26);
+        addBBox(-0.070, 0.145, zSide * 0.168, 0.046, 0.125, 0.036, qCollarCol, 0.26);
+        addBBox( 0.070, 0.145, zSide * 0.168, 0.046, 0.125, 0.036, qCollarCol, 0.26);
         qhlb.setSurface(0, 0.36);
-        addBBox(-0.105, 0.14, zSide * 0.175, 0.030, 0.026, 0.024, qBoltCol, 0.44);
-        addBBox( 0.105, 0.14, zSide * 0.175, 0.030, 0.026, 0.024, qBoltCol, 0.44);
+        addBBox(-0.100, 0.145, zSide * 0.168, 0.028, 0.026, 0.024, qBoltCol, 0.44);
+        addBBox( 0.100, 0.145, zSide * 0.168, 0.028, 0.026, 0.024, qBoltCol, 0.44);
         qhlb.setSurface(0, 0.40);
-        addBBox(0.155, 0.18, zSide * 0.068, 0.065, 0.15, 0.026, spliceSteel, 0.36);
+        addBBox(-0.145, 0.165, zSide * 0.072, 0.095, 0.115, 0.026, spliceSteel, 0.36);
       });
 
       // Pull-cable clevis lug & brass pin (matches hammerLeverMesh at [0.96, -1.36, 0])

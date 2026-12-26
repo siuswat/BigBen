@@ -1275,13 +1275,13 @@
       id: 5,
       name: 'HK Clock Tower Bell',
       note: 'E♭',
-      freq: 311.1,
+      freq: 308.5,
       keyLabel: 'Space / 1',
       radius: 0.88,
       height: 1.48,
       pos: [0.0, 31.15, 0.0],
-      color: [0.56, 0.43, 0.25],
-      decay: 23.0
+      color: [0.29, 0.25, 0.21],
+      decay: 24.0
     };
 
     const HK_HAMMER_SPEC = (() => {
@@ -1804,32 +1804,38 @@
         ]
       },
       {
-        name: 'Hong Kong Clock Tower (1919 John Taylor Bell)',
+        name: 'Hong Kong Clock Tower (1919 John & Denison Taylor Bell)',
         note: 'E♭',
-        strikeHz: 311.1,
-        nominalHz: 622.3,
-        voiceGain: 0.44,
-        wetSend: 0.96,
+        strikeHz: 308.5,
+        nominalHz: 616.7,
+        voiceGain: 0.46,
+        wetSend: 0.94,
         impact: [
-          { freq: 260.0, q: 1.4, amp: 0.48, dec: 0.068, shaper: false },
-          { freq: 1180.0, q: 3.1, amp: 0.38, dec: 0.046, shaper: false },
-          { freq: 2480.0, q: 2.5, amp: 0.24, dec: 0.026, shaper: true }
+          { freq: 320.0, q: 1.6, amp: 0.42, dec: 0.062, shaper: false },
+          { freq: 930.0, q: 3.4, amp: 0.46, dec: 0.048, shaper: false },
+          { freq: 2550.0, q: 2.6, amp: 0.22, dec: 0.024, shaper: true }
         ],
         partials: [
-          [155.56, 0.56, 22.0, 0.030, 0],
-          [155.82, 0.22, 20.5, 0.030, 0],
-          [311.13, 0.86, 17.5, 0.009, 0],
-          [311.65, 0.34, 16.5, 0.009, 0],
-          [369.99, 0.44, 18.0, 0.011, 0],
-          [370.85, 0.16, 16.0, 0.011, 0],
-          [466.16, 0.26, 11.5, 0.008, 0],
-          [622.25, 0.94, 13.5, 0.004, 0.0030],
-          [623.60, 0.52, 12.2, 0.004, 0.0030],
-          [933.40, 0.54, 8.2, 0.003, 0.0032],
-          [1244.50, 0.38, 5.4, 0.0025, 0.0032],
-          [1661.20, 0.22, 3.1, 0.002, 0.0032],
-          [2080.00, 0.14, 1.8, 0.0018, 0.0032],
-          [2630.00, 0.08, 0.95, 0.0015, 0.0032]
+          [154.25, 0.16, 22.0, 0.025, 0],
+          [308.49, 0.24, 15.0, 0.009, 0],
+          [363.98, 0.96, 18.0, 0.006, 0],
+          [364.34, 0.48, 17.2, 0.006, 0],
+          [461.79, 0.34, 9.2, 0.007, 0],
+          [616.73, 0.20, 10.5, 0.004, 0.0028],
+          [618.10, 0.10, 9.6, 0.004, 0.0028],
+          [835.04, 0.24, 6.4, 0.003, 0.0030],
+          [929.23, 0.66, 4.4, 0.0026, 0.0030],
+          [929.88, 0.30, 4.0, 0.0026, 0.0030],
+          [1287.76, 0.34, 5.0, 0.0022, 0.0030],
+          [1367.69, 0.18, 3.8, 0.0022, 0.0030],
+          [1467.52, 0.09, 3.2, 0.0020, 0.0030],
+          [1502.83, 0.15, 3.4, 0.0020, 0.0030],
+          [1681.28, 0.12, 2.7, 0.0018, 0.0032],
+          [1903.05, 0.08, 2.2, 0.0018, 0.0032],
+          [2106.65, 0.10, 1.8, 0.0016, 0.0032],
+          [2550.59, 0.12, 1.1, 0.0015, 0.0032],
+          [3012.74, 0.04, 0.65, 0.0014, 0.0032],
+          [3482.02, 0.03, 0.40, 0.0014, 0.0032]
         ]
       }
     ];
@@ -2724,6 +2730,154 @@
         this.setSurface(prevSurf, prevRough);
       }
 
+      addHKTaylorBell(radius, height, segs, bodyColor, trimColor) {
+        const prevSurf = this.curSurface;
+        const prevRough = this.curRough;
+
+        // Authentic 1919 John & Denison Taylor flat-shoulder profile (matching LCSD p34.jpg/p35.jpg)
+        const profile = [
+          [0.00,  0.00, false],
+          [0.24,  0.00, true],   // flat bronze Taylor crown pad rim
+          [0.27, -0.04, false],
+          [0.44, -0.07, false],  // broad rounded Taylor shoulder
+          [0.50, -0.11, false],
+          [0.52, -0.16, true],   // upper shoulder frieze moulding ring
+          [0.515,-0.175,false],
+          [0.52, -0.225,false],  // vine-scroll frieze recessed band
+          [0.528,-0.24, true],   // lower shoulder frieze moulding ring
+          [0.525,-0.26, false],
+          [0.54, -0.40, false],  // straight classical Taylor waist
+          [0.58, -0.55, false],
+          [0.64, -0.68, false],
+          [0.73, -0.78, true],   // upper soundbow triple ring 1
+          [0.75, -0.80, false],
+          [0.78, -0.825,true],   // upper soundbow triple ring 2
+          [0.81, -0.85, false],
+          [0.84, -0.875,true],   // upper soundbow triple ring 3
+          [0.95, -0.94, false],
+          [1.01, -0.98, true],   // lip moulding ring
+          [1.00, -1.00, false],
+          [0.89, -0.99, false],  // thick dead-hung soundbow lip
+          [0.76, -0.88, false],
+          [0.60, -0.71, false],
+          [0.47, -0.50, false],
+          [0.42, -0.24, false],
+          [0.24, -0.09, false],
+          [0.00, -0.08, false]
+        ];
+
+        for (let p = 0; p < profile.length - 1; p++) {
+          const [r0n, y0n, g0] = profile[p];
+          const [r1n, y1n, g1] = profile[p + 1];
+          const r0 = r0n * radius, y0 = y0n * height;
+          const r1 = r1n * radius, y1 = y1n * height;
+          const isBand = g0 && g1;
+          const col = isBand ? trimColor : bodyColor;
+          this.setSurface(isBand ? 0 : 8, isBand ? 0.30 : 0.38);
+
+          const dr = r1 - r0, dy = y1 - y0;
+          let nr = -dy, ny = dr;
+          const nl = Math.hypot(nr, ny) || 1;
+          nr /= nl; ny /= nl;
+
+          const base = this.pos.length / 3;
+          for (let s = 0; s <= segs; s++) {
+            const a = (s / segs) * Math.PI * 2;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            this.addVertex(ca*r0, y0, sa*r0, ca*nr, ny, sa*nr, col[0], col[1], col[2], isBand ? 0.88 : 0.86, 0.0);
+            this.addVertex(ca*r1, y1, sa*r1, ca*nr, ny, sa*nr, col[0], col[1], col[2], isBand ? 0.88 : 0.86, 0.0);
+          }
+          for (let s = 0; s < segs; s++) {
+            const i = base + s * 2;
+            this.idx.push(i, i+2, i+1, i+1, i+2, i+3);
+          }
+        }
+
+        // Subtle crisp raised shoulder moulding cordons & 360-degree Gothic vine-scroll frieze (24 nodes)
+        this.setSurface(0, 0.32);
+        const friezeY = -0.20 * height;
+        const friezeR = 0.525 * radius;
+        const ringPts = 28;
+        [-0.165, -0.236].forEach((ry) => {
+          const yy = ry * height;
+          const rr = ry < -0.2 ? 0.530 * radius : 0.522 * radius;
+          for (let i = 0; i < ringPts; i++) {
+            const a0 = (i / ringPts) * Math.PI * 2;
+            const a1 = ((i + 1) / ringPts) * Math.PI * 2;
+            this.addAxisCylinder(Math.cos(a0)*rr, yy, Math.sin(a0)*rr, Math.cos(a1)*rr, yy, Math.sin(a1)*rr, 0.011 * radius, 4, trimColor, 0.88, 0);
+          }
+        });
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * Math.PI * 2;
+          const aMid = ((i + 0.5) / 24) * Math.PI * 2;
+          const cy = friezeY + ((i % 2 === 0) ? 0.012 : -0.012) * height;
+          this.addSphere(Math.cos(a)*friezeR, cy, Math.sin(a)*friezeR, 0.018 * radius, 5, 4, trimColor, 0.86, 0);
+          this.addAxisCylinder(
+            Math.cos(a)*friezeR, cy, Math.sin(a)*friezeR,
+            Math.cos(aMid)*friezeR, friezeY + ((i % 2 === 0) ? -0.012 : 0.012) * height, Math.sin(aMid)*friezeR,
+            0.008 * radius, 4, trimColor, 0.85, 0
+          );
+        }
+
+        // Triple incised/raised soundbow bead rings around lower flare (matching LCSD p34.jpg)
+        [[-0.785, 0.74], [-0.822, 0.79], [-0.865, 0.84], [-0.978, 1.005]].forEach(([yn, rn]) => {
+          const yy = yn * height;
+          const rr = rn * radius;
+          for (let i = 0; i < ringPts; i++) {
+            const a0 = (i / ringPts) * Math.PI * 2;
+            const a1 = ((i + 1) / ringPts) * Math.PI * 2;
+            this.addAxisCylinder(Math.cos(a0)*rr, yy, Math.sin(a0)*rr, Math.cos(a1)*rr, yy, Math.sin(a1)*rr, 0.010 * radius, 4, trimColor, 0.86, 0);
+          }
+        });
+
+        // Circular JOHN & DENISON TAYLOR LOUGHBOROUGH foundry medallions with '19 [bell] 19' on +Z and -Z waist
+        const medR = 0.095 * radius;
+        const medY = -0.39 * height;
+        const medZ = 0.545 * radius;
+        [1, -1].forEach((sz) => {
+          const fz = sz * medZ;
+          // Circular badge ring
+          for (let bi = 0; bi < 16; bi++) {
+            const a0 = (bi / 16) * Math.PI * 2;
+            const a1 = ((bi + 1) / 16) * Math.PI * 2;
+            this.addAxisCylinder(Math.cos(a0)*medR, medY + Math.sin(a0)*medR, fz, Math.cos(a1)*medR, medY + Math.sin(a1)*medR, fz, 0.012 * radius, 4, trimColor, 0.88, 0);
+          }
+          // Crest finial bump above medallion + tiny raised bell silhouette in center
+          this.addSphere(0, medY + medR * 1.15, fz, 0.022 * radius, 5, 4, trimColor, 0.88, 0);
+          this.addCylinder(0, medY - 0.005 * height, fz + sz * 0.006 * radius, 0.026 * radius, 0.044 * radius, 0.050 * radius, 6, trimColor, 0.88, 0);
+          // Raised '19' flanking glyph bars on left and right of medallion
+          [-1, 1].forEach((side) => {
+            const gx = side * (medR * 1.68);
+            this.addBox(gx - 0.024 * radius, medY, fz, 0.013 * radius, 0.055 * radius, 0.018 * radius, trimColor, 0.86, 0); // '1'
+            this.addBox(gx + 0.022 * radius, medY + 0.012 * radius, fz, 0.032 * radius, 0.028 * radius, 0.018 * radius, trimColor, 0.86, 0); // '9' loop
+            this.addBox(gx + 0.032 * radius, medY - 0.008 * radius, fz, 0.013 * radius, 0.042 * radius, 0.018 * radius, trimColor, 0.86, 0); // '9' stem
+          });
+        });
+
+        // Flat warm-bronze Taylor 4-bolt crown pad + dark cast-iron dead-hung headstock beam
+        const padCol = [0.44, 0.36, 0.24];
+        const iron = [0.16, 0.17, 0.20];
+        const boltMetal = [0.30, 0.31, 0.33];
+        this.setSurface(0, 0.34);
+        this.addCylinder(0, height * 0.020, 0, radius * 0.29, radius * 0.26, height * 0.045, 16, padCol, 0.84, 0);
+        // Central main bolt boss + 4 perimeter dome-capped bolts (matching LCSD p34.jpg)
+        this.addCylinder(0, height * 0.068, 0, radius * 0.058, radius * 0.042, height * 0.065, 8, boltMetal, 0.86, 0);
+        this.addSphere(0, height * 0.098, 0, radius * 0.042, 6, 5, boltMetal, 0.86, 0);
+        [[-0.14, -0.14], [0.14, -0.14], [-0.14, 0.14], [0.14, 0.14]].forEach(([bx, bz]) => {
+          this.addCylinder(bx * radius, height * 0.062, bz * radius, radius * 0.038, radius * 0.032, height * 0.055, 6, boltMetal, 0.85, 0);
+          this.addSphere(bx * radius, height * 0.088, bz * radius, radius * 0.032, 6, 4, boltMetal, 0.85, 0);
+        });
+        // Heavy cast-iron dead-hung headstock yoke & hanger bars connecting crown to belfry teak beam
+        this.setSurface(0, 0.40);
+        this.addBox(0, height * 0.14, 0, radius * 0.72, height * 0.085, radius * 0.38, iron, 0.78, 0);
+        this.addBox(0, height * 0.21, 0, radius * 0.56, height * 0.075, radius * 0.46, iron, 0.78, 0);
+        [[-0.18, -0.12], [0.18, -0.12], [-0.18, 0.12], [0.18, 0.12]].forEach(([bx, bz]) => {
+          this.addCylinder(bx * radius, height * 0.17, bz * radius, radius * 0.032, radius * 0.032, height * 0.18, 6, boltMetal, 0.84, 0);
+        });
+
+        this.setSurface(prevSurf, prevRough);
+      }
+
       addAxisCylinder(x0, y0, z0, x1, y1, z1, radius, segs, color, metallic = 0.85, emissive = 0.0) {
         const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
         const len = Math.hypot(dx, dy, dz);
@@ -2746,7 +2900,7 @@
         }
         for (let i = 0; i < segs; i++) {
           const k = base + i * 2;
-          this.idx.push(k, k + 1, k + 3, k, k + 3, k + 2);
+          this.idx.push(k, k + 3, k + 1, k, k + 2, k + 3);
         }
         const c0 = this.addVertex(x0, y0, z0, -ax, -ay, -az, color[0], color[1], color[2], metallic, emissive);
         const c1 = this.addVertex(x1, y1, z1,  ax,  ay,  az, color[0], color[1], color[2], metallic, emissive);
@@ -3394,89 +3548,159 @@
       c.height = size;
       const g = c.getContext('2d');
       const cx = size * 0.5, cy = size * 0.5;
-      const rOuter = size * 0.48;
+      const rOuter = size * 0.468;
 
-      // Pale grey Kowloon granite spandrel surround
-      g.fillStyle = '#c8c4bc';
+      // Dark cast-iron edge background outside bezel (circular hkDialMesh clips seamlessly inside 3D white stone bezel)
+      g.fillStyle = '#181b1f';
       g.fillRect(0, 0, size, size);
-      g.strokeStyle = 'rgba(54, 50, 44, 0.35)';
-      g.lineWidth = 10;
-      g.strokeRect(5, 5, size - 10, size - 10);
 
-      // Dark cast-iron circular bezel ring
+      // Cool pale grey-opal translucent glass base matching LCSD p30.jpg
+      const opal = g.createRadialGradient(cx, cy, rOuter * 0.08, cx, cy, rOuter * 0.94);
+      opal.addColorStop(0, '#c8d2d2');
+      opal.addColorStop(0.54, '#bac7c9');
+      opal.addColorStop(0.75, '#dce2df');
+      opal.addColorStop(1, '#cfd7d4');
       g.beginPath();
-      g.arc(cx, cy, rOuter, 0, Math.PI * 2);
-      g.fillStyle = '#1e2022';
-      g.fill();
-      g.beginPath();
-      g.arc(cx, cy, rOuter * 0.96, 0, Math.PI * 2);
-      g.strokeStyle = '#3a3d40';
-      g.lineWidth = 8;
-      g.stroke();
-
-      // Luminous cream-white opal clock face
-      const opal = g.createRadialGradient(cx, cy, 16, cx, cy, rOuter * 0.91);
-      opal.addColorStop(0, '#fffdf6');
-      opal.addColorStop(0.68, '#f5efe2');
-      opal.addColorStop(1, '#e4dcc8');
-      g.beginPath();
-      g.arc(cx, cy, rOuter * 0.91, 0, Math.PI * 2);
+      g.arc(cx, cy, rOuter * 0.95, 0, Math.PI * 2);
       g.fillStyle = opal;
       g.fill();
 
-      // Sharp outer railway minute track rings
-      g.strokeStyle = '#121316';
-      g.lineWidth = 10;
+      // Darker cool slate-teal frosted glass disc inside the central rosette so the white star pops crisply
+      const starGrad = g.createRadialGradient(cx, cy, 8, cx, cy, rOuter * 0.56);
+      starGrad.addColorStop(0, '#72848c');
+      starGrad.addColorStop(0.65, '#8a9ca3');
+      starGrad.addColorStop(1, '#a0b0b5');
       g.beginPath();
-      g.arc(cx, cy, rOuter * 0.885, 0, Math.PI * 2);
-      g.stroke();
-      g.lineWidth = 5;
-      g.beginPath();
-      g.arc(cx, cy, rOuter * 0.825, 0, Math.PI * 2);
-      g.stroke();
+      g.arc(cx, cy, rOuter * 0.56, 0, Math.PI * 2);
+      g.fillStyle = starGrad;
+      g.fill();
 
-      // 60 sharp black minute ticks (bolder at 5-minute marks)
-      for (let i = 0; i < 60; i++) {
-        const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
-        const isFive = i % 5 === 0;
-        const r0 = rOuter * (isFive ? 0.812 : 0.826);
-        const r1 = rOuter * 0.885;
+      // Subtle interior horizontal teak structural support bar shadow visible through the glass
+      g.fillStyle = 'rgba(26, 28, 30, 0.24)';
+      g.fillRect(cx - rOuter * 0.55, cy - 18, rOuter * 1.10, 36);
+
+      // Signature central 8-pointed geometric star rosette (two overlapping squares + radial ribs)
+      const rTip = rOuter * 0.545;
+      const rValley = rTip * Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8) * 0.80;
+      // Dark inner fill slightly richer inside star polygon
+      g.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 - Math.PI * 0.5;
+        const rr = (i % 2 === 0) ? rTip : rValley;
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.closePath();
+      g.fillStyle = 'rgba(44, 62, 72, 0.34)';
+      g.fill();
+
+      // White/silver leaded star outline bars matching LCSD p30.jpg
+      g.lineJoin = 'miter';
+      g.lineCap = 'round';
+      for (let pass = 0; pass < 2; pass++) {
+        g.strokeStyle = pass === 0 ? '#1b2024' : '#f1f4f2';
+        g.lineWidth = pass === 0 ? 18 : 11;
+        // 8-pointed outer star contour
         g.beginPath();
-        g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-        g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-        g.strokeStyle = '#121316';
-        g.lineWidth = isFive ? 12 : 5;
+        for (let i = 0; i <= 16; i++) {
+          const a = (i / 16) * Math.PI * 2 - Math.PI * 0.5;
+          const rr = (i % 2 === 0) ? rTip : rValley;
+          const x = cx + Math.cos(a) * rr;
+          const y = cy + Math.sin(a) * rr;
+          if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+
+        // Inner diamond/petal lattice lines connecting valleys to center & tips to neighbor valleys
+        g.lineWidth = pass === 0 ? 12 : 7;
+        for (let i = 0; i < 8; i++) {
+          const aTip = (i / 8) * Math.PI * 2 - Math.PI * 0.5;
+          const aVal = ((i + 0.5) / 8) * Math.PI * 2 - Math.PI * 0.5;
+          const tx = cx + Math.cos(aTip) * rTip;
+          const ty = cy + Math.sin(aTip) * rTip;
+          const vx = cx + Math.cos(aVal) * rValley;
+          const vy = cy + Math.sin(aVal) * rValley;
+          // Radial spoke to tip
+          g.beginPath();
+          g.moveTo(cx, cy);
+          g.lineTo(tx, ty);
+          g.stroke();
+          // Connecting chord to valley inner hub
+          g.beginPath();
+          g.moveTo(cx + Math.cos(aVal) * rOuter * 0.22, cy + Math.sin(aVal) * rOuter * 0.22);
+          g.lineTo(vx, vy);
+          g.stroke();
+        }
+      }
+
+      // 12 dark cast-iron radial glazing bars spanning across the outer opal numeral ring
+      g.strokeStyle = '#181b1e';
+      for (let i = 0; i < 12; i++) {
+        const a = ((i + 0.5) / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * rOuter * 0.555, cy + Math.sin(a) * rOuter * 0.555);
+        g.lineTo(cx + Math.cos(a) * rOuter * 0.915, cy + Math.sin(a) * rOuter * 0.915);
+        g.lineWidth = 10;
         g.stroke();
       }
 
-      // Bold classical black serif Roman numerals with authentic IIII (per LCSD)
+      // Heavy cast-iron outer skeleton bezel ring & inner chapter ring
+      g.strokeStyle = '#15181b';
+      g.lineWidth = 42;
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.955, 0, Math.PI * 2);
+      g.stroke();
+
+      g.strokeStyle = '#262a2f';
+      g.lineWidth = 6;
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.91, 0, Math.PI * 2);
+      g.stroke();
+
+      g.strokeStyle = '#181b1e';
+      g.lineWidth = 16;
+      g.beginPath();
+      g.arc(cx, cy, rOuter * 0.558, 0, Math.PI * 2);
+      g.stroke();
+
+      // 60 sharp cast-iron minute ticks integrated into outer chapter track
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
+        const isFive = i % 5 === 0;
+        const r0 = rOuter * (isFive ? 0.855 : 0.875);
+        const r1 = rOuter * 0.92;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+        g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        g.strokeStyle = '#15181b';
+        g.lineWidth = isFive ? 11 : 5;
+        g.stroke();
+      }
+
+      // Bold cast-iron skeleton Roman numerals spanning the opal band with authentic IIII (per LCSD p30.jpg)
       const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-      g.fillStyle = '#101215';
+      g.fillStyle = '#14171a';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.font = '700 84px Georgia, "Times New Roman", serif';
+      g.font = '900 104px Georgia, "Times New Roman", serif';
       numerals.forEach((num, idx) => {
         const a = (idx / 12) * Math.PI * 2 - Math.PI * 0.5;
         g.save();
-        g.translate(cx + Math.cos(a) * rOuter * 0.67, cy + Math.sin(a) * rOuter * 0.67);
+        g.translate(cx + Math.cos(a) * rOuter * 0.725, cy + Math.sin(a) * rOuter * 0.725);
         g.rotate(a + Math.PI * 0.5);
+        g.scale(0.86, 1.18);
         g.fillText(num, 0, 2);
         g.restore();
       });
 
-      // Thin inner chapter ring & subtle dark center boss
+      // Dark center boss collar
       g.beginPath();
-      g.arc(cx, cy, rOuter * 0.51, 0, Math.PI * 2);
-      g.strokeStyle = '#1a1c20';
-      g.lineWidth = 4;
-      g.stroke();
-
-      g.beginPath();
-      g.arc(cx, cy, rOuter * 0.055, 0, Math.PI * 2);
-      g.fillStyle = '#1a1c20';
+      g.arc(cx, cy, rOuter * 0.068, 0, Math.PI * 2);
+      g.fillStyle = '#16191c';
       g.fill();
       g.lineWidth = 4;
-      g.strokeStyle = '#5a4e38';
+      g.strokeStyle = '#3b4147';
       g.stroke();
 
       const tex = gl.createTexture();
@@ -5404,11 +5628,16 @@
         lb.addBox(fx - 1.2, 2.08, fz, 1.8, 0.16, 1.2, [0.78, 0.20, 0.24]);
         lb.addBox(fx + 1.2, 2.08, fz, 1.8, 0.16, 1.2, [0.88, 0.68, 0.20]);
       });
-      [[-7.5, -23.0], [-19.5, -23.0], [-7.5, -42.5], [-19.5, -42.5], [5.8, -4.5], [5.8, 1.5]].forEach(([bx, bz]) => {
+      [
+        [-7.5, -23.0, 0], [-19.5, -23.0, 0], [-7.5, -42.5, 0], [-19.5, -42.5, 0],
+        [5.8, -4.5, 0], [5.8, 1.5, 0],
+        [-4.8, -31.1, Math.PI], [-4.8, -34.5, 0], [-22.0, -31.1, Math.PI], [-10.2, -34.5, 0]
+      ].forEach(([bx, bz, yaw]) => {
+        const backZ = -Math.cos(yaw) * 0.22;
         lb.setSurface(0, 0.72);
         lb.addBox(bx, 2.15, bz, 1.8, 0.12, 0.55, [0.42, 0.26, 0.14]);
         lb.setSurface(0, 0.30);
-        lb.addBox(bx, 2.42, bz - 0.22, 1.8, 0.36, 0.08, iron, 0.6, 0);
+        lb.addBox(bx, 2.42, bz + backZ, 1.8, 0.36, 0.08, iron, 0.6, 0);
       });
 
       // New Palace Yard Courtyard Lawn & Ornamental Iron Fence along Z = -10.5
@@ -6380,114 +6609,143 @@
         });
       });
 
-      // Hollow Clock Stage frame (Y = 20.4 .. 27.0, dial center Y = 23.6) + 4 curved balconies
+      // Clock Stage lower cornice & rusticated granite corner piers (no lower curved balconies per LCSD p28/p30.jpg)
+      const hkWhitePaint = [0.94, 0.93, 0.90];
+      const hkIronBlack  = [0.11, 0.12, 0.14];
       hkb.setSurface(1);
-      hkb.addBox(0, 20.60, 0, 6.18, 0.42, 6.18, hkGranLight);
-      hkb.addBox(0, 20.28, 0, 5.76, 0.26, 5.76, hkGranDark);
-      // Dentil brackets under lower clock cornice
-      for (let d = -2.4; d <= 2.41; d += 0.6) {
-        hkb.addBox(d, 20.36,  2.92, 0.22, 0.24, 0.24, hkGranLight);
-        hkb.addBox(d, 20.36, -2.92, 0.22, 0.24, 0.24, hkGranLight);
-        hkb.addBox( 2.92, 20.36, d, 0.24, 0.24, 0.22, hkGranLight);
-        hkb.addBox(-2.92, 20.36, d, 0.24, 0.24, 0.22, hkGranLight);
-      }
-      // 4 semi-circular projecting granite balconies with balusters
+      hkb.addBox(0, 20.52, 0, 5.76, 0.28, 5.76, hkGranLight);
+      hkb.addBox(0, 20.28, 0, 5.56, 0.22, 5.56, hkGranDark);
+
+      // Hollow Clock Stage floor, ceiling & 4 clean rusticated granite corner piers
+      hkb.setSurface(1);
+      hkb.addBox(0, 20.88, 0, 5.42, 0.28, 5.42, hkGranite);
+      hkb.addBox(0, 26.42, 0, 5.42, 0.36, 5.42, hkGranite);
+      [[-2.42, -2.42], [2.42, -2.42], [-2.42, 2.42], [2.42, 2.42]].forEach(([px, pz]) => {
+        hkb.addBox(px, 23.62, pz, 0.72, 5.46, 0.72, hkGranLight);
+        // Subtle horizontal ashlar rustication grooves along corner piers (matching p30.jpg)
+        for (let g = 0; g < 6; g++) {
+          hkb.addBox(px, 21.38 + g * 0.88, pz, 0.75, 0.06, 0.75, hkGranDark);
+        }
+      });
+
+      // Triple-bay attic gallery windows directly above all 4 clock dials (Y = 25.30 .. 26.38, spanning between corner piers)
       for (let f = 0; f < 4; f++) {
         const ang = (f * Math.PI) / 2;
         const fx = Math.sin(ang), fz = Math.cos(ang);
         const rx = Math.cos(ang), rz = -Math.sin(ang);
-        const bcx = fx * 2.86, bcz = fz * 2.86;
-        hkb.addCylinder(bcx, 20.78, bcz, 1.38, 1.48, 0.24, 12, hkGranLight);
-        hkb.addCylinder(bcx, 20.52, bcz, 0.72, 1.24, 0.30, 10, hkGranDark);
-        for (let bi = 0; bi <= 6; bi++) {
-          const ba = -Math.PI * 0.46 + (bi / 6) * Math.PI * 0.92;
-          const bx = bcx + fx * Math.cos(ba) * 1.26 + rx * Math.sin(ba) * 1.26;
-          const bz = bcz + fz * Math.cos(ba) * 1.26 + rz * Math.sin(ba) * 1.26;
-          hkb.addCylinder(bx, 21.30, bz, 0.08, 0.08, 0.80, 6, hkGranLight);
-          if (bi < 6) {
-            const ba2 = -Math.PI * 0.46 + ((bi + 1) / 6) * Math.PI * 0.92;
-            const bx2 = bcx + fx * Math.cos(ba2) * 1.26 + rx * Math.sin(ba2) * 1.26;
-            const bz2 = bcz + fz * Math.cos(ba2) * 1.26 + rz * Math.sin(ba2) * 1.26;
-            hkb.addAxisCylinder(bx, 21.72, bz, bx2, 21.72, bz2, 0.085, 6, hkGranLight);
-          }
-        }
+        const isZ = Math.abs(fz) > 0.5;
+        const boxFace = (ox, oy, oz, w, h, d, col, met = 0, em = 0) => {
+          const wx = fx * oz + rx * ox;
+          const wz = fz * oz + rz * ox;
+          hkb.addBox(wx, oy, wz, isZ ? w : d, h, isZ ? d : w, col, met, em);
+        };
+        hkb.setSurface(1);
+        boxFace(0, 25.32, 2.66, 4.18, 0.14, 0.30, hkGranLight); // continuous sill
+        boxFace(0, 26.30, 2.66, 4.18, 0.14, 0.28, hkGranLight); // continuous lintel
+        boxFace(0, 25.81, 2.48, 4.16, 0.90, 0.16, hkGranite);   // recessed backing wall
+        [-1.76, 1.76].forEach((jx) => {
+          boxFace(jx, 25.81, 2.64, 0.64, 0.90, 0.20, hkGranLight); // outer granite jamb blocks
+        });
+        [-0.53, 0.53].forEach((mx) => {
+          boxFace(mx, 25.81, 2.64, 0.24, 0.90, 0.20, hkGranLight); // center stone mullions
+        });
+        hkb.setSurface(4);
+        [-1.06, 0.0, 1.06].forEach((bx) => {
+          boxFace(bx, 25.81, 2.60, 0.82, 0.86, 0.08, winWarm, 0.0, 0.34);
+        });
+        // Thin dark-iron cross muntins reading crisply against each bay
+        hkb.setSurface(0, 0.44);
+        [-1.06, 0.0, 1.06].forEach((bx) => {
+          boxFace(bx, 25.81, 2.65, 0.04, 0.86, 0.04, hkIronBlack, 0.30, 0);
+          boxFace(bx, 25.81, 2.65, 0.82, 0.04, 0.04, hkIronBlack, 0.30, 0);
+        });
       }
 
-      // Hollow Clock Stage floor, ceiling & 4 corner red-brick + granite-quoin piers
+      // Heavy upper entablature cornice with dentils (Y = 26.55 .. 27.15)
       hkb.setSurface(1);
-      hkb.addBox(0, 20.92, 0, 5.42, 0.28, 5.42, hkGranite);
-      hkb.addBox(0, 26.36, 0, 5.42, 0.36, 5.42, hkGranite);
-      [[-2.42, -2.42], [2.42, -2.42], [-2.42, 2.42], [2.42, 2.42]].forEach(([px, pz]) => {
-        hkb.setSurface(2);
-        hkb.addBox(px, 23.62, pz, 0.64, 5.40, 0.64, hkBrick);
-        hkb.setSurface(1);
-        for (let q = 0; q < 6; q++) {
-          hkb.addBox(px, 21.4 + q * 0.90, pz, 0.72, 0.36, 0.72, hkGranLight);
-        }
-      });
+      hkb.addBox(0, 26.74, 0, 6.32, 0.40, 6.32, hkGranLight);
+      hkb.addBox(0, 27.04, 0, 5.76, 0.18, 5.76, hkGranite);
+      for (let d = -2.4; d <= 2.41; d += 0.6) {
+        hkb.addBox(d, 26.46,  2.88, 0.18, 0.20, 0.20, hkGranLight);
+        hkb.addBox(d, 26.46, -2.88, 0.18, 0.20, 0.20, hkGranLight);
+        hkb.addBox( 2.88, 26.46, d, 0.20, 0.20, 0.18, hkGranLight);
+        hkb.addBox(-2.88, 26.46, d, 0.20, 0.20, 0.18, hkGranLight);
+      }
 
-      // Heavy upper entablature cornice (Y = 26.5 .. 27.15) + 4 corner scroll buttresses & stone urn finials
-      hkb.setSurface(1);
-      hkb.addBox(0, 26.78, 0, 6.38, 0.44, 6.38, hkGranLight);
-      hkb.addBox(0, 27.08, 0, 5.88, 0.20, 5.88, hkGranite);
-      [[-2.48, -2.48], [2.48, -2.48], [-2.48, 2.48], [2.48, 2.48]].forEach(([cx, cz]) => {
-        // Scroll buttress stepping inward toward octagonal belfry drum
-        hkb.addBox(cx, 27.72, cz, 0.78, 1.15, 0.78, hkGranLight);
-        hkb.addBox(cx * 0.86, 27.95, cz * 0.86, 0.66, 1.70, 0.66, hkGranite);
-        hkb.addSphere(cx, 28.56, cz, 0.28, 8, 6, hkGranLight);
-        hkb.addCylinder(cx, 28.88, cz, 0.16, 0.08, 0.36, 6, hkGranLight);
-      });
-
-      // 2-Storey Open Octagonal Belfry Cupola (Y = 27.0 .. 32.8)
+      // Square red-brick attic storey (Y = 27.05 .. 28.25) with bright WHITE corner plinth panels & Baroque scroll buttresses
       hkb.setSurface(2);
-      addOctFrustum(hkb, 0, 0, 27.05, 28.25, 2.46, 2.44, hkBrick);
+      hkb.addBox(0, 27.64, 0, 4.92, 1.18, 4.92, hkBrick);
       hkb.setSurface(1);
-      addOctFrustum(hkb, 0, 0, 28.22, 28.50, 2.66, 2.66, hkGranLight);
-      // Low octagonal open parapet balustrade (leaving wide sightline to hanging bell)
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-        const a2 = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
-        const p1x = Math.cos(a) * 2.46, p1z = Math.sin(a) * 2.46;
-        const p2x = Math.cos(a2) * 2.46, p2z = Math.sin(a2) * 2.46;
-        hkb.addAxisCylinder(p1x, 28.98, p1z, p2x, 28.98, p2z, 0.09, 6, hkGranLight);
-        hkb.addCylinder((p1x + p2x) * 0.5, 28.72, (p1z + p2z) * 0.5, 0.08, 0.08, 0.44, 6, hkGranLight);
+      [[-2.28, -2.28], [2.28, -2.28], [-2.28, 2.28], [2.28, 2.28]].forEach(([cx, cz]) => {
+        // White painted corner plinth block (prominent in in_20memory.png)
+        hkb.addBox(cx, 27.64, cz, 0.96, 1.12, 0.96, hkWhitePaint);
+        hkb.addBox(cx, 28.26, cz, 1.06, 0.14, 1.06, hkWhitePaint);
+        // Stepped white Baroque scroll buttresses stepping toward octagonal belfry corners
+        hkb.addBox(cx * 0.88, 28.60, cz * 0.88, 0.68, 0.72, 0.68, hkWhitePaint);
+        hkb.addBox(cx * 0.78, 29.06, cz * 0.78, 0.50, 0.90, 0.50, hkWhitePaint);
+        // Scroll volute cylinders on outer corner shoulder (matte painted stone, metallic=0.0)
+        hkb.addAxisCylinder(cx * 1.00, 28.36, cz * 0.82, cx * 0.82, 28.36, cz * 1.00, 0.22, 8, hkWhitePaint, 0.0, 0.0);
+        hkb.addSphere(cx * 0.92, 28.58, cz * 0.92, 0.18, 7, 5, hkWhitePaint);
+      });
+
+      // Open Octagonal Belfry Base & Moulded White Collar (Y = 28.18 .. 28.52)
+      hkb.setSurface(1);
+      addOctFrustum(hkb, 0, 0, 28.20, 28.50, 2.60, 2.60, hkWhitePaint);
+      // 4 curved black wrought-iron belfry balconies on cardinal open bays (keeping hanging bell unobstructed)
+      hkb.setSurface(0, 0.44);
+      for (let f = 0; f < 4; f++) {
+        const ang = (f * Math.PI) / 2;
+        const fx = Math.sin(ang), fz = Math.cos(ang);
+        const rx = Math.cos(ang), rz = -Math.sin(ang);
+        const bcx = fx * 2.18, bcz = fz * 2.18;
+        for (let bi = 0; bi < 6; bi++) {
+          const a0 = -Math.PI * 0.44 + (bi / 6) * Math.PI * 0.88;
+          const a1 = -Math.PI * 0.44 + ((bi + 1) / 6) * Math.PI * 0.88;
+          const x0 = bcx + fx * Math.cos(a0) * 0.46 + rx * Math.sin(a0) * 0.82;
+          const z0 = bcz + fz * Math.cos(a0) * 0.46 + rz * Math.sin(a0) * 0.82;
+          const x1 = bcx + fx * Math.cos(a1) * 0.46 + rx * Math.sin(a1) * 0.82;
+          const z1 = bcz + fz * Math.cos(a1) * 0.46 + rz * Math.sin(a1) * 0.82;
+          hkb.addAxisCylinder(x0, 29.06, z0, x1, 29.06, z1, 0.042, 5, hkIronBlack, 0.28, 0);
+          hkb.addAxisCylinder(x0, 28.56, z0, x1, 28.56, z1, 0.048, 5, hkIronBlack, 0.28, 0);
+          hkb.addCylinder(x0, 28.81, z0, 0.026, 0.026, 0.50, 4, hkIronBlack, 0.28, 0);
+        }
       }
 
       // Open dark grating belfry floor (Y = 28.50)
       hkb.setSurface(0, 0.48);
       addOctFrustum(hkb, 0, 0, 28.36, 28.50, 2.24, 2.24, [0.22, 0.22, 0.24], 0.45, 0);
 
-      // 8 pale-granite Tuscan columns on octagon (r = 2.14, Y = 28.4 .. 31.65) + open arch lintels
+      // 8 bright WHITE Tuscan columns on octagon (r = 2.14, Y = 28.4 .. 31.65) + open white arch cornice
       hkb.setSurface(1);
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
         const a2 = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
         const colX = Math.cos(a) * 2.14;
         const colZ = Math.sin(a) * 2.14;
-        // Square plinth, torus base, tapered Tuscan shaft, necking & capital
-        hkb.addBox(colX, 28.62, colZ, 0.42, 0.28, 0.42, hkGranLight);
-        hkb.addCylinder(colX, 28.82, colZ, 0.20, 0.16, 0.16, 10, hkGranLight);
-        hkb.addCylinder(colX, 30.18, colZ, 0.175, 0.145, 2.60, 10, hkGranLight);
-        hkb.addCylinder(colX, 31.52, colZ, 0.16, 0.22, 0.16, 10, hkGranLight);
-        hkb.addBox(colX, 31.66, colZ, 0.44, 0.16, 0.44, hkGranLight);
-        // Open arched granite lintel beam spanning between adjacent column capitals
+        hkb.addBox(colX, 28.62, colZ, 0.44, 0.28, 0.44, hkWhitePaint);
+        hkb.addCylinder(colX, 28.82, colZ, 0.21, 0.165, 0.16, 10, hkWhitePaint);
+        hkb.addCylinder(colX, 30.18, colZ, 0.18, 0.15, 2.60, 10, hkWhitePaint);
+        hkb.addCylinder(colX, 31.52, colZ, 0.165, 0.23, 0.16, 10, hkWhitePaint);
+        hkb.addBox(colX, 31.68, colZ, 0.48, 0.18, 0.48, hkWhitePaint);
+        // Open white entablature beams spanning cleanly between column capitals (matte painted stone, metallic=0.0)
         const colX2 = Math.cos(a2) * 2.14;
         const colZ2 = Math.sin(a2) * 2.14;
         const mx = (colX + colX2) * 0.5, mz = (colZ + colZ2) * 0.5;
-        hkb.addAxisCylinder(colX, 31.78, colZ, colX2, 31.78, colZ2, 0.16, 6, hkGranLight);
-        hkb.addAxisCylinder(colX, 32.02, colZ, colX2, 32.02, colZ2, 0.18, 6, hkGranite);
-        // Arch shoulder spandrel haunches
-        hkb.addAxisCylinder(colX, 31.48, colZ, mx * 0.85 + colX * 0.15, 31.76, mz * 0.85 + colZ * 0.15, 0.085, 6, hkGranLight);
-        hkb.addAxisCylinder(colX2, 31.48, colZ2, mx * 0.85 + colX2 * 0.15, 31.76, mz * 0.85 + colZ2 * 0.15, 0.085, 6, hkGranLight);
+        hkb.addAxisCylinder(colX, 31.82, colZ, colX2, 31.82, colZ2, 0.17, 6, hkWhitePaint, 0.0, 0.0);
+        hkb.addAxisCylinder(colX, 32.06, colZ, colX2, 32.06, colZ2, 0.20, 6, hkWhitePaint, 0.0, 0.0);
+        hkb.addAxisCylinder(colX, 31.50, colZ, mx * 0.85 + colX * 0.15, 31.78, mz * 0.85 + colZ * 0.15, 0.085, 6, hkWhitePaint, 0.0, 0.0);
+        hkb.addAxisCylinder(colX2, 31.50, colZ2, mx * 0.85 + colX2 * 0.15, 31.78, mz * 0.85 + colZ2 * 0.15, 0.085, 6, hkWhitePaint, 0.0, 0.0);
+        // Small projecting white classical cornice corbel caps above each column
+        hkb.addBox(Math.cos(a) * 2.26, 32.16, Math.sin(a) * 2.26, 0.34, 0.18, 0.34, hkWhitePaint);
       }
 
       // Interior dark-teak & cast-iron bell frame beams supporting the hanging 1919 bell
       hkb.setSurface(0, 0.45);
       hkb.addBox(0, 31.52, 0, 3.60, 0.26, 0.34, hkTeak, 0.18, 0);
       hkb.addBox(0, 31.52, 0, 0.34, 0.26, 3.60, hkTeak, 0.18, 0);
-      hkb.addBox(0, 31.34, 0, 2.10, 0.18, 0.26, [0.16, 0.17, 0.20], 0.78, 0);
+      hkb.addBox(0, 31.34, 0, 2.10, 0.18, 0.26, [0.16, 0.17, 0.20], 0.45, 0);
       [[-0.95, 0], [0.95, 0]].forEach(([bx, bz]) => {
-        hkb.addAxisCylinder(bx, 31.48, bz, bx * 1.48, 30.82, bz, 0.075, 6, [0.16, 0.17, 0.20], 0.78, 0);
+        hkb.addAxisCylinder(bx, 31.48, bz, bx * 1.48, 30.82, bz, 0.075, 6, [0.16, 0.17, 0.20], 0.45, 0);
       });
       // Stationary brass turning sheave & check stirrup brackets matching HK_HAMMER_SPEC
       {
@@ -6497,54 +6755,74 @@
         const swz = sp.pivot[2] + sp.dirZ * sp.sheaveLocal[0];
         hkb.setSurface(0, 0.22);
         hkb.addCylinder(swx, swy, swz, 0.11, 0.11, 0.08, 12, gold, 0.88, 0);
-        hkb.addAxisCylinder(swx, swy, swz, swx + sp.dirX * 0.42, sp.floorY, swz + sp.dirZ * 0.42, 0.045, 6, [0.16, 0.17, 0.20], 0.8, 0);
+        hkb.addAxisCylinder(swx, swy, swz, swx + sp.dirX * 0.42, sp.floorY, swz + sp.dirZ * 0.42, 0.045, 6, [0.16, 0.17, 0.20], 0.45, 0);
         const stx = sp.pivot[0] + sp.dirX * sp.bufferLocal[0];
         const sty = sp.pivot[1] + sp.bufferLocal[1];
         const stz = sp.pivot[2] + sp.dirZ * sp.bufferLocal[0];
-        hkb.addAxisCylinder(stx, sty - 0.12, stz, stx + sp.dirX * 0.55, sp.floorY, stz + sp.dirZ * 0.55, 0.042, 6, [0.16, 0.17, 0.20], 0.8, 0);
+        hkb.addAxisCylinder(stx, sty - 0.12, stz, stx + sp.dirX * 0.55, sp.floorY, stz + sp.dirZ * 0.55, 0.042, 6, [0.16, 0.17, 0.20], 0.45, 0);
       }
 
-      // Octagonal copper-verdigris ribbed dome (Y = 32.2 .. 35.4), lantern & 7 m lightning rod
+      // Short octagonal red-brick drum with white corner ribs + white moulded cornice collar (Y = 32.16 .. 33.16)
+      hkb.setSurface(2);
+      addOctFrustum(hkb, 0, 0, 32.16, 32.98, 2.28, 2.24, hkBrick);
       hkb.setSurface(1);
-      addOctFrustum(hkb, 0, 0, 32.15, 32.72, 2.52, 2.38, hkGranLight);
-      hkb.setSurface(3, 0.42);
+      addOctFrustum(hkb, 0, 0, 32.96, 33.18, 2.40, 2.34, hkWhitePaint);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+        hkb.addCylinder(Math.cos(a) * 2.26, 32.58, Math.sin(a) * 2.26, 0.11, 0.11, 0.86, 6, hkWhitePaint);
+      }
+
+      // Smooth bright WHITE concrete dome (Y = 33.14 .. 35.88 — matching LCSD & in_20memory.png, NO green copper, NO glowing lantern!)
+      hkb.setSurface(0, 0.54);
       const domeRings = [
-        [32.72, 2.24], [33.25, 2.16], [33.80, 1.94],
-        [34.34, 1.56], [34.86, 1.06], [35.38, 0.46]
+        [33.14, 2.22], [33.58, 2.18], [34.04, 2.04], [34.50, 1.78],
+        [34.96, 1.40], [35.38, 0.94], [35.72, 0.44], [35.88, 0.18]
       ];
       for (let ri = 0; ri < domeRings.length - 1; ri++) {
         const [y0, r0] = domeRings[ri];
         const [y1, r1] = domeRings[ri + 1];
-        addOctFrustum(hkb, 0, 0, y0, y1, r0, r1, hkCopper, 0.42, 0);
+        hkb.addCylinder(0, (y0 + y1) * 0.5, 0, r0, r1, y1 - y0, 24, hkWhitePaint, 0.0, 0.0);
       }
-      // 8 raised dark-bronze meridian ribs along octagonal dome corners
-      hkb.setSurface(0, 0.30);
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-        const ca = Math.cos(a), sa = Math.sin(a);
-        for (let ri = 0; ri < domeRings.length - 1; ri++) {
-          const [y0, r0] = domeRings[ri];
-          const [y1, r1] = domeRings[ri + 1];
-          hkb.addAxisCylinder(ca * (r0 + 0.04), y0, sa * (r0 + 0.04), ca * (r1 + 0.04), y1, sa * (r1 + 0.04), 0.055, 6, hkBronzeDk, 0.78, 0);
+
+      // Apex black wrought-iron collar rail & 7 m black steel 4-post open-truss lattice lightning mast (Y = 35.85 .. 41.35)
+      hkb.setSurface(0, 0.44);
+      for (let bi = 0; bi < 12; bi++) {
+        const a0 = (bi / 12) * Math.PI * 2;
+        const a1 = ((bi + 1) / 12) * Math.PI * 2;
+        hkb.addAxisCylinder(Math.cos(a0) * 0.44, 35.98, Math.sin(a0) * 0.44, Math.cos(a1) * 0.44, 35.98, Math.sin(a1) * 0.44, 0.032, 4, hkIronBlack, 0.34, 0);
+        hkb.addCylinder(Math.cos(a0) * 0.44, 35.86, Math.sin(a0) * 0.44, 0.025, 0.025, 0.24, 4, hkIronBlack, 0.34, 0);
+      }
+      const mastLevels = [
+        [35.90, 0.30], [36.80, 0.26], [37.70, 0.22], [38.60, 0.18], [39.50, 0.14], [40.30, 0.11]
+      ];
+      const mastCorners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      for (let li = 0; li < mastLevels.length - 1; li++) {
+        const [y0, w0] = mastLevels[li];
+        const [y1, w1] = mastLevels[li + 1];
+        for (let ci = 0; ci < 4; ci++) {
+          const [cx0, cz0] = mastCorners[ci];
+          const [cx1, cz1] = mastCorners[(ci + 1) % 4];
+          // Corner vertical/tapered angle iron posts
+          hkb.addAxisCylinder(cx0 * w0, y0, cz0 * w0, cx0 * w1, y1, cz0 * w1, 0.030, 4, hkIronBlack, 0.36, 0);
+          // Horizontal tie bars
+          hkb.addAxisCylinder(cx0 * w1, y1, cz0 * w1, cx1 * w1, y1, cz1 * w1, 0.020, 4, hkIronBlack, 0.36, 0);
+          // Diagonal X lattice bracing on all 4 sides
+          hkb.addAxisCylinder(cx0 * w0, y0, cz0 * w0, cx1 * w1, y1, cz1 * w1, 0.016, 4, hkIronBlack, 0.36, 0);
+          hkb.addAxisCylinder(cx1 * w0, y0, cz1 * w0, cx0 * w1, y1, cz0 * w1, 0.016, 4, hkIronBlack, 0.36, 0);
         }
       }
-      // Cupola lantern & 7 m lightning rod (top at Y = 40.8)
-      addOctFrustum(hkb, 0, 0, 35.36, 35.58, 0.62, 0.62, hkGranLight);
-      hkb.setSurface(0, 0.14);
-      addOctFrustum(hkb, 0, 0, 35.58, 36.18, 0.38, 0.38, winWarm, 0.0, 1.15);
-      hkb.setSurface(3, 0.38);
-      addOctFrustum(hkb, 0, 0, 36.18, 36.68, 0.56, 0.16, hkCopper, 0.46, 0);
-      hkb.setSurface(0, 0.24);
-      hkb.addSphere(0, 36.82, 0, 0.20, 8, 6, gold, 0.90, 0);
-      hkb.addCylinder(0, 38.80, 0, 0.075, 0.022, 4.0, 6, hkBronzeDk, 0.85, 0);
-      hkb.addSphere(0, 40.84, 0, 0.09, 6, 5, gold, 0.92, 0);
+      // Finial pyramid hood & slender lightning needle up to Y = 41.35
+      hkb.addPyramid(0, 40.30, 40.78, 0.17, 0.0, hkIronBlack, 0.38, 0);
+      hkb.addCylinder(0, 40.96, 0, 0.028, 0.012, 0.78, 6, hkIronBlack, 0.38, 0);
+      hkb.addSphere(0, 41.35, 0, 0.048, 6, 5, gold, 0.92, 0);
 
       const hkStaticVertCount = hkb.pos.length / 3;
       const hkStaticMesh = hkb.upload(gl);
 
-      // --- 2) HK Cutaway Clock-Stage Walls (4 faces with circular granite bezel, pilasters & pediment) ---
+      // --- 2) HK Cutaway Clock-Stage Walls (4 faces: flush red-brick surround, thick smooth white circular bezel, interior star spider & teak beam) ---
       const hkClockWallMeshes = [];
       let hkClockWallVertCount = 0;
+      const hkWhiteBezel = [0.94, 0.93, 0.90];
       const hkFaceDefs = [
         { nx: 0, nz:  1, yaw: 0 },
         { nx: 1, nz:  0, yaw: Math.PI * 0.5 },
@@ -6564,37 +6842,37 @@
             wb.addBox(fd.nx * lz, ly, -lx * fd.nx, sz, sy, sx, col, met, em);
           }
         };
-        // Red-brick exterior surround panel
+        // Clean red-brick exterior surround panel (no pilasters or pediment, matching LCSD p30.jpg)
         wb.setSurface(2);
-        addLocalBox(0, 23.62, 2.52, 4.30, 5.10, 0.34, hkBrick);
-        // Paired pale-granite pilasters flanking the dial
+        addLocalBox(0, 23.16, 2.52, 4.30, 4.24, 0.34, hkBrick);
+        // Thick smooth bright white circular stone bezel protruding cleanly around the dial
         wb.setSurface(1);
-        [-1.88, 1.88].forEach((px) => {
-          addLocalBox(px, 23.62, 2.66, 0.42, 4.96, 0.24, hkGranLight);
-          addLocalBox(px, 21.22, 2.72, 0.56, 0.28, 0.30, hkGranLight);
-          addLocalBox(px, 25.98, 2.72, 0.56, 0.28, 0.30, hkGranLight);
-        });
-        // Triangular classical granite pediment above the clock dial
-        addLocalBox(0, 25.86, 2.74, 4.20, 0.24, 0.30, hkGranLight);
-        addLocalBox(0, 26.18, 2.76, 2.55, 0.28, 0.30, hkGranLight);
-        addLocalBox(0, 26.46, 2.76, 1.15, 0.26, 0.30, hkGranLight);
-        // Circular white granite bezel ring with 4 keystones around dial (r = 1.48)
-        for (let bi = 0; bi < 16; bi++) {
-          const a0 = (bi / 16) * Math.PI * 2;
-          const a1 = ((bi + 1) / 16) * Math.PI * 2;
-          const p0 = tp(Math.cos(a0) * 1.54, 23.6 + Math.sin(a0) * 1.54, 2.72);
-          const p1 = tp(Math.cos(a1) * 1.54, 23.6 + Math.sin(a1) * 1.54, 2.72);
-          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.14, 6, hkGranLight);
+        const bezelSegs = 28;
+        const bezR = 1.40;
+        const bezZ = 2.715;
+        for (let bi = 0; bi < bezelSegs; bi++) {
+          const a0 = (bi / bezelSegs) * Math.PI * 2;
+          const a1 = ((bi + 1) / bezelSegs) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * bezR, 23.6 + Math.sin(a0) * bezR, bezZ);
+          const p1 = tp(Math.cos(a1) * bezR, 23.6 + Math.sin(a1) * bezR, bezZ);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.16, 8, hkWhiteBezel, 0.0, 0.0);
         }
-        [[0, 1.58], [0, -1.58], [1.58, 0], [-1.58, 0]].forEach(([kx, ky]) => {
-          addLocalBox(kx, 23.6 + ky, 2.76, kx === 0 ? 0.34 : 0.26, ky === 0 ? 0.34 : 0.26, 0.18, hkGranLight);
-        });
-        // Warm frosted circular opal backing disc inside the clock room (surfaceType 0 so no mullion grid)
+        // Thin dark cast-iron inner lip ring framing the glass dial
+        wb.setSurface(0, 0.42);
+        for (let bi = 0; bi < 24; bi++) {
+          const a0 = (bi / 24) * Math.PI * 2;
+          const a1 = ((bi + 1) / 24) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * 1.25, 23.6 + Math.sin(a0) * 1.25, 2.745);
+          const p1 = tp(Math.cos(a1) * 1.25, 23.6 + Math.sin(a1) * 1.25, 2.745);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.035, 5, [0.10, 0.11, 0.13], 0.30, 0);
+        }
+
+        // Cool translucent circular opal backing disc inside the clock room (surfaceType 0, no mullion grid)
         wb.setSurface(0, 0.22);
-        const opalIn = [0.95, 0.90, 0.78];
-        const discR = 1.38;
+        const opalIn = [0.90, 0.93, 0.95];
+        const discR = 1.32;
         const discZ = 2.34;
-        const discSegs = 20;
+        const discSegs = 24;
         const cIn = tp(0, 23.6, discZ);
         for (let di = 0; di < discSegs; di++) {
           const a0 = (di / discSegs) * Math.PI * 2;
@@ -6604,20 +6882,55 @@
           wb.addTri(cIn, p1, p0, -fd.nx, 0, -fd.nz, opalIn, 0.0, 0.34);
           wb.addTri(cIn, p0, p1, fd.nx, 0, fd.nz, opalIn, 0.0, 0.34);
         }
-        wb.setSurface(0, 0.35);
+        // Signature interior iron spider frame: outer ring + 12 radial chapter bars + 8-pointed star rosette
+        const barCol = [0.13, 0.15, 0.17];
+        const starTrim = [0.76, 0.79, 0.80];
+        wb.setSurface(0, 0.44);
+        for (let di = 0; di < 24; di++) {
+          const a0 = (di / 24) * Math.PI * 2;
+          const a1 = ((di + 1) / 24) * Math.PI * 2;
+          const p0 = tp(Math.cos(a0) * discR, 23.6 + Math.sin(a0) * discR, discZ - 0.025);
+          const p1 = tp(Math.cos(a1) * discR, 23.6 + Math.sin(a1) * discR, discZ - 0.025);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.042, 5, barCol, 0.28, 0);
+        }
+        // Inner chapter circle separating numerals from central star glazing
         for (let di = 0; di < 16; di++) {
           const a0 = (di / 16) * Math.PI * 2;
           const a1 = ((di + 1) / 16) * Math.PI * 2;
-          const p0 = tp(Math.cos(a0) * discR, 23.6 + Math.sin(a0) * discR, discZ - 0.02);
-          const p1 = tp(Math.cos(a1) * discR, 23.6 + Math.sin(a1) * discR, discZ - 0.02);
-          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.045, 5, hkBronzeDk, 0.72, 0);
+          const p0 = tp(Math.cos(a0) * 0.70, 23.6 + Math.sin(a0) * 0.70, discZ - 0.025);
+          const p1 = tp(Math.cos(a1) * 0.70, 23.6 + Math.sin(a1) * 0.70, discZ - 0.025);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.028, 4, barCol, 0.28, 0);
         }
-        for (let ri = 0; ri < 4; ri++) {
+        // 12 radial chapter bars across numeral band
+        for (let ri = 0; ri < 12; ri++) {
+          const ra = (ri * Math.PI * 2) / 12 + Math.PI / 12;
+          const p0 = tp(Math.cos(ra) * 0.70, 23.6 + Math.sin(ra) * 0.70, discZ - 0.025);
+          const p1 = tp(Math.cos(ra) * discR, 23.6 + Math.sin(ra) * discR, discZ - 0.025);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.024, 4, barCol, 0.28, 0);
+        }
+        // 8-pointed interlocking star (two rotated squares + inner web spokes) matching p30.jpg & in_20memory.png
+        for (let sq = 0; sq < 2; sq++) {
+          const rot = sq * (Math.PI / 4);
+          for (let k = 0; k < 4; k++) {
+            const a0 = rot + (k * Math.PI) / 2;
+            const a1 = rot + ((k + 1) * Math.PI) / 2;
+            const p0 = tp(Math.cos(a0) * 0.68, 23.6 + Math.sin(a0) * 0.68, discZ - 0.028);
+            const p1 = tp(Math.cos(a1) * 0.68, 23.6 + Math.sin(a1) * 0.68, discZ - 0.028);
+            wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.022, 4, starTrim, 0.16, 0);
+          }
+        }
+        for (let ri = 0; ri < 8; ri++) {
           const ra = (ri * Math.PI) / 4;
-          const p0 = tp(Math.cos(ra) * discR, 23.6 + Math.sin(ra) * discR, discZ - 0.02);
-          const p1 = tp(-Math.cos(ra) * discR, 23.6 - Math.sin(ra) * discR, discZ - 0.02);
-          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.025, 4, hkBronzeDk, 0.72, 0);
+          const p0 = tp(Math.cos(ra) * 0.14, 23.6 + Math.sin(ra) * 0.14, discZ - 0.028);
+          const p1 = tp(Math.cos(ra) * 0.68, 23.6 + Math.sin(ra) * 0.68, discZ - 0.028);
+          wb.addAxisCylinder(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.018, 4, barCol, 0.28, 0);
         }
+        // Horizontal brown teak support beam spanning behind the dial hub (matching in_20memory.png)
+        wb.setSurface(0, 0.72);
+        addLocalBox(0, 23.6, discZ - 0.09, 2.58, 0.13, 0.10, hkTeak);
+        wb.setSurface(0, 0.44);
+        const hub = tp(0, 23.6, discZ - 0.05);
+        wb.addCylinder(hub[0], hub[1], hub[2], 0.12, 0.12, 0.14, 8, barCol, 0.30, 0);
 
         hkClockWallVertCount += wb.pos.length / 3;
         hkClockWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
@@ -6648,23 +6961,38 @@
 
       // --- 4) HK Bell, Dial Quad & Hands ---
       const hkBellBuilder = new MeshBuilder();
-      hkBellBuilder.setSurface(0, 0.28);
-      hkBellBuilder.addBell(HK_BELL_INFO.radius, HK_BELL_INFO.height, 28, HK_BELL_INFO.color, [0.92, 0.74, 0.34], false);
+      hkBellBuilder.setSurface(0, 0.36);
+      hkBellBuilder.addHKTaylorBell(HK_BELL_INFO.radius, HK_BELL_INFO.height, 32, HK_BELL_INFO.color, [0.48, 0.42, 0.34]);
       const hkBellMesh = hkBellBuilder.upload(gl);
 
-      const hkDP = new Float32Array([-1.43,-1.43,0,  1.43,-1.43,0,  1.43,1.43,0,  -1.43,1.43,0]);
+      const hkDialSegs = 32;
+      const hkDialR = 1.32;
+      const hkDialUVR = 0.475;
+      const hkDPos = [0, 0, 0];
+      const hkDUV = [0.5, 0.5];
+      const hkDNorm = [0, 0, 1];
+      const hkDIdx = [];
+      for (let i = 0; i <= hkDialSegs; i++) {
+        const a = (i / hkDialSegs) * Math.PI * 2;
+        hkDPos.push(Math.cos(a) * hkDialR, Math.sin(a) * hkDialR, 0);
+        hkDUV.push(0.5 + Math.cos(a) * hkDialUVR, 0.5 + Math.sin(a) * hkDialUVR);
+        hkDNorm.push(0, 0, 1);
+      }
+      for (let i = 1; i <= hkDialSegs; i++) {
+        hkDIdx.push(0, i, i + 1);
+      }
       const hkDialMesh = {
         vboPos: gl.createBuffer(), vboUV: gl.createBuffer(),
-        vboNorm: gl.createBuffer(), ibo: gl.createBuffer(), count: 6
+        vboNorm: gl.createBuffer(), ibo: gl.createBuffer(), count: hkDIdx.length
       };
       gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboPos);
-      gl.bufferData(gl.ARRAY_BUFFER, hkDP, gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(hkDPos), gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboUV);
-      gl.bufferData(gl.ARRAY_BUFFER, dialUV, gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(hkDUV), gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, hkDialMesh.vboNorm);
-      gl.bufferData(gl.ARRAY_BUFFER, dialNorm, gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(hkDNorm), gl.STATIC_DRAW);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, hkDialMesh.ibo);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, dialIdx, gl.STATIC_DRAW);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(hkDIdx), gl.STATIC_DRAW);
 
       const hkHandCol = [0.08, 0.09, 0.11];
       const hkMHB = new MeshBuilder();
@@ -6751,6 +7079,33 @@
         [42.0,  9.8, 8.6], [54.0,  9.8, 9.0], [66.0,  9.8, 8.2]
       ];
       palmCoords.forEach(([px, pz, ph]) => hklb.addPalmTree(px, 1.88, pz, ph));
+
+      // 10 Teak-and-cast-iron park benches lining the Reflecting Pool, Clock Tower forecourt & promenade
+      const hkBenches = [
+        [15.6, -10.4, 0], [22.0, -10.4, 0], [28.4, -10.4, 0],
+        [15.6,  10.8, Math.PI], [22.0, 10.8, Math.PI], [28.4, 10.8, Math.PI],
+        [-7.4,   6.2, Math.PI * 0.5], [-7.4, -2.5, Math.PI * 0.5],
+        [39.5,   4.4, -Math.PI * 0.5], [39.5, -4.4, -Math.PI * 0.5]
+      ];
+      hkBenches.forEach(([bx, bz, yaw]) => {
+        const alongX = Math.abs(Math.cos(yaw)) > 0.5;
+        const backX = -Math.sin(yaw) * 0.22;
+        const backZ = -Math.cos(yaw) * 0.22;
+        const sw = alongX ? 1.90 : 0.52;
+        const sd = alongX ? 0.52 : 1.90;
+        const bw = alongX ? 1.90 : 0.08;
+        const bd = alongX ? 0.08 : 1.90;
+        hklb.setSurface(0, 0.72);
+        hklb.addBox(bx, 2.13, bz, sw, 0.10, sd, [0.40, 0.25, 0.14]);
+        hklb.addBox(bx + backX, 2.45, bz + backZ, bw, 0.28, bd, [0.40, 0.25, 0.14]);
+        hklb.setSurface(0, 0.30);
+        [-0.76, 0.76].forEach((off) => {
+          const lx = bx + (alongX ? off : 0);
+          const lz = bz + (alongX ? 0 : off);
+          hklb.addBox(lx, 2.00, lz, alongX ? 0.08 : 0.44, 0.24, alongX ? 0.44 : 0.08, [0.16, 0.18, 0.20], 0.72, 0);
+          hklb.addBox(lx + backX * 0.96, 2.34, lz + backZ * 0.96, 0.06, 0.44, 0.06, [0.16, 0.18, 0.20], 0.72, 0);
+        });
+      });
 
       // Tsim Sha Tsui Star Ferry Pier (X = -32.0 .. -11.5, Z = +11.5 .. +28.5)
       hklb.setSurface(1);
@@ -7168,7 +7523,7 @@
       liftStartAngle: 0.055,
       liftTarget: 0.28,
       liftElapsed: 0,
-      liftDur: 0.55,
+      liftDur: 1.15,
       pendingImpact: false,
       pendingBellIdx: -1,
       pendingHammerSlot: 0,
@@ -7185,7 +7540,7 @@
       liftStartAngle: 0.055,
       liftTarget: 0.36,
       liftElapsed: 0,
-      liftDur: 0.85,
+      liftDur: 2.10,
       bufferSquash: 0,
       strikeGlow: 0,
       pendingImpact: false,
@@ -7328,6 +7683,9 @@
             stateTimer: 0,
             stateDur: 0,
             pendingReaction: null,
+            seated: false,
+            headYaw: 0,
+            torsoTurn: 0,
             headPitch: 0,
             leftArmPitch: 0,
             rightArmPitch: 0,
@@ -7338,6 +7696,66 @@
             hurryBoost: 0
           });
         }
+      });
+
+      // 16 seated park visitors: 12 on London benches + 4 relaxing on Parliament Square Gardens grass
+      const londonSeatedSpots = [
+        { x:  -7.95, z: -23.0, yaw: 0, seatType: 'bench', arch: 'tourist' },
+        { x:  -7.05, z: -23.0, yaw: 0, seatType: 'bench', arch: 'photographer' },
+        { x: -19.95, z: -23.0, yaw: 0, seatType: 'bench', arch: 'local' },
+        { x: -19.05, z: -23.0, yaw: 0, seatType: 'bench', arch: 'music_lover' },
+        { x:  -7.50, z: -42.5, yaw: 0, seatType: 'bench', arch: 'tourist' },
+        { x: -19.50, z: -42.5, yaw: 0, seatType: 'bench', arch: 'photographer' },
+        { x:   5.80, z:  -4.5, yaw: 0, seatType: 'bench', arch: 'local' },
+        { x:   5.80, z:   1.5, yaw: 0, seatType: 'bench', arch: 'tourist' },
+        // 4 Parliament Square Gardens interior benches (clear of flowerbeds, statues & cross paths)
+        { x:  -4.80, z: -31.1, yaw: Math.PI, seatType: 'bench', arch: 'music_lover' },
+        { x:  -4.80, z: -34.5, yaw: 0, seatType: 'bench', arch: 'photographer' },
+        { x: -22.00, z: -31.1, yaw: Math.PI, seatType: 'bench', arch: 'local' },
+        { x: -10.20, z: -34.5, yaw: 0, seatType: 'bench', arch: 'tourist' },
+        // 4 seated directly on Parliament Square Gardens lawn grass
+        { x:  -8.40, z: -26.8, yaw:  Math.PI * 0.85, seatType: 'lawn', arch: 'tourist' },
+        { x: -17.40, z: -26.8, yaw: -Math.PI * 0.72, seatType: 'lawn', arch: 'music_lover' },
+        { x: -18.00, z: -38.8, yaw: -Math.PI * 0.25, seatType: 'lawn', arch: 'photographer' },
+        { x:  -6.80, z: -38.8, yaw:  Math.PI * 0.22, seatType: 'lawn', arch: 'local' }
+      ];
+      londonSeatedSpots.forEach((s) => {
+        const gy = pedGroundY(s.x, s.z);
+        const seatYOffset = s.seatType === 'lawn' ? 0.08 : (2.23 - gy);
+        pedestrians.push({
+          id: pedId++,
+          x: s.x, z: s.z,
+          yaw: s.yaw,
+          restYaw: s.yaw,
+          seated: true,
+          seatType: s.seatType,
+          seatYOffset,
+          path: null,
+          wpIdx: 0,
+          wpDir: 1,
+          speed: 0,
+          walkPhase: 0,
+          scale: 0.94 + rand() * 0.12,
+          archetype: s.arch,
+          coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+          pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+          skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+          hasHat: rand() < 0.24,
+          state: 'sit',
+          stateTimer: 0,
+          stateDur: 0,
+          pendingReaction: null,
+          headYaw: 0,
+          torsoTurn: 0,
+          headPitch: 0,
+          leftArmPitch: -0.58,
+          rightArmPitch: -0.58,
+          leftArmRoll: 0,
+          rightArmRoll: 0,
+          jumpY: 0,
+          jumpVel: 0,
+          hurryBoost: 0
+        });
       });
     }
     initTrafficAndCrowds();
@@ -7432,6 +7850,9 @@
             stateTimer: 0,
             stateDur: 0,
             pendingReaction: null,
+            seated: false,
+            headYaw: 0,
+            torsoTurn: 0,
             headPitch: 0,
             leftArmPitch: 0,
             rightArmPitch: 0,
@@ -7442,6 +7863,63 @@
             hurryBoost: 0
           });
         }
+      });
+
+      // 16 seated park visitors: 13 across the 10 TST/Reflecting Pool benches + 3 on the pool granite ledges
+      const hkSeatedSpots = [
+        { x: 15.15, z: -10.4, yaw: 0, seatType: 'bench', seatYOffset: 0.32, arch: 'tourist' },
+        { x: 16.05, z: -10.4, yaw: 0, seatType: 'bench', seatYOffset: 0.32, arch: 'photographer' },
+        { x: 22.00, z: -10.4, yaw: 0, seatType: 'bench', seatYOffset: 0.32, arch: 'local' },
+        { x: 27.95, z: -10.4, yaw: 0, seatType: 'bench', seatYOffset: 0.32, arch: 'music_lover' },
+        { x: 28.85, z: -10.4, yaw: 0, seatType: 'bench', seatYOffset: 0.32, arch: 'tourist' },
+        { x: 15.60, z:  10.8, yaw: Math.PI, seatType: 'bench', seatYOffset: 0.32, arch: 'photographer' },
+        { x: 21.55, z:  10.8, yaw: Math.PI, seatType: 'bench', seatYOffset: 0.32, arch: 'tourist' },
+        { x: 22.45, z:  10.8, yaw: Math.PI, seatType: 'bench', seatYOffset: 0.32, arch: 'local' },
+        { x: 28.40, z:  10.8, yaw: Math.PI, seatType: 'bench', seatYOffset: 0.32, arch: 'music_lover' },
+        { x: -7.40, z:   6.2, yaw: Math.PI * 0.5, seatType: 'bench', seatYOffset: 0.32, arch: 'tourist' },
+        { x: -7.40, z:  -2.5, yaw: Math.PI * 0.5, seatType: 'bench', seatYOffset: 0.32, arch: 'photographer' },
+        { x: 39.50, z:   4.4, yaw: -Math.PI * 0.5, seatType: 'bench', seatYOffset: 0.32, arch: 'local' },
+        { x: 39.50, z:  -4.4, yaw: -Math.PI * 0.5, seatType: 'bench', seatYOffset: 0.32, arch: 'tourist' },
+        // Low granite Reflecting Pool border ledges (top Y = 2.19)
+        { x: 11.50, z:   8.75, yaw: 0, seatType: 'ledge', seatYOffset: 0.33, arch: 'music_lover' },
+        { x: 19.20, z:  -8.25, yaw: Math.PI, seatType: 'ledge', seatYOffset: 0.33, arch: 'local' },
+        { x: 27.20, z:   8.75, yaw: 0, seatType: 'ledge', seatYOffset: 0.33, arch: 'photographer' }
+      ];
+      hkSeatedSpots.forEach((s) => {
+        hkPedestrians.push({
+          id: pedId++,
+          x: s.x, z: s.z,
+          yaw: s.yaw,
+          restYaw: s.yaw,
+          seated: true,
+          seatType: s.seatType,
+          seatYOffset: s.seatYOffset,
+          path: null,
+          wpIdx: 0,
+          wpDir: 1,
+          speed: 0,
+          walkPhase: 0,
+          scale: 0.94 + rand() * 0.12,
+          archetype: s.arch,
+          coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+          pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+          skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+          hasHat: rand() < 0.24,
+          state: 'sit',
+          stateTimer: 0,
+          stateDur: 0,
+          pendingReaction: null,
+          headYaw: 0,
+          torsoTurn: 0,
+          headPitch: 0,
+          leftArmPitch: -0.58,
+          rightArmPitch: -0.58,
+          leftArmRoll: 0,
+          rightArmRoll: 0,
+          jumpY: 0,
+          jumpVel: 0,
+          hurryBoost: 0
+        });
       });
     }
     initHKTrafficAndCrowds();
@@ -7601,6 +8079,13 @@
     }
 
     function updatePedestrians(dt, ambientActive, pedList = pedestrians) {
+      const wrapPi = (a) => {
+        while (a > Math.PI) a -= Math.PI * 2;
+        while (a < -Math.PI) a += Math.PI * 2;
+        return a;
+      };
+      const bellY = activeTower === 'hongkong' ? 30.2 : 38.6;
+
       for (let i = 0; i < pedList.length; i++) {
         const ped = pedList[i];
 
@@ -7610,7 +8095,11 @@
           ped.pendingReaction = null;
           ped.stateTimer = 0;
 
-          if (rx.isBigBen) {
+          if (ped.seated) {
+            // Seated park visitors stay seated and turn torso + neck upward toward whichever bell rings
+            ped.state = ped.archetype === 'photographer' ? 'react_photo' : 'react_look';
+            ped.stateDur = 4.4 + Math.random() * 1.2;
+          } else if (rx.isBigBen) {
             if (ped.archetype === 'photographer') {
               ped.state = 'react_photo';
               ped.stateDur = 3.6 + Math.random() * 0.8;
@@ -7642,28 +8131,59 @@
           }
         }
 
-        // Update reaction jump spring
-        if (ambientActive && (ped.jumpY > 0 || ped.jumpVel !== 0)) {
+        // Update reaction jump spring (walking pedestrians only)
+        if (!ped.seated && ambientActive && (ped.jumpY > 0 || ped.jumpVel !== 0)) {
           ped.jumpY += ped.jumpVel * dt;
           ped.jumpVel -= 14.0 * dt;
           if (ped.jumpY <= 0) {
             ped.jumpY = 0;
             ped.jumpVel = 0;
           }
-        } else if (!ambientActive) {
+        } else if (ped.seated || !ambientActive) {
           ped.jumpY = 0;
           ped.jumpVel = 0;
         }
 
-        let targetYaw = ped.yaw;
+        let targetYaw = ped.seated ? ped.restYaw : ped.yaw;
+        let goalTorsoTurn = 0;
+        let goalHeadYaw = 0;
         let goalHeadPitch = 0;
-        let goalLeftArm = 0;
-        let goalRightArm = 0;
+        let goalLeftArm = ped.seated ? -0.58 : 0;
+        let goalRightArm = ped.seated ? -0.58 : 0;
         let goalLeftRoll = 0;
         let goalRightRoll = 0;
-        let shouldWalk = true;
+        let shouldWalk = !ped.seated;
 
-        if (ped.state !== 'walk') {
+        if (ped.seated) {
+          if (ped.state === 'sit') {
+            // Relaxed seated posture with subtle idle head scan
+            goalHeadYaw = ambientActive ? Math.sin(reactionClock * 0.45 + ped.id) * 0.14 : 0;
+            goalHeadPitch = 0;
+          } else {
+            ped.stateTimer += dt;
+            const relAngle = wrapPi(Math.atan2(-ped.x, -ped.z) - ped.restYaw);
+            goalTorsoTurn = Math.max(-0.95, Math.min(0.95, relAngle * 0.55));
+            goalHeadYaw = Math.max(-1.25, Math.min(1.25, relAngle - goalTorsoTurn));
+            const horizDist = Math.max(4.0, Math.hypot(ped.x, ped.z));
+            const elev = Math.atan2(bellY - 3.0, horizDist);
+            goalHeadPitch = -Math.min(1.05, Math.max(0.46, elev * 1.15));
+
+            if (ped.state === 'react_photo') {
+              goalLeftArm = -1.95;
+              goalRightArm = -1.95;
+              goalLeftRoll = 0.28;
+              goalRightRoll = -0.28;
+            } else {
+              goalRightArm = (ped.id % 2 === 0) ? -2.05 : -0.65;
+              goalLeftArm = -0.65;
+            }
+
+            if (ped.stateTimer >= ped.stateDur) {
+              ped.state = 'sit';
+              ped.stateTimer = 0;
+            }
+          }
+        } else if (ped.state !== 'walk') {
           ped.stateTimer += dt;
           const angleToTower = Math.atan2(-ped.x, -ped.z);
           if (ped.state === 'react_hurry') {
@@ -7680,7 +8200,7 @@
           } else {
             shouldWalk = false;
             targetYaw = angleToTower;
-            goalHeadPitch = -0.48; // tilt head up to look at Big Ben belfry
+            goalHeadPitch = -0.48; // tilt head up to look at bell belfry
 
             if (ped.state === 'react_startle') {
               if (ped.stateTimer < 0.95) {
@@ -7689,7 +8209,7 @@
                 goalLeftRoll = 0.36;
                 goalRightRoll = -0.36;
               } else {
-                goalRightArm = -2.20; // point toward Big Ben
+                goalRightArm = -2.20; // point toward bell tower
                 goalLeftArm = -0.35;
               }
             } else if (ped.state === 'react_photo') {
@@ -7745,11 +8265,11 @@
         }
 
         // Smooth shortest-angle yaw interpolation and upper-body pose easing
-        let diffYaw = targetYaw - ped.yaw;
-        while (diffYaw > Math.PI) diffYaw -= Math.PI * 2;
-        while (diffYaw < -Math.PI) diffYaw += Math.PI * 2;
+        const diffYaw = wrapPi(targetYaw - ped.yaw);
         const poseRate = 1 - Math.exp(-10.0 * dt);
         ped.yaw += diffYaw * poseRate;
+        ped.torsoTurn = (ped.torsoTurn || 0) + (goalTorsoTurn - (ped.torsoTurn || 0)) * poseRate;
+        ped.headYaw = (ped.headYaw || 0) + (goalHeadYaw - (ped.headYaw || 0)) * poseRate;
         ped.headPitch += (goalHeadPitch - ped.headPitch) * poseRate;
         ped.leftArmPitch += (goalLeftArm - ped.leftArmPitch) * poseRate;
         ped.rightArmPitch += (goalRightArm - ped.rightArmPitch) * poseRate;
@@ -7762,12 +8282,22 @@
       const stateCounts = {};
       let reactingCount = 0;
       let pendingReactions = 0;
+      let seatedCount = 0;
+      let seatedLookingCount = 0;
+      const seatedSample = [];
       const activePedList = activeTower === 'hongkong' ? hkPedestrians : pedestrians;
       for (let i = 0; i < activePedList.length; i++) {
         const p = activePedList[i];
         stateCounts[p.state] = (stateCounts[p.state] || 0) + 1;
-        if (p.state !== 'walk') reactingCount++;
+        if (p.state !== 'walk' && p.state !== 'sit') reactingCount++;
         if (p.pendingReaction) pendingReactions++;
+        if (p.seated) {
+          seatedCount++;
+          if (p.state !== 'sit') seatedLookingCount++;
+          if (seatedSample.length < 4) {
+            seatedSample.push({ id: p.id, x: p.x, z: p.z, state: p.state, seatType: p.seatType, headPitch: Number(p.headPitch.toFixed(3)), headYaw: Number((p.headYaw || 0).toFixed(3)), torsoTurn: Number((p.torsoTurn || 0).toFixed(3)) });
+          }
+        }
       }
       return {
         activeTower,
@@ -7775,6 +8305,9 @@
         pedestrians: activePedList.length,
         reactingCount,
         pendingReactions,
+        seatedCount,
+        seatedLookingCount,
+        seatedSample,
         stateCounts,
         vehicles: vehicles.length,
         vehicleSample: vehicles.slice(0, 4).map((v) => ({ lane: v.laneKey, type: v.type, pos: Number(v.pos.toFixed(2)), speed: Number(v.speed.toFixed(2)) })),
@@ -7783,6 +8316,7 @@
         hkVehicles: hkVehicles.length,
         hkPedestrians: hkPedestrians.length,
         hkBellPhase: hkHammerAnim.phase,
+        hkHammerLiftDur: Number(hkHammerAnim.liftDur.toFixed(3)),
         hkBellGlow: Number(hkBellAnim.glow.toFixed(3)),
         hkVertexCounts: scene.vertexCounts.hk,
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
@@ -7793,6 +8327,7 @@
         bell4NextHammer: bellAnim[3].nextHammer,
         hammerAngles: hammerAnim.map((h) => Number(h.liftAngle.toFixed(3))),
         hammerPhases: hammerAnim.map((h) => h.phase),
+        hammerLiftDurs: hammerAnim.map((h) => Number(h.liftDur.toFixed(3))),
         audio: audio.getDebugInfo(),
         autoChimeActive,
         autoChimeCount: autoChimeSchedule.length,
@@ -8032,8 +8567,8 @@
       h.liftStartAngle = h.liftAngle;
       h.liftTarget = 0.36;
       const fullSpan = h.liftTarget - 0.055;
-      const remFrac = Math.max(0.35, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
-      h.liftDur = 0.85 * remFrac;
+      const remFrac = Math.max(0.40, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
+      h.liftDur = 2.10 * remFrac;
       h.liftElapsed = 0;
       h.pendingImpact = true;
     }
@@ -8225,8 +8760,8 @@
       h.liftStartAngle = h.liftAngle;
       h.liftTarget = isBig ? 0.36 : 0.28;
       const fullSpan = h.liftTarget - 0.055;
-      const remFrac = Math.max(0.35, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
-      h.liftDur = (isBig ? 1.15 : 0.55) * remFrac;
+      const remFrac = Math.max(0.40, Math.min(1.0, (h.liftTarget - h.liftStartAngle) / fullSpan));
+      h.liftDur = (isBig ? 2.20 : 1.15) * remFrac;
       h.liftElapsed = 0;
       h.pendingImpact = true;
       h.pendingBellIdx = bellIdx;
@@ -8396,7 +8931,7 @@
         const hourCount = ((hour24 % 12) || 12);
         const seq = [];
         for (let k = 0; k < hourCount; k++) {
-          seq.push([k * 3.20, 5]);
+          seq.push([k * 3.60, 5]);
         }
         return {
           seq,
@@ -9715,15 +10250,16 @@
         belfryGlowMax = hkBellAnim.glow;
         belfryGlowPos = [HK_BELL_INFO.pos[0], HK_BELL_INFO.pos[1] - 0.72, HK_BELL_INFO.pos[2]];
 
-        // Pre-cock Hong Kong striker hammer ahead of scheduled hourly tolls
+        // Pre-cock Hong Kong striker hammer slowly ahead of scheduled hourly tolls
         let hkCock = 0;
         if (autoChimeActive && autoChimeSchedule.length > 0) {
           for (let i = 0; i < autoChimeSchedule.length; i++) {
             const ev = autoChimeSchedule[i];
             if (ev.bell !== 5) continue;
             const dtSec = (ev.tPerf - nowPerf) * 0.001;
-            if (dtSec >= 0.02 && dtSec <= 1.55) {
-              const prog = Math.min(1.0, Math.max(0.0, (1.55 - dtSec) / (1.55 - 0.12)));
+            if (dtSec >= 0.02 && dtSec <= 2.55) {
+              const p = Math.min(1.0, Math.max(0.0, (2.55 - dtSec) / (2.55 - 0.10)));
+              const prog = p * p * (3.0 - 2.0 * p);
               const target = 0.055 + prog * (0.34 - 0.055);
               if (target > hkCock) hkCock = target;
             }
@@ -9733,7 +10269,8 @@
         if (h.phase === 'lift') {
           h.liftElapsed += rawDt;
           const u = Math.min(1.0, h.liftElapsed / Math.max(0.05, h.liftDur));
-          const eased = u < 0.5 ? 2.0 * u * u : 1.0 - Math.pow(-2.0 * u + 2.0, 2) * 0.5;
+          const uMove = Math.min(1.0, u / 0.94);
+          const eased = uMove * uMove * (3.0 - 2.0 * uMove);
           h.liftAngle = h.liftStartAngle + (h.liftTarget - h.liftStartAngle) * eased;
           h.liftVel = 0;
           if (u >= 1.0) {
@@ -9780,7 +10317,7 @@
             beginHKHammerLift();
           } else {
             const target = hkCock > 0.055 ? hkCock : 0.055;
-            const rate = target > h.liftAngle ? 5.5 : 8.0;
+            const rate = target > h.liftAngle ? 3.2 : 6.5;
             h.liftAngle += (target - h.liftAngle) * (1 - Math.exp(-rate * rawDt));
             h.liftVel = 0;
           }
@@ -9802,7 +10339,7 @@
           }
         });
 
-        // Pre-cock upcoming hammers smoothly outward ahead of scheduled strikes (Big Ben cocks ~2.15s early in Auto-Chime)
+        // Pre-cock upcoming hammers slowly outward ahead of scheduled strikes (Big Ben cocks ~2.85s early in Auto-Chime)
         const cockTargets = new Float32Array(HAMMER_SPECS.length);
         const bellCockCount = [0, 0, 0, 0, 0];
         if (autoChimeActive && autoChimeSchedule.length > 0) {
@@ -9811,13 +10348,14 @@
             const bIdx = ev.bell;
             if (bIdx >= 5 || (bIdx === 4 && bigBenStopped)) continue;
             const isBig = bIdx === 4;
-            const maxWin = isBig ? 2.15 : 0.70;
+            const maxWin = isBig ? 2.85 : 1.05;
             const dtSec = (ev.tPerf - nowPerf) * 0.001;
             if (dtSec >= 0.02 && dtSec <= maxWin) {
               const bInfo = BELL_INFO[bIdx];
               const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
               bellCockCount[bIdx]++;
-              const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const p = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const prog = p * p * (3.0 - 2.0 * p);
               const cockMax = isBig ? 0.36 : 0.28;
               const target = 0.055 + prog * (cockMax - 0.055);
               if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
@@ -9832,13 +10370,14 @@
             const bIdx = n.bell;
             if (bIdx === 4 && bigBenStopped) continue;
             const isBig = bIdx === 4;
-            const maxWin = isBig ? 1.45 : 0.65;
+            const maxWin = isBig ? 1.85 : 0.95;
             const dtSec = n.t - tNowCh;
             if (dtSec >= 0.02 && dtSec <= maxWin) {
               const bInfo = BELL_INFO[bIdx];
               const hIdx = bInfo.hammerIndices[(bellAnim[bIdx].nextHammer + bellCockCount[bIdx]) % bInfo.hammerIndices.length];
               bellCockCount[bIdx]++;
-              const prog = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const p = Math.min(1.0, Math.max(0.0, (maxWin - dtSec) / (maxWin - 0.12)));
+              const prog = p * p * (3.0 - 2.0 * p);
               const cockMax = isBig ? 0.36 : 0.28;
               const target = 0.055 + prog * (cockMax - 0.055);
               if (target > cockTargets[hIdx]) cockTargets[hIdx] = target;
@@ -9854,7 +10393,8 @@
           if (h.phase === 'lift') {
             h.liftElapsed += rawDt;
             const u = Math.min(1.0, h.liftElapsed / Math.max(0.05, h.liftDur));
-            const eased = u < 0.5 ? 2.0 * u * u : 1.0 - Math.pow(-2.0 * u + 2.0, 2) * 0.5;
+            const uMove = Math.min(1.0, u / 0.94);
+            const eased = uMove * uMove * (3.0 - 2.0 * uMove);
             h.liftAngle = h.liftStartAngle + (h.liftTarget - h.liftStartAngle) * eased;
             h.liftVel = 0;
             if (u >= 1.0) {
@@ -10180,11 +10720,13 @@
         }
       }
 
-      // Animated Pedestrians (batched by body part mesh)
+      // Animated Pedestrians & Seated Park Visitors (batched by body part mesh)
       const renderPeds = isHK ? hkPedestrians : pedestrians;
       for (let i = 0; i < renderPeds.length; i++) {
         const ped = renderPeds[i];
         ped._gy = (isHK ? 1.88 : pedGroundY(ped.x, ped.z)) + ped.jumpY;
+        ped._hipY = ped._gy + (ped.seated ? ped.seatYOffset : 0.46) * ped.scale;
+        ped._upperYaw = ped.seated ? ped.restYaw + (ped.torsoTurn || 0) : ped.yaw;
       }
 
       // Ped Torsos
@@ -10193,8 +10735,8 @@
         const ped = renderPeds[i];
         const sc = ped.scale;
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
+        Mat4.translate(modelMat, ped.x, ped._hipY, ped.z);
+        Mat4.rotateY(modelMat, ped._upperYaw);
         Mat4.scale(modelMat, sc, sc, sc);
         drawBoundMesh(scene.pedTorsoMesh, modelMat, ped.coatColor, [0,0,0], 0.0, mainLocs);
       }
@@ -10206,8 +10748,8 @@
         if (ped.hasHat) continue;
         const sc = ped.scale;
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 1.08 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
+        Mat4.translate(modelMat, ped.x, ped._hipY + 0.62 * sc, ped.z);
+        Mat4.rotateY(modelMat, ped._upperYaw + (ped.headYaw || 0));
         Mat4.rotateX(modelMat, ped.headPitch);
         Mat4.scale(modelMat, sc, sc, sc);
         drawBoundMesh(scene.pedHeadMesh, modelMat, ped.skinColor, [0,0,0], 0.0, mainLocs);
@@ -10218,8 +10760,8 @@
         if (!ped.hasHat) continue;
         const sc = ped.scale;
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 1.08 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
+        Mat4.translate(modelMat, ped.x, ped._hipY + 0.62 * sc, ped.z);
+        Mat4.rotateY(modelMat, ped._upperYaw + (ped.headYaw || 0));
         Mat4.rotateX(modelMat, ped.headPitch);
         Mat4.scale(modelMat, sc, sc, sc);
         drawBoundMesh(scene.pedHatHeadMesh, modelMat, ped.skinColor, [0,0,0], 0.0, mainLocs);
@@ -10230,31 +10772,61 @@
       for (let i = 0; i < renderPeds.length; i++) {
         const ped = renderPeds[i];
         const sc = ped.scale;
-        const walking = ped.state === 'walk' || (ped.state === 'react_hurry' && ped.stateTimer >= 1.1);
-        const legSwing = walking ? Math.sin(ped.walkPhase) * 0.56 : 0.0;
+        if (ped.seated) {
+          const isLawn = ped.seatType === 'lawn';
+          const thighPitch = isLawn ? -1.38 : -1.52;
+          const thighScale = isLawn ? 0.66 : 0.62;
+          const kneeZ = isLawn ? 0.28 : 0.27;
+          const shinPitch = isLawn ? -1.10 : 0.08;
+          const shinScale = isLawn ? 0.56 : 0.66;
+          [-0.095, 0.095].forEach((sideX) => {
+            // Thigh extending forward along seat
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, ped.x, ped._hipY + 0.04 * sc, ped.z);
+            Mat4.rotateY(modelMat, ped.restYaw);
+            Mat4.scale(modelMat, sc, sc, sc);
+            Mat4.translate(modelMat, sideX, 0, 0);
+            Mat4.rotateX(modelMat, thighPitch);
+            Mat4.scale(modelMat, 1, thighScale, 1);
+            drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
 
-        // Left Leg
-        Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
-        Mat4.scale(modelMat, sc, sc, sc);
-        Mat4.translate(modelMat, -0.095, 0, 0);
-        Mat4.rotateX(modelMat, legSwing);
-        drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
+            // Lower leg / shin hanging from front of bench or resting forward on lawn
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, ped.x, ped._hipY + 0.02 * sc, ped.z);
+            Mat4.rotateY(modelMat, ped.restYaw);
+            Mat4.scale(modelMat, sc, sc, sc);
+            Mat4.translate(modelMat, sideX, 0, kneeZ);
+            Mat4.rotateX(modelMat, shinPitch);
+            Mat4.scale(modelMat, 1, shinScale, 1);
+            drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
+          });
+        } else {
+          const walking = ped.state === 'walk' || (ped.state === 'react_hurry' && ped.stateTimer >= 1.1);
+          const legSwing = walking ? Math.sin(ped.walkPhase) * 0.56 : 0.0;
 
-        // Right Leg
-        Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
-        Mat4.scale(modelMat, sc, sc, sc);
-        Mat4.translate(modelMat, 0.095, 0, 0);
-        Mat4.rotateX(modelMat, -legSwing);
-        drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
+          // Left Leg
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, ped.x, ped._hipY, ped.z);
+          Mat4.rotateY(modelMat, ped.yaw);
+          Mat4.scale(modelMat, sc, sc, sc);
+          Mat4.translate(modelMat, -0.095, 0, 0);
+          Mat4.rotateX(modelMat, legSwing);
+          drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
+
+          // Right Leg
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, ped.x, ped._hipY, ped.z);
+          Mat4.rotateY(modelMat, ped.yaw);
+          Mat4.scale(modelMat, sc, sc, sc);
+          Mat4.translate(modelMat, 0.095, 0, 0);
+          Mat4.rotateX(modelMat, -legSwing);
+          drawBoundMesh(scene.pedLimbMesh, modelMat, ped.pantsColor, [0,0,0], 0.0, mainLocs);
+        }
 
         // Left Arm
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
+        Mat4.translate(modelMat, ped.x, ped._hipY, ped.z);
+        Mat4.rotateY(modelMat, ped._upperYaw);
         Mat4.scale(modelMat, sc, sc, sc);
         Mat4.translate(modelMat, -0.24, 0.52, 0);
         Mat4.rotateX(modelMat, ped.leftArmPitch);
@@ -10263,8 +10835,8 @@
 
         // Right Arm
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, ped.x, ped._gy + 0.46 * sc, ped.z);
-        Mat4.rotateY(modelMat, ped.yaw);
+        Mat4.translate(modelMat, ped.x, ped._hipY, ped.z);
+        Mat4.rotateY(modelMat, ped._upperYaw);
         Mat4.scale(modelMat, sc, sc, sc);
         Mat4.translate(modelMat, 0.24, 0.52, 0);
         Mat4.rotateX(modelMat, ped.rightArmPitch);
@@ -10642,9 +11214,9 @@
         };
 
         if (isHK) {
-          // Hong Kong Clock Tower cupola lantern beacon, belfry uplights & skyline/harbour beacons
-          drawHalo(0, 35.95, 0, 2.5, [1.0, 0.86, 0.48], 0.50);
-          drawHalo(0, 30.30, 0, 2.8, [1.0, 0.76, 0.36], 0.24 + hkBellAnim.glow * 0.34);
+          // Hong Kong Clock Tower open belfry warm uplight glow & skyline/harbour beacons
+          drawHalo(0, 30.20, 0, 3.4, [1.0, 0.78, 0.42], 0.22 + hkBellAnim.glow * 0.36);
+          drawHalo(0, 33.40, 0, 2.2, [0.98, 0.94, 0.86], 0.14);
           for (let i = 0; i < scene.HK_HALOS.length; i++) {
             const h = scene.HK_HALOS[i];
             drawHalo(h.x, h.y, h.z, h.size, h.color, h.alpha);

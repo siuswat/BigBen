@@ -1242,7 +1242,7 @@
         const py = info.pos[1] + 0.08 * H;
         const pz = info.pos[2] + dirZ * (0.14 * R);
 
-        const lugLocal0 = info.id === 4 ? [0.96 * R, -1.36 * R] : [1.04 * R, -1.26 * R];
+        const lugLocal0 = [0.96 * R, -1.36 * R];
         const sheaveLocal = [hc.sheaveOut * R, (info.id === 4 ? -1.08 : -1.04) * R];
         const bufferLocal = [0.76 * R, -1.33 * R];
         const anchorOut = hc.anchorOut * R;
@@ -6339,34 +6339,36 @@
       hlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
       const hammerLeverMesh = hlb.upload(gl);
 
-      // 1a) Elizabeth Tower Quarter Bells Domed Barrel Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
+      // 1a) Elizabeth Tower Quarter Bells Cylindrical Barrel Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
+      // Identical pivot, curved swan-neck arm, splice plate, and clevis lug as Big Ben; only the hammer head is round.
       const qhlb = new MeshBuilder();
-      // Top crown pivot axle, hub & brass bearing collars matching existing static yoke
       qhlb.setSurface(0, 0.30);
       qhlb.addBox(0, 0, 0, 0.060, 0.060, 0.19, steelBright, 0.88, 0);
-      qhlb.addBox(0, 0, 0, 0.145, 0.145, 0.075, spliceSteel, 0.36, 0);
+      qhlb.addBox(0, 0, 0, 0.145, 0.145, 0.075, spliceSteel, 0.82, 0);
       qhlb.setSurface(0, 0.22);
       qhlb.addBox(0, 0, -0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
       qhlb.addBox(0, 0,  0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
 
-      // Curved grey steel swan-neck upper shank (clears diagonal check stirrup slot)
-      qhlb.setSurface(0, 0.36);
+      // 7-segment curved grey swan-neck arm (matches hammerLeverMesh)
+      qhlb.setSurface(0, 0.28);
       const qArmPts = [
         [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
-        [0.55, -0.52], [0.66, -0.92], [0.85, -1.21], [1.08, -1.33]
+        [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [1.02, -1.58]
       ];
       for (let i = 0; i < qArmPts.length - 1; i++) {
-        addXYBeam(qhlb, qArmPts[i][0], qArmPts[i][1], qArmPts[i + 1][0], qArmPts[i + 1][1], 0, 0.105 - i * 0.002, 0.048, armSteel, 0.38, 0.032);
+        addXYBeam(qhlb, qArmPts[i][0], qArmPts[i][1], qArmPts[i + 1][0], qArmPts[i + 1][1], 0, 0.115 - i * 0.002, 0.052, armSteel, 0.80, 0.032);
       }
-      addXYBeam(qhlb, 0.66, -0.93, 0.81, -1.16, 0, 0.125, 0.068, spliceSteel, 0.38, 0.0);
-      [[-0.024, 0.042], [0.024, 0.060], [-0.024, -0.050], [0.024, -0.032]].forEach(([dx, dy]) => {
-        [-0.040, 0.040].forEach((bz) => {
-          qhlb.addBox(0.735 + dx, -1.045 + dy, bz, 0.026, 0.026, 0.018, steelBright, 0.84, 0);
+
+      // 4-bolt rectangular lap splice plate on lower curved leg (matches hammerLeverMesh)
+      addXYBeam(qhlb, 0.65, -0.94, 0.79, -1.22, 0, 0.135, 0.072, spliceSteel, 0.82, 0.0);
+      [[-0.025, 0.045], [0.025, 0.065], [-0.025, -0.055], [0.025, -0.035]].forEach(([dx, dy]) => {
+        [-0.042, 0.042].forEach((bz) => {
+          qhlb.addBox(0.72 + dx, -1.08 + dy, bz, 0.028, 0.028, 0.018, steelBright, 0.88, 0);
         });
       });
 
-      // Barrel-local frame anchored at bottom center, tilted to match quarter bell waist flare
-      const qOx = 1.045, qOy = -1.73, qTilt = 0.2676;
+      // Barrel-local frame anchored at bottom center, tilted slightly to kiss quarter bell soundbow
+      const qOx = 1.072, qOy = -1.815, qTilt = 0.22;
       const ux = Math.cos(qTilt), uy = Math.sin(qTilt);
       const ax = -uy, ay = ux;
       const bPt = (lu, lh, lz) => [qOx + lu * ux + lh * ax, qOy + lu * uy + lh * ay, lz];
@@ -6375,20 +6377,20 @@
         addTiltZBox(qhlb, p[0], p[1], p[2], su, sh, sz, qTilt, col, met, 0);
       };
 
-      // Upright domed black cast-iron cylindrical barrel head (revolved lathe)
+      // Clean upright domed black cast-iron cylindrical barrel head (revolved lathe, 24 segs)
       const qBarrelCol = [0.12, 0.13, 0.15];
       const qCapCol = [0.09, 0.10, 0.12];
       const qBarrelProfile = [
-        [0.000, -0.025, false],
-        [0.105, -0.020, false],
-        [0.152, -0.005, false],
-        [0.172,  0.022, false],
-        [0.172,  0.372, false],
-        [0.164,  0.394, true],
-        [0.140,  0.416, true],
-        [0.095,  0.432, true],
-        [0.042,  0.440, true],
-        [0.000,  0.442, true]
+        [0.000, -0.022, false],
+        [0.110, -0.018, false],
+        [0.158, -0.004, false],
+        [0.175,  0.020, false],
+        [0.175,  0.320, false],
+        [0.166,  0.345, true],
+        [0.142,  0.368, true],
+        [0.098,  0.384, true],
+        [0.045,  0.392, true],
+        [0.000,  0.395, true]
       ];
       const qSegs = 24;
       for (let p = 0; p < qBarrelProfile.length - 1; p++) {
@@ -6396,7 +6398,7 @@
         const [r1, h1, isCap] = qBarrelProfile[p + 1];
         const col = isCap ? qCapCol : qBarrelCol;
         const met = isCap ? 0.34 : 0.24;
-        qhlb.setSurface(0, isCap ? 0.28 : 0.52);
+        qhlb.setSurface(0, isCap ? 0.26 : 0.50);
         const dr = r1 - r0, dh = h1 - h0;
         const nl = Math.hypot(dr, dh) || 1;
         const nr = dh / nl, na = -dr / nl;
@@ -6418,50 +6420,28 @@
         }
       }
 
-      // Heavy cast-iron split-collar clamp band, 4 vertical bolt lugs & rear saddle block
-      const qCollarCol = [0.22, 0.24, 0.27];
-      const qBoltCol = [0.36, 0.38, 0.42];
+      // Tight waist clamp collar, slim vertical side lugs, small side bolts & compact rear cheek bracket
+      const qCollarCol = [0.20, 0.22, 0.25];
+      const qBoltCol = [0.34, 0.36, 0.40];
       qhlb.setSurface(0, 0.54);
-      const colBot = bPt(0, 0.095, 0), colTop = bPt(0, 0.215, 0);
-      qhlb.addAxisCylinder(colBot[0], colBot[1], colBot[2], colTop[0], colTop[1], colTop[2], 0.194, 24, qCollarCol, 0.28, 0);
+      const colBot = bPt(0, 0.09, 0), colTop = bPt(0, 0.19, 0);
+      qhlb.addAxisCylinder(colBot[0], colBot[1], colBot[2], colTop[0], colTop[1], colTop[2], 0.184, 24, qCollarCol, 0.26, 0);
       [-1, 1].forEach((zSide) => {
         qhlb.setSurface(0, 0.54);
-        addBBox(-0.088, 0.155, zSide * 0.184, 0.068, 0.155, 0.056, qCollarCol, 0.28);
-        addBBox( 0.092, 0.155, zSide * 0.184, 0.068, 0.155, 0.056, qCollarCol, 0.28);
-        addBBox( 0.002, 0.155, zSide * 0.192, 0.16,  0.048, 0.024, [0.18, 0.20, 0.23], 0.28);
+        addBBox(-0.075, 0.14, zSide * 0.175, 0.048, 0.130, 0.036, qCollarCol, 0.26);
+        addBBox( 0.075, 0.14, zSide * 0.175, 0.048, 0.130, 0.036, qCollarCol, 0.26);
         qhlb.setSurface(0, 0.36);
-        addBBox(-0.118, 0.155, zSide * 0.165, 0.052, 0.036, 0.036, qBoltCol, 0.44);
-        addBBox( 0.132, 0.155, zSide * 0.175, 0.062, 0.038, 0.038, qBoltCol, 0.44);
+        addBBox(-0.105, 0.14, zSide * 0.175, 0.030, 0.026, 0.024, qBoltCol, 0.44);
+        addBBox( 0.105, 0.14, zSide * 0.175, 0.030, 0.026, 0.024, qBoltCol, 0.44);
+        qhlb.setSurface(0, 0.40);
+        addBBox(0.155, 0.18, zSide * 0.068, 0.065, 0.15, 0.026, spliceSteel, 0.36);
       });
-      qhlb.setSurface(0, 0.50);
-      addBBox(0.21, 0.155, 0, 0.12, 0.145, 0.255, qCollarCol, 0.30);
-      qhlb.setSurface(0, 0.36);
-      addBBox(0.22, 0.115, 0, 0.040, 0.040, 0.305, qBoltCol, 0.46);
-      addBBox(0.22, 0.195, 0, 0.040, 0.040, 0.305, qBoltCol, 0.46);
 
-      // Heavy twin bolted grey fork cheek plates, inner spacer, 4 clamp bolts & pale vertical rod
-      const qCheekCol = [0.40, 0.43, 0.47];
-      const qSpacerCol = [0.24, 0.26, 0.30];
-      const qRodCol = [0.74, 0.73, 0.70];
-      qhlb.setSurface(0, 0.48);
-      addBBox(0.268, 0.27, -0.095, 0.142, 0.42, 0.036, qCheekCol, 0.30);
-      addBBox(0.268, 0.27,  0.095, 0.142, 0.42, 0.036, qCheekCol, 0.30);
-      addBBox(0.282, 0.27,  0.000, 0.11,  0.38, 0.154, qSpacerCol, 0.28);
-      qhlb.setSurface(0, 0.36);
-      [0.11, 0.21, 0.31, 0.41].forEach((lh) => {
-        addBBox(0.288, lh, 0, 0.044, 0.044, 0.265, qBoltCol, 0.46);
-        addBBox(0.358, lh, -0.072, 0.056, 0.034, 0.034, qBoltCol, 0.46);
-        addBBox(0.358, lh,  0.072, 0.056, 0.034, 0.034, qBoltCol, 0.46);
-      });
-      qhlb.setSurface(0, 0.56);
-      const rodBot = bPt(0.185, 0.24, 0), rodTop = bPt(0.185, 0.51, 0);
-      qhlb.addAxisCylinder(rodBot[0], rodBot[1], rodBot[2], rodTop[0], rodTop[1], rodTop[2], 0.036, 12, qRodCol, 0.12, 0);
-
-      // Forged cable clevis ear & brass pin at quarter bell lugLocal0 [1.04, -1.26, 0]
-      qhlb.setSurface(0, 0.40);
-      qhlb.addBox(1.04, -1.26, 0, 0.095, 0.072, 0.10, spliceSteel, 0.36, 0);
+      // Pull-cable clevis lug & brass pin (matches hammerLeverMesh at [0.96, -1.36, 0])
+      qhlb.setSurface(0, 0.30);
+      qhlb.addBox(0.94, -1.36, 0, 0.10, 0.075, 0.10, spliceSteel, 0.82, 0);
       qhlb.setSurface(0, 0.22);
-      qhlb.addBox(1.04, -1.26, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
+      qhlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
       const quarterHammerLeverMesh = qhlb.upload(gl);
 
       // 1b) Hong Kong Clock Tower Circular Disc Hammer Mesh (normalized R = 1.0, origin = top crown pivot)

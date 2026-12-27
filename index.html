@@ -1035,6 +1035,7 @@
         <button type="button" class="hud-btn" id="cam-street" data-cam="street" aria-pressed="false">Street</button>
         <button type="button" class="hud-btn" id="cam-clock" data-cam="clock" aria-pressed="false">Clock</button>
         <button type="button" class="hud-btn" id="cam-gears" data-cam="gears" aria-pressed="false">Gears</button>
+        <button type="button" class="hud-btn" id="cam-linkroom" data-cam="linkroom" aria-pressed="false">Link Room</button>
         <button type="button" class="hud-btn" id="cam-belfry" data-cam="belfry" aria-pressed="false">Belfry</button>
         <span class="hud-divider" aria-hidden="true"></span>
         <button type="button" class="hud-btn" id="sky-btn">Sky: Dusk</button>
@@ -1132,7 +1133,7 @@
     </main>
 
     <footer class="bell-console" aria-label="Westminster bell console">
-      <div class="console-hint" id="console-hint">Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space</div>
+      <div class="console-hint" id="console-hint">Drag to orbit · Scroll to zoom · Click Clock, Link Room, or Belfry to go inside · Click 3D bells or press keys 1–4 &amp; Space (Big Ben 5×)</div>
       <div class="console-grid" id="console-grid">
         <button type="button" class="bell-key" data-bell="0" aria-label="Bell 1, note G sharp 4, keys 1 or A">
           <span class="bell-kbd">1 / A</span>
@@ -1154,7 +1155,7 @@
           <span class="bell-name">Bell 4</span>
           <span class="bell-note">B3</span>
         </button>
-        <button type="button" class="bell-key bell-bigben is-stopped" data-bell="4" disabled aria-label="Big Ben Great Bell, note E 3, keys Space, 5, or G" title="Big Ben is stopped — turn Stop Big Ben off to ring">
+        <button type="button" class="bell-key bell-bigben is-stopped" data-bell="4" disabled aria-label="Big Ben Great Bell, rings 5 times when unlocked, note E 3, keys Space, 5, or G" title="Big Ben is stopped — turn Stop Big Ben off to ring">
           <span class="bell-kbd">Space / G</span>
           <span class="bell-name">BIG BEN</span>
           <span class="bell-note">E3 · Stopped</span>
@@ -1178,8 +1179,9 @@
           <h3>Playing the Bells</h3>
           <ul>
             <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> or <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> — Ring Quarter Bells 1–4 (G♯4, F♯4, E4, B3)</li>
-            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E3, 13.7-tonne cracked Great Bell)</li>
-            <li>Click the clock stage (or press <strong>Gears</strong>) to go inside the Great Clock room and inspect the meshed 3-train Victorian gear mechanism</li>
+            <li><kbd>Space</kbd> / <kbd>5</kbd> / <kbd>G</kbd> — Strike <strong>Big Ben</strong> (E3, 13.7-tonne cracked Great Bell; rings 5× per manual press when <strong>Stop Big Ben</strong> is off)</li>
+            <li>Click the clock stage (or press <strong>Gears</strong>) to go inside the Great Clock room and inspect the authentic 3-train mechanism: left Hour-Strike Train (10-cam wheel &amp; 12-hour count wheel), center Going Train (release cams &amp; gravity escapement), right Quarter-Chime Train (5-track cam drum &amp; slotted count wheel), twin overhead vertical 2-blade fly fans, and 3 interactive drive weights</li>
+            <li>Click the gilded frieze above the clock dials (or press <strong>Link Room</strong>) to inspect the low-ceiling chamber between Clock Room and Belfry — watch the 5 double 90° bell-crank linkages, horizontal rods with brass turnbuckles, top fly-arbor bearings, and Big Ben's straight vertical steel cable pull in sync with the bells</li>
             <li>Click the covered Gothic louvered belfry exterior (or press <strong>Belfry</strong>) to go inside the bell chamber, then click or tap any bell directly</li>
             <li>Watch the 6 top-pivoted curved pendulum hammers (including opposite-side twin hammers on Bell 4), diagonal twin-rod check stirrups with rubber buffers, and actuating pull-cables operate inside the cast-iron belfry frame</li>
             <li>Click <strong>Set Time</strong> next to the clock readout in the top-left corner to set a custom time and hear automatic chimes at <strong>:15</strong>, <strong>:30</strong>, <strong>:45</strong>, and <strong>:00</strong> (with 1–12 Big Ben hour tolls)</li>
@@ -1191,7 +1193,7 @@
           <ul>
             <li>Drag on the 3D scene to orbit · Mouse wheel or pinch to zoom</li>
             <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to orbit · <kbd>+</kbd> / <kbd>-</kbd> to zoom</li>
-            <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, <strong>Gears</strong>, and <strong>Belfry</strong></li>
+            <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, <strong>Gears</strong>, <strong>Link Room</strong>, and <strong>Belfry</strong></li>
             <li>Use the <strong>Big Ben / Hong Kong</strong> switcher to visit the 1915 Former KCR Clock Tower in Tsim Sha Tsui, with the 1919 John Taylor 1-tonne E♭ bell restored inside the top open octagonal belfry, surrounded by the Cultural Centre, Reflecting Pool, Space Museum, Star Ferry Pier, Victoria Harbour, and the Hong Kong Island skyline</li>
             <li>Watch pedestrians along Westminster Bridge, Parliament Square, and the Embankment react as each bell's sound wave reaches them</li>
           </ul>
@@ -1270,6 +1272,62 @@
         });
       });
     });
+
+    // Authentic Elizabeth Tower Link Room linkage geometry (y = 32.26 .. 33.54)
+    // Maps the 5 Right-Bay Quarter-Chime pull-wires to the exact 5 Belfry hammer floor sheaves above.
+    const LINK_ARM_LEN = 0.165;
+    const LINK_FLOOR_Y = 32.26;
+    const LINK_CEIL_Y  = 33.54;
+    const LINK_SPECS = (() => {
+      const inXs = [0.92, 1.04, 1.16, 1.28, 1.40];
+      const inZ = -0.34;
+      const yPivotIns = [32.50, 32.62, 32.56, 32.70, 32.78];
+      const labels = [
+        'Bell 1 (G♯4) Crank Linkage',
+        'Bell 2 (F♯4) Crank Linkage',
+        'Bell 3 (E4) Crank Linkage',
+        'Bell 4A (B3) Crank Linkage',
+        'Bell 4B (B3) Crank Linkage'
+      ];
+      return [0, 1, 2, 3, 4].map((idx) => {
+        const hs = HAMMER_SPECS[idx];
+        const outX = hs.pivot[0] + hs.dirX * hs.sheaveLocal[0];
+        const outZ = hs.pivot[2] + hs.dirZ * hs.sheaveLocal[0];
+        const inX = inXs[idx];
+        const dx = outX - inX;
+        const dz = outZ - inZ;
+        const dist = Math.hypot(dx, dz) || 1;
+        const ux = dx / dist;
+        const uz = dz / dist;
+        const az = Math.atan2(uz, ux);
+        const yPivotIn = yPivotIns[idx];
+        const yRod = yPivotIn + LINK_ARM_LEN;
+        const yPivotOut = yPivotIn + LINK_ARM_LEN * 2;
+        return {
+          id: idx,
+          bellId: hs.bellId,
+          label: labels[idx],
+          inX,
+          inZ,
+          outX,
+          outZ,
+          ux,
+          uz,
+          az,
+          dist,
+          armLen: LINK_ARM_LEN,
+          inPivot: [inX + ux * LINK_ARM_LEN, inZ + uz * LINK_ARM_LEN],
+          outPivot: [outX - ux * LINK_ARM_LEN, outZ - uz * LINK_ARM_LEN],
+          yPivotIn,
+          yRod,
+          yPivotOut
+        };
+      });
+    })();
+    const BIGBEN_LINK_POS = [
+      HAMMER_SPECS[5].pivot[0] + HAMMER_SPECS[5].dirX * HAMMER_SPECS[5].sheaveLocal[0],
+      HAMMER_SPECS[5].pivot[2] + HAMMER_SPECS[5].dirZ * HAMMER_SPECS[5].sheaveLocal[0]
+    ];
 
     const HK_BELL_INFO = {
       id: 5,
@@ -1385,7 +1443,8 @@
       westminster: { yaw: 0.36, pitch:  0.08, dist: 84.0, targetX: 0.0, targetY: 21.8, targetZ:  0.0 },
       street:      { yaw: 0.38, pitch: -0.14, dist: 42.0, targetX: 6.5, targetY: 13.5, targetZ: -6.0 },
       clock:       { yaw: 0.32, pitch:  0.06, dist: 20.5, targetX: 0.0, targetY: 32.8, targetZ:  0.0 },
-      gears:       { yaw: 0.42, pitch:  0.16, dist:  6.45, targetX: 0.0, targetY: 29.30, targetZ: 0.0 },
+      gears:       { yaw: 0.42, pitch:  0.13, dist:  7.25, targetX: 0.0, targetY: 29.48, targetZ: 0.0 },
+      linkroom:    { yaw: 0.16, pitch:  0.03, dist:  5.55, targetX: 0.0, targetY: 32.90, targetZ: 0.0 },
       belfry:      { yaw: 0.20, pitch:  0.04, dist:  6.8, targetX: 0.0, targetY: 35.25, targetZ:  0.0 }
     };
 
@@ -4333,6 +4392,18 @@
           vec3 Hcr = normalize(crL + V);
           float crSpec = pow(max(dot(N, Hcr), 0.0), mix(16.0, 64.0, metallic)) * crAtten * mix(0.20, 1.05, metallic);
 
+          // Warm Link Room overhead bulkhead-lamp lighting (y = 32.12 .. 33.72)
+          vec3 lrVec = vec3(0.0, 33.36, 0.35) - vWorldPos;
+          float lrDist = length(lrVec);
+          float lrMask = smoothstep(32.12, 32.34, vWorldPos.y) * smoothstep(33.72, 33.42, vWorldPos.y)
+                       * exp(-max(0.0, length(vWorldPos.xz) - 2.95) * 0.85);
+          float lrAtten = 0.88 * lrMask / (1.0 + lrDist * lrDist * 0.14);
+          vec3 lrL = lrVec / max(lrDist, 0.001);
+          float lrDiff = max(dot(N, lrL), 0.0) * 0.72 + 0.28;
+          vec3 lrGlow = vec3(1.0, 0.86, 0.62) * lrAtten * lrDiff * 1.05;
+          vec3 Hlr = normalize(lrL + V);
+          float lrSpec = pow(max(dot(N, Hlr), 0.0), mix(16.0, 56.0, metallic)) * lrAtten * mix(0.18, 0.90, metallic);
+
           // Dynamic warm golden belfry glow when bells strike
           vec3 belfryVec = uBellLightPos - vWorldPos;
           float bDist = length(belfryVec);
@@ -4350,6 +4421,8 @@
                    + vec3(1.0, 0.82, 0.46) * wSpec
                    + crGlow * (albedo + vec3(0.05))
                    + vec3(1.0, 0.90, 0.68) * crSpec
+                   + lrGlow * (albedo + vec3(0.05))
+                   + vec3(1.0, 0.88, 0.64) * lrSpec
                    + bellGlow * (albedo + vec3(0.06))
                    + vec3(1.0, 0.74, 0.28) * bSpec;
 
@@ -4798,11 +4871,14 @@
       [[-2.88,-2.88],[2.88,-2.88],[-2.88,2.88],[2.88,2.88]].forEach(([cx, cz]) => {
         sb.addBox(cx, 30.02, cz, 0.62, 7.04, 0.62, stone);
       });
-      // Upper clock stage cornice & corner Gothic pinnacles with gilded colonnettes
-      sb.setSurface(1);
-      sb.addBox(0, 33.16, 0, 6.64, 0.24, 6.64, stoneLight);
-      sb.setSurface(0, 0.24);
-      sb.addBox(0, 33.32, 0, 6.72, 0.10, 6.72, gold, 0.84, 0);
+      // Upper clock stage corner cornice caps & Gothic pinnacles with gilded colonnettes
+      // (Side cornice strips & narrow gilded gallery frieze live in dynamic linkWallMeshes so Link Room opens cleanly)
+      [[-2.98,-2.98],[2.98,-2.98],[-2.98,2.98],[2.98,2.98]].forEach(([cx, cz]) => {
+        sb.setSurface(1);
+        sb.addBox(cx, 33.16, cz, 0.68, 0.24, 0.68, stoneLight);
+        sb.setSurface(0, 0.24);
+        sb.addBox(cx, 33.32, cz, 0.72, 0.10, 0.72, gold, 0.84, 0);
+      });
       [[-3.05,-3.05],[3.05,-3.05],[-3.05,3.05],[3.05,3.05]].forEach(([px, pz]) => {
         sb.setSurface(1);
         sb.addBox(px, 29.85, pz, 0.72, 7.30, 0.72, stoneLight);
@@ -4812,20 +4888,6 @@
         sb.setSurface(0, 0.28);
         sb.addSphere(px, 34.48, pz, 0.11, 8, 6, gold, 0.78, 0);
       });
-      // Narrow gilded gallery frieze above each clock face (y = 32.42 .. 33.00)
-      for (let f = 0; f < 4; f++) {
-        const ang = (f * Math.PI) / 2;
-        const ca = Math.cos(ang), sa = Math.sin(ang);
-        const gx = sa * 3.19, gz = ca * 3.19;
-        sb.setSurface(1);
-        sb.addBox(gx, 32.72, gz, Math.abs(ca)*4.55 + Math.abs(sa)*0.14, 0.56, Math.abs(sa)*4.55 + Math.abs(ca)*0.14, stoneDark);
-        sb.setSurface(0, 0.24);
-        sb.addBox(gx, 32.44, gz, Math.abs(ca)*4.85 + Math.abs(sa)*0.20, 0.08, Math.abs(sa)*4.85 + Math.abs(ca)*0.20, gold, 0.86, 0);
-        sb.addBox(gx, 33.00, gz, Math.abs(ca)*4.85 + Math.abs(sa)*0.20, 0.10, Math.abs(sa)*4.85 + Math.abs(ca)*0.20, gold, 0.86, 0);
-        for (let ci = -2.0; ci <= 2.01; ci += 0.50) {
-          sb.addBox(gx + ca * ci, 32.72, gz - sa * ci, Math.abs(ca)*0.10 + Math.abs(sa)*0.12, 0.26, Math.abs(sa)*0.10 + Math.abs(ca)*0.12, gold, 0.88, 0);
-        }
-      }
 
       // 4) Open Belfry Chamber (y = 33.40 .. 36.45) — Compact Authentic Elizabeth Tower Interior & Frame
       const oakDeckCol  = [0.34, 0.24, 0.14];
@@ -6049,9 +6111,9 @@
         };
         const tpPt = (x, y, z) => [x * cy + z * sy, y, -x * sy + z * cy];
 
-        // Exterior Portland stone wall panel (outer z = 3.19 matches tower exterior seamlessly)
+        // Exterior Portland stone wall panel (outer z = 3.19, y = 26.52 .. 32.22 below Link Room)
         wb.setSurface(1);
-        addWBox(0, 30.02, 2.985, 5.40, 7.00, 0.41, stone);
+        addWBox(0, 29.37, 2.985, 5.40, 5.70, 0.41, stone);
         // Exterior gilded inscription frieze strip (moved out of staticMesh so interior floor is clear)
         wb.setSurface(1);
         addWBox(0, 27.10, 3.21, 6.55, 0.62, 0.13, stoneDark);
@@ -6062,9 +6124,9 @@
         for (let q = -2.2; q <= 2.21; q += 0.88) {
           addWBox(q, 27.10, 3.32, 0.14, 0.18, 0.06, [0.10, 0.20, 0.36], 0.35, 0);
         }
-        // Recessed warm interior stone/brick surround
+        // Recessed warm interior stone/brick surround (y = 26.67 .. 32.20)
         wb.setSurface(1);
-        addWBox(0, 30.02, 2.76, 5.10, 6.70, 0.06, [0.44, 0.36, 0.28]);
+        addWBox(0, 29.435, 2.76, 5.10, 5.53, 0.06, [0.44, 0.36, 0.28]);
 
         // Backlit circular opal-glass dial bay (r = 1.98) visible from inside the clock room
         const dialR = 1.96, segs = 24;
@@ -6127,6 +6189,66 @@
 
       const clockWallMeshes = [0, Math.PI * 0.5, Math.PI, -Math.PI * 0.5].map(buildClockWallFace);
       const clockWallVertCount = clockWallMeshes.reduce((acc, w) => acc + w.vertCount, 0);
+
+      /* --- 4 Cutaway Link-Room Walls (y = 32.22 .. 33.52; exact exterior match to gilded frieze & cornice) --- */
+      const buildLinkWallFace = (yaw) => {
+        const lw = new MeshBuilder();
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const addLBox = (lx, ly, lz, w, h, d, col, met = 0.0, em = 0.0) => {
+          const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+          const tp = (px, py, pz) => {
+            const x = lx + px, y = ly + py, z = lz + pz;
+            return [x * cy + z * sy, y, -x * sy + z * cy];
+          };
+          const tn = (nx, ny, nz) => [nx * cy + nz * sy, ny, -nx * sy + nz * cy];
+          const nPX = tn(1, 0, 0), nMX = tn(-1, 0, 0);
+          const nPY = tn(0, 1, 0), nMY = tn(0, -1, 0);
+          const nPZ = tn(0, 0, 1), nMZ = tn(0, 0, -1);
+          lw.addQuad(tp( hx,-hy, hz), tp( hx,-hy,-hz), tp( hx, hy,-hz), tp( hx, hy, hz), nPX[0], nPX[1], nPX[2], col, met, em);
+          lw.addQuad(tp(-hx,-hy,-hz), tp(-hx,-hy, hz), tp(-hx, hy, hz), tp(-hx, hy,-hz), nMX[0], nMX[1], nMX[2], col, met, em);
+          lw.addQuad(tp(-hx, hy, hz), tp( hx, hy, hz), tp( hx, hy,-hz), tp(-hx, hy,-hz), nPY[0], nPY[1], nPY[2], col, met, em);
+          lw.addQuad(tp(-hx,-hy,-hz), tp( hx,-hy,-hz), tp( hx,-hy, hz), tp(-hx,-hy, hz), nMY[0], nMY[1], nMY[2], col, met, em);
+          lw.addQuad(tp(-hx,-hy, hz), tp( hx,-hy, hz), tp( hx, hy, hz), tp(-hx, hy, hz), nPZ[0], nPZ[1], nPZ[2], col, met, em);
+          lw.addQuad(tp( hx,-hy,-hz), tp(-hx,-hy,-hz), tp(-hx, hy,-hz), tp( hx, hy,-hz), nMZ[0], nMZ[1], nMZ[2], col, met, em);
+        };
+
+        // Exterior Portland stone band (y = 32.22 .. 33.52, outer z = 3.19)
+        lw.setSurface(1);
+        addLBox(0, 32.87, 2.985, 5.40, 1.30, 0.41, stone);
+
+        // Narrow gilded gallery frieze above each clock face (y = 32.42 .. 33.05, moved from staticMesh)
+        lw.setSurface(1);
+        addLBox(0, 32.72, 3.19, 4.55, 0.56, 0.14, stoneDark);
+        lw.setSurface(0, 0.24);
+        addLBox(0, 32.44, 3.19, 4.85, 0.08, 0.20, gold, 0.86, 0);
+        addLBox(0, 33.00, 3.19, 4.85, 0.10, 0.20, gold, 0.86, 0);
+        for (let ci = -2.0; ci <= 2.01; ci += 0.50) {
+          addLBox(ci, 32.72, 3.19, 0.10, 0.26, 0.12, gold, 0.88, 0);
+        }
+
+        // Upper clock-stage side cornice edge strips connecting the 4 corner cornice caps seamlessly
+        lw.setSurface(1);
+        addLBox(0, 33.16, 3.06, 5.32, 0.24, 0.52, stoneLight);
+        lw.setSurface(0, 0.24);
+        addLBox(0, 33.32, 3.08, 5.32, 0.10, 0.56, gold, 0.84, 0);
+
+        // Interior Link Room Victorian brick/limestone wall lining, iron skirting & timber corbel trim
+        lw.setSurface(1);
+        addLBox(0, 32.88, 2.75, 5.14, 1.24, 0.06, [0.40, 0.34, 0.28]);
+        lw.setSurface(0, 0.44);
+        addLBox(0, 32.31, 2.70, 5.12, 0.10, 0.05, [0.16, 0.18, 0.20], 0.48, 0);
+        lw.setSurface(0, 0.72);
+        addLBox(0, 33.46, 2.69, 5.12, 0.08, 0.08, [0.24, 0.17, 0.11], 0.0, 0);
+
+        return {
+          mesh: lw.upload(gl),
+          normal: [sy, 0, cy],
+          vertCount: lw.pos.length / 3
+        };
+      };
+
+      const linkWallMeshes = [0, Math.PI * 0.5, Math.PI, -Math.PI * 0.5].map(buildLinkWallFace);
+      const linkWallVertCount = linkWallMeshes.reduce((acc, w) => acc + w.vertCount, 0);
 
       /* --- Static Victorian Great Clock Room Frame, Bearings, Weight Shafts & Lanterns --- */
       const crb = new MeshBuilder();
@@ -6247,122 +6369,514 @@
         crb.addBox(0, ry, -1.24, 0.78, 0.04, 0.04, frameTrim, 0.74, 0);
       });
 
-      // Ceiling beams (y = 33.42) & vertical steel bell pull-wires going up toward Belfry chamber
-      crb.setSurface(0, 0.55);
+      // Two Heavy East-West Overhead Cast-Iron Dial Girders (y = 30.56, z = ±0.34) supporting dial drive box
+      crb.setSurface(0, 0.42);
+      [-0.34, 0.34].forEach((gz) => {
+        crb.addBox(0, 30.56, gz, 5.32, 0.18, 0.08, frameGreen, 0.42, 0);
+        crb.addBox(0, 30.67, gz, 5.32, 0.04, 0.18, frameTrim, 0.48, 0);
+        crb.addBox(0, 30.45, gz, 5.32, 0.04, 0.18, frameTrim, 0.48, 0);
+        [-2.0, -1.2, -0.4, 0.4, 1.2, 2.0].forEach((rx) => {
+          crb.addBox(rx, 30.56, gz, 0.06, 0.16, 0.15, frameTrim, 0.44, 0);
+        });
+      });
+
+      // Vertical Fly-Arbor Bearing Brackets for twin overhead vertical 2-blade fly fans (x = ±1.22, z = +0.46)
+      [-1.22, 1.22].forEach((fx) => {
+        crb.setSurface(0, 0.38);
+        crb.addBox(fx, 29.40, 0.48, 0.24, 0.07, 0.24, frameGreen, 0.46, 0);
+        crb.addBox(fx, 29.26, 0.54, 0.09, 0.24, 0.09, frameTrim, 0.48, 0);
+        crb.addBox(fx, 30.56, 0.46, 0.22, 0.10, 0.24, frameGreen, 0.46, 0);
+        crb.addCylinder(fx, 30.56, 0.46, 0.065, 0.065, 0.14, 10, brassBright, 0.80, 0);
+        crb.addCylinder(fx, 32.11, 0.46, 0.085, 0.085, 0.09, 10, brassBright, 0.82, 0);
+      });
+
+      // NPL Overspeed Safety Brake arch & caliper beneath the Right-Bay Quarter-Chime winding drum
+      crb.setSurface(0, 0.44);
+      crb.addBox(1.58, 28.09, -0.22, 0.62, 0.06, 0.20, [0.22, 0.25, 0.29], 0.48, 0);
+      [1.30, 1.86].forEach((bx) => {
+        crb.addBox(bx, 28.24, -0.22, 0.06, 0.32, 0.16, [0.28, 0.31, 0.36], 0.52, 0);
+      });
+      crb.addBox(1.58, 28.24, -0.10, 0.50, 0.04, 0.04, [0.64, 0.22, 0.18], 0.36, 0);
+
+      // Clock Room ceiling beams (y = 32.10, directly carrying the Link Room floor slab at 32.17..32.26)
+      crb.setSurface(0, 0.60);
       [-2.0, -0.85, 0.85, 2.0].forEach((bx) => {
-        crb.addBox(bx, 33.42, 0, 0.20, 0.24, 5.55, [0.22, 0.17, 0.12], 0.25, 0);
+        crb.addBox(bx, 32.10, 0, 0.20, 0.16, 5.44, [0.22, 0.17, 0.12], 0.15, 0);
       });
-      // Quarter-chime pull-wires ascending at x ≈ -1.24..-1.00
-      [-1.24, -1.16, -1.08, -1.00].forEach((qx) => {
-        crb.addAxisCylinder(qx, 29.02, -0.26, qx, 33.52, -0.26, 0.010, 6, steelPol, 0.90, 0);
-        crb.addCylinder(qx, 33.50, -0.26, 0.032, 0.032, 0.06, 6, brassBright, 0.90, 0);
-      });
-      // Big Ben hour-strike pull-rod ascending at x = +1.12
-      crb.addAxisCylinder(1.12, 29.02, 0.34, 1.12, 33.52, 0.34, 0.014, 6, steelPol, 0.92, 0);
-      crb.addCylinder(1.12, 33.50, 0.34, 0.040, 0.040, 0.07, 6, brassBright, 0.90, 0);
+      // Underside of Link Room floor slab visible when looking up inside Gears view
+      crb.setSurface(0, 0.72);
+      crb.addBox(0, 32.19, 0, 5.38, 0.06, 5.38, [0.24, 0.21, 0.18], 0.10, 0);
 
-      // 4 warm glowing Victorian brass caged workshop lanterns suspended at y = 32.35
-      [[-1.85, -1.65], [1.85, -1.65], [-1.85, 1.65], [1.85, 1.65]].forEach(([lx, lz]) => {
-        crb.addAxisCylinder(lx, 32.55, lz, lx, 33.48, lz, 0.016, 6, cableDark, 0.80, 0);
-        crb.addCylinder(lx, 32.52, lz, 0.14, 0.08, 0.10, 8, brassBright, 0.90, 0);
+      // Ceiling brass pass-through ferrules directly aligned to Link Room floor & Belfry hammer cables
+      crb.setSurface(0, 0.26);
+      LINK_SPECS.forEach((ls) => {
+        crb.addCylinder(ls.inX, 32.12, ls.inZ, 0.032, 0.032, 0.09, 8, brassBright, 0.82, 0);
+      });
+      // Left-Bay Big Ben straight vertical strike cable ferrule (-2.06, 32.12, 0.00)
+      crb.addCylinder(BIGBEN_LINK_POS[0], 32.12, BIGBEN_LINK_POS[1], 0.048, 0.048, 0.10, 10, brassBright, 0.82, 0);
+
+      // 4 warm glowing Victorian brass caged workshop lanterns lowered safely beneath ceiling beams (y = 31.68)
+      [[-1.95, -1.85], [1.95, -1.85], [-1.95, 1.85], [1.95, 1.85]].forEach(([lx, lz]) => {
+        crb.setSurface(0, 0.40);
+        crb.addAxisCylinder(lx, 31.86, lz, lx, 32.14, lz, 0.016, 6, cableDark, 0.55, 0);
+        crb.addCylinder(lx, 31.82, lz, 0.14, 0.08, 0.09, 8, brassBright, 0.82, 0);
         crb.setSurface(0, 0.12);
-        crb.addSphere(lx, 32.34, lz, 0.14, 8, 6, [1.0, 0.84, 0.48], 0.0, 1.45);
-        crb.setSurface(0, 0.30);
-        crb.addCylinder(lx, 32.16, lz, 0.09, 0.12, 0.06, 8, brassBright, 0.90, 0);
+        crb.addSphere(lx, 31.68, lz, 0.13, 8, 6, [1.0, 0.84, 0.48], 0.0, 1.45);
+        crb.setSurface(0, 0.34);
+        crb.addCylinder(lx, 31.52, lz, 0.09, 0.12, 0.05, 8, brassBright, 0.82, 0);
       });
 
-      // Wrought-iron corner access ladder against (-2.35, y, -2.05)
+      // Wrought-iron corner access ladder against (-2.35, y, -2.28) stopping cleanly under hatch frame at 32.05
+      crb.setSurface(0, 0.44);
       [-2.48, -2.12].forEach((lx) => {
-        crb.addBox(lx, 29.95, -2.28, 0.045, 6.60, 0.045, [0.16, 0.18, 0.21], 0.78, 0);
+        crb.addBox(lx, 29.34, -2.28, 0.045, 5.42, 0.045, [0.16, 0.18, 0.21], 0.46, 0);
       });
-      for (let ry = 27.0; ry <= 33.05; ry += 0.42) {
-        crb.addBox(-2.30, ry, -2.28, 0.38, 0.032, 0.032, [0.22, 0.25, 0.28], 0.80, 0);
+      for (let ry = 27.0; ry <= 31.85; ry += 0.40) {
+        crb.addBox(-2.30, ry, -2.28, 0.38, 0.032, 0.032, [0.22, 0.25, 0.28], 0.50, 0);
       }
+      crb.addBox(-2.30, 32.14, -2.28, 0.58, 0.07, 0.44, [0.14, 0.16, 0.18], 0.48, 0);
 
       const clockRoomVertCount = crb.pos.length / 3;
       const clockRoomMesh = crb.upload(gl);
 
-      /* --- Reusable Clockwork Gear & Mechanism Meshes --- */
+      /* --- Static Elizabeth Tower Link Room (low-ceiling chamber y = 32.26 .. 33.54) --- */
+      const lrb = new MeshBuilder();
+      const lrIronDark  = [0.18, 0.20, 0.23];
+      const lrIronRib   = [0.28, 0.31, 0.35];
+      const lrSage      = [0.17, 0.30, 0.24];
+      const lrSageTrim  = [0.24, 0.40, 0.32];
+      const lrOak       = [0.34, 0.23, 0.13];
+      const lrOakDark   = [0.23, 0.15, 0.09];
+      const lrDeckA     = [0.26, 0.20, 0.14];
+      const lrDeckB     = [0.20, 0.16, 0.12];
+      const lrBrass     = [0.80, 0.62, 0.25];
+      const lrSteel     = [0.54, 0.58, 0.62];
+
+      const addOrientedLRBox = (ox, oy, oz, lx, ly, lz, w, h, d, az, col, met = 0.42, em = 0.0) => {
+        const ca = Math.cos(az), sa = Math.sin(az);
+        const hx = w * 0.5, hy = h * 0.5, hz = d * 0.5;
+        const rp = (px, py, pz) => [ox + px * ca - pz * sa, oy + py, oz + px * sa + pz * ca];
+        const rn = (nx, ny, nz) => [nx * ca - nz * sa, ny, nx * sa + nz * ca];
+        const x0 = lx - hx, x1 = lx + hx, y0 = ly - hy, y1 = ly + hy, z0 = lz - hz, z1 = lz + hz;
+        const nPX = rn(1, 0, 0), nMX = rn(-1, 0, 0), nPZ = rn(0, 0, 1), nMZ = rn(0, 0, -1);
+        lrb.addQuad(rp(x1,y0,z1), rp(x1,y0,z0), rp(x1,y1,z0), rp(x1,y1,z1), nPX[0], nPX[1], nPX[2], col, met, em);
+        lrb.addQuad(rp(x0,y0,z0), rp(x0,y0,z1), rp(x0,y1,z1), rp(x0,y1,z0), nMX[0], nMX[1], nMX[2], col, met, em);
+        lrb.addQuad(rp(x0,y1,z1), rp(x1,y1,z1), rp(x1,y1,z0), rp(x0,y1,z0), 0, 1, 0, col, met, em);
+        lrb.addQuad(rp(x0,y0,z0), rp(x1,y0,z0), rp(x1,y0,z1), rp(x0,y0,z1), 0, -1, 0, col, met, em);
+        lrb.addQuad(rp(x0,y0,z1), rp(x1,y0,z1), rp(x1,y1,z1), rp(x0,y1,z1), nPZ[0], nPZ[1], nPZ[2], col, met, em);
+        lrb.addQuad(rp(x1,y0,z0), rp(x0,y0,z0), rp(x0,y1,z0), rp(x1,y1,z0), nMZ[0], nMZ[1], nMZ[2], col, met, em);
+      };
+
+      // Heavy weathered oak/slate inspection deck floor (y = 32.17 .. 32.26)
+      lrb.setSurface(6, 0.72);
+      for (let pi = -5; pi <= 5; pi++) {
+        lrb.addBox(0, 32.215, pi * 0.49, 5.42, 0.09, 0.47, (pi & 1) ? lrDeckA : lrDeckB, 0.05, 0);
+      }
+      lrb.setSurface(0, 0.50);
+      [-2.62, 2.62].forEach((sz) => lrb.addBox(0, 32.265, sz, 5.28, 0.02, 0.14, lrIronDark, 0.40, 0));
+      [-2.62, 2.62].forEach((sx) => lrb.addBox(sx, 32.265, 0, 0.14, 0.02, 5.28, lrIronDark, 0.40, 0));
+      // Bolted floor maintenance hatch plates
+      lrb.setSurface(0, 0.46);
+      [[-0.30, -1.75], [0.55, 1.55]].forEach(([hx, hz]) => {
+        lrb.addBox(hx, 32.268, hz, 0.72, 0.022, 0.58, lrIronRib, 0.46, 0);
+        [[-0.30,-0.22],[0.30,-0.22],[-0.30,0.22],[0.30,0.22]].forEach(([bx, bz]) => {
+          lrb.addCylinder(hx + bx, 32.282, hz + bz, 0.018, 0.018, 0.018, 6, lrSteel, 0.55, 0);
+        });
+      });
+
+      // 4 heavy riveted East-West cast-iron ceiling I-beams supporting the Belfry floor above (y = 33.44 .. 33.54)
+      lrb.setSurface(0, 0.44);
+      [-1.80, -0.60, 0.60, 1.80].forEach((bz) => {
+        lrb.addBox(0, 33.49, bz, 5.36, 0.10, 0.06, lrIronDark, 0.42, 0);
+        lrb.addBox(0, 33.44, bz, 5.36, 0.03, 0.15, lrIronRib, 0.46, 0);
+        [-2.0, -1.0, 0.0, 1.0, 2.0].forEach((rx) => {
+          lrb.addBox(rx, 33.49, bz, 0.05, 0.10, 0.13, lrIronRib, 0.44, 0);
+        });
+      });
+      // North-South cross joists tying ceiling grid together
+      [-1.40, 0.0, 1.40].forEach((jx) => {
+        lrb.addBox(jx, 33.51, 0, 0.07, 0.06, 5.28, lrIronDark, 0.40, 0);
+      });
+
+      // Unnumbered Low Victorian Oak Access Door (west wall corner, x = -2.66, z = -1.78, "mind your head")
+      lrb.setSurface(0, 0.54);
+      lrb.addBox(-2.64, 32.79, -1.78, 0.07, 1.06, 0.68, lrOak, 0.0, 0);
+      lrb.addBox(-2.61, 32.56, -1.78, 0.03, 0.34, 0.48, lrOakDark, 0.0, 0);
+      lrb.addBox(-2.61, 33.00, -1.78, 0.03, 0.34, 0.48, lrOakDark, 0.0, 0);
+      // Door jambs, lintel, strap hinges, rim lock, threshold & caution brass plaque
+      lrb.setSurface(0, 0.46);
+      lrb.addBox(-2.61, 32.80, -2.14, 0.12, 1.08, 0.07, lrIronDark, 0.44, 0);
+      lrb.addBox(-2.61, 32.80, -1.42, 0.12, 1.08, 0.07, lrIronDark, 0.44, 0);
+      lrb.addBox(-2.61, 33.34, -1.78, 0.13, 0.08, 0.80, lrIronDark, 0.44, 0);
+      lrb.addBox(-2.55, 32.28, -1.78, 0.22, 0.04, 0.78, lrIronRib, 0.42, 0);
+      [32.54, 33.04].forEach((hy) => {
+        lrb.addBox(-2.59, hy, -1.94, 0.025, 0.045, 0.30, lrIronDark, 0.52, 0);
+      });
+      lrb.setSurface(0, 0.32);
+      lrb.addBox(-2.58, 32.76, -1.52, 0.04, 0.09, 0.07, lrBrass, 0.82, 0);
+      lrb.addSphere(-2.55, 32.76, -1.52, 0.024, 6, 5, lrBrass, 0.84, 0);
+      lrb.addBox(-2.58, 33.42, -1.78, 0.025, 0.06, 0.36, [0.92, 0.76, 0.28], 0.65, 0.06);
+
+      // 2 Bolted Cast-Iron Top Fly-Arbor Floor Bearing Bars (Strike left x=-1.22, Quarter right x=+1.22, z=+0.46)
+      [-1.22, 1.22].forEach((fx) => {
+        lrb.setSurface(0, 0.42);
+        lrb.addBox(fx, 32.30, 0.46, 0.78, 0.08, 0.22, lrSage, 0.34, 0);
+        lrb.addBox(fx, 32.345, 0.46, 0.72, 0.02, 0.16, lrSageTrim, 0.38, 0);
+        [-0.31, -0.18, 0.18, 0.31].forEach((bx) => {
+          lrb.addCylinder(fx + bx, 32.36, 0.46, 0.018, 0.018, 0.032, 6, lrSteel, 0.58, 0);
+        });
+        lrb.setSurface(0, 0.30);
+        lrb.addCylinder(fx, 32.35, 0.46, 0.105, 0.092, 0.11, 14, lrBrass, 0.80, 0);
+        lrb.addBox(fx, 32.37, 0.46, 0.24, 0.055, 0.14, lrSage, 0.36, 0);
+        lrb.addCylinder(fx + 0.095, 32.42, 0.46, 0.016, 0.020, 0.036, 6, lrBrass, 0.84, 0);
+      });
+
+      // Quarter-Train Inboard Bell-Crank Gantry Rack above Right Bay (x = 0.72 .. 1.66, z = -0.58 .. -0.06)
+      lrb.setSurface(0, 0.40);
+      [0.78, 1.56].forEach((tx) => {
+        [-0.54, -0.12].forEach((tz) => {
+          lrb.addBox(tx, 32.60, tz, 0.065, 0.68, 0.065, lrSage, 0.34, 0);
+          lrb.addBox(tx, 32.28, tz, 0.15, 0.04, 0.15, lrSageTrim, 0.38, 0);
+        });
+        lrb.addBox(tx, 32.92, -0.33, 0.075, 0.065, 0.54, lrSageTrim, 0.38, 0);
+      });
+      lrb.addBox(1.17, 32.92, -0.54, 0.90, 0.06, 0.06, lrSage, 0.36, 0);
+      lrb.addBox(1.17, 32.92, -0.12, 0.90, 0.06, 0.06, lrSage, 0.36, 0);
+      lrb.addBox(1.17, 32.32, -0.34, 0.88, 0.05, 0.18, lrSageTrim, 0.36, 0);
+
+      // 5 Quarter-Bell Ferrules, Inboard Twin-Cheek Crank Pedestals & Outboard Floor-to-Ceiling Stanchions
+      LINK_SPECS.forEach((ls) => {
+        // Floor cable guide ferrule directly over Right-Bay Quarter-Chime pull-wire
+        lrb.setSurface(0, 0.28);
+        lrb.addCylinder(ls.inX, 32.29, ls.inZ, 0.036, 0.030, 0.06, 8, lrBrass, 0.80, 0);
+        // Ceiling cable guide collar directly beneath Belfry hammer turning sheave
+        lrb.addCylinder(ls.outX, 33.49, ls.outZ, 0.044, 0.038, 0.08, 10, lrBrass, 0.80, 0);
+        lrb.setSurface(0, 0.42);
+        lrb.addCylinder(ls.outX, 33.52, ls.outZ, 0.078, 0.078, 0.04, 10, lrIronRib, 0.44, 0);
+
+        // Inboard twin-cheek crank pivot pedestal rising from floor/rack to just below the pivot cheeks
+        const inPedH = Math.max(0.06, ls.yPivotIn - LINK_FLOOR_Y - 0.035);
+        lrb.setSurface(0, 0.40);
+        addOrientedLRBox(ls.inPivot[0], LINK_FLOOR_Y + inPedH * 0.5, ls.inPivot[1], 0, 0, 0, 0.055, inPedH, 0.095, ls.az, lrSage, 0.36, 0);
+        addOrientedLRBox(ls.inPivot[0], LINK_FLOOR_Y + 0.02, ls.inPivot[1], 0, 0, 0, 0.12, 0.04, 0.14, ls.az, lrSageTrim, 0.38, 0);
+        [-0.036, 0.036].forEach((cz) => {
+          addOrientedLRBox(ls.inPivot[0], ls.yPivotIn, ls.inPivot[1], 0, 0, cz, 0.075, 0.085, 0.020, ls.az, lrIronRib, 0.46, 0);
+        });
+        lrb.setSurface(0, 0.28);
+        lrb.addAxisCylinder(
+          ls.inPivot[0] + (-Math.sin(ls.az)) * (-0.052), ls.yPivotIn, ls.inPivot[1] + Math.cos(ls.az) * (-0.052),
+          ls.inPivot[0] + (-Math.sin(ls.az)) * 0.052,    ls.yPivotIn, ls.inPivot[1] + Math.cos(ls.az) * 0.052,
+          0.015, 8, lrBrass, 0.84, 0
+        );
+
+        // Outboard ceiling-hung cast-iron bracket bolted to Belfry floor beams above (keeps Arm 2 completely clear)
+        const outHangTop = LINK_CEIL_Y;
+        const outHangBot = ls.yPivotOut + 0.035;
+        const outHangH = Math.max(0.06, outHangTop - outHangBot);
+        lrb.setSurface(0, 0.42);
+        addOrientedLRBox(ls.outPivot[0], outHangBot + outHangH * 0.5, ls.outPivot[1], 0, 0, 0, 0.060, outHangH, 0.088, ls.az, lrIronDark, 0.42, 0);
+        addOrientedLRBox(ls.outPivot[0], LINK_CEIL_Y - 0.025, ls.outPivot[1], 0, 0, 0, 0.15, 0.05, 0.15, ls.az, lrIronRib, 0.44, 0);
+        [-0.036, 0.036].forEach((cz) => {
+          addOrientedLRBox(ls.outPivot[0], ls.yPivotOut, ls.outPivot[1], 0, 0, cz, 0.080, 0.085, 0.020, ls.az, lrSageTrim, 0.40, 0);
+        });
+        lrb.setSurface(0, 0.28);
+        lrb.addAxisCylinder(
+          ls.outPivot[0] + (-Math.sin(ls.az)) * (-0.052), ls.yPivotOut, ls.outPivot[1] + Math.cos(ls.az) * (-0.052),
+          ls.outPivot[0] + (-Math.sin(ls.az)) * 0.052,    ls.yPivotOut, ls.outPivot[1] + Math.cos(ls.az) * 0.052,
+          0.015, 8, lrBrass, 0.84, 0
+        );
+      });
+
+      // Big Ben Direct Vertical Cable Station (-2.06, 0.00): NO bell crank! Open guard cage + twin brass guide rollers
+      const [bbx, bbz] = BIGBEN_LINK_POS;
+      lrb.setSurface(0, 0.42);
+      lrb.addCylinder(bbx, 32.29, bbz, 0.14, 0.12, 0.06, 14, lrIronRib, 0.46, 0);
+      lrb.addCylinder(bbx, 33.50, bbz, 0.13, 0.15, 0.08, 14, lrIronRib, 0.46, 0);
+      lrb.setSurface(0, 0.28);
+      lrb.addCylinder(bbx, 32.33, bbz, 0.062, 0.058, 0.05, 12, lrBrass, 0.82, 0);
+      lrb.addCylinder(bbx, 33.46, bbz, 0.062, 0.058, 0.05, 12, lrBrass, 0.82, 0);
+      [-0.055, 0.055].forEach((rz) => {
+        lrb.addAxisCylinder(bbx - 0.07, 32.42, bbz + rz, bbx + 0.07, 32.42, bbz + rz, 0.022, 8, lrBrass, 0.82, 0);
+      });
+      lrb.setSurface(0, 0.44);
+      [[-0.20, -0.20], [0.20, -0.20], [-0.20, 0.20], [0.20, 0.20]].forEach(([px, pz]) => {
+        lrb.addCylinder(bbx + px, 32.90, bbz + pz, 0.016, 0.016, 1.24, 6, lrIronDark, 0.46, 0);
+      });
+      [32.64, 33.16].forEach((ry) => {
+        lrb.addBox(bbx, ry, bbz - 0.20, 0.42, 0.026, 0.026, lrIronRib, 0.48, 0);
+        lrb.addBox(bbx, ry, bbz + 0.20, 0.42, 0.026, 0.026, lrIronRib, 0.48, 0);
+        lrb.addBox(bbx - 0.20, ry, bbz, 0.026, 0.026, 0.42, lrIronRib, 0.48, 0);
+        lrb.addBox(bbx + 0.20, ry, bbz, 0.026, 0.026, 0.42, lrIronRib, 0.48, 0);
+      });
+
+      // 4 warm glowing caged Victorian bulkhead ceiling lamps
+      [[-1.75, -1.55], [1.75, -1.55], [-1.75, 1.55], [1.75, 1.55]].forEach(([lx, lz]) => {
+        lrb.setSurface(0, 0.42);
+        lrb.addCylinder(lx, 33.48, lz, 0.11, 0.07, 0.08, 8, lrIronRib, 0.46, 0);
+        lrb.setSurface(0, 0.14);
+        lrb.addSphere(lx, 33.37, lz, 0.105, 8, 6, [1.0, 0.86, 0.50], 0.0, 1.35);
+        lrb.setSurface(0, 0.34);
+        lrb.addRingZ(lx, 33.37, lz, 0.11, 0.125, 0.020, 10, lrBrass, 0.80, 0);
+        lrb.addBox(lx, 33.27, lz, 0.16, 0.022, 0.022, lrIronDark, 0.50, 0);
+      });
+
+      const linkRoomVertCount = lrb.pos.length / 3;
+      const linkRoomMesh = lrb.upload(gl);
+
+      /* --- Reusable Clockwork Gear & Link Room Mechanism Meshes --- */
       const mkCW = (fn) => {
         const mb = new MeshBuilder();
         fn(mb);
         return { mesh: mb.upload(gl), verts: mb.pos.length / 3 };
       };
       const cwParts = {
-        gear48:      mkCW((m) => m.addSpurGear(48, 0.420, 0.065, 0.095, 6, cwBronze, brassBright, 0.86)),
-        gear36:      mkCW((m) => m.addSpurGear(36, 0.302, 0.055, 0.075, 5, brassBright, cwBronze, 0.89)),
-        gear30:      mkCW((m) => m.addSpurGear(30, 0.240, 0.048, 0.065, 5, [0.92, 0.73, 0.30], cwBronze, 0.90)),
-        gear24:      mkCW((m) => m.addSpurGear(24, 0.192, 0.044, 0.055, 5, brassBright, cwBronze, 0.89)),
-        gear36Dial:  mkCW((m) => m.addSpurGear(36, 0.235, 0.040, 0.060, 6, [0.76, 0.57, 0.25], cwBronze, 0.86)),
-        pinion12:    mkCW((m) => m.addSpurGear(12, 0.105, 0.078, 0.042, 0, steelPol, bluedSteel, 0.92)),
-        pinion10:    mkCW((m) => m.addSpurGear(10, 0.080, 0.070, 0.036, 0, bluedSteel, steelPol, 0.92)),
-        bevel18:     mkCW((m) => m.addBevelGear(18, 0.195, 0.11, brassBright, cwBronze, 0.89)),
-        bevel14:     mkCW((m) => m.addBevelGear(14, 0.135, 0.08, brassBright, cwBronze, 0.89)),
+        gear48:      mkCW((m) => m.addSpurGear(48, 0.420, 0.065, 0.095, 6, cwBronze, brassBright, 0.84)),
+        gear36:      mkCW((m) => m.addSpurGear(36, 0.302, 0.055, 0.075, 5, brassBright, cwBronze, 0.86)),
+        gear30:      mkCW((m) => m.addSpurGear(30, 0.240, 0.048, 0.065, 5, [0.92, 0.73, 0.30], cwBronze, 0.88)),
+        gear24:      mkCW((m) => m.addSpurGear(24, 0.192, 0.044, 0.055, 5, brassBright, cwBronze, 0.86)),
+        gear36Dial:  mkCW((m) => m.addSpurGear(36, 0.235, 0.040, 0.060, 6, [0.76, 0.57, 0.25], cwBronze, 0.84)),
+        pinion12:    mkCW((m) => m.addSpurGear(12, 0.105, 0.078, 0.042, 0, steelPol, bluedSteel, 0.82)),
+        pinion10:    mkCW((m) => m.addSpurGear(10, 0.080, 0.070, 0.036, 0, bluedSteel, steelPol, 0.82)),
+        bevel18:     mkCW((m) => m.addBevelGear(18, 0.195, 0.11, brassBright, cwBronze, 0.86)),
+        bevel14:     mkCW((m) => m.addBevelGear(14, 0.135, 0.08, brassBright, cwBronze, 0.86)),
         escapeWheel: mkCW((m) => m.addGravityEscapeWheel(0.26, brassBright, bluedSteel)),
         gravityArm:  mkCW((m) => {
-          m.setSurface(0, 0.22);
-          m.addBox(0, -0.26, 0, 0.022, 0.54, 0.020, steelPol, 0.92, 0);
-          m.addBox(0, -0.52, 0, 0.075, 0.030, 0.028, brassBright, 0.90, 0);
-          m.addAxisCylinder(0, 0, -0.025, 0, 0, 0.025, 0.026, 10, brassBright, 0.92, 0);
+          m.setSurface(0, 0.26);
+          m.addBox(0, -0.26, 0, 0.022, 0.54, 0.020, steelPol, 0.78, 0);
+          m.addBox(0, -0.52, 0, 0.075, 0.030, 0.028, brassBright, 0.86, 0);
+          m.addAxisCylinder(0, 0, -0.025, 0, 0, 0.025, 0.026, 10, brassBright, 0.88, 0);
         }),
         flyFan2:     mkCW((m) => m.addFlyFan(0.24, 2, brassBright, steelPol)),
         flyFan4:     mkCW((m) => m.addFlyFan(0.30, 4, brassBright, steelPol)),
+        // Giant authentic Westminster overhead vertical 2-blade air-brake fly fan (rotates around vertical Y-axis)
+        overheadFly2: mkCW((m) => {
+          m.setSurface(0, 0.34);
+          m.addCylinder(0, 0, 0, 0.088, 0.088, 0.12, 14, brassBright, 0.84, 0);
+          m.addCylinder(0, 0, 0, 0.048, 0.048, 0.20, 10, [0.36, 0.40, 0.44], 0.54, 0);
+          m.setSurface(0, 0.42);
+          m.addAxisCylinder(-0.54, 0, 0, 0.54, 0, 0, 0.020, 8, [0.30, 0.34, 0.38], 0.52, 0);
+          [-1, 1].forEach((s) => {
+            // Wide slightly angled aerodynamic dark-iron vane with brass edge binding
+            m.addBox(s * 0.36, 0, 0, 0.36, 0.26, 0.022, [0.20, 0.24, 0.27], 0.40, 0);
+            m.addBox(s * 0.54, 0, 0, 0.026, 0.28, 0.032, brassBright, 0.82, 0);
+            m.addBox(s * 0.18, 0, 0, 0.022, 0.28, 0.032, brassBright, 0.82, 0);
+            m.addBox(s * 0.36,  0.135, 0, 0.38, 0.022, 0.030, brassBright, 0.82, 0);
+            m.addBox(s * 0.36, -0.135, 0, 0.38, 0.022, 0.030, brassBright, 0.82, 0);
+          });
+        }),
         windingDrum: mkCW((m) => m.addWindingDrum(0.24, 0.42, [0.22, 0.24, 0.28], cableDark)),
         pinBarrel:   mkCW((m) => m.addPinBarrel(0.175, 0.40, brassBright, [0.95, 0.78, 0.34], [0.22, 0.24, 0.28])),
+        // 5-track Westminster Quarter-Chime Cam Drum (40 wedge cam lobes for Bells 1, 2, 3, 4A, 4B)
+        quarterCamDrum: mkCW((m) => {
+          const R = 0.225, L = 0.62, hz = L * 0.5;
+          m.setSurface(0, 0.38);
+          m.addAxisCylinder(0, 0, -hz, 0, 0, hz, R * 0.88, 22, [0.22, 0.25, 0.29], 0.46, 0);
+          m.addAxisCylinder(0, 0, -hz - 0.018, 0, 0, -hz + 0.018, R * 1.12, 22, cwBronze, 0.76, 0);
+          m.addAxisCylinder(0, 0,  hz - 0.018, 0, 0,  hz + 0.018, R * 1.12, 22, cwBronze, 0.76, 0);
+          const counts = [6, 8, 8, 9, 9];
+          for (let tr = 0; tr < 5; tr++) {
+            const tz = -0.24 + tr * 0.12;
+            m.setSurface(0, 0.30);
+            m.addRingZ(0, 0, tz, R * 0.84, R * 0.98, 0.042, 20, brassBright, 0.82, 0);
+            for (let p = 0; p < counts[tr]; p++) {
+              const a = tr * 0.37 + (p / counts[tr]) * Math.PI * 2;
+              const ca = Math.cos(a), sa = Math.sin(a);
+              m.addAxisCylinder(ca * R * 0.92, sa * R * 0.92, tz, ca * (R + 0.062), sa * (R + 0.062), tz, 0.020, 6, steelPol, 0.70, 0);
+            }
+          }
+        }),
+        // 10-cam cast-iron Great Hour-Strike Cam Wheel mounted behind Big Ben's great wheel
+        strikeCam10: mkCW((m) => {
+          const R = 0.39;
+          m.setSurface(0, 0.40);
+          m.addRingZ(0, 0, 0, R * 0.68, R, 0.072, 28, [0.22, 0.24, 0.28], 0.48, 0);
+          for (let s = 0; s < 6; s++) {
+            m.addSpokeBoxXY((s / 6) * Math.PI * 2, 0.08, R * 0.70, 0.044, 0.028, 0.046, [0.26, 0.28, 0.32], 0.46, 0);
+          }
+          m.addAxisCylinder(0, 0, -0.055, 0, 0, 0.055, 0.10, 14, brassBright, 0.80, 0);
+          for (let p = 0; p < 10; p++) {
+            const a = (p / 10) * Math.PI * 2;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            m.addAxisCylinder(ca * R * 0.90, sa * R * 0.90, -0.04, ca * (R + 0.078), sa * (R + 0.078), -0.04, 0.028, 6, steelPol, 0.72, 0);
+            m.addAxisCylinder(ca * R * 0.85, sa * R * 0.85, 0.025, ca * R * 0.85, sa * R * 0.85, -0.095, 0.024, 6, cwBronze, 0.76, 0);
+          }
+        }),
+        // Front Slotted Quarter Count Wheel (4 notches in 4:8:12:16 ratio)
+        quarterCountWheel: mkCW((m) => {
+          const R = 0.22;
+          const notches = [0, 36, 108, 216]; // degrees (4, 8, 12, 16)
+          m.setSurface(0, 0.28);
+          m.addRingZ(0, 0, 0, R * 0.32, R * 0.78, 0.032, 24, [0.20, 0.23, 0.26], 0.48, 0);
+          m.addAxisCylinder(0, 0, -0.036, 0, 0, 0.042, R * 0.28, 12, brassBright, 0.82, 0);
+          // Outer rim divided with 4 authentic locking notches
+          for (let i = 0; i < 40; i++) {
+            const deg = i * 9;
+            if (notches.some((n) => Math.abs(deg - n) < 4)) continue;
+            const a = (deg * Math.PI) / 180;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            m.addSpokeBoxXY(a, R * 0.78, R, 0.024, 0.026, 0.036, brassBright, 0.84, 0);
+          }
+        }),
+        // Front 12-Hour Count Wheel (78-division Locking Plate with 12 progressive notches)
+        hourCountWheel: mkCW((m) => {
+          const R = 0.255;
+          const notchSteps = [];
+          let acc = 0;
+          for (let h = 1; h <= 12; h++) { notchSteps.push(acc); acc += h; } // 0..66 of 78
+          m.setSurface(0, 0.28);
+          m.addRingZ(0, 0, 0, R * 0.30, R * 0.78, 0.032, 28, [0.20, 0.23, 0.26], 0.48, 0);
+          m.addAxisCylinder(0, 0, -0.036, 0, 0, 0.042, R * 0.28, 12, brassBright, 0.82, 0);
+          for (let i = 0; i < 78; i++) {
+            if (notchSteps.includes(i)) continue;
+            const a = (i / 78) * Math.PI * 2;
+            m.addSpokeBoxXY(a, R * 0.78, R, 0.016, 0.018, 0.036, brassBright, 0.84, 0);
+          }
+        }),
+        releaseCam4: mkCW((m) => {
+          m.setSurface(0, 0.26);
+          m.addAxisCylinder(0, 0, -0.022, 0, 0, 0.022, 0.095, 16, cwBronze, 0.80, 0);
+          for (let i = 0; i < 4; i++) {
+            const a = (i / 4) * Math.PI * 2;
+            m.addSpokeBoxXY(a, 0.08, 0.16, 0.026, 0.018, 0.036, brassBright, 0.86, 0);
+          }
+        }),
+        releaseCam1: mkCW((m) => {
+          m.setSurface(0, 0.26);
+          m.addAxisCylinder(0, 0, -0.022, 0, 0, 0.022, 0.095, 16, cwBronze, 0.80, 0);
+          m.addSpokeBoxXY(0, 0.08, 0.175, 0.030, 0.020, 0.038, brassBright, 0.86, 0);
+        }),
+        lockingLever: mkCW((m) => {
+          m.setSurface(0, 0.34);
+          m.addBox(0.28, 0, 0, 0.62, 0.028, 0.022, bluedSteel, 0.62, 0);
+          m.addBox(0.58, -0.035, 0, 0.038, 0.08, 0.032, brassBright, 0.86, 0);
+          m.addAxisCylinder(0, 0, -0.025, 0, 0, 0.025, 0.026, 10, brassBright, 0.84, 0);
+        }),
+        hammerLiftLever: mkCW((m) => {
+          m.setSurface(0, 0.36);
+          m.addBox(0.20, 0, 0, 0.44, 0.038, 0.026, [0.24, 0.27, 0.31], 0.50, 0);
+          m.addBox(0.41, 0, 0, 0.056, 0.056, 0.044, brassBright, 0.84, 0);
+          m.addBox(-0.08, 0, 0, 0.16, 0.032, 0.026, steelPol, 0.64, 0);
+          m.addAxisCylinder(0, 0, -0.028, 0, 0, 0.028, 0.030, 10, brassBright, 0.86, 0);
+        }),
         strikeCam:   mkCW((m) => m.addStrikeCamWheel(0.22, 0.052, cwBronze, steelPol)),
         leverArm:    mkCW((m) => {
-          m.setSurface(0, 0.26);
-          m.addBox(0.19, 0, 0, 0.40, 0.032, 0.024, steelPol, 0.90, 0);
-          m.addBox(0.38, 0, 0, 0.055, 0.055, 0.042, brassBright, 0.90, 0);
-          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.028, 10, brassBright, 0.90, 0);
+          m.setSurface(0, 0.28);
+          m.addBox(0.19, 0, 0, 0.40, 0.032, 0.024, steelPol, 0.72, 0);
+          m.addBox(0.38, 0, 0, 0.055, 0.055, 0.042, brassBright, 0.86, 0);
+          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.028, 10, brassBright, 0.86, 0);
         }),
         pendulum:    mkCW((m) => m.addPendulumMesh()),
         shaft:       mkCW((m) => {
-          m.setSurface(0, 0.20);
-          m.addAxisCylinder(0, 0, -0.5, 0, 0, 0.5, 0.026, 10, steelPol, 0.92, 0);
+          m.setSurface(0, 0.28);
+          m.addAxisCylinder(0, 0, -0.5, 0, 0, 0.5, 0.026, 10, steelPol, 0.68, 0);
         }),
         regDial:     mkCW((m) => {
-          m.setSurface(0, 0.22);
-          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.24, 24, brassBright, 0.90, 0);
+          m.setSurface(0, 0.24);
+          m.addAxisCylinder(0, 0, -0.03, 0, 0, 0.03, 0.24, 24, brassBright, 0.86, 0);
           m.setSurface(0, 0.16);
           m.addAxisCylinder(0, 0, 0.028, 0, 0, 0.036, 0.205, 24, [0.96, 0.94, 0.88], 0.0, 0.28);
-          m.setSurface(0, 0.22);
+          m.setSurface(0, 0.24);
           for (let h = 0; h < 12; h++) {
             const a = (h / 12) * Math.PI * 2;
-            m.addBox(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0.040, 0.014, 0.038, 0.008, [0.10, 0.12, 0.15], 0.6, 0);
+            m.addBox(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0.040, 0.014, 0.038, 0.008, [0.10, 0.12, 0.15], 0.5, 0);
           }
         }),
         regHand:     mkCW((m) => {
-          m.setSurface(0, 0.20);
-          m.addBox(0, 0.068, 0, 0.016, 0.155, 0.010, [0.09, 0.12, 0.22], 0.82, 0);
-          m.addAxisCylinder(0, 0, -0.012, 0, 0, 0.014, 0.018, 8, brassBright, 0.92, 0);
+          m.setSurface(0, 0.22);
+          m.addBox(0, 0.068, 0, 0.016, 0.155, 0.010, [0.09, 0.12, 0.22], 0.65, 0);
+          m.addAxisCylinder(0, 0, -0.012, 0, 0, 0.014, 0.018, 8, brassBright, 0.86, 0);
         }),
         driveWeight: mkCW((m) => {
           // Stacked Victorian cast-iron & brass-trimmed cylindrical drive weight (Y = -0.24 .. +0.24)
           const ironDisc = [0.16, 0.17, 0.20];
-          m.setSurface(0, 0.36);
+          m.setSurface(0, 0.40);
           [-0.15, -0.05, 0.05, 0.15].forEach((dy) => {
-            m.addCylinder(0, dy, 0, 0.145, 0.145, 0.092, 18, ironDisc, 0.78, 0);
+            m.addCylinder(0, dy, 0, 0.145, 0.145, 0.092, 18, ironDisc, 0.46, 0);
           });
-          m.setSurface(0, 0.22);
+          m.setSurface(0, 0.24);
           [-0.10, 0.00, 0.10].forEach((dy) => {
-            m.addCylinder(0, dy, 0, 0.149, 0.149, 0.014, 18, brassBright, 0.90, 0);
+            m.addCylinder(0, dy, 0, 0.149, 0.149, 0.014, 18, brassBright, 0.84, 0);
           });
-          m.addCylinder(0,  0.205, 0, 0.150, 0.150, 0.032, 18, brassBright, 0.90, 0);
-          m.addCylinder(0, -0.205, 0, 0.150, 0.150, 0.032, 18, brassBright, 0.90, 0);
-          m.addCylinder(0,  0.245, 0, 0.038, 0.038, 0.055, 12, brassBright, 0.90, 0);
-          m.addSphere(0,    0.268, 0, 0.036, 10, 8, brassBright, 0.90, 0);
+          m.addCylinder(0,  0.205, 0, 0.150, 0.150, 0.032, 18, brassBright, 0.84, 0);
+          m.addCylinder(0, -0.205, 0, 0.150, 0.150, 0.032, 18, brassBright, 0.84, 0);
+          m.addCylinder(0,  0.245, 0, 0.038, 0.038, 0.055, 12, brassBright, 0.84, 0);
+          m.addSphere(0,    0.268, 0, 0.036, 10, 8, brassBright, 0.84, 0);
         }),
         weightCable: mkCW((m) => {
+          m.setSurface(0, 0.44);
+          m.addAxisCylinder(0, 0, 0, 0, -1.0, 0, 0.016, 8, cableDark, 0.46, 0);
+        }),
+        // --- Dedicated Link Room Dynamic Mechanical Parts ---
+        // Ribbed 90° L-shaped cast-iron bell crank (Arm 1 along -X length 0.165, Arm 2 along +Y length 0.165)
+        linkCrankL: mkCW((m) => {
+          const A = LINK_ARM_LEN;
+          m.setSurface(0, 0.40);
+          m.addBox(-A * 0.5, 0, 0, A + 0.025, 0.034, 0.026, lrIronDark, 0.44, 0);
+          m.addBox(0, A * 0.5, 0, 0.034, A + 0.025, 0.026, lrIronDark, 0.44, 0);
+          // Cast diagonal stiffening gusset web uniting both arms
+          m.addAxisCylinder(-A * 0.62, 0.01, 0, -0.01, A * 0.62, 0, 0.014, 6, lrIronRib, 0.48, 0);
+          // Central machined brass pivot boss + tip clevis pins
+          m.setSurface(0, 0.28);
+          m.addAxisCylinder(0, 0, -0.028, 0, 0, 0.028, 0.034, 12, lrBrass, 0.82, 0);
+          m.addAxisCylinder(-A, 0, -0.022, -A, 0, 0.022, 0.018, 8, lrBrass, 0.84, 0);
+          m.addAxisCylinder(0, A, -0.022, 0, A, 0.022, 0.018, 8, lrBrass, 0.84, 0);
+        }),
+        // Unit horizontal steel connecting rod (0 .. +1 along +X) with brass forked clevis ends
+        linkRodUnit: mkCW((m) => {
           m.setSurface(0, 0.36);
-          m.addAxisCylinder(0, 0, 0, 0, -1.0, 0, 0.016, 8, cableDark, 0.75, 0);
+          m.addAxisCylinder(0, 0, 0, 1.0, 0, 0, 0.013, 8, lrSteel, 0.58, 0);
+          m.setSurface(0, 0.28);
+          m.addBox(0.018, 0, 0, 0.036, 0.034, 0.034, lrBrass, 0.80, 0);
+          m.addBox(0.982, 0, 0, 0.036, 0.034, 0.034, lrBrass, 0.80, 0);
+        }),
+        // Prominent machined hexagonal brass turnbuckle sleeve with locknuts
+        linkTurnbuckle: mkCW((m) => {
+          m.setSurface(0, 0.26);
+          m.addAxisCylinder(-0.085, 0, 0, 0.085, 0, 0, 0.026, 6, lrBrass, 0.84, 0);
+          m.addAxisCylinder(-0.105, 0, 0, -0.085, 0, 0, 0.032, 6, lrSteel, 0.62, 0);
+          m.addAxisCylinder( 0.085, 0, 0,  0.105, 0, 0, 0.032, 6, lrSteel, 0.62, 0);
+          m.addAxisCylinder(-0.135, 0, 0, -0.105, 0, 0, 0.015, 6, lrSteel, 0.58, 0);
+          m.addAxisCylinder( 0.105, 0, 0,  0.135, 0, 0, 0.015, 6, lrSteel, 0.58, 0);
+        }),
+        // Unit vertical steel pull-wire (0 .. +1 along +Y) with top & bottom brass clevis ferrules
+        linkWireUnit: mkCW((m) => {
+          m.setSurface(0, 0.36);
+          m.addAxisCylinder(0, 0, 0, 0, 1.0, 0, 0.011, 8, lrSteel, 0.58, 0);
+          m.setSurface(0, 0.28);
+          m.addCylinder(0, 0.025, 0, 0.020, 0.020, 0.04, 6, lrBrass, 0.82, 0);
+          m.addCylinder(0, 0.975, 0, 0.020, 0.020, 0.04, 6, lrBrass, 0.82, 0);
+        }),
+        // Thick braided vertical steel wire rope for Big Ben direct link (0 .. +1 along +Y)
+        bigBenCableUnit: mkCW((m) => {
+          m.setSurface(0, 0.44);
+          m.addAxisCylinder(0, 0, 0, 0, 1.0, 0, 0.022, 10, [0.22, 0.25, 0.29], 0.48, 0);
+          m.setSurface(0, 0.32);
+          for (let i = 1; i <= 7; i++) {
+            m.addCylinder(0, i * 0.125, 0, 0.025, 0.025, 0.018, 10, lrSteel, 0.55, 0);
+          }
+        }),
+        // Spinning keyed top fly-arbor shaft cap visible on the Link Room floor bearing bars
+        flyCapSpinner: mkCW((m) => {
+          m.setSurface(0, 0.30);
+          m.addCylinder(0, 0.02, 0, 0.048, 0.044, 0.06, 12, lrSteel, 0.62, 0);
+          m.addBox(0, 0.056, 0, 0.14, 0.026, 0.026, lrBrass, 0.84, 0);
+          m.addCylinder(0, 0.072, 0, 0.022, 0.022, 0.03, 8, lrBrass, 0.86, 0);
+        }),
+        // Isolation lock collar latch at Big Ben's Link Room cable guide (engages when Stop Big Ben is ON)
+        bbLockCollar: mkCW((m) => {
+          m.setSurface(0, 0.38);
+          m.addBox(0.08, 0, 0, 0.16, 0.042, 0.055, [0.68, 0.20, 0.16], 0.34, 0.05);
+          m.addBox(0.15, 0, 0, 0.042, 0.085, 0.070, lrBrass, 0.82, 0);
         })
       };
       const clockwork = {};
       let clockworkPartsVertCount = 0;
+      let linkRoomPartsVertCount = 0;
+      const lrPartKeys = new Set(['linkCrankL', 'linkRodUnit', 'linkTurnbuckle', 'linkWireUnit', 'bigBenCableUnit', 'flyCapSpinner', 'bbLockCollar']);
       Object.keys(cwParts).forEach((k) => {
         clockwork[k] = cwParts[k].mesh;
-        clockworkPartsVertCount += cwParts[k].verts;
+        if (lrPartKeys.has(k)) linkRoomPartsVertCount += cwParts[k].verts;
+        else clockworkPartsVertCount += cwParts[k].verts;
       });
 
       const vertexCounts = {
@@ -6371,8 +6885,11 @@
         landscape: landscapeVertCount,
         belfryScreens: belfryScreenVertCount,
         clockWalls: clockWallVertCount,
+        linkWalls: linkWallVertCount,
         clockRoom: clockRoomVertCount,
-        clockworkParts: clockworkPartsVertCount
+        linkRoom: linkRoomVertCount,
+        clockworkParts: clockworkPartsVertCount,
+        linkRoomParts: linkRoomPartsVertCount
       };
 
       /* --- Build 5 Dead-Hung Lathe Bell Meshes + 6-Hammer Mechanical Parts --- */
@@ -7880,7 +8397,7 @@
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
         bellMeshes, hammerLeverMesh, quarterHammerLeverMesh, hkHammerLeverMesh, bufferPadMesh, cableSpanMesh, pullWireMesh, dialMesh, minuteHandMesh, hourHandMesh,
-        belfryScreenMeshes, clockWallMeshes, clockRoomMesh, clockwork, skyMesh, waterMesh, ringMesh, clockTex,
+        belfryScreenMeshes, clockWallMeshes, linkWallMeshes, clockRoomMesh, linkRoomMesh, clockwork, skyMesh, waterMesh, ringMesh, clockTex,
         SIGNAL_POLES, BELISHA_BEACONS, vertexCounts
       };
     }
@@ -7946,6 +8463,10 @@
       pendingBellIdx: -1,
       pendingHammerSlot: 0,
       queuedStrikes: 0,
+      nextLiftDelay: 0,
+      manualTotal: 0,
+      manualDone: 0,
+      strikeCount: 0,
       bufferSquash: 0,
       strikeGlow: 0
     }));
@@ -9067,6 +9588,17 @@
         visibleBelfryScreens,
         clockRoomOpen,
         visibleClockWalls,
+        linkRoomOpen,
+        visibleLinkWalls,
+        linkRoomDrawCount,
+        linkCrankAngles: hammerAnim.map((h, i) => Number((i === 5
+          ? Math.max(0, Math.min(1.2, (h.liftAngle - 0.055) / 0.305))
+          : Math.max(0, Math.min(1.2, (h.liftAngle - 0.055) / 0.225)) * 0.44).toFixed(3))),
+        bigBenManualTotal: hammerAnim[5].manualTotal,
+        bigBenManualDone: hammerAnim[5].manualDone,
+        bigBenQueuedStrikes: hammerAnim[5].queuedStrikes,
+        bigBenStrikeCount: hammerAnim[5].strikeCount,
+        bigBenNextLiftDelay: Number(hammerAnim[5].nextLiftDelay.toFixed(3)),
         clockwork: {
           pendulumAngle: Number(clockworkState.pendulumAngle.toFixed(4)),
           escapeAngle: Number(clockworkState.escapeAngle.toFixed(4)),
@@ -9120,11 +9652,15 @@
       };
     };
 
-    // Belfry & Clock Room exterior/interior cutaway state
+    // Belfry, Link Room & Clock Room exterior/interior cutaway state
     let belfryViewOpen = false;
     let visibleBelfryScreens = 4;
     let clockRoomOpen = false;
     let visibleClockWalls = 4;
+    let linkRoomOpen = false;
+    let visibleLinkWalls = 4;
+    let hoveredLinkIdx = -1;
+    let linkRoomDrawCount = 0;
 
     // Live meshed clockwork kinematics state
     const clockworkState = {
@@ -9149,9 +9685,9 @@
     const WEIGHT_MID_Y = 27.56;
     const WEIGHT_MIN_Y = 26.90;
     const clockWeights = [
-      { id: 0, name: 'Quarter-Chime Weight', x: -1.58, z: -0.22, y: WEIGHT_MID_Y, targetY: WEIGHT_MID_Y, glow: 0, taps: 0 },
+      { id: 0, name: 'Hour-Strike Weight',   x: -1.58, z: -0.22, y: WEIGHT_MID_Y, targetY: WEIGHT_MID_Y, glow: 0, taps: 0 },
       { id: 1, name: 'Going-Train Weight',   x: -0.42, z: -0.22, y: WEIGHT_MID_Y, targetY: WEIGHT_MID_Y, glow: 0, taps: 0 },
-      { id: 2, name: 'Hour-Strike Weight',   x:  1.58, z: -0.22, y: WEIGHT_MID_Y, targetY: WEIGHT_MID_Y, glow: 0, taps: 0 }
+      { id: 2, name: 'Quarter-Chime Weight', x:  1.58, z: -0.22, y: WEIGHT_MID_Y, targetY: WEIGHT_MID_Y, glow: 0, taps: 0 }
     ];
     let hoveredWeight = -1;
 
@@ -9162,10 +9698,10 @@
       w.glow = 1.0;
       if (w.targetY > WEIGHT_MIN_Y + 0.04) {
         w.targetY = Math.max(WEIGHT_MIN_Y, Number((w.targetY - 0.33).toFixed(3)));
-        if (idx === 0) {
-          clockworkState.quarterTrainSpeed = Math.max(clockworkState.quarterTrainSpeed, 1.35);
-        } else if (idx === 2 && !bigBenStopped) {
+        if (idx === 0 && !bigBenStopped) {
           clockworkState.strikeTrainSpeed = Math.max(clockworkState.strikeTrainSpeed, 1.25);
+        } else if (idx === 2) {
+          clockworkState.quarterTrainSpeed = Math.max(clockworkState.quarterTrainSpeed, 1.35);
         }
         announce(`${w.name} lowered`);
       } else {
@@ -9415,6 +9951,13 @@
       const isHK = activeTower === 'hongkong';
 
       stopAutoChime();
+      hammerAnim.forEach((h) => {
+        h.queuedStrikes = 0;
+        h.nextLiftDelay = 0;
+        h.manualTotal = 0;
+        h.manualDone = 0;
+      });
+      updateBigBenButtonLabel();
       hkHammerAnim.queuedStrikes = 0;
       hkHammerAnim.nextLiftDelay = 0;
       hkHammerAnim.manualTotal = 0;
@@ -9429,6 +9972,7 @@
       shockwaves.length = 0;
       hoveredBell = -1;
       hoveredWeight = -1;
+      hoveredLinkIdx = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
 
@@ -9460,8 +10004,10 @@
 
       const camWestBtn = document.getElementById('cam-westminster');
       const camStreetBtn = document.getElementById('cam-street');
+      const camLinkBtn = document.getElementById('cam-linkroom');
       if (camWestBtn) camWestBtn.textContent = isHK ? 'Harbour' : 'Westminster';
       if (camStreetBtn) camStreetBtn.textContent = isHK ? 'Piazza' : 'Street';
+      if (camLinkBtn) camLinkBtn.hidden = isHK;
 
       if (consoleGridEl) consoleGridEl.classList.toggle('hk-mode', isHK);
       bellButtons.forEach((btn) => { btn.hidden = isHK; });
@@ -9469,7 +10015,7 @@
       if (consoleHintEl) {
         consoleHintEl.textContent = isHK
           ? 'Drag to orbit · Scroll to zoom · Click the clock or belfry cupola · Press Space or 1 to ring the 1919 John Taylor Bell (5×)'
-          : 'Drag to orbit · Scroll to zoom · Click the clock or belfry to go inside · Click 3D bells or press keys 1–4 & Space';
+          : 'Drag to orbit · Scroll to zoom · Click Clock, Link Room, or Belfry to go inside · Click 3D bells or press keys 1–4 & Space (Big Ben 5×)';
       }
 
       const presetName = getActivePresets()[activePreset] ? activePreset : 'westminster';
@@ -9480,6 +10026,21 @@
         announce(isHK
           ? 'Switched to Hong Kong Clock Tower, Tsim Sha Tsui — 1919 John Taylor bell hanging in top belfry'
           : 'Switched to Big Ben, Palace of Westminster, London');
+      }
+    }
+
+    function updateBigBenButtonLabel() {
+      const bigBenKeyBtn = bellButtons[4];
+      if (!bigBenKeyBtn) return;
+      const noteEl = bigBenKeyBtn.querySelector('.bell-note');
+      if (!noteEl) return;
+      const h = hammerAnim[5];
+      if (bigBenStopped) {
+        noteEl.textContent = 'E3 · Stopped';
+      } else if (h && h.manualTotal > 0 && (h.pendingImpact || h.queuedStrikes > 0)) {
+        noteEl.textContent = `Ringing ${Math.min(h.manualTotal, h.manualDone + 1)} / ${h.manualTotal}…`;
+      } else {
+        noteEl.textContent = 'E3 · Great Bell · 5×';
       }
     }
 
@@ -9503,10 +10064,6 @@
         } else {
           bigBenKeyBtn.removeAttribute('title');
         }
-        const noteEl = bigBenKeyBtn.querySelector('.bell-note');
-        if (noteEl) {
-          noteEl.textContent = bigBenStopped ? 'E3 · Stopped' : 'E3 · Great Bell';
-        }
       }
       if (bigBenStopped) {
         BELL_INFO[4].hammerIndices.forEach((hIdx) => {
@@ -9514,6 +10071,9 @@
           if (!h) return;
           h.pendingImpact = false;
           h.queuedStrikes = 0;
+          h.nextLiftDelay = 0;
+          h.manualTotal = 0;
+          h.manualDone = 0;
           h.strikeGlow = 0;
           if (h.phase === 'lift' || h.phase === 'drop') {
             h.phase = 'idle';
@@ -9534,6 +10094,7 @@
           challenge.notes = challenge.notes.filter((n) => n.bell !== 4 || n.state !== 'pending');
         }
       }
+      updateBigBenButtonLabel();
       updateClockReadout();
       if (shouldAnnounce) {
         announce(bigBenStopped ? 'Big Ben bell ringing stopped' : 'Big Ben bell ringing allowed');
@@ -9554,7 +10115,26 @@
       audio.strike(bellIdx, 1.0, hammerSlot);
 
       if (hammerAnim[hIdx]) {
-        hammerAnim[hIdx].strikeGlow = 1.0;
+        const h = hammerAnim[hIdx];
+        h.strikeGlow = 1.0;
+        h.strikeCount++;
+        if (isBig && h.manualTotal > 0) {
+          const btn = bellButtons[4];
+          if (btn) {
+            btn.classList.add('is-struck');
+            clearTimeout(btn._strikeTimer);
+            btn._strikeTimer = setTimeout(() => btn.classList.remove('is-struck'), 190);
+          }
+          h.manualDone++;
+          if (h.queuedStrikes > 0) {
+            h.nextLiftDelay = 1.05;
+          } else {
+            h.manualTotal = 0;
+            h.manualDone = 0;
+            h.nextLiftDelay = 0;
+          }
+          updateBigBenButtonLabel();
+        }
       }
 
       // Spawn glowing acoustic shockwave ring
@@ -9633,10 +10213,29 @@
       if (!useSlowLift) {
         h.pendingImpact = false;
         h.queuedStrikes = 0;
+        if (isBig) {
+          h.nextLiftDelay = 0;
+          h.manualTotal = 0;
+          h.manualDone = 0;
+          updateBigBenButtonLabel();
+        }
         triggerBellImpact(bellIdx, hammerSlot, hIdx);
         h.phase = 'drop';
         h.liftAngle = Math.max(h.liftAngle, isBig ? 0.34 : 0.27);
         h.liftVel = isBig ? -4.2 : -5.6;
+      } else if (isBig) {
+        if (autoChimeActive) stopAutoChime();
+        const MANUAL_TOLLS = 5;
+        h.manualTotal = MANUAL_TOLLS;
+        h.manualDone = 0;
+        h.queuedStrikes = MANUAL_TOLLS - 1;
+        h.nextLiftDelay = 0;
+        h.pendingBellIdx = 4;
+        h.pendingHammerSlot = hammerSlot;
+        if (h.phase !== 'lift' && !(h.phase === 'drop' && h.pendingImpact)) {
+          beginManualHammerLift(h, 4, hammerSlot);
+        }
+        updateBigBenButtonLabel();
       } else if (h.phase === 'lift' || (h.phase === 'drop' && h.pendingImpact)) {
         h.queuedStrikes = Math.min(2, h.queuedStrikes + 1);
       } else {
@@ -9698,7 +10297,13 @@
 
     function startChallenge(pieceIdx = challenge.pieceIdx) {
       stopAutoChime();
-      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
+      hammerAnim.forEach((h) => {
+        h.queuedStrikes = 0;
+        h.nextLiftDelay = 0;
+        h.manualTotal = 0;
+        h.manualDone = 0;
+      });
+      updateBigBenButtonLabel();
       const piece = CHALLENGE_PIECES[pieceIdx];
       challenge.pieceIdx = pieceIdx;
       pieceSelect.value = String(pieceIdx);
@@ -9825,7 +10430,13 @@
 
       stopAutoChime();
       audio.ensure();
-      hammerAnim.forEach((h) => { h.queuedStrikes = 0; });
+      hammerAnim.forEach((h) => {
+        h.queuedStrikes = 0;
+        h.nextLiftDelay = 0;
+        h.manualTotal = 0;
+        h.manualDone = 0;
+      });
+      updateBigBenButtonLabel();
       hkHammerAnim.queuedStrikes = 0;
       hkHammerAnim.nextLiftDelay = 0;
       hkHammerAnim.manualTotal = 0;
@@ -10076,7 +10687,7 @@
       const { origin, dir } = screenToRay(clientX, clientY);
       const isHK = activeTower === 'hongkong';
       const min = isHK ? [-2.85, 20.6, -2.85] : [-3.25, 26.4, -3.25];
-      const max = isHK ? [ 2.85, 26.8,  2.85] : [ 3.25, 33.5,  3.25];
+      const max = isHK ? [ 2.85, 26.8,  2.85] : [ 3.25, 32.22, 3.25];
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -10094,6 +10705,58 @@
       return tmax >= Math.max(0.2, tmin);
     }
 
+    function pickLinkRoomExterior(clientX, clientY) {
+      if (activeTower === 'hongkong') return false;
+      const { origin, dir } = screenToRay(clientX, clientY);
+      const min = [-3.25, 32.22, -3.25];
+      const max = [ 3.25, 33.52,  3.25];
+      let tmin = -Infinity;
+      let tmax = Infinity;
+      for (let i = 0; i < 3; i++) {
+        if (Math.abs(dir[i]) < 1e-6) {
+          if (origin[i] < min[i] || origin[i] > max[i]) return false;
+        } else {
+          let t1 = (min[i] - origin[i]) / dir[i];
+          let t2 = (max[i] - origin[i]) / dir[i];
+          if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+          tmin = Math.max(tmin, t1);
+          tmax = Math.min(tmax, t2);
+          if (tmin > tmax) return false;
+        }
+      }
+      return tmax >= Math.max(0.2, tmin);
+    }
+
+    function pickLinkCrank(clientX, clientY) {
+      const { origin, dir } = screenToRay(clientX, clientY);
+      let hitIdx = -1;
+      let bestT = Infinity;
+      const testSphere = (cx, cy, cz, r, idx) => {
+        const ocx = origin[0] - cx, ocy = origin[1] - cy, ocz = origin[2] - cz;
+        const b = ocx * dir[0] + ocy * dir[1] + ocz * dir[2];
+        const c = ocx * ocx + ocy * ocy + ocz * ocz - r * r;
+        const disc = b * b - c;
+        if (disc >= 0) {
+          const t = -b - Math.sqrt(disc);
+          if (t > 0.2 && t < bestT) {
+            bestT = t;
+            hitIdx = idx;
+          }
+        }
+      };
+      for (let i = 0; i < LINK_SPECS.length; i++) {
+        const ls = LINK_SPECS[i];
+        testSphere(ls.inPivot[0], ls.yPivotIn, ls.inPivot[1], 0.16, i);
+        testSphere((ls.inPivot[0] + ls.outPivot[0]) * 0.5, ls.yRod, (ls.inPivot[1] + ls.outPivot[1]) * 0.5, 0.18, i);
+        testSphere(ls.outPivot[0], ls.yPivotOut, ls.outPivot[1], 0.16, i);
+      }
+      const [bbx, bbz] = BIGBEN_LINK_POS;
+      testSphere(bbx, 32.60, bbz, 0.24, 5);
+      testSphere(bbx, 32.95, bbz, 0.24, 5);
+      testSphere(bbx, 33.30, bbz, 0.24, 5);
+      return hitIdx;
+    }
+
     function enterBelfryFromOutside() {
       const p = getActivePresets().belfry;
       activePreset = 'belfry';
@@ -10107,11 +10770,33 @@
         el.setAttribute('aria-pressed', el.dataset.cam === 'belfry' ? 'true' : 'false');
       });
       hoveredBell = -1;
+      hoveredLinkIdx = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
       announce(activeTower === 'hongkong'
         ? 'Entered Hong Kong Clock Tower belfry — click the 1919 John Taylor bell to ring it'
         : 'Entered Elizabeth Tower belfry — click any bell to ring it');
+    }
+
+    function enterLinkRoomFromOutside() {
+      if (activeTower === 'hongkong') return;
+      const p = getActivePresets().linkroom;
+      activePreset = 'linkroom';
+      camera.goalYaw = camera.yaw;
+      camera.goalPitch = p.pitch;
+      camera.goalDist = p.dist;
+      camera.goalTargetX = p.targetX;
+      camera.goalTargetY = p.targetY;
+      camera.goalTargetZ = p.targetZ;
+      document.querySelectorAll('[data-cam]').forEach((el) => {
+        el.setAttribute('aria-pressed', el.dataset.cam === 'linkroom' ? 'true' : 'false');
+      });
+      hoveredBell = -1;
+      hoveredWeight = -1;
+      hoveredLinkIdx = -1;
+      canvas.classList.remove('hovering-bell');
+      hoverPillEl.hidden = true;
+      announce('Entered Elizabeth Tower Link Room — click any bell-crank linkage or Big Ben cable to test');
     }
 
     function enterClockRoomFromOutside() {
@@ -10127,6 +10812,7 @@
         el.setAttribute('aria-pressed', el.dataset.cam === 'gears' ? 'true' : 'false');
       });
       hoveredBell = -1;
+      hoveredLinkIdx = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
       announce(activeTower === 'hongkong'
@@ -10172,7 +10858,7 @@
           const pts = Array.from(pointers.values());
           const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           if (lastPinchDist > 0) {
-            const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
+            const minZoom = activePreset === 'linkroom' ? 2.2 : (activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5));
             camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist - (d - lastPinchDist) * 0.09));
           }
           lastPinchDist = d;
@@ -10180,7 +10866,35 @@
         return;
       }
 
-      // Hover detection: clock room weights, exterior belfry/clock entry, or interior 3D bell picking
+      // Hover detection: Link Room bell cranks, clock room weights, exterior entry, or interior 3D bell picking
+      if (linkRoomOpen && activeTower === 'london') {
+        hoveredBell = -1;
+        hoveredWeight = -1;
+        hoveredLinkIdx = pickLinkCrank(e.clientX, e.clientY);
+        if (hoveredLinkIdx >= 0) {
+          if (hoveredLinkIdx === 5) {
+            if (bigBenStopped) {
+              canvas.classList.remove('hovering-bell');
+              hoverPillEl.textContent = 'Big Ben Direct Cable · E3 (Stopped)';
+            } else {
+              canvas.classList.add('hovering-bell');
+              hoverPillEl.textContent = 'Big Ben Direct Cable · Click to toll 5×';
+            }
+          } else {
+            canvas.classList.add('hovering-bell');
+            hoverPillEl.textContent = `${LINK_SPECS[hoveredLinkIdx].label} · Click to pull`;
+          }
+          hoverPillEl.style.left = `${e.clientX}px`;
+          hoverPillEl.style.top = `${e.clientY}px`;
+          hoverPillEl.hidden = false;
+        } else {
+          canvas.classList.remove('hovering-bell');
+          hoverPillEl.hidden = true;
+        }
+        return;
+      }
+      hoveredLinkIdx = -1;
+
       if (clockRoomOpen && !belfryViewOpen) {
         hoveredBell = -1;
         if (activeTower === 'london') {
@@ -10211,6 +10925,12 @@
           hoverPillEl.textContent = isHK
             ? 'HK Clock Tower Belfry · Click to inspect hanging 1919 bell'
             : 'Elizabeth Tower Belfry · Click to go inside';
+          hoverPillEl.style.left = `${e.clientX}px`;
+          hoverPillEl.style.top = `${e.clientY}px`;
+          hoverPillEl.hidden = false;
+        } else if (pickLinkRoomExterior(e.clientX, e.clientY)) {
+          canvas.classList.add('hovering-bell');
+          hoverPillEl.textContent = 'Elizabeth Tower Link Room · Click to inspect bell cranks';
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
@@ -10256,6 +10976,12 @@
       if (pointers.size === 0) {
         canvas.classList.remove('dragging');
         if (wasSingleClick) {
+          if (linkRoomOpen && activeTower === 'london') {
+            const hitLink = pickLinkCrank(e.clientX, e.clientY);
+            if (hitLink === 5) strikeBell(4, true);
+            else if (hitLink >= 0) strikeBell(LINK_SPECS[hitLink].bellId, true);
+            return;
+          }
           if (clockRoomOpen && !belfryViewOpen) {
             if (activeTower === 'london') {
               const hitW = pickClockWeight(e.clientX, e.clientY);
@@ -10267,6 +10993,8 @@
           if (!belfryViewOpen) {
             if (pickBelfryExterior(e.clientX, e.clientY)) {
               enterBelfryFromOutside();
+            } else if (pickLinkRoomExterior(e.clientX, e.clientY)) {
+              enterLinkRoomFromOutside();
             } else if (pickClockExterior(e.clientX, e.clientY)) {
               enterClockRoomFromOutside();
             }
@@ -10293,13 +11021,14 @@
     canvas.addEventListener('pointerleave', () => {
       hoveredBell = -1;
       hoveredWeight = -1;
+      hoveredLinkIdx = -1;
       canvas.classList.remove('hovering-bell');
       hoverPillEl.hidden = true;
     });
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
+      const minZoom = activePreset === 'linkroom' ? 2.2 : (activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5));
       camera.goalDist = Math.max(minZoom, Math.min(105.0, camera.goalDist + e.deltaY * 0.035));
     }, { passive: false });
 
@@ -10533,7 +11262,7 @@
       if (e.code === 'ArrowUp')    { camera.goalPitch = Math.min(1.08, camera.goalPitch + 0.08); e.preventDefault(); }
       if (e.code === 'ArrowDown')  { camera.goalPitch = Math.max(-0.24, camera.goalPitch - 0.08); e.preventDefault(); }
       if (e.key === '+' || e.key === '=') {
-        const minZoom = activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5);
+        const minZoom = activePreset === 'linkroom' ? 2.2 : (activePreset === 'gears' ? 2.4 : (activePreset === 'belfry' ? 3.4 : 5.5));
         camera.goalDist = Math.max(minZoom, camera.goalDist - 3.0);
       }
       if (e.key === '-' || e.key === '_') { camera.goalDist = Math.min(105.0, camera.goalDist + 3.0); }
@@ -10666,7 +11395,7 @@
 
       const shadowMeshes = activeTower === 'hongkong'
         ? [scene.hkStaticMesh, scene.hkCityMesh, scene.hkLandscapeMesh, ...scene.hkClockWallMeshes.map((w) => w.mesh)]
-        : [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.clockWallMeshes.map((w) => w.mesh)];
+        : [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.clockWallMeshes.map((w) => w.mesh), ...scene.linkWallMeshes.map((w) => w.mesh)];
       shadowMeshes.forEach((mesh) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
         gl.vertexAttribPointer(shadowLocs.aPos, 3, gl.FLOAT, false, 0, 0);
@@ -10833,6 +11562,12 @@
       drawCW(cw.bevel14, 0.00, 28.8645, -0.14, bev);
       drawCW(cw.shaft, 0.00, 28.8645, 0.08, 0, 1, 1, 1.20);
 
+      // Center 4-lobed Quarter-Release Cam & 1-lobed Hour-Release Cam (London 3-train clock)
+      if (!isHK) {
+        drawCW(cw.releaseCam4, 0.00, 28.8645, 0.42, minuteAngle);
+        drawCW(cw.releaseCam1, 0.00, 28.8645, 0.50, minuteAngle);
+      }
+
       // 3rd arbor (P_go_3 12T + G_go_3 30T + shaft)
       drawCW(cw.pinion12, 0.28, 29.1540, 0.02, g3, 0.96, 0.96, 1.0);
       drawCW(cw.gear30, 0.28, 29.1540, -0.22, g3);
@@ -10860,12 +11595,9 @@
       for (let f = 0; f < 4; f++) {
         const fy = (f * Math.PI) / 2;
         const sf = Math.sin(fy), cf = Math.cos(fy);
-        // Pinion facing inward toward (0, 30.20, 0)
         drawCW(cw.bevel18, sf * 0.195, 30.20, cf * 0.195, -bev, 1, 1, 1, 0, fy + Math.PI);
         if (!clockFaceVisible[f]) continue;
-        // Lead-off steel drive shaft reaching back of backlit opal dial
         drawCW(cw.shaft, sf * 1.36, 30.20, cf * 1.36, 0, 1, 1, 2.32, 0, fy);
-        // Dial-back 3-gear motion work cluster behind the glowing opal glass
         const placeFace = (mesh, lx, lz, rz) => {
           const wx = lx * cf + lz * sf;
           const wz = -lx * sf + lz * cf;
@@ -10883,86 +11615,239 @@
       drawCW(cw.regHand, 0.00, 28.8645, 0.728, minuteAngle, 0.85, 1.0, 1.0);
       drawCW(cw.regHand, 0.00, 28.8645, 0.738, hourAngle, 1.15, 0.68, 1.0);
 
-      // --- 2. Left Quarter-Chime Train (London 3-train clock only; HK uses 2-train hour-strike clock) ---
-      if (!isHK) {
-        const q1 = clockworkState.quarterTrainAngle;
-        const q2 = meshAngle(q1, 48, 12, PHI_Q1_TO_2);
-        const q3 = meshAngle(q2, 36, 12, PHI_Q2_TO_3);
-        const qf = meshAngle(q3, 24, 10, PHI_Q3_TO_F);
-        const qHL = Math.min(0.4, clockworkState.quarterTrainSpeed * 0.16);
+      if (isHK) {
+        // Hong Kong 2-train Clock Room: preserve existing Right-Bay Hour-Strike layout
+        const s1 = clockworkState.strikeTrainAngle;
+        const s2 = meshAngle(s1, 48, 12, PHI_S1_TO_2);
+        const s3 = meshAngle(s2, 36, 12, PHI_S2_TO_3);
+        const sf = meshAngle(s3, 24, 10, PHI_S3_TO_F);
+        const sHL = Math.min(0.20, clockworkState.strikeTrainSpeed * 0.08);
 
-        drawCW(cw.gear48, -1.580, 28.550, 0.20, q1, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.windingDrum, -1.580, 28.550, -0.22, q1 + wDropRad(0));
-        drawCW(cw.shaft, -1.580, 28.550, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.gear48, 1.580, 28.550, 0.20, s1, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.windingDrum, 1.580, 28.550, -0.22, s1);
+        drawCW(cw.shaft, 1.580, 28.550, 0.0, 0, 1, 1, 1.04);
 
-        drawCW(cw.pinion12, -1.119, 28.802, 0.20, q2, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.gear36, -1.119, 28.802, 0.04, q2, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.pinBarrel, -1.119, 28.802, -0.26, q2, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.shaft, -1.119, 28.802, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion12, 1.119, 28.802, 0.20, s2, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.gear36, 1.119, 28.802, 0.04, s2, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.strikeCam, 1.119, 28.802, 0.34, s2, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.shaft, 1.119, 28.802, 0.0, 0, 1, 1, 1.04);
 
-        drawCW(cw.pinion12, -1.247, 29.184, 0.04, q3, 0.96, 0.96, 1.0, 0, 0, qHL);
-        drawCW(cw.gear24, -1.247, 29.184, 0.20, q3, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.shaft, -1.247, 29.184, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion12, 1.247, 29.184, 0.04, s3, 0.96, 0.96, 1.0, 0, 0, sHL);
+        drawCW(cw.gear24, 1.247, 29.184, 0.20, s3, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.shaft, 1.247, 29.184, 0.0, 0, 1, 1, 1.04);
 
-        drawCW(cw.pinion10, -1.161, 29.442, 0.20, qf, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.flyFan4, -1.161, 29.442, 0.36, qf, 1, 1, 1, 0, 0, qHL);
-        drawCW(cw.shaft, -1.161, 29.442, 0.0, 0, 1, 1, 1.04);
+        drawCW(cw.pinion10, 1.161, 29.442, 0.20, sf, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.flyFan4, 1.161, 29.442, 0.36, sf, 1, 1, 1, 0, 0, sHL);
+        drawCW(cw.shaft, 1.161, 29.442, 0.0, 0, 1, 1, 1.04);
 
-        // 4 rocking Quarter-Chime levers driven by the pin barrel
-        for (let k = 0; k < 4; k++) {
-          const lift = Math.max(
-            BELL_INFO[k].hammerIndices.some((hi) => hammerAnim[hi].phase === 'lift') ? 0.22 : 0,
-            bellAnim[k].glow > 0.05 ? bellAnim[k].glow * 0.26 : 0
-          );
-          drawCW(cw.leverArm, -1.52, 29.02, -0.41 + k * 0.10, lift, 0.85, 0.9, 0.85, 0, 0, bellAnim[k].glow * 0.45);
-        }
+        const activeStrikeGlow = hkBellAnim.glow;
+        const sLift = activeStrikeGlow > 0.05 ? -activeStrikeGlow * 0.24 : 0;
+        drawCW(cw.leverArm, 1.52, 29.02, 0.34, Math.PI + sLift, 1.05, 1.25, 1.2, 0, 0, activeStrikeGlow * 0.45);
+        drawCW(cw.leverArm, 1.50, 29.38, 0.20, clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, 0.0);
+        clockworkState.gearDrawCount = draws;
+        return;
       }
 
-      // --- 3. Right Hour-Strike Train (x = +1.58 .. +1.12) ---
+      // --- 2. London Left Bay: Hour-Striking Train (Big Ben, x = -2.06 .. -0.68) ---
       const s1 = clockworkState.strikeTrainAngle;
-      const s2 = meshAngle(s1, 48, 12, PHI_S1_TO_2);
-      const s3 = meshAngle(s2, 36, 12, PHI_S2_TO_3);
-      const sf = meshAngle(s3, 24, 10, PHI_S3_TO_F);
-      const sHL = Math.min(0.4, clockworkState.strikeTrainSpeed * 0.16);
+      const s2 = meshAngle(s1, 48, 12, PHI_Q1_TO_2);
+      const s3 = meshAngle(s2, 36, 12, PHI_Q2_TO_3);
+      const sf = meshAngle(s3, 24, 10, PHI_Q3_TO_F);
+      const sHL = Math.min(0.20, clockworkState.strikeTrainSpeed * 0.08);
+      const strikeLocked = bigBenStopped;
+      const bbPull = Math.max(0, Math.min(1.2, (hammerAnim[5].liftAngle - 0.055) / 0.305));
+      const strikeRunning = !strikeLocked && (clockworkState.strikeTrainSpeed > 0.08 || bellAnim[4].glow > 0.08 || hammerAnim[5].phase === 'lift');
 
-      drawCW(cw.gear48, 1.580, 28.550, 0.20, s1, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.windingDrum, 1.580, 28.550, -0.22, s1 + (isHK ? 0 : wDropRad(2)));
+      drawCW(cw.gear48, -1.580, 28.550, 0.20, s1, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.windingDrum, -1.580, 28.550, -0.22, s1 + wDropRad(0));
+      drawCW(cw.strikeCam10, -1.580, 28.550, -0.46, s1, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, -1.580, 28.550, -0.06, 0, 1, 1, 1.18);
+
+      drawCW(cw.pinion12, -1.119, 28.802, 0.20, s2, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.gear36, -1.119, 28.802, 0.04, s2, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.hourCountWheel, -1.119, 28.802, 0.58, s1 * 0.28, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, -1.119, 28.802, 0.10, 0, 1, 1, 1.14);
+
+      drawCW(cw.pinion12, -1.247, 29.184, 0.04, s3, 0.96, 0.96, 1.0, 0, 0, sHL);
+      drawCW(cw.gear24, -1.247, 29.184, 0.20, s3, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, -1.247, 29.184, 0.0, 0, 1, 1, 1.04);
+
+      // Pinion driving 90° bevel gear -> tall vertical fly arbor -> giant overhead 2-blade Strike Fly Fan
+      drawCW(cw.pinion10, -1.161, 29.442, 0.20, sf, 1, 1, 1, 0, 0, sHL);
+      drawCW(cw.shaft, -1.161, 29.442, 0.08, 0, 1, 1, 1.06);
+      drawCW(cw.bevel14, -1.22, 29.442, 0.37, sf, 0.78, 0.78, 0.78, 0, 0, sHL);
+      drawCW(cw.bevel14, -1.22, 29.51, 0.46, -sf, 0.78, 0.78, 0.78, Math.PI * 0.5, 0, sHL);
+      drawCW(cw.shaft, -1.22, 30.81, 0.46, 0, 0.85, 0.85, 2.74, Math.PI * 0.5, 0, sHL);
+      drawCW(cw.overheadFly2, -1.22, 31.22, 0.46, 0, 1, 1, 1, 0, s1 * 14.0, sHL);
+
+      // Hour warning / count-wheel locking detent lever (pivots near center 1-lobe cam -> left hour count wheel)
+      const hDetentAngle = strikeRunning ? -0.14 : 0.02;
+      drawCW(cw.lockingLever, -0.52, 29.08, 0.56, Math.PI + hDetentAngle, 1.02, 1.0, 1.0, 0, 0, strikeRunning ? 0.32 : 0.0);
+      // Heavy forged-iron Big Ben cam-follower lifting lever pulling straight vertical cable at (-2.06, y, 0.00)
+      const bbLeverRot = -bbPull * 0.28;
+      drawCW(cw.hammerLiftLever, -1.65, 29.02, 0.00, bbLeverRot, 1.0, 1.15, 1.15, 0, Math.PI, Math.max(bellAnim[4].glow * 0.45, bbPull * 0.35));
+      const bbTipY = 29.02 - 0.41 * Math.sin(bbPull * 0.28);
+      drawCW(cw.linkWireUnit, BIGBEN_LINK_POS[0], bbTipY, BIGBEN_LINK_POS[1], 0, 1.35, 32.16 - bbTipY, 1.35, 0, 0, bellAnim[4].glow * 0.35 + bbPull * 0.30);
+      // Physical Stop-Big-Ben locking pawl engaging Left-Bay fly/pinion when stopped
+      drawCW(cw.leverArm, -1.50, 29.38, 0.20, Math.PI - clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, strikeLocked ? 0.35 : 0.0);
+
+      // --- 3. London Right Bay: Quarter-Chime Train (Westminster Quarters, x = +0.68 .. +1.92) ---
+      const q1 = clockworkState.quarterTrainAngle;
+      const q2 = meshAngle(q1, 48, 12, PHI_S1_TO_2);
+      const q3 = meshAngle(q2, 36, 12, PHI_S2_TO_3);
+      const qf = meshAngle(q3, 24, 10, PHI_S3_TO_F);
+      const qHL = Math.min(0.20, clockworkState.quarterTrainSpeed * 0.08);
+      const qRunning = clockworkState.quarterTrainSpeed > 0.08 || [0, 1, 2, 3].some((k) => bellAnim[k].glow > 0.08);
+
+      drawCW(cw.gear48, 1.580, 28.550, 0.20, q1, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.windingDrum, 1.580, 28.550, -0.22, q1 + wDropRad(2));
       drawCW(cw.shaft, 1.580, 28.550, 0.0, 0, 1, 1, 1.04);
 
-      drawCW(cw.pinion12, 1.119, 28.802, 0.20, s2, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.gear36, 1.119, 28.802, 0.04, s2, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.strikeCam, 1.119, 28.802, 0.34, s2, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.shaft, 1.119, 28.802, 0.0, 0, 1, 1, 1.04);
+      drawCW(cw.pinion12, 1.119, 28.802, 0.20, q2, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.gear36, 1.119, 28.802, 0.04, q2, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.quarterCountWheel, 1.119, 28.802, 0.58, q1 * 0.52, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.shaft, 1.119, 28.802, 0.10, 0, 1, 1, 1.14);
 
-      drawCW(cw.pinion12, 1.247, 29.184, 0.04, s3, 0.96, 0.96, 1.0, 0, 0, sHL);
-      drawCW(cw.gear24, 1.247, 29.184, 0.20, s3, 1, 1, 1, 0, 0, sHL);
+      // 5-track Westminster Quarter-Chime Cam Drum aligned horizontally along X directly under the 5 levers
+      drawCW(cw.quarterCamDrum, 1.16, 28.802, -0.34, q2, 1, 1, 1, 0, Math.PI * 0.5, qHL);
+
+      drawCW(cw.pinion12, 1.247, 29.184, 0.04, q3, 0.96, 0.96, 1.0, 0, 0, qHL);
+      drawCW(cw.gear24, 1.247, 29.184, 0.20, q3, 1, 1, 1, 0, 0, qHL);
       drawCW(cw.shaft, 1.247, 29.184, 0.0, 0, 1, 1, 1.04);
 
-      drawCW(cw.pinion10, 1.161, 29.442, 0.20, sf, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.flyFan4, 1.161, 29.442, 0.36, sf, 1, 1, 1, 0, 0, sHL);
-      drawCW(cw.shaft, 1.161, 29.442, 0.0, 0, 1, 1, 1.04);
+      // Pinion driving 90° bevel gear -> tall vertical fly arbor -> giant overhead 2-blade Quarter Fly Fan
+      drawCW(cw.pinion10, 1.161, 29.442, 0.20, qf, 1, 1, 1, 0, 0, qHL);
+      drawCW(cw.shaft, 1.161, 29.442, 0.08, 0, 1, 1, 1.06);
+      drawCW(cw.bevel14, 1.22, 29.442, 0.37, qf, 0.78, 0.78, 0.78, 0, 0, qHL);
+      drawCW(cw.bevel14, 1.22, 29.51, 0.46, -qf, 0.78, 0.78, 0.78, Math.PI * 0.5, 0, qHL);
+      drawCW(cw.shaft, 1.22, 30.81, 0.46, 0, 0.85, 0.85, 2.74, Math.PI * 0.5, 0, qHL);
+      drawCW(cw.overheadFly2, 1.22, 31.22, 0.46, 0, 1, 1, 1, 0, q1 * 14.0, qHL);
 
-      // Heavy hour-strike pull lever & physical Stop-Big-Ben locking pawl (unlocked in HK mode)
-      const activeStrikeGlow = isHK ? hkBellAnim.glow : bellAnim[4].glow;
-      const strikeLocked = !isHK && bigBenStopped;
-      const sLift = (activeStrikeGlow > 0.05 && !strikeLocked) ? -activeStrikeGlow * 0.24 : 0;
-      drawCW(cw.leverArm, 1.52, 29.02, 0.34, Math.PI + sLift, 1.05, 1.25, 1.2, 0, 0, activeStrikeGlow * 0.45);
-      drawCW(cw.leverArm, 1.50, 29.38, 0.20, clockworkState.strikePawlAngle, 0.62, 0.95, 1.0, 0, 0, strikeLocked ? 0.30 : 0.0);
+      // Quarter warning / count-wheel locking detent lever (pivots near center 4-lobe cam -> right quarter count wheel)
+      const qDetentAngle = qRunning ? 0.14 : -0.02;
+      drawCW(cw.lockingLever, 0.52, 29.08, 0.56, qDetentAngle, 1.02, 1.0, 1.0, 0, 0, qRunning ? 0.32 : 0.0);
+
+      // 5 forged-iron Quarter-Bell lifting levers & live animated pull-wires straight up to Link Room floor ferrules
+      for (let k = 0; k < 5; k++) {
+        const ls = LINK_SPECS[k];
+        const pull01 = Math.max(0, Math.min(1.2, (hammerAnim[k].liftAngle - 0.055) / 0.225));
+        const leverAng = -pull01 * 0.26;
+        const lGlow = Math.max(bellAnim[ls.bellId].glow * 0.45, pull01 * 0.35);
+        drawCW(cw.hammerLiftLever, ls.inX, 29.04, -0.75, leverAng, 1.0, 0.92, 0.90, 0, -Math.PI * 0.5, lGlow);
+        const wireBotY = 29.04 - 0.41 * Math.sin(pull01 * 0.26);
+        drawCW(cw.linkWireUnit, ls.inX, wireBotY, ls.inZ, 0, 1.0, 32.16 - wireBotY, 1.0, 0, 0, lGlow * 0.75);
+      }
 
       // --- 4. Interactive Hanging Drive Weights & Dynamic Payout Cables (London Big Ben Clock Room) ---
-      if (!isHK) {
-        for (let wi = 0; wi < clockWeights.length; wi++) {
-          const w = clockWeights[wi];
-          const wHL = Math.max(w.glow * 0.65, hoveredWeight === wi ? 0.38 : 0.0);
-          drawCW(cw.driveWeight, w.x, w.y, w.z, 0, 1, 1, 1, 0, 0, wHL);
-          const cableTopY = 28.48;
-          const cableBotY = w.y + 0.24;
-          const cableLen = Math.max(0.05, cableTopY - cableBotY);
-          drawCW(cw.weightCable, w.x, cableTopY, w.z, 0, 1, cableLen, 1, 0, 0, wHL * 0.25);
-        }
+      for (let wi = 0; wi < clockWeights.length; wi++) {
+        const w = clockWeights[wi];
+        const wHL = Math.max(w.glow * 0.65, hoveredWeight === wi ? 0.38 : 0.0);
+        drawCW(cw.driveWeight, w.x, w.y, w.z, 0, 1, 1, 1, 0, 0, wHL);
+        const cableTopY = 28.48;
+        const cableBotY = w.y + 0.24;
+        const cableLen = Math.max(0.05, cableTopY - cableBotY);
+        drawCW(cw.weightCable, w.x, cableTopY, w.z, 0, 1, cableLen, 1, 0, 0, wHL * 0.25);
       }
 
       clockworkState.gearDrawCount = draws;
+    }
+
+    function renderLinkRoom() {
+      const cw = scene.clockwork;
+      let draws = 0;
+      const drawLR = (mesh, x, y, z, rz = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, hl = 0) => {
+        Mat4.identity(modelMat);
+        Mat4.translate(modelMat, x, y, z);
+        if (ry) Mat4.rotateY(modelMat, ry);
+        if (rx) Mat4.rotateX(modelMat, rx);
+        if (rz) Mat4.rotateZ(modelMat, rz);
+        if (sx !== 1 || sy !== 1 || sz !== 1) Mat4.scale(modelMat, sx, sy, sz);
+        drawStandardMesh(scene.mainProg, mesh, modelMat, [1.0, 0.82, 0.42], hl, mainLocs);
+        draws++;
+      };
+      // Helper to span a unit +Y cylinder mesh from exact world point A to world point B
+      const drawSpanY = (mesh, ax, ay, az, bx, by, bz, rScale, hl) => {
+        const dx = bx - ax, dy = by - ay, dz = bz - az;
+        const len = Math.max(0.02, Math.hypot(dx, dy, dz));
+        const hLen = Math.hypot(dx, dz);
+        const yaw = hLen > 1e-4 ? -Math.atan2(dz, dx) : 0;
+        const tiltZ = -Math.atan2(hLen, dy);
+        drawLR(mesh, ax, ay, az, tiltZ, rScale, len, rScale, 0, yaw, hl);
+      };
+
+      // Static Link Room chamber, floor bearing bars, access door, pedestals, guard cage & lamps
+      Mat4.identity(modelMat);
+      drawStandardMesh(scene.mainProg, scene.linkRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+      draws++;
+
+      const A = LINK_ARM_LEN;
+      for (let i = 0; i < LINK_SPECS.length; i++) {
+        const ls = LINK_SPECS[i];
+        const h = hammerAnim[i];
+        const pull01 = Math.max(0, Math.min(1.2, (h.liftAngle - 0.055) / 0.225));
+        const theta = pull01 * 0.44;
+        const ct = Math.cos(theta), st = Math.sin(theta);
+        const hl = Math.max(
+          bellAnim[ls.bellId].glow * 0.65,
+          bellAnim[ls.bellId].cueGlow * 0.55,
+          h.phase === 'lift' ? 0.42 : 0,
+          hoveredLinkIdx === i ? 0.48 : 0
+        );
+
+        // 1) Inboard 90° L-crank (Arm 1 along -U swings DOWN by theta, Arm 2 along +Y pulls -U)
+        drawLR(cw.linkCrankL, ls.inPivot[0], ls.yPivotIn, ls.inPivot[1], theta, 1, 1, 1, 0, -ls.az, hl);
+
+        // 2) Lower vertical pull-wire pinned from Clock Room floor ferrule up to animated Inboard Arm-1 tip
+        const p0x = ls.inPivot[0] - ls.ux * A * ct;
+        const p0y = ls.yPivotIn - A * st;
+        const p0z = ls.inPivot[1] - ls.uz * A * ct;
+        drawSpanY(cw.linkWireUnit, ls.inX, LINK_FLOOR_Y, ls.inZ, p0x, p0y, p0z, 1.0, hl * 0.75);
+
+        // 3) Outboard 90° L-crank (rotateZ(PI - theta) maps -X -> (+U,-Y) and +Y -> (-U,-Y))
+        drawLR(cw.linkCrankL, ls.outPivot[0], ls.yPivotOut, ls.outPivot[1], Math.PI - theta, 1, 1, 1, 0, -ls.az, hl);
+
+        // 4) Horizontal connecting rod & central brass turnbuckle bridging Inboard Arm-2 tip (P1) to Outboard Arm-2 tip (P2)
+        const p1x = ls.inPivot[0] - ls.ux * A * st;
+        const p1y = ls.yPivotIn + A * ct;
+        const p1z = ls.inPivot[1] - ls.uz * A * st;
+        const p2x = ls.outPivot[0] - ls.ux * A * st;
+        const p2y = ls.yPivotOut - A * ct;
+        const p2z = ls.outPivot[1] - ls.uz * A * st;
+        const rdx = p2x - p1x, rdy = p2y - p1y, rdz = p2z - p1z;
+        const rHoriz = Math.hypot(rdx, rdz);
+        const rLen = Math.max(0.05, Math.hypot(rHoriz, rdy));
+        const rYaw = -Math.atan2(rdz, rdx);
+        const rPitch = Math.atan2(rdy, rHoriz);
+        drawLR(cw.linkRodUnit, p1x, p1y, p1z, rPitch, rLen, 1, 1, 0, rYaw, hl * 0.85);
+        drawLR(cw.linkTurnbuckle, (p1x + p2x) * 0.5, (p1y + p2y) * 0.5, (p1z + p2z) * 0.5, rPitch, 1, 1, 1, 0, rYaw, hl * 0.90);
+
+        // 5) Upper vertical steel pull-cable pinned from animated Outboard Arm-1 tip (P3) up to Belfry floor ferrule
+        const p3x = ls.outPivot[0] + ls.ux * A * ct;
+        const p3y = ls.yPivotOut - A * st;
+        const p3z = ls.outPivot[1] + ls.uz * A * ct;
+        drawSpanY(cw.linkWireUnit, p3x, p3y, p3z, ls.outX, LINK_CEIL_Y, ls.outZ, 1.0, hl * 0.75);
+      }
+
+      // 6) Big Ben Direct Vertical Cable (NO bell crank!) + sliding brass turnbuckle + Stop-Big-Ben isolation latch
+      const [bbx, bbz] = BIGBEN_LINK_POS;
+      const bbH = hammerAnim[5];
+      const bbPull = Math.max(0, Math.min(1.2, (bbH.liftAngle - 0.055) / 0.305));
+      const bbHL = Math.max(
+        bellAnim[4].glow * 0.65,
+        bellAnim[4].cueGlow * 0.55,
+        bbH.phase === 'lift' ? 0.42 : 0,
+        hoveredLinkIdx === 5 ? 0.48 : 0
+      );
+      drawLR(cw.bigBenCableUnit, bbx, LINK_FLOOR_Y, bbz, 0, 1, LINK_CEIL_Y - LINK_FLOOR_Y, 1, 0, 0, bbHL * 0.8);
+      drawLR(cw.linkTurnbuckle, bbx, 32.92 - bbPull * 0.22, bbz, Math.PI * 0.5, 1.35, 1.35, 1.35, 0, 0, bbHL * 0.95);
+      const lockAng = bigBenStopped ? 0.0 : -1.05;
+      drawLR(cw.bbLockCollar, bbx - 0.14, 32.35, bbz, 0, 1, 1, 1, 0, lockAng, bigBenStopped ? 0.36 : 0.0);
+
+      // 7) Spinning top fly-arbor shaft caps emerging through the Link Room floor bearing bars
+      drawLR(cw.flyCapSpinner, -1.22, 32.38, 0.46, 0, 1, 1, 1, 0, clockworkState.strikeTrainAngle * 14.0, Math.min(0.20, clockworkState.strikeTrainSpeed * 0.08));
+      drawLR(cw.flyCapSpinner,  1.22, 32.38, 0.46, 0, 1, 1, 1, 0, clockworkState.quarterTrainAngle * 14.0, Math.min(0.20, clockworkState.quarterTrainSpeed * 0.08));
+
+      linkRoomDrawCount = draws;
     }
 
     let prevTime = performance.now();
@@ -11319,9 +12204,10 @@
             const recGrav = isBig ? -9.5 : -13.0;
             h.liftVel += recGrav * rawDt;
             h.liftAngle += h.liftVel * rawDt;
-            if (h.queuedStrikes > 0 && h.liftAngle <= 0.08 && h.liftVel <= 0) {
+            if (h.queuedStrikes > 0 && (!isBig || h.nextLiftDelay <= 0) && h.liftAngle <= 0.08 && h.liftVel <= 0) {
               h.queuedStrikes--;
               beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+              if (isBig) updateBigBenButtonLabel();
             } else if (cock > 0.065 && h.liftVel <= 0.4) {
               h.phase = 'idle';
               h.liftVel = 0;
@@ -11338,8 +12224,15 @@
             }
           } else {
             if (h.queuedStrikes > 0) {
-              h.queuedStrikes--;
-              beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+              if (isBig && h.nextLiftDelay > 0) {
+                h.nextLiftDelay = Math.max(0, h.nextLiftDelay - rawDt);
+                h.liftAngle += (0.055 - h.liftAngle) * (1 - Math.exp(-6.5 * rawDt));
+                h.liftVel = 0;
+              } else {
+                h.queuedStrikes--;
+                beginManualHammerLift(h, HAMMER_SPECS[idx].bellId, h.pendingHammerSlot);
+                if (isBig) updateBigBenButtonLabel();
+              }
             } else {
               const target = cock > 0.055 ? cock : 0.055;
               const rate = target > h.liftAngle ? 5.5 : 8.0;
@@ -11468,12 +12361,19 @@
       Mat4.identity(modelMat);
       drawStandardMesh(scene.mainProg, isHK ? scene.hkStaticMesh : scene.staticMesh, modelMat, [0,0,0], 0.0, mainLocs);
 
-      // Compute clock-room cutaway state first
+      // Compute clock-room & link-room cutaway states first (mutually exclusive)
       const clkCenterY = isHK ? 23.6 : 29.55;
       const belfCenterY = isHK ? 30.25 : 35.25;
+      const linkRoomCamDist = Math.hypot(camX, camY - 32.90, camZ);
+      linkRoomOpen = !isHK && (
+        (activePreset === 'linkroom' && linkRoomCamDist < 14.5) ||
+        (linkRoomCamDist < 8.6 && camY > 31.85 && camY < 33.95)
+      );
       const clockRoomCamDist = Math.hypot(camX, camY - clkCenterY, camZ);
-      clockRoomOpen = (activePreset === 'gears' && clockRoomCamDist < 16.5) ||
-        (isHK ? (clockRoomCamDist < 8.5 && camY > 20.5 && camY < 27.0) : (clockRoomCamDist < 9.5 && camY > 25.5 && camY < 33.7));
+      clockRoomOpen = !linkRoomOpen && (
+        (activePreset === 'gears' && clockRoomCamDist < 16.5) ||
+        (isHK ? (clockRoomCamDist < 8.5 && camY > 20.5 && camY < 27.0) : (clockRoomCamDist < 9.5 && camY > 25.5 && camY < 32.15))
+      );
 
       const lenXZ = Math.hypot(camX, camZ) || 1;
       const cxDir = camX / lenXZ;
@@ -11483,7 +12383,7 @@
       const belfryCamDist = Math.hypot(camX, camY - belfCenterY, camZ);
       belfryViewOpen = isHK
         ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 14.5) || belfryCamDist < 10.5))
-        : (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5));
+        : (!clockRoomOpen && !linkRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5));
       visibleBelfryScreens = 0;
       if (!isHK) {
         for (let i = 0; i < scene.belfryScreenMeshes.length; i++) {
@@ -11508,6 +12408,20 @@
           Mat4.identity(modelMat);
           drawStandardMesh(scene.mainProg, w.mesh, modelMat, [0, 0, 0], 0.0, mainLocs);
           visibleClockWalls++;
+        }
+      }
+
+      // 4 cutaway Link Room gallery frieze walls (London only, y = 32.22 .. 33.52)
+      visibleLinkWalls = 0;
+      if (!isHK) {
+        for (let f = 0; f < scene.linkWallMeshes.length; f++) {
+          const w = scene.linkWallMeshes[f];
+          const vis = !linkRoomOpen || (w.normal[0] * cxDir + w.normal[2] * czDir <= 0.28);
+          if (vis) {
+            Mat4.identity(modelMat);
+            drawStandardMesh(scene.mainProg, w.mesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+            visibleLinkWalls++;
+          }
         }
       }
 
@@ -11922,6 +12836,12 @@
         renderClockwork(clockFaceVisible, minuteAngle, hourAngle, isHK);
       } else {
         clockworkState.gearDrawCount = 0;
+      }
+
+      if (linkRoomOpen && !isHK) {
+        renderLinkRoom();
+      } else {
+        linkRoomDrawCount = 0;
       }
 
       const dialY = isHK ? 23.6 : 30.2;

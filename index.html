@@ -5028,41 +5028,69 @@
         const lyGirder = 39.24 - oy;
         const lyFloor = 34.62 - oy;
 
+        const isBB = spec.bellId === 4;
+        const bbSteel = [0.46, 0.49, 0.52];
+        const bbSteelDk = [0.32, 0.35, 0.39];
+        const bbBolt = [0.56, 0.59, 0.63];
+
         // a) Top Crown Pivot Yoke bolted directly above bell crown
-        sb.setSurface(0, 0.34);
+        sb.setSurface(0, isBB ? 0.52 : 0.34);
         [-0.068 * R, 0.068 * R].forEach((czOff) => {
-          addAzBox(ox, oy, oz, 0, 0.03 * R, czOff, 0.22 * R, 0.20 * R, 0.036 * R, az, ironRib, 0.80);
-          if (spec.bellId !== 4 && lyGirder > 0.04) {
+          addAzBox(ox, oy, oz, 0, 0.03 * R, czOff, 0.22 * R, 0.20 * R, 0.036 * R, az, isBB ? bbSteelDk : ironRib, isBB ? 0.26 : 0.80);
+          if (!isBB && lyGirder > 0.04) {
             addAzBox(ox, oy, oz, 0, lyGirder * 0.5, czOff, 0.16 * R, lyGirder + 0.06, 0.032 * R, az, ironDark, 0.78);
           }
         });
-        if (spec.bellId !== 4 && lyGirder > 0.04) {
+        if (!isBB && lyGirder > 0.04) {
           addAzBox(ox, oy, oz, 0, lyGirder, 0, 0.28 * R, 0.07, 0.24 * R, az, ironRib, 0.80);
         }
-        addAzBox(ox, oy, oz, 0, 0, 0, 0.055 * R, 0.055 * R, 0.21 * R, az, boltBright, 0.88);
+        addAzBox(ox, oy, oz, 0, 0, 0, 0.055 * R, 0.055 * R, 0.21 * R, az, isBB ? bbBolt : boltBright, isBB ? 0.42 : 0.88);
+        if (isBB) {
+          sb.setSurface(0, 0.24);
+          addAzBox(ox, oy, oz, 0, 0, -0.095 * R, 0.072 * R, 0.072 * R, 0.022 * R, az, brassCol, 0.86);
+          addAzBox(ox, oy, oz, 0, 0,  0.095 * R, 0.072 * R, 0.072 * R, 0.022 * R, az, brassCol, 0.86);
+        }
 
         // b) Stationary Diagonal Twin-Rod Check Stirrup (slotted cheek bars, 4-bolt gusset, 2 suspension tie-rods)
-        sb.setSurface(0, 0.30);
+        sb.setSurface(0, isBB ? 0.52 : 0.30);
         [-0.058 * R, 0.058 * R].forEach((czOff) => {
-          addAzBeam(ox, oy, oz, 0.64 * R, -1.42 * R, 1.28 * R, -0.98 * R, czOff, 0.135 * R, 0.034 * R, az, armSteel, 0.78, 0.0);
+          addAzBeam(ox, oy, oz, 0.64 * R, -1.42 * R, 1.28 * R, -0.98 * R, czOff, 0.135 * R, 0.034 * R, az, isBB ? bbSteel : armSteel, isBB ? 0.24 : 0.78, 0.0);
         });
         // Blunt inner stirrup tip & raised 4-bolt rectangular gusset yoke
-        addAzBeam(ox, oy, oz, 0.61 * R, -1.44 * R, 0.68 * R, -1.39 * R, 0, 0.14 * R, 0.15 * R, az, spliceSteel, 0.80, 0.01);
-        addAzBeam(ox, oy, oz, 1.15 * R, -1.07 * R, 1.38 * R, -0.91 * R, 0, 0.175 * R, 0.16 * R, az, spliceSteel, 0.80, 0.0);
+        addAzBeam(ox, oy, oz, 0.61 * R, -1.44 * R, isBB ? 0.69 * R : 0.68 * R, isBB ? -1.38 * R : -1.39 * R, 0, 0.14 * R, 0.15 * R, az, isBB ? bbSteelDk : spliceSteel, isBB ? 0.26 : 0.80, 0.01);
+        if (isBB) {
+          addAzBeam(ox, oy, oz, 0.60 * R, -1.45 * R, 0.635 * R, -1.425 * R, 0, 0.162 * R, 0.168 * R, az, bbSteel, 0.24, 0.0);
+          sb.setSurface(0, 0.38);
+          [0.22, 0.46, 0.72, 0.88].forEach((t) => {
+            const bx = (0.64 + 0.64 * t) * R;
+            const by = (-1.42 + 0.44 * t) * R;
+            [-0.034 * R, 0.034 * R].forEach((nOff) => {
+              const rx = bx + nOff * (-0.567);
+              const ry = by + nOff * 0.824;
+              [-0.078 * R, 0.078 * R].forEach((bzOff) => {
+                addAzBox(ox, oy, oz, rx, ry, bzOff, 0.026 * R, 0.026 * R, 0.018 * R, az, bbBolt, 0.42);
+              });
+            });
+          });
+          sb.setSurface(0, 0.52);
+        }
+        addAzBeam(ox, oy, oz, (isBB ? 1.14 : 1.15) * R, (isBB ? -1.08 : -1.07) * R, 1.38 * R, -0.91 * R, 0, 0.175 * R, 0.16 * R, az, isBB ? bbSteelDk : spliceSteel, isBB ? 0.26 : 0.80, 0.0);
+        if (isBB) sb.setSurface(0, 0.38);
         [[-0.03, 0.03], [0.03, 0.03], [-0.03, -0.03], [0.03, -0.03]].forEach(([dx, dy]) => {
           [-0.086 * R, 0.086 * R].forEach((bzOff) => {
-            addAzBox(ox, oy, oz, (1.265 + dx) * R, (-0.99 + dy) * R, bzOff, 0.032 * R, 0.032 * R, 0.022 * R, az, boltBright, 0.88);
+            addAzBox(ox, oy, oz, (1.265 + dx) * R, (-0.99 + dy) * R, bzOff, 0.032 * R, 0.032 * R, 0.022 * R, az, isBB ? bbBolt : boltBright, isBB ? 0.42 : 0.88);
           });
         });
 
         // Two slender diagonal suspension tie-rods up-outward to overhead girder anchor
-        addAzBeam(ox, oy, oz, 1.32 * R, -0.89 * R, spec.anchorOut, lyGirder + 0.02, 0, 0.032 * R, 0.040 * R, az, armSteel, 0.82, 0.02);
-        addAzBeam(ox, oy, oz, 1.36 * R, -1.00 * R, spec.anchorOut, lyGirder - 0.05, 0, 0.032 * R, 0.040 * R, az, armSteel, 0.82, 0.02);
-        addAzBox(ox, oy, oz, spec.anchorOut, lyGirder, 0, 0.24 * R, 0.08, 0.24 * R, az, ironRib, 0.80);
+        sb.setSurface(0, isBB ? 0.52 : 0.30);
+        addAzBeam(ox, oy, oz, 1.32 * R, -0.89 * R, spec.anchorOut, lyGirder + 0.02, 0, 0.032 * R, 0.040 * R, az, isBB ? bbSteelDk : armSteel, isBB ? 0.28 : 0.82, 0.02);
+        addAzBeam(ox, oy, oz, 1.36 * R, -1.00 * R, spec.anchorOut, lyGirder - 0.05, 0, 0.032 * R, 0.040 * R, az, isBB ? bbSteelDk : armSteel, isBB ? 0.28 : 0.82, 0.02);
+        addAzBox(ox, oy, oz, spec.anchorOut, lyGirder, 0, 0.24 * R, 0.08, 0.24 * R, az, isBB ? bbSteelDk : ironRib, isBB ? 0.26 : 0.80);
 
         const axW = ox + spec.dirX * spec.anchorOut;
         const azW = oz + spec.dirZ * spec.anchorOut;
-        if (spec.bellId !== 4) addOverheadTie(axW, azW);
+        if (!isBB) addOverheadTie(axW, azW);
 
         // c) Stationary Brass Turning Sheave & Floor Guide Ferrule
         const [sx, sy] = spec.sheaveLocal;
@@ -6289,54 +6317,183 @@
         addTiltZBox(mb, (x0 + x1) * 0.5, (y0 + y1) * 0.5, zOff, len, thickY, depthZ, Math.atan2(dy, dx), col, met, 0);
       };
 
-      // 1) Top-Pivoted Curved Swan-Neck Pendulum Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
+      // 1) Big Ben Centre Bell Top-Pivoted Swan-Neck Pendulum Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
       const hlb = new MeshBuilder();
       const steelBright = boltBright;
       const headDark = [0.13, 0.14, 0.17];
       const leverRib = [0.30, 0.33, 0.37];
       const brassPin = brassCol;
 
-      // Top crown pivot axle shaft, hub & brass bearing collars
-      hlb.setSurface(0, 0.30);
-      hlb.addBox(0, 0, 0, 0.060, 0.060, 0.19, steelBright, 0.88, 0);
-      hlb.addBox(0, 0, 0, 0.145, 0.145, 0.075, spliceSteel, 0.82, 0);
-      hlb.setSurface(0, 0.22);
-      hlb.addBox(0, 0, -0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
-      hlb.addBox(0, 0,  0.048, 0.115, 0.115, 0.020, brassPin, 0.88, 0);
+      // Authentic matte Westminster enamel & weathered charcoal cast-iron palette (zero blue-sky glare)
+      const bbArmCol = [0.47, 0.50, 0.53];
+      const bbFlangeCol = [0.39, 0.42, 0.46];
+      const bbSpliceCol = [0.41, 0.44, 0.48];
+      const bbHeadDark = [0.19, 0.20, 0.23];
+      const bbHeadBevel = [0.25, 0.27, 0.30];
+      const bbBoltSteel = [0.50, 0.53, 0.57];
 
-      // 7-segment curved light-grey swan-neck arm arching from crown pivot down along bell waist
-      hlb.setSurface(0, 0.28);
-      const armPts = [
-        [0.00, 0.00], [0.16, 0.08], [0.35, 0.04], [0.48, -0.15],
-        [0.55, -0.52], [0.64, -0.92], [0.80, -1.24], [0.99, -1.56]
+      // Detailed cylindrical crown pivot axle, forged hub boss & twin machined brass bearing collars
+      hlb.setSurface(0, 0.36);
+      hlb.addAxisCylinder(0, 0, -0.098, 0, 0, 0.098, 0.032, 12, bbBoltSteel, 0.55, 0);
+      hlb.setSurface(0, 0.50);
+      hlb.addAxisCylinder(0, 0, -0.038, 0, 0, 0.038, 0.078, 16, bbSpliceCol, 0.26, 0);
+      hlb.setSurface(0, 0.24);
+      hlb.addAxisCylinder(0, 0, -0.056, 0, 0, -0.038, 0.064, 16, brassPin, 0.86, 0);
+      hlb.addAxisCylinder(0, 0,  0.038, 0, 0,  0.056, 0.064, 16, brassPin, 0.86, 0);
+
+      // Silky-smooth 22-segment Catmull-Rom curved swan-neck arch with raised forged edge flanges
+      const sampleSpline = (ctrl, count) => {
+        const n = ctrl.length;
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          const u = (i / (count - 1)) * (n - 1);
+          const seg = Math.min(n - 2, Math.floor(u));
+          const t = u - seg;
+          const t2 = t * t, t3 = t2 * t;
+          const p0 = ctrl[Math.max(0, seg - 1)];
+          const p1 = ctrl[seg];
+          const p2 = ctrl[seg + 1];
+          const p3 = ctrl[Math.min(n - 1, seg + 2)];
+          const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+          const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+          out.push([x, y]);
+        }
+        return out;
+      };
+      const bbCtrlPts = [
+        [0.00, 0.00], [0.16, 0.08], [0.34, 0.04], [0.47, -0.14],
+        [0.53, -0.48], [0.60, -0.84], [0.72, -1.16], [0.86, -1.40], [0.97, -1.55]
       ];
-      for (let i = 0; i < armPts.length - 1; i++) {
-        addXYBeam(hlb, armPts[i][0], armPts[i][1], armPts[i+1][0], armPts[i+1][1], 0, 0.115 - i * 0.002, 0.052, armSteel, 0.80, 0.032);
+      const bbArmPts = sampleSpline(bbCtrlPts, 22);
+      for (let i = 0; i < bbArmPts.length - 1; i++) {
+        const [x0, y0] = bbArmPts[i];
+        const [x1, y1] = bbArmPts[i + 1];
+        const f = i / (bbArmPts.length - 2);
+        const thick = 0.122 - 0.024 * f;
+        const dx = x1 - x0, dy = y1 - y0;
+        const dl = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dl, ny = dx / dl;
+        // Main matte grey forged web
+        hlb.setSurface(0, 0.52);
+        addXYBeam(hlb, x0, y0, x1, y1, 0, thick, 0.046, bbArmCol, 0.24, 0.016);
+        // Raised outer & inner chamfered arch flanges
+        hlb.setSurface(0, 0.54);
+        const fOff = thick * 0.44;
+        addXYBeam(hlb, x0 + nx * fOff, y0 + ny * fOff, x1 + nx * fOff, y1 + ny * fOff, 0, 0.020, 0.058, bbFlangeCol, 0.26, 0.016);
+        addXYBeam(hlb, x0 - nx * fOff, y0 - ny * fOff, x1 - nx * fOff, y1 - ny * fOff, 0, 0.020, 0.058, bbFlangeCol, 0.26, 0.016);
       }
 
-      // 4-bolt rectangular lap splice plate on lower curved leg
-      addXYBeam(hlb, 0.65, -0.94, 0.79, -1.22, 0, 0.135, 0.072, spliceSteel, 0.82, 0.0);
-      [[-0.025, 0.045], [0.025, 0.065], [-0.025, -0.055], [0.025, -0.035]].forEach(([dx, dy]) => {
-        [-0.042, 0.042].forEach((bz) => {
-          hlb.addBox(0.72 + dx, -1.08 + dy, bz, 0.028, 0.028, 0.018, steelBright, 0.88, 0);
-        });
-      });
+      // Curved lower laminated splice cheek straps & 5 cross-rivets along segments 12..17
+      for (let i = 12; i <= 17; i++) {
+        const [x0, y0] = bbArmPts[i];
+        const [x1, y1] = bbArmPts[i + 1];
+        hlb.setSurface(0, 0.50);
+        addXYBeam(hlb, x0, y0, x1, y1, -0.034, 0.118, 0.016, bbSpliceCol, 0.26, 0.014);
+        addXYBeam(hlb, x0, y0, x1, y1,  0.034, 0.118, 0.016, bbSpliceCol, 0.26, 0.014);
+        if (i < 17) {
+          hlb.setSurface(0, 0.36);
+          hlb.addAxisCylinder(x1, y1, -0.048, x1, y1, 0.048, 0.015, 8, bbBoltSteel, 0.44, 0);
+        }
+      }
 
-      // Heavy dark cast-iron anvil-block hammer head, twin cheek straps, 2 large clamp bolts & lower lug
-      hlb.setSurface(0, 0.38);
-      addTiltZBox(hlb, 1.01, -1.68, 0, 0.36, 0.23, 0.23, -0.38, headDark, 0.80);
-      addTiltZBox(hlb, 0.835, -1.62, 0, 0.065, 0.175, 0.18, -0.38, [0.34, 0.37, 0.41], 0.88); // striking face boss
-      hlb.setSurface(0, 0.30);
-      [-0.128, 0.128].forEach((czOff) => {
-        addXYBeam(hlb, 0.94, -1.48, 1.06, -1.72, czOff, 0.13, 0.032, spliceSteel, 0.82, 0.02);
-        hlb.addBox(0.97, -1.55, czOff * 1.14, 0.055, 0.055, 0.030, steelBright, 0.88, 0);
-        hlb.addBox(1.03, -1.67, czOff * 1.14, 0.055, 0.055, 0.030, steelBright, 0.88, 0);
+      // Inner bell-side parallel curved steel tension/guide rod + brackets & turnbuckle collar
+      const bbRodPts = [[0.46, -0.58], [0.51, -0.88], [0.60, -1.14], [0.71, -1.34]];
+      hlb.setSurface(0, 0.42);
+      for (let i = 0; i < bbRodPts.length - 1; i++) {
+        hlb.addAxisCylinder(bbRodPts[i][0], bbRodPts[i][1], 0, bbRodPts[i + 1][0], bbRodPts[i + 1][1], 0, 0.016, 8, bbBoltSteel, 0.38, 0);
+      }
+      hlb.setSurface(0, 0.50);
+      addXYBeam(hlb, 0.46, -0.58, 0.56, -0.56, 0, 0.032, 0.044, bbSpliceCol, 0.28, 0.0);
+      addXYBeam(hlb, 0.71, -1.34, 0.80, -1.29, 0, 0.034, 0.046, bbSpliceCol, 0.28, 0.0);
+      hlb.setSurface(0, 0.36);
+      hlb.addAxisCylinder(0.695, -1.312, 0, 0.720, -1.358, 0, 0.026, 6, bbBoltSteel, 0.44, 0);
+
+      // Authentic heavy beveled cast-iron 200 kg hammer head block angled perpendicular to Big Ben soundbow
+      const hx = 1.020, hy = -1.640, hTilt = 0.60;
+      const cu = Math.cos(hTilt), su = Math.sin(hTilt);
+      const hPt = (lu, lv, lz) => [hx + lu * cu - lv * su, hy + lu * su + lv * cu, lz];
+      const hDir = (du, dv, dz) => [du * cu - dv * su, du * su + dv * cu, dz];
+      const addHBox = (lu, lv, lz, wu, hv, dz, col, met) => {
+        const p = hPt(lu, lv, lz);
+        addTiltZBox(hlb, p[0], p[1], p[2], wu, hv, dz, hTilt, col, met, 0);
+      };
+
+      // Extruded 8-corner chamfered octagonal cast-iron main block with beveled +/-Z rims
+      const octVerts = [
+        [-0.165, -0.083], [-0.123, -0.125], [0.123, -0.125], [0.165, -0.083],
+        [ 0.165,  0.083], [ 0.123,  0.125], [-0.123, 0.125], [-0.165, 0.083]
+      ];
+      const octInner = octVerts.map(([u, v]) => {
+        const l = Math.hypot(u, v) || 1;
+        const s = (l - 0.016) / l;
+        return [u * s, v * s];
       });
-      // Outer-lower projecting lug/ear + clevis lug behind neck for pull-cable
-      addTiltZBox(hlb, 1.21, -1.73, 0, 0.11, 0.09, 0.10, -0.38, armSteel, 0.80);
-      hlb.addBox(0.94, -1.36, 0, 0.10, 0.075, 0.10, spliceSteel, 0.82, 0);
-      hlb.setSurface(0, 0.22);
-      hlb.addBox(0.96, -1.36, 0, 0.036, 0.036, 0.12, brassPin, 0.88, 0);
+      const zSide = 0.112, zCap = 0.126;
+      for (let i = 0; i < octVerts.length; i++) {
+        const j = (i + 1) % octVerts.length;
+        const [u0, v0] = octVerts[i], [u1, v1] = octVerts[j];
+        const [iu0, iv0] = octInner[i], [iu1, iv1] = octInner[j];
+        const du = u1 - u0, dv = v1 - v0;
+        const dl = Math.hypot(du, dv) || 1;
+        const nOutU = dv / dl, nOutV = -du / dl;
+        const nW = hDir(nOutU, nOutV, 0);
+
+        // Side wall (verified outward CCW)
+        hlb.setSurface(0, 0.62);
+        hlb.addQuad(hPt(u0, v0, -zSide), hPt(u1, v1, -zSide), hPt(u1, v1, zSide), hPt(u0, v0, zSide), nW[0], nW[1], nW[2], bbHeadDark, 0.22, 0);
+
+        // +Z chamfer rim bevel
+        const nBp = hDir(nOutU * 0.66, nOutV * 0.66, 0.75);
+        const lBp = Math.hypot(nBp[0], nBp[1], nBp[2]) || 1;
+        hlb.setSurface(0, 0.52);
+        hlb.addQuad(hPt(u0, v0, zSide), hPt(u1, v1, zSide), hPt(iu1, iv1, zCap), hPt(iu0, iv0, zCap), nBp[0] / lBp, nBp[1] / lBp, nBp[2] / lBp, bbHeadBevel, 0.26, 0);
+
+        // -Z chamfer rim bevel
+        const nBn = hDir(nOutU * 0.66, nOutV * 0.66, -0.75);
+        const lBn = Math.hypot(nBn[0], nBn[1], nBn[2]) || 1;
+        hlb.addQuad(hPt(u1, v1, -zSide), hPt(u0, v0, -zSide), hPt(iu0, iv0, -zCap), hPt(iu1, iv1, -zCap), nBn[0] / lBn, nBn[1] / lBn, nBn[2] / lBn, bbHeadBevel, 0.26, 0);
+      }
+      // Flat octagonal +/-Z cheek faces
+      hlb.setSurface(0, 0.62);
+      const cPos = hlb.addVertex(...hPt(0, 0,  zCap), 0, 0,  1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+      const cNeg = hlb.addVertex(...hPt(0, 0, -zCap), 0, 0, -1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+      for (let i = 0; i < octInner.length; i++) {
+        const j = (i + 1) % octInner.length;
+        const p0 = hlb.addVertex(...hPt(octInner[i][0], octInner[i][1], zCap), 0, 0, 1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+        const p1 = hlb.addVertex(...hPt(octInner[j][0], octInner[j][1], zCap), 0, 0, 1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+        hlb.idx.push(cPos, p0, p1);
+        const q0 = hlb.addVertex(...hPt(octInner[i][0], octInner[i][1], -zCap), 0, 0, -1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+        const q1 = hlb.addVertex(...hPt(octInner[j][0], octInner[j][1], -zCap), 0, 0, -1, bbHeadDark[0], bbHeadDark[1], bbHeadDark[2], 0.22, 0);
+        hlb.idx.push(cNeg, q1, q0);
+      }
+
+      // Hardened striking face boss (-u inner face kissing Big Ben soundbow at liftAngle = 0)
+      hlb.setSurface(0, 0.42);
+      addHBox(-0.172, 0, 0, 0.028, 0.165, 0.185, bbHeadBevel, 0.34);
+
+      // Forged neck socket collar, recessed dark cheek clamp plates, 2 heavy hex cross-bolts & lower counterweight ear
+      hlb.setSurface(0, 0.50);
+      addHBox(0.01, 0.132, 0, 0.125, 0.048, 0.175, bbSpliceCol, 0.26);
+      hlb.setSurface(0, 0.56);
+      addHBox(0.01, 0.01, -0.130, 0.11, 0.20, 0.016, [0.23, 0.24, 0.27], 0.26);
+      addHBox(0.01, 0.01,  0.130, 0.11, 0.20, 0.016, [0.23, 0.24, 0.27], 0.26);
+      hlb.setSurface(0, 0.36);
+      const b1a = hPt(0.01,  0.055, -0.155), b1b = hPt(0.01,  0.055, 0.155);
+      const b2a = hPt(0.01, -0.050, -0.155), b2b = hPt(0.01, -0.050, 0.155);
+      hlb.addAxisCylinder(b1a[0], b1a[1], b1a[2], b1b[0], b1b[1], b1b[2], 0.022, 6, bbBoltSteel, 0.42, 0);
+      hlb.addAxisCylinder(b2a[0], b2a[1], b2a[2], b2b[0], b2b[1], b2b[2], 0.022, 6, bbBoltSteel, 0.42, 0);
+      // Lower-outer cast-iron ear/tail counterweight boss & retaining bolt pin
+      hlb.setSurface(0, 0.58);
+      addHBox(0.175, -0.088, 0, 0.085, 0.078, 0.115, bbHeadDark, 0.24);
+      hlb.setSurface(0, 0.36);
+      const earA = hPt(0.185, -0.088, -0.072), earB = hPt(0.185, -0.088, 0.072);
+      hlb.addAxisCylinder(earA[0], earA[1], earA[2], earB[0], earB[1], earB[2], 0.016, 8, bbBoltSteel, 0.44, 0);
+
+      // Pull-cable clevis lug & cylindrical brass pin (preserves exact lugLocal0 [0.96, -1.36, 0])
+      hlb.setSurface(0, 0.48);
+      hlb.addBox(0.94, -1.36, 0, 0.10, 0.075, 0.10, bbSpliceCol, 0.28, 0);
+      hlb.setSurface(0, 0.24);
+      hlb.addAxisCylinder(0.96, -1.36, -0.062, 0.96, -1.36, 0.062, 0.020, 10, brassPin, 0.86, 0);
       const hammerLeverMesh = hlb.upload(gl);
 
       // 1a) Elizabeth Tower Quarter Bells Cylindrical Barrel Hammer Mesh (normalized R = 1.0, origin = top crown pivot)
@@ -6494,12 +6651,15 @@
 
       // 2) Vulcanized Rubber Rebound Buffer Pad (inside diagonal stirrup inner throat; +X pad thickness)
       const bpb = new MeshBuilder();
-      bpb.setSurface(0, 0.34);
-      bpb.addBox(0.012, 0, 0, 0.024, 0.145, 0.145, [0.40, 0.43, 0.47], 0.85, 0);
+      bpb.setSurface(0, 0.48);
+      bpb.addBox(0.012, 0, 0, 0.024, 0.148, 0.148, [0.34, 0.37, 0.40], 0.30, 0);
+      bpb.setSurface(0, 0.36);
+      [[-0.052, -0.052], [0.052, 0.052]].forEach(([by, bz]) => {
+        bpb.addAxisCylinder(0.000, by, bz, 0.032, by, bz, 0.014, 6, [0.50, 0.53, 0.57], 0.42, 0);
+      });
       bpb.setSurface(0, 0.92);
-      bpb.addBox(0.056, 0, 0, 0.068, 0.125, 0.125, [0.06, 0.065, 0.075], 0.02, 0);
-      bpb.setSurface(0, 0.88);
-      bpb.addBox(0.092, 0, 0, 0.010, 0.110, 0.110, [0.12, 0.13, 0.15], 0.05, 0);
+      bpb.addAxisCylinder(0.024, 0, 0, 0.090, 0, 0, 0.064, 16, [0.07, 0.075, 0.085], 0.02, 0);
+      bpb.addAxisCylinder(0.044, 0, 0, 0.070, 0, 0, 0.070, 16, [0.10, 0.105, 0.12], 0.03, 0);
       const bufferPadMesh = bpb.upload(gl);
 
       // 3) Plain Steel Cable Segment (unit height Y = 0 .. -1.0, hammer lug -> brass turning sheave)

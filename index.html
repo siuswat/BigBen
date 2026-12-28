@@ -2557,7 +2557,7 @@
         this.setSurface(6, 0.84);
         this.addCylinder(cx, yBase + 0.035, cz, pitW * 0.62, pitW * 0.66, 0.07, 8, curbCol);
         this.setSurface(0, 0.96);
-        this.addCylinder(cx, yBase + 0.045, cz, pitW * 0.48, pitW * 0.48, 0.06, 8, soilCol);
+        this.addCylinder(cx, yBase + 0.065, cz, pitW * 0.48, pitW * 0.48, 0.06, 8, soilCol);
         // Flared lower trunk + upper trunk
         const trunkH = height * 0.46;
         this.setSurface(0, 0.90);
@@ -2592,7 +2592,7 @@
         this.setSurface(6, 0.84);
         this.addCylinder(cx, yBase + 0.08, cz, 0.78, 0.82, 0.16, 6, curbCol);
         this.setSurface(0, 0.96);
-        this.addCylinder(cx, yBase + 0.10, cz, 0.58, 0.58, 0.12, 6, soilCol);
+        this.addCylinder(cx, yBase + 0.12, cz, 0.58, 0.58, 0.12, 6, soilCol);
 
         // Slender Royal Palm trunk + smooth green crownshaft
         const t1 = height * 0.46;
@@ -8426,7 +8426,7 @@
       hklb.addBox(18.5, 0.88, 11.4, 253.0, 1.88, 1.4, hkGranDark);
       hklb.setSurface(6);
       hklb.addBox(18.5, 1.62, -17.0, 253.0, 0.52, 58.0, hkPave);
-      hklb.addBox(18.5, 1.62, -92.0, 253.0, 0.52, 96.0, [0.52, 0.50, 0.48]); // deeper Kowloon slab
+      hklb.addBox(18.5, 1.62, -93.0, 253.0, 0.52, 94.0, [0.52, 0.50, 0.48]); // deeper Kowloon slab
       // Harbourfront promenade safety railing along Z = +11.6
       hklb.setSurface(0, 0.30);
       for (let rx = -102; rx <= 140; rx += 6.0) {
@@ -8700,8 +8700,8 @@
       // Bank of China Tower (X = +10, Z = +146, h = 78): stepped glass prisms + glowing white X-bracing & spires
       hkcb.setSurface(9);
       hkcb.addBox(10.0, 31.0, 146.0, 15.2, 58.0, 15.2, [0.30, 0.48, 0.68], 0.55, 0.44);
-      hkcb.addBox( 6.4, 58.0, 146.0,  8.0, 32.0, 15.0, [0.34, 0.54, 0.74], 0.55, 0.46);
-      hkcb.addBox(13.6, 48.0, 146.0,  8.0, 20.0, 15.0, [0.32, 0.52, 0.72], 0.55, 0.44);
+      hkcb.addBox( 6.5, 58.0, 146.0,  7.8, 32.0, 15.0, [0.34, 0.54, 0.74], 0.55, 0.46);
+      hkcb.addBox(13.5, 55.0, 146.0,  7.8, 20.0, 14.6, [0.32, 0.52, 0.72], 0.55, 0.44);
       // Glowing diagonal X-bracing ribs on harbour-facing facade
       hkcb.setSurface(0, 0.16);
       const bocWhite = [0.94, 0.97, 1.0];
@@ -8742,7 +8742,7 @@
         [ 92, 148, 16, 46, 15, [1.0, 0.76, 0.32]],   [112, 142, 16, 52, 16, [0.76, 0.42, 1.0]],
         [-94, 156, 18, 62, 16, [0.30, 0.78, 1.0]],   [-72, 158, 16, 40, 14, [1.0, 0.72, 0.30]],
         [-54, 158, 16, 52, 15, [0.95, 0.30, 0.52]],  [-22, 160, 16, 48, 14, [0.30, 0.95, 0.78]],
-        [  2, 160, 14, 44, 14, [1.0, 0.88, 0.42]],   [ 18, 158, 15, 62, 14, [0.40, 0.72, 1.0]],
+        [  2, 160, 14, 47, 14, [1.0, 0.88, 0.42]],   [ 18, 158, 15, 62, 14, [0.40, 0.72, 1.0]],
         [ 44, 158, 15, 54, 14, [0.98, 0.46, 0.26]],  [ 68, 160, 16, 48, 15, [0.28, 0.88, 0.95]],
         [ 86, 160, 16, 60, 15, [0.95, 0.36, 0.62]],  [106, 158, 16, 42, 14, [0.36, 0.96, 0.64]],
         [-38, 134, 12, 34, 12, [0.92, 0.94, 0.98]],  [ 80, 132, 12, 30, 12, [0.24, 0.84, 1.0]]

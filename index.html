@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Big Ben — 3D Westminster Belfry &amp; Bell Game</title>
   <meta name="description" content="Play Big Ben and the four Westminster Quarter Bells in an interactive 3D WebGL model of London's Elizabeth Tower with Free Play and Chime Challenge rhythm modes.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121824'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f4ebd4' stroke='%23e2b456' stroke-width='4'/%3E%3Cpath d='M32 32V17M32 32l10 6' stroke='%2315181f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -42,7 +42,13 @@
       font-size: 14px;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
       user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .app-shell {
@@ -105,6 +111,11 @@
     button, select, input {
       font: inherit;
       color: inherit;
+      touch-action: manipulation;
+    }
+
+    .hud-top, .bell-console, .clock-popover, dialog {
+      touch-action: manipulation;
     }
 
     /* Top HUD Bar */
@@ -296,17 +307,19 @@
     }
 
     .clock-num-in {
-      width: 48px;
+      width: 50px;
       min-block-size: 36px;
       padding: 4px 4px;
       border-radius: 7px;
       border: 1px solid var(--border-brass);
       background: rgba(9, 13, 20, 0.85);
       color: var(--ivory);
-      font-size: 1rem;
+      font-size: 16px;
       font-weight: 700;
       text-align: center;
       font-variant-numeric: tabular-nums;
+      -webkit-user-select: text;
+      user-select: text;
       -moz-appearance: textfield;
     }
 
@@ -528,7 +541,7 @@
       border: 1px solid var(--border-brass);
       background: var(--slate-solid);
       color: var(--ivory);
-      font-size: 0.84rem;
+      font-size: 16px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -11349,6 +11362,33 @@
         : 'Entered Elizabeth Tower clock room — inspect the Great Clock gears');
     }
 
+    // Prevent iPadOS / iOS Safari browser page zoom (pinch gestures, multi-touch over HUD, double-tap, trackpad pinch)
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => {
+        e.preventDefault();
+      }, { passive: false });
+    });
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+    let lastTouchEndAt = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = performance.now();
+      const target = e.target;
+      const isInteractive = target && typeof target.closest === 'function'
+        && target.closest('button:not(:disabled), a, input, select, textarea, label');
+      if (!isInteractive && e.touches.length === 0 && now - lastTouchEndAt <= 320) {
+        e.preventDefault();
+      }
+      lastTouchEndAt = now;
+    }, { passive: false });
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+
     // Pointer Drag / Pinch / Click Handling
     const pointers = new Map();
     let dragStart = null;
@@ -11769,6 +11809,10 @@
     };
 
     window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_' || e.key === '0')) {
+        e.preventDefault();
+        return;
+      }
       if (e.key === 'Escape' && !clockPopoverEl.hidden) {
         setClockPopoverOpen(false);
         clockBtnEl.focus();

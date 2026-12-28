@@ -4904,7 +4904,7 @@
       sb.setSurface(1);
       // Hollow clock stage (4 cutaway walls live in dynamic clockWallMeshes)
       sb.addBox(0, 26.48, 0, 6.38, 0.28, 6.38, stone);
-      sb.addBox(0, 33.64, 0, 6.38, 0.28, 6.38, stone);
+      sb.addBox(0, 33.62, 0, 6.38, 0.24, 6.38, stone);
       [[-2.88,-2.88],[2.88,-2.88],[-2.88,2.88],[2.88,2.88]].forEach(([cx, cz]) => {
         sb.addBox(cx, 30.02, cz, 0.62, 7.04, 0.62, stone);
       });
@@ -4983,7 +4983,7 @@
 
       // Belfry floor plate (top at y = 33.78)
       sb.setSurface(1);
-      sb.addBox(0, 33.66, 0, 5.2, 0.24, 5.2, stoneDark);
+      sb.addBox(0, 33.67, 0, 5.2, 0.22, 5.2, stoneDark);
 
       // Heavy Riveted Cast-Iron Girder Bell Frame
       sb.setSurface(0, 0.34);
@@ -8116,9 +8116,9 @@
         }
       }
 
-      // Open dark grating belfry floor (Y = 28.50)
+      // Open dark grating belfry floor (Y = 28.54, raised 4 cm above white collar at 28.50 to prevent z-fighting)
       hkb.setSurface(0, 0.48);
-      addOctFrustum(hkb, 0, 0, 28.36, 28.50, 2.24, 2.24, [0.22, 0.22, 0.24], 0.45, 0);
+      addOctFrustum(hkb, 0, 0, 28.46, 28.54, 2.24, 2.24, [0.22, 0.22, 0.24], 0.45, 0);
 
       // 8 bright WHITE Tuscan columns on octagon (r = 2.14, Y = 28.4 .. 31.65) + open white arch cornice
       hkb.setSurface(1);

@@ -27,6 +27,8 @@ This repository is a self-contained single-file WebGL 1 + Web Audio API 3D app (
 - Keep every `MeshBuilder` upload strictly under **65,535 vertices** (WebGL 1 16-bit index limit).
 - Avoid coplanar or `< 1 cm`-spaced overlapping faces on visible geometry (floors, collars, tree/palm soil beds, ground slabs, skyline prisms) to prevent z-fighting.
 - Verify reference photo orientation and actual YouTube video duration/timestamps before matching geometry; flag timestamp mismatches clearly in your summary.
+- Keep the iPadOS Safari no-page-zoom stack intact (`<meta name="viewport">` with `maximum-scale=1.0, user-scalable=no, viewport-fit=cover`, `touch-action: manipulation` on `html, body`/controls/overlays while keeping `touch-action: none` on `#gl-canvas`, and the JS `gesturestart`/`gesturechange`/`gestureend`, multi-touch `touchstart`/`touchmove`, non-interactive double-`touchend`, `ctrlKey` wheel, and `Cmd/Ctrl` zoom-shortcut guards) without breaking in-scene 3D camera zoom, dialog scrolling, or normal button taps.
+- Because `html, body { font-size: 14px; }`, never use `1rem` or `< 16px` on `<input>`, `<select>`, or `<textarea>` (e.g., `.clock-num-in`, `.piece-select`); always keep computed `font-size >= 16px` to prevent Safari focus auto-zoom.
 
 ## Verification
 - After modifying `index.html`, follow the `bigben-verify` skill (`.agents/skills/bigben-verify/SKILL.md`) for syntax checks, VBO/z-fighting auditing, headless Chrome visual inspection, and cleanup.

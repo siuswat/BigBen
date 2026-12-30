@@ -49,6 +49,7 @@ Confirm:
    - After clicking `#cam-weights`, `#cam-gears`, `#cam-linkroom`, or `#cam-belfry`, make separate short calls checking `weightRoomOpen`, `clockRoomOpen`, `linkRoomOpen`, or `belfryViewOpen` until `true`.
    - To orbit or zoom reliably, dispatch `KeyboardEvent('keydown', { key: 'ArrowRight', code: 'ArrowRight', bubbles: true })` (or `ArrowLeft`/`ArrowUp`/`ArrowDown`) on `window`—do **not** rely on synthetic `PointerEvent` drags.
    - If testing live Big Ben hammer lift, call `window.__bigBenDebug.setBigBenStopped(false)`, trigger `[data-bell="4"]` / `[data-bell="0"]`, inspect, and restore `setBigBenStopped(true)`.
+   - If editing UI, inputs, touch handlers, or viewport CSS, verify computed `fontSize >= 16px` on visible inputs/selects (`#clock-in-h`, `#clock-in-m`, `#clock-in-s`, `#piece-select`), `touchAction` (`manipulation` on root/HUD/controls/overlays, `none` on `#gl-canvas`), and `defaultPrevented === true` on cancelable `gesture*`, 2-touch `touchstart`/`touchmove`, `ctrlKey` `wheel`, non-interactive double-`touchend`, and `Cmd/Ctrl` zoom shortcuts (while 1-touch, normal dialog wheel, and enabled-button `touchend` remain unblocked).
 5. Take screenshots with `take_screenshot` (**omit `filePath`**) for each affected view (`Sky: Day` plus `Dusk` when lighting changed) and inspect **every** returned PNG with `view_file`.
    - Always check tower isolation when touching shared code (switch `#tower-hongkong`, confirm `#cam-weights` and `#cam-linkroom` are hidden and HK Belfry renders the 1919 bell + flat circular disc hammer unchanged).
 

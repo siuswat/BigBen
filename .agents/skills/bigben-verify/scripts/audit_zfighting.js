@@ -364,3 +364,23 @@ auditGroup(
   ],
   { minArea: 0.25 }
 );
+
+auditGroup(
+  'BERN TOWER + ROOM',
+  [
+    ['bernStaticMesh', scene.bernStaticMesh],
+    ['bernClockWalls', scene.bernClockWallMeshes],
+    ['bernClockRoom', scene.bernClockRoomMesh],
+  ],
+  { minArea: 0.08 }
+);
+
+auditGroup(
+  'BERN CITY + LANDSCAPE',
+  [
+    ['bernStaticMesh', scene.bernStaticMesh],
+    ['bernCityMesh', scene.bernCityMesh],
+    ['bernLandscapeMesh', scene.bernLandscapeMesh],
+  ],
+  { minArea: 0.25 }
+);

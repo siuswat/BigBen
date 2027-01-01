@@ -1469,10 +1469,10 @@
         note: 'E4',
         freq: 329.6,
         keyLabel: 'Space / G',
-        radius: 0.68,
-        height: 1.12,
-        pos: [0.0, 36.15, 0.0],
-        color: [0.46, 0.36, 0.24],
+        radius: 0.66,
+        height: 1.08,
+        pos: [0.28, 36.52, -0.12],
+        color: [0.64, 0.50, 0.22],
         decay: 22.0
       },
       {
@@ -1481,10 +1481,10 @@
         note: 'C♯5',
         freq: 554.4,
         keyLabel: '1 / A',
-        radius: 0.40,
-        height: 0.66,
-        pos: [0.0, 34.45, 0.0],
-        color: [0.52, 0.42, 0.29],
+        radius: 0.36,
+        height: 0.62,
+        pos: [0.28, 34.86, -0.12],
+        color: [0.68, 0.54, 0.24],
         decay: 13.0
       },
       {
@@ -1580,11 +1580,11 @@
     };
 
     const CAM_PRESETS_BERN = {
-      westminster: { yaw: 0.06, pitch:  0.10, dist: 58.0, targetX: -0.4, targetY: 22.8, targetZ: 2.0 },
+      westminster: { yaw: 0.06, pitch:  0.07, dist: 70.0, targetX: -0.4, targetY: 24.2, targetZ: 2.0 },
       street:      { yaw: 0.18, pitch: -0.06, dist: 27.5, targetX: 0.4,  targetY: 13.5, targetZ: 8.0 },
       clock:       { yaw: 0.10, pitch:  0.04, dist: 14.5, targetX: 0.2,  targetY: 15.2, targetZ: 3.5 },
       gears:       { yaw: 0.34, pitch:  0.04, dist:  8.15, targetX: 0.0, targetY: 16.55, targetZ: 0.0 },
-      belfry:      { yaw: 0.26, pitch:  0.04, dist:  5.4, targetX: 0.15, targetY: 35.3, targetZ: 0.0 }
+      belfry:      { yaw: 0.14, pitch:  0.02, dist:  4.55, targetX: 0.0, targetY: 35.48, targetZ: 0.0 }
     };
 
     function bridgeY(z) {
@@ -9587,50 +9587,70 @@
         });
       });
 
-      // Cupola cast-iron base collar (29.95..33.15) & raised dark belfry floor slab top at 33.19 (4 cm above collar, zero z-fighting!)
+      // Authentic Zytglogge square verdigris-copper cupola pedestal (Y = 32.98 .. 33.96)
+      const bernShingle = [0.24, 0.19, 0.16];
+      const bernOak = [0.22, 0.16, 0.11];
       btb.setSurface(0, 0.42);
-      addOctFrustum(btb, 0, 0, 32.95, 33.15, 2.02, 1.94, bernWrought, 0.72, 0);
-      addOctFrustum(btb, 0, 0, 33.15, 33.19, 1.66, 1.66, [0.19, 0.20, 0.22], 0.68, 0);
+      btb.addBox(0, 33.415, 0, 2.72, 0.87, 2.72, bernCopper, 0.45, 0);
+      btb.addBox(0, 33.89, 0, 2.94, 0.08, 2.94, bernWrought, 0.72, 0);
+      btb.addBox(0, 33.945, 0, 2.40, 0.03, 2.40, [0.18, 0.19, 0.21], 0.65, 0);
 
-      // Open Octagonal Oxidized Copper Belfry Cupola (Y = 33.19 .. 37.65)
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-        const aNext = ((i + 1) / 8) * Math.PI * 2 + Math.PI / 8;
-        const px = Math.cos(a) * 1.64;
-        const pz = Math.sin(a) * 1.64;
-        btb.setSurface(0, 0.36);
-        btb.addCylinder(px, 35.34, pz, 0.13, 0.11, 4.30, 8, bernCopper, 0.52, 0);
-        btb.addCylinder(px, 33.36, pz, 0.18, 0.16, 0.34, 8, bernStoneLt, 0.1, 0);
-        btb.addCylinder(px, 37.34, pz, 0.18, 0.14, 0.30, 8, bernGold, 0.85, 0);
-        // Delicate gilded railing balusters around cupola deck
-        const nx = Math.cos(aNext) * 1.64;
-        const nz = Math.sin(aNext) * 1.64;
-        btb.addAxisCylinder(px, 34.06, pz, nx, 34.06, nz, 0.045, 5, bernGold, 0.82, 0);
-        btb.addAxisCylinder(px, 33.58, pz, nx, 33.58, nz, 0.032, 4, bernWrought, 0.72, 0);
-        for (let b = 1; b <= 2; b++) {
-          const t = b / 3;
-          btb.addCylinder(px + (nx - px) * t, 33.62, pz + (nz - pz) * t, 0.028, 0.028, 0.84, 4, bernWrought, 0.72, 0);
-        }
-      }
-      // Suspension steel crossbeam frames for 1405 Hour Bell (36.45) & 1887 Quarter Bell (34.72)
-      btb.setSurface(0, 0.44);
-      btb.addBox(0.0, 36.45, 0.0, 2.95, 0.18, 0.24, bernWrought, 0.78, 0);
-      btb.addBox(0.0, 34.72, 0.0, 2.95, 0.13, 0.18, bernWrought, 0.78, 0);
-      // Quarter-bell hammer iron pivot bracket
-      btb.addBox(-0.88, 34.12, 0.08, 0.28, 0.16, 0.14, bernWrought, 0.76, 0);
-      // Cupola octagonal entablature & copper onion dome + slender needle spire
+      // Square open-front dark-shingled lantern (Dachreiter, Y = 33.93 .. 37.35)
+      btb.setSurface(3, 0.54);
+      [[-1.24, -1.24], [1.24, -1.24], [-1.24, 1.24], [1.24, 1.24]].forEach(([px, pz]) => {
+        btb.addBox(px, 35.64, pz, 0.34, 3.42, 0.34, bernShingle, 0.28, 0);
+      });
+      // Top header valance fascia cleanly between corner piers (span 2.12, zero pier overlap)
+      [-1, 1].forEach((sz) => {
+        btb.addBox(0, 37.145, sz * 1.24, 2.12, 0.41, 0.28, bernShingle, 0.28, 0);
+      });
+      [-1, 1].forEach((sx) => {
+        btb.addBox(sx * 1.24, 37.145, 0, 0.28, 0.41, 2.12, bernShingle, 0.28, 0);
+      });
+      // Scalloped Baroque upper corner brackets on East (+Z) & West (-Z) openings
+      [-1, 1].forEach((sz) => {
+        [-0.92, 0.92].forEach((bx) => {
+          btb.addBox(bx, 36.82, sz * 1.22, 0.26, 0.24, 0.22, bernShingle, 0.28, 0);
+        });
+      });
+      // West (-Z) rear central vertical mullion matching real west facade photo
+      btb.addBox(0, 35.45, -1.24, 0.18, 2.98, 0.24, bernShingle, 0.28, 0);
+
+      // Slim dark wrought-iron front safety rail & curved Hans von Thann balance rod
+      btb.setSurface(0, 0.36);
+      btb.addAxisCylinder(-0.12, 34.86, 1.18, 1.07, 34.86, 1.18, 0.024, 5, bernWrought, 0.80, 0);
+      btb.addAxisCylinder(-0.12, 33.96, 1.18, -0.12, 34.86, 1.18, 0.024, 5, bernWrought, 0.80, 0);
+      btb.addAxisCylinder(-1.06, 33.96, 0.36, -1.00, 34.78, 0.36, 0.022, 5, bernWrought, 0.80, 0);
+
+      // Heavy dark oak bell-suspension timbers & side ledger beams connecting front/rear piers
+      btb.setSurface(0, 0.78);
+      [-1, 1].forEach((sx) => {
+        btb.addBox(sx * 1.24, 36.52, 0.0, 0.18, 0.20, 2.22, bernOak);
+        btb.addBox(sx * 1.24, 34.83, 0.0, 0.16, 0.18, 2.22, bernOak);
+      });
+      btb.addBox(0.0, 36.70, -0.12, 2.48, 0.22, 0.24, bernOak);
+      btb.addBox(0.0, 34.96, -0.12, 2.48, 0.14, 0.20, bernOak);
+      btb.setSurface(0, 0.40);
+      btb.addBox(0.28, 36.56, -0.12, 0.24, 0.14, 0.26, bernWrought, 0.80, 0);
+      btb.addBox(0.28, 34.88, -0.12, 0.16, 0.10, 0.18, bernWrought, 0.80, 0);
+      // Quarter-bell hammer iron pivot bracket & vertical hanger strap suspended from right oak ledger
+      btb.addBox(1.10, 34.29, -0.12, 0.22, 0.16, 0.16, bernWrought, 0.80, 0);
+      btb.addBox(1.16, 34.56, -0.12, 0.08, 0.48, 0.10, bernWrought, 0.80, 0);
+
+      // Overhanging cornice & tall slender verdigris-copper needle spire (Y = 37.35 .. 44.45)
+      btb.setSurface(0, 0.40);
+      btb.addBox(0, 37.45, 0, 3.28, 0.20, 3.28, bernWrought, 0.65, 0);
       btb.setSurface(0, 0.34);
-      addOctFrustum(btb, 0, 0, 37.49, 37.82, 1.98, 2.08, bernCopperDk, 0.56, 0);
-      addOctFrustum(btb, 0, 0, 37.82, 38.52, 1.96, 1.62, bernCopper, 0.54, 0);
-      addOctFrustum(btb, 0, 0, 38.52, 39.25, 1.62, 0.88, bernCopperDk, 0.54, 0);
-      addOctFrustum(btb, 0, 0, 39.25, 39.68, 0.88, 0.46, bernCopper, 0.56, 0);
-      addOctFrustum(btb, 0, 0, 39.68, 42.10, 0.44, 0.05, bernCopper, 0.60, 0);
-      // Gilded orb & Bernese coat-of-arms bear weathervane
+      btb.addFrustumAt(0, 0, 37.55, 38.25, 3.20, 3.20, 2.02, 2.02, bernCopper, 0.42, 0);
+      addOctFrustum(btb, 0, 0, 38.25, 40.30, 1.08, 0.54, bernCopper, 0.45, 0);
+      addOctFrustum(btb, 0, 0, 40.30, 42.30, 0.54, 0.18, bernCopper, 0.48, 0);
+      addOctFrustum(btb, 0, 0, 42.30, 43.35, 0.18, 0.05, bernCopper, 0.50, 0);
+      // Gilded orb, finial rod & Bernese bear weathervane
       btb.setSurface(0, 0.22);
-      btb.addSphere(0.0, 42.26, 0.0, 0.22, 8, 6, bernGold, 0.90, 0);
-      btb.addCylinder(0.0, 42.84, 0.0, 0.032, 0.022, 1.15, 6, bernGold, 0.88, 0);
-      btb.addBox(0.32, 43.12, 0.0, 0.62, 0.30, 0.04, bernCrimson, 0.45, 0);
-      btb.addBox(0.32, 43.12, 0.03, 0.24, 0.14, 0.02, bernWrought, 0.65, 0); // heraldic bear silhouette
+      btb.addSphere(0.0, 43.46, 0.0, 0.19, 8, 6, bernGold, 0.86, 0);
+      btb.addCylinder(0.0, 43.96, 0.0, 0.028, 0.020, 1.00, 6, bernGold, 0.86, 0);
+      btb.addBox(0.32, 44.20, 0.0, 0.64, 0.28, 0.04, bernGold, 0.86, 0);
+      btb.addBox(0.32, 44.20, 0.028, 0.24, 0.13, 0.018, bernCrimson, 0.35, 0);
       const bernStaticVertCount = btb.pos.length / 3;
       const bernStaticMesh = btb.upload(gl);
 
@@ -9847,30 +9867,55 @@
       bQtrBellB.addBell(BERN_BELL_INFO[1].radius, BERN_BELL_INFO[1].height, 24, BERN_BELL_INFO[1].color, bernGold, false);
       const bernQuarterBellMesh = bQtrBellB.upload(gl);
 
-      // Hans von Thann (larger-than-life gilded armored bearded Chronos / Jacquemart striker, natively facing -X toward bell)
+      // Hans von Thann (all-gilded carved Renaissance knight facing +X toward the 1405 Hour Bell, per File:Zytglogge - Hans von Thann.jpg)
       const bhansB = new MeshBuilder();
       bhansB.setSurface(0, 0.34);
-      bhansB.addCylinder(0, 0.44, 0, 0.24, 0.20, 0.88, 8, bernGoldDk, 0.78, 0); // greaves/boots
-      bhansB.addCylinder(0, 1.30, 0, 0.22, 0.29, 0.88, 8, bernGold, 0.82, 0);   // gilded breastplate
-      bhansB.addBox(-0.14, 1.24, 0.0, 0.22, 0.66, 0.42, bernCrimson, 0.18, 0);  // crimson tabard front (-X)
-      bhansB.addBox(0.0, 1.24, 0.16, 0.34, 0.62, 0.16, bernCrimson, 0.18, 0);   // camera-visible crimson sash (+Z)
-      bhansB.addCylinder(0, 1.75, 0, 0.14, 0.13, 0.16, 8, bernGoldDk, 0.80, 0); // neck collar closing torso-to-head gap
-      bhansB.addSphere(0, 1.94, 0, 0.20, 8, 6, bernGold, 0.82, 0);              // bearded head
-      bhansB.addCylinder(0, 2.20, 0, 0.22, 0.08, 0.34, 8, bernGoldDk, 0.82, 0); // seated gilded helm
-      bhansB.addBox(0.06, 2.38, 0.0, 0.28, 0.26, 0.10, bernCrimson, 0.15, 0);   // crimson helmet crest plume along X
+      // Contrapposto armored legs (left back-left, right forward-right) with sabatons, greaves, knee cops & thighs
+      bhansB.addBox(-0.11, 0.05, 0.05, 0.16, 0.10, 0.24, bernGoldDk, 0.78, 0);
+      bhansB.addAxisCylinder(-0.11, 0.08, 0.05, -0.10, 0.50, 0.05, 0.085, 8, bernGold, 0.80, 0);
+      bhansB.addSphere(-0.09, 0.51, 0.05, 0.095, 7, 6, bernGold, 0.82, 0);
+      bhansB.addAxisCylinder(-0.10, 0.52, 0.05, -0.07, 0.96, 0.03, 0.115, 8, bernGold, 0.80, 0);
+      bhansB.addBox(0.10, 0.05, -0.03, 0.22, 0.10, 0.15, bernGoldDk, 0.78, 0);
+      bhansB.addAxisCylinder(0.08, 0.08, -0.03, 0.07, 0.50, -0.02, 0.088, 8, bernGold, 0.80, 0);
+      bhansB.addSphere(0.08, 0.51, -0.02, 0.095, 7, 6, bernGold, 0.82, 0);
+      bhansB.addAxisCylinder(0.07, 0.52, -0.02, 0.06, 0.96, -0.01, 0.115, 8, bernGold, 0.80, 0);
+      // Sculpted hip armor, scalloped Renaissance waist fauld & cuirass breastplate
+      bhansB.addCylinder(0, 1.02, 0, 0.20, 0.22, 0.22, 10, bernGold, 0.80, 0);
+      bhansB.addCylinder(0, 1.15, 0, 0.24, 0.20, 0.10, 10, bernGoldDk, 0.82, 0);
+      bhansB.addCylinder(0, 1.52, 0, 0.19, 0.25, 0.68, 10, bernGold, 0.82, 0);
+      // Shoulder pauldrons
+      bhansB.addSphere(0.18, 1.78, 0.05, 0.125, 8, 6, bernGold, 0.84, 0);
+      bhansB.addSphere(-0.18, 1.75, 0.05, 0.12, 8, 6, bernGold, 0.84, 0);
+      // Left armored arm resting down-left toward iron support rod
+      bhansB.addAxisCylinder(-0.19, 1.74, 0.05, -0.26, 1.38, 0.04, 0.072, 7, bernGold, 0.80, 0);
+      bhansB.addSphere(-0.26, 1.38, 0.04, 0.078, 6, 5, bernGoldDk, 0.82, 0);
+      bhansB.addAxisCylinder(-0.26, 1.38, 0.04, -0.28, 1.04, 0.02, 0.062, 7, bernGold, 0.80, 0);
+      bhansB.addSphere(-0.28, 0.99, 0.02, 0.065, 6, 5, bernGoldDk, 0.80, 0);
+      // Gorget, bearded Chronos head facing +X & wide-brimmed all-gilded morion helmet
+      bhansB.addCylinder(0, 1.91, 0, 0.11, 0.10, 0.14, 8, bernGoldDk, 0.80, 0);
+      bhansB.addSphere(0.02, 2.08, 0, 0.155, 8, 6, bernGold, 0.82, 0);
+      bhansB.addSphere(0.11, 1.98, 0, 0.095, 7, 5, bernGoldDk, 0.78, 0);
+      bhansB.addCylinder(0.01, 2.21, 0, 0.24, 0.23, 0.045, 12, bernGold, 0.84, 0);
+      bhansB.addSphere(0.00, 2.28, 0, 0.155, 10, 6, bernGold, 0.84, 0);
+      bhansB.addBox(0.00, 2.41, 0, 0.22, 0.11, 0.045, bernGoldDk, 0.84, 0);
       const bernHansBodyMesh = bhansB.upload(gl);
 
       const hta = new MeshBuilder();
-      hta.setSurface(0, 0.22);
-      // Pivot at Hans's right shoulder; strikes inward (-X) onto the 1405 Hour Bell sound bow
-      hta.addAxisCylinder(0, 0, 0, -0.68, 0.38, 0, 0.055, 6, bernGold, 0.92, 0);
-      hta.addBox(-0.74, 0.42, 0, 0.24, 0.42, 0.22, bernGoldDk, 0.90, 0); // heavy gilded striking hammer head
+      hta.setSurface(0, 0.32);
+      // Pivot at Hans's right shoulder (-0.56, 35.76, 0.38); mallet head stays >= +1.28 cm clear of Hour Bell at rad=0 impact
+      hta.addAxisCylinder(0.00, 0.00, 0.00, 0.20, -0.18, 0.07, 0.062, 7, bernGold, 0.82, 0);
+      hta.addSphere(0.20, -0.18, 0.07, 0.068, 6, 5, bernGoldDk, 0.84, 0);
+      hta.addAxisCylinder(0.20, -0.18, 0.07, 0.42, -0.31, 0.17, 0.052, 7, bernGold, 0.82, 0);
+      hta.addSphere(0.42, -0.31, 0.18, 0.064, 7, 5, bernGoldDk, 0.82, 0);
+      hta.addAxisCylinder(0.28, -0.33, 0.20, 0.94, -0.22, 0.26, 0.022, 6, bernGold, 0.80, 0);
+      hta.addBox(0.94, -0.22, 0.26, 0.14, 0.17, 0.14, bernGold, 0.86, 0);
       const bernHansArmMesh = hta.upload(gl);
 
       const bqhb = new MeshBuilder();
-      bqhb.setSurface(0, 0.28);
-      bqhb.addAxisCylinder(0, 0, 0, 0.40, 0.0, 0, 0.036, 5, bernWrought, 0.84, 0);
-      bqhb.addSphere(0.42, 0, 0, 0.09, 8, 6, bernGoldDk, 0.86, 0);
+      bqhb.setSurface(0, 0.30);
+      // Pivot on right pier bracket (1.06, 34.29, -0.12), pointing LEFT (-X) cleanly outside 1887 Quarter Bell rim
+      bqhb.addAxisCylinder(0.0, 0.0, 0.0, -0.36, 0.0, 0.0, 0.022, 5, bernWrought, 0.82, 0);
+      bqhb.addSphere(-0.375, 0.0, 0.0, 0.062, 8, 6, bernGoldDk, 0.84, 0);
       const bernQuarterHammerMesh = bqhb.upload(gl);
 
       // Automata: Rooster body + wing, Jester with twin bells, Chronos + Hourglass, Lion head, Bear carousel
@@ -10249,8 +10294,8 @@
     };
 
     const bernBellAnim = BERN_BELL_INFO.map(() => ({ vibAmp: 0, vibPhase: 0, glow: 0 }));
-    const bernHansAnim = { phase: 'idle', armAngle: 0.12, vel: 0, elapsed: 0, dur: 1.05, pendingImpact: false };
-    const bernQtrHammerAnim = { phase: 'idle', angle: 0.18, vel: 0, elapsed: 0, dur: 0.45, pendingImpact: false };
+    const bernHansAnim = { phase: 'idle', armAngle: 0.16, vel: 0, elapsed: 0, dur: 1.05, pendingImpact: false };
+    const bernQtrHammerAnim = { phase: 'idle', angle: -0.18, vel: 0, elapsed: 0, dur: 0.45, pendingImpact: false };
     const bernShowState = {
       active: false,
       elapsed: 0,
@@ -11490,6 +11535,8 @@
         bernVertexCounts: scene.vertexCounts.bern,
         bernShowActive: bernShowState.active,
         bernBellGlows: bernBellAnim.map((b) => Number(b.glow.toFixed(3))),
+        bernHansAngle: Number(bernHansAnim.armAngle.toFixed(3)),
+        bernQtrAngle: Number(bernQtrHammerAnim.angle.toFixed(3)),
         bernPedestrians: bernPedestrians.length,
         bernTramZ: Number(bernTram.z.toFixed(2)),
         handDragActive: handDrag.active,
@@ -11994,8 +12041,8 @@
         if (!fromUser) {
           q.pendingImpact = false;
           q.phase = 'rebound';
-          q.angle = -0.01;
-          q.vel = 2.6;
+          q.angle = 0.00;
+          q.vel = -2.4;
           triggerBernBellImpact(1);
         } else {
           q.phase = 'lift';
@@ -12010,7 +12057,7 @@
         if (!fromUser) {
           h.pendingImpact = false;
           h.phase = 'rebound';
-          h.armAngle = -0.02;
+          h.armAngle = 0.00;
           h.vel = 1.8;
           triggerBernBellImpact(0);
         } else {
@@ -12031,13 +12078,13 @@
         st.glow *= Math.exp(-(idx === 0 ? 0.72 : 1.15) * dt);
       });
 
-      // Hans von Thann gilded arm striking the 1405 Great Hour Bell
+      // Hans von Thann gilded arm striking the 1405 Great Hour Bell (clamped >= 0.00 rad so mallet stays clear)
       const ha = bernHansAnim;
       if (ha.phase === 'lift') {
         ha.elapsed += dt;
         const u = Math.min(1.0, ha.elapsed / Math.max(0.05, ha.dur));
         const eased = u * u * (3.0 - 2.0 * u);
-        ha.armAngle = 0.12 + eased * (0.58 - 0.12);
+        ha.armAngle = 0.16 + eased * (0.52 - 0.16);
         if (u >= 1.0) {
           ha.phase = 'drop';
           ha.vel = -4.2;
@@ -12045,8 +12092,8 @@
       } else if (ha.phase === 'drop') {
         ha.vel -= 16.0 * dt;
         ha.armAngle += ha.vel * dt;
-        if (ha.armAngle <= -0.02) {
-          ha.armAngle = -0.02;
+        if (ha.armAngle <= 0.00) {
+          ha.armAngle = 0.00;
           if (ha.pendingImpact) {
             ha.pendingImpact = false;
             triggerBernBellImpact(0);
@@ -12055,45 +12102,46 @@
           ha.vel = 1.9;
         }
       } else if (ha.phase === 'rebound') {
-        ha.armAngle += (0.12 - ha.armAngle) * (1 - Math.exp(-5.0 * dt));
-        if (Math.abs(ha.armAngle - 0.12) < 0.005) {
-          ha.armAngle = 0.12;
+        ha.armAngle += (0.16 - ha.armAngle) * (1 - Math.exp(-5.0 * dt));
+        if (Math.abs(ha.armAngle - 0.16) < 0.005) {
+          ha.armAngle = 0.16;
           ha.phase = 'idle';
         }
       } else {
-        ha.armAngle += (0.12 - ha.armAngle) * (1 - Math.exp(-6.0 * dt));
+        ha.armAngle += (0.16 - ha.armAngle) * (1 - Math.exp(-6.0 * dt));
       }
 
-      // 1887 Quarter-Bell clockwork hammer
+      // 1887 Quarter-Bell clockwork hammer (pivots on +X pier, pointing -X; clamped <= 0.00 rad)
       const qa = bernQtrHammerAnim;
       if (qa.phase === 'lift') {
         qa.elapsed += dt;
         const u = Math.min(1.0, qa.elapsed / Math.max(0.05, qa.dur));
-        qa.angle = 0.18 + u * u * (3.0 - 2.0 * u) * (0.54 - 0.18);
+        const eased = u * u * (3.0 - 2.0 * u);
+        qa.angle = -0.18 + eased * (-0.52 + 0.18);
         if (u >= 1.0) {
           qa.phase = 'drop';
-          qa.vel = -5.6;
+          qa.vel = 5.6;
         }
       } else if (qa.phase === 'drop') {
-        qa.vel -= 22.0 * dt;
+        qa.vel += 22.0 * dt;
         qa.angle += qa.vel * dt;
-        if (qa.angle <= -0.01) {
-          qa.angle = -0.01;
+        if (qa.angle >= 0.00) {
+          qa.angle = 0.00;
           if (qa.pendingImpact) {
             qa.pendingImpact = false;
             triggerBernBellImpact(1);
           }
           qa.phase = 'rebound';
-          qa.vel = 2.4;
+          qa.vel = -2.4;
         }
       } else if (qa.phase === 'rebound') {
-        qa.angle += (0.18 - qa.angle) * (1 - Math.exp(-8.5 * dt));
-        if (Math.abs(qa.angle - 0.18) < 0.005) {
-          qa.angle = 0.18;
+        qa.angle += (-0.18 - qa.angle) * (1 - Math.exp(-8.5 * dt));
+        if (Math.abs(qa.angle + 0.18) < 0.005) {
+          qa.angle = -0.18;
           qa.phase = 'idle';
         }
       } else {
-        qa.angle += (0.18 - qa.angle) * (1 - Math.exp(-8.0 * dt));
+        qa.angle += (-0.18 - qa.angle) * (1 - Math.exp(-8.0 * dt));
       }
 
       // 1530 Automata Figure Show
@@ -12146,8 +12194,10 @@
       updateHKBellButtonLabel();
       bernShowState.active = false;
       bernHansAnim.phase = 'idle';
+      bernHansAnim.armAngle = 0.16;
       bernHansAnim.pendingImpact = false;
       bernQtrHammerAnim.phase = 'idle';
+      bernQtrHammerAnim.angle = -0.18;
       bernQtrHammerAnim.pendingImpact = false;
       handDrag.active = false;
       handDrag.moved = false;
@@ -12928,8 +12978,8 @@
       const { origin, dir } = screenToRay(clientX, clientY);
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
-      const min = isHK ? [-2.65, 27.6, -2.65] : (isBern ? [-2.15, 33.1, -2.15] : [-3.15, 33.5, -3.15]);
-      const max = isHK ? [ 2.65, 32.8,  2.65] : (isBern ? [ 2.15, 37.8,  2.15] : [ 3.15, 36.9,  3.15]);
+      const min = isHK ? [-2.65, 27.6, -2.65] : (isBern ? [-1.8, 33.0, -1.8] : [-3.15, 33.5, -3.15]);
+      const max = isHK ? [ 2.65, 32.8,  2.65] : (isBern ? [ 1.8, 38.2,  1.8] : [ 3.15, 36.9,  3.15]);
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -14735,7 +14785,7 @@
       } else if (isBern) {
         updateBernState(rawDt);
         belfryGlowMax = Math.max(bernBellAnim[0].glow, bernBellAnim[1].glow);
-        belfryGlowPos = bernBellAnim[0].glow >= bernBellAnim[1].glow ? [0, 35.5, 0] : [0, 34.1, 0];
+        belfryGlowPos = bernBellAnim[0].glow >= bernBellAnim[1].glow ? [0.28, 35.8, -0.12] : [0.28, 34.4, -0.12];
       } else {
         bellAnim.forEach((st, idx) => {
           const isBig = idx === 4;
@@ -14991,7 +15041,7 @@
 
       // Compute weight-room, clock-room & link-room cutaway states first (mutually exclusive)
       const clkCenterY = isHK ? 23.6 : (isBern ? 17.85 : 29.55);
-      const belfCenterY = isHK ? 30.25 : (isBern ? 35.30 : 35.25);
+      const belfCenterY = isHK ? 30.25 : (isBern ? 35.48 : 35.25);
       const linkRoomCamDist = Math.hypot(camX, camY - 32.90, camZ);
       linkRoomOpen = !isHK && !isBern && (
         (activePreset === 'linkroom' && linkRoomCamDist < 14.5) ||
@@ -15407,16 +15457,16 @@
         drawStandardMesh(scene.mainProg, scene.bernQuarterBellMesh, modelMat, [1.0, 0.86, 0.48], Math.max(bernBellAnim[1].glow * 0.95, hoveredBell === 7 ? 0.6 : 0), mainLocs);
 
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, 1.12, 33.19, 0.20);
+        Mat4.translate(modelMat, -0.78, 33.96, 0.34);
         drawStandardMesh(scene.mainProg, scene.bernHansBodyMesh, modelMat, [1.0, 0.85, 0.45], bernBellAnim[0].glow * 0.35, mainLocs);
 
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, 1.12, 34.78, 0.20);
+        Mat4.translate(modelMat, -0.56, 35.76, 0.38);
         Mat4.rotateZ(modelMat, bernHansAnim.armAngle);
         drawStandardMesh(scene.mainProg, scene.bernHansArmMesh, modelMat, [1.0, 0.84, 0.42], bernBellAnim[0].glow * 0.55, mainLocs);
 
         Mat4.identity(modelMat);
-        Mat4.translate(modelMat, -0.82, 34.12, 0.08);
+        Mat4.translate(modelMat, 1.06, 34.29, -0.12);
         Mat4.rotateZ(modelMat, bernQtrHammerAnim.angle);
         drawStandardMesh(scene.mainProg, scene.bernQuarterHammerMesh, modelMat, [1.0, 0.86, 0.46], bernBellAnim[1].glow * 0.55, mainLocs);
 

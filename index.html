@@ -16255,24 +16255,12 @@
         announce('Auto-Chime stopped');
         return;
       }
-      const curH = Math.floor(clockHours) % 24;
-      const curM = Math.floor(clockMinutes) % 60;
-      const curS = Math.floor(clockSeconds) % 60;
-      const atHour = curM === 0 && curS < 15;
-      const targetHour = atHour ? curH : (curH + 1) % 24;
-      if (activeTower === 'hongkong' || activeTower === 'bern' || activeTower === 'zurich') {
-        clockHours = targetHour;
-        clockMinutes = 0;
-        clockSeconds = 0;
-        isCustomTime = true;
-        lastDisplayedSec = 0;
-      } else {
-        clockHours = (targetHour + 23) % 24;
-        clockMinutes = 59;
-        clockSeconds = 39;
-        isCustomTime = true;
-        lastDisplayedSec = 39;
-      }
+      const targetHour = 1;
+      clockHours = targetHour;
+      clockMinutes = 0;
+      clockSeconds = 0;
+      isCustomTime = true;
+      lastDisplayedSec = 0;
       updateClockReadout();
       playWestminsterChime(0, targetHour, 'Auto-Chime');
       lastChimedSlotKey = `${activeTower}:${targetHour}:0`;

@@ -855,6 +855,56 @@
       background: linear-gradient(180deg, rgba(150, 44, 38, 0.96) 0%, rgba(58, 20, 20, 0.97) 100%);
     }
 
+    .console-grid.ottawa-mode {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      width: min(94vw, 760px);
+    }
+
+    .bell-key.bell-ottawa {
+      border-color: rgba(114, 198, 170, 0.56);
+      background: linear-gradient(180deg, rgba(34, 72, 62, 0.94) 0%, rgba(16, 30, 28, 0.96) 100%);
+    }
+
+    .bell-key.bell-ottawa:hover:not(:disabled) {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, rgba(46, 94, 80, 0.96) 0%, rgba(22, 42, 38, 0.97) 100%);
+    }
+
+    .bell-key.bell-ottawa-bourdon {
+      border-color: rgba(232, 108, 112, 0.72);
+      background: linear-gradient(180deg, rgba(142, 30, 34, 0.95) 0%, rgba(52, 14, 16, 0.96) 100%);
+    }
+
+    .bell-key.bell-ottawa-bourdon:hover:not(:disabled) {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, rgba(172, 40, 44, 0.96) 0%, rgba(68, 18, 20, 0.97) 100%);
+    }
+
+    .console-grid.brisbane-mode {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      width: min(94vw, 760px);
+    }
+
+    .bell-key.bell-brisbane {
+      border-color: rgba(228, 198, 134, 0.58);
+      background: linear-gradient(180deg, rgba(84, 70, 44, 0.94) 0%, rgba(34, 28, 18, 0.96) 100%);
+    }
+
+    .bell-key.bell-brisbane:hover:not(:disabled) {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, rgba(108, 90, 56, 0.96) 0%, rgba(44, 36, 22, 0.97) 100%);
+    }
+
+    .bell-key.bell-brisbane-hour {
+      border-color: rgba(212, 122, 132, 0.72);
+      background: linear-gradient(180deg, rgba(112, 30, 48, 0.95) 0%, rgba(42, 14, 22, 0.96) 100%);
+    }
+
+    .bell-key.bell-brisbane-hour:hover:not(:disabled) {
+      border-color: var(--brass-bright);
+      background: linear-gradient(180deg, rgba(140, 38, 60, 0.96) 0%, rgba(56, 18, 28, 0.97) 100%);
+    }
+
     .bell-key.is-cued {
       border-color: var(--brass-bright);
       box-shadow: 0 0 0 2px rgba(245, 212, 130, 0.45), 0 6px 18px rgba(226, 180, 86, 0.3);
@@ -1105,6 +1155,8 @@
         <button type="button" class="hud-btn" id="tower-hongkong" data-tower="hongkong" aria-pressed="false">Hong Kong</button>
         <button type="button" class="hud-btn" id="tower-bern" data-tower="bern" aria-pressed="false">Bern</button>
         <button type="button" class="hud-btn" id="tower-zurich" data-tower="zurich" aria-pressed="false">Zurich</button>
+        <button type="button" class="hud-btn" id="tower-ottawa" data-tower="ottawa" aria-pressed="false">Ottawa</button>
+        <button type="button" class="hud-btn" id="tower-brisbane" data-tower="brisbane" aria-pressed="false">Brisbane</button>
       </div>
 
       <div class="hud-panel" role="group" aria-label="Game mode">
@@ -1288,6 +1340,56 @@
           <span class="bell-name">TOTENGLOCKE #1</span>
           <span class="bell-note">A♭2 · 6.20t</span>
         </button>
+        <button type="button" class="bell-key bell-ottawa" id="ottawa-bell1-btn" data-ottawa-bell="0" hidden aria-label="Peace Tower Carillon Bell 1, note G sharp 3, keys 1 or A">
+          <span class="bell-kbd">1 / A</span>
+          <span class="bell-name">BELL 1</span>
+          <span class="bell-note">G♯3 · Carillon</span>
+        </button>
+        <button type="button" class="bell-key bell-ottawa" id="ottawa-bell2-btn" data-ottawa-bell="1" hidden aria-label="Peace Tower Carillon Bell 2, note F sharp 3, keys 2 or S">
+          <span class="bell-kbd">2 / S</span>
+          <span class="bell-name">BELL 2</span>
+          <span class="bell-note">F♯3 · Carillon</span>
+        </button>
+        <button type="button" class="bell-key bell-ottawa" id="ottawa-bell3-btn" data-ottawa-bell="2" hidden aria-label="Peace Tower Carillon Bell 3, note E 3, keys 3 or D">
+          <span class="bell-kbd">3 / D</span>
+          <span class="bell-name">BELL 3</span>
+          <span class="bell-note">E3 · Carillon</span>
+        </button>
+        <button type="button" class="bell-key bell-ottawa" id="ottawa-bell4-btn" data-ottawa-bell="3" hidden aria-label="Peace Tower Carillon Bell 4, note B 2, keys 4 or F">
+          <span class="bell-kbd">4 / F</span>
+          <span class="bell-name">BELL 4</span>
+          <span class="bell-note">B2 · Carillon</span>
+        </button>
+        <button type="button" class="bell-key bell-ottawa bell-ottawa-bourdon" id="ottawa-bourdon-btn" data-ottawa-bell="4" hidden aria-label="Peace Tower Dominion Bourdon, 10090 kg, note E 2, keys Space or G">
+          <span class="bell-kbd">Space / G</span>
+          <span class="bell-name">BOURDON</span>
+          <span class="bell-note">E2 · 10.1t</span>
+        </button>
+        <button type="button" class="bell-key bell-brisbane" id="brisbane-bell1-btn" data-brisbane-bell="0" hidden aria-label="Brisbane City Hall Quarter Bell 1, note C 4, keys 1 or A">
+          <span class="bell-kbd">1 / A</span>
+          <span class="bell-name">BELL 1</span>
+          <span class="bell-note">C4 · Quarter</span>
+        </button>
+        <button type="button" class="bell-key bell-brisbane" id="brisbane-bell2-btn" data-brisbane-bell="1" hidden aria-label="Brisbane City Hall Quarter Bell 2, note B flat 3, keys 2 or S">
+          <span class="bell-kbd">2 / S</span>
+          <span class="bell-name">BELL 2</span>
+          <span class="bell-note">B♭3 · Quarter</span>
+        </button>
+        <button type="button" class="bell-key bell-brisbane" id="brisbane-bell3-btn" data-brisbane-bell="2" hidden aria-label="Brisbane City Hall Quarter Bell 3, note A flat 3, keys 3 or D">
+          <span class="bell-kbd">3 / D</span>
+          <span class="bell-name">BELL 3</span>
+          <span class="bell-note">A♭3 · Quarter</span>
+        </button>
+        <button type="button" class="bell-key bell-brisbane" id="brisbane-bell4-btn" data-brisbane-bell="3" hidden aria-label="Brisbane City Hall Quarter Bell 4, note E flat 3, keys 4 or F">
+          <span class="bell-kbd">4 / F</span>
+          <span class="bell-name">BELL 4</span>
+          <span class="bell-note">E♭3 · Quarter</span>
+        </button>
+        <button type="button" class="bell-key bell-brisbane bell-brisbane-hour" id="brisbane-hour-btn" data-brisbane-bell="4" hidden aria-label="Brisbane City Hall Great Hour Bell, 4.25 tons, note A flat 2, keys Space or G">
+          <span class="bell-kbd">Space / G</span>
+          <span class="bell-name">HOUR BELL</span>
+          <span class="bell-note">A♭2 · 4.25t</span>
+        </button>
       </div>
     </footer>
 
@@ -1318,7 +1420,7 @@
             <li>Drag on the 3D scene to orbit · Mouse wheel or pinch to zoom</li>
             <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to orbit · <kbd>+</kbd> / <kbd>-</kbd> to zoom</li>
             <li>Switch presets between <strong>Westminster</strong>, <strong>Street</strong>, <strong>Clock</strong>, <strong>Weights</strong>, <strong>Gears</strong>, <strong>Link Room</strong>, and <strong>Belfry</strong></li>
-            <li>Use the <strong>Big Ben / Hong Kong / Bern / Zurich</strong> switcher to visit the 1915 Former KCR Clock Tower in Tsim Sha Tsui, the 1530 <strong>Zytglogge</strong> astronomical clock tower in Bern, or <strong>St. Peter, Zurich</strong> (Europe's largest 8.64 m church clock face, 5 bronze 1880 Jakob Keller bells, 1844 Frech clockwork, St. Peterhofstatt, Limmat River, Fraumünster, and Grossmünster)</li>
+            <li>Use the <strong>Big Ben / Hong Kong / Bern / Zurich / Ottawa / Brisbane</strong> switcher to visit the 1915 Former KCR Clock Tower in Tsim Sha Tsui, the 1530 <strong>Zytglogge</strong> in Bern, <strong>St. Peter, Zurich</strong> (8.64 m dial &amp; 5 Jakob Keller bells), <strong>Ottawa Peace Tower</strong> (4.8 m Gothic dials, 53-bell Dominion Carillon, Centre Block, Library dome &amp; Centennial Flame), or <strong>Brisbane City Hall Clock Tower</strong> (4.8 m opal-glass baton dials, Synchronome electric clock, John Taylor bells &amp; King George Square)</li>
             <li><strong>Drag the 3D clock hands directly</strong> on any tower face (minute or hour hand) — release on or near a chime time (<strong>:15</strong>, <strong>:30</strong>, <strong>:45</strong>, <strong>:56</strong> in Bern, or <strong>:00</strong>) to ring the bells automatically</li>
             <li>Watch pedestrians along Westminster Bridge, Parliament Square, and the Embankment react as each bell's sound wave reaches them</li>
           </ul>
@@ -1625,6 +1727,28 @@
       wheelR: Math.min(1.02, b.radius * 1.12)
     }));
 
+    const OTTAWA_BELL_INFO = [
+      { id: 14, name: 'Carillon Bell 1', note: 'G♯3', freq: 207.7, keyLabel: '1 / A', radius: 0.42, height: 0.72, pos: [-1.42, 25.55,  1.12], hammerSide: -1, color: [0.49, 0.41, 0.28], decay: 16.0 },
+      { id: 15, name: 'Carillon Bell 2', note: 'F♯3', freq: 185.0, keyLabel: '2 / S', radius: 0.46, height: 0.78, pos: [ 1.42, 25.55,  1.12], hammerSide:  1, color: [0.47, 0.40, 0.27], decay: 17.5 },
+      { id: 16, name: 'Carillon Bell 3', note: 'E3',  freq: 164.8, keyLabel: '3 / D', radius: 0.52, height: 0.88, pos: [-1.42, 25.65, -1.12], hammerSide: -1, color: [0.46, 0.38, 0.26], decay: 19.5 },
+      { id: 17, name: 'Carillon Bell 4', note: 'B2',  freq: 123.5, keyLabel: '4 / F', radius: 0.64, height: 1.08, pos: [ 1.42, 25.80, -1.12], hammerSide:  1, color: [0.44, 0.37, 0.25], decay: 23.0 },
+      { id: 18, name: 'Dominion Bourdon (1927, 10,090 kg)', note: 'E2', freq: 82.4, keyLabel: 'Space / G', radius: 1.04, height: 1.70, pos: [0.0, 22.85, 0.0], hammerSide: -1, color: [0.40, 0.33, 0.22], decay: 36.0 }
+    ].map((b) => ({
+      ...b,
+      hammerPivot: [b.pos[0] + b.hammerSide * (b.radius * 1.04 + 0.44), b.pos[1] - b.height * 0.92, b.pos[2]]
+    }));
+
+    const BRISBANE_BELL_INFO = [
+      { id: 19, name: 'Quarter Bell 1 (John Taylor)', note: 'C4',  freq: 261.6, keyLabel: '1 / A', radius: 0.38, height: 0.64, pos: [-1.34, 38.95,  1.10], hammerSide: -1, color: [0.54, 0.44, 0.28], decay: 14.0 },
+      { id: 20, name: 'Quarter Bell 2 (John Taylor)', note: 'B♭3', freq: 233.1, keyLabel: '2 / S', radius: 0.42, height: 0.72, pos: [ 1.34, 38.95,  1.10], hammerSide:  1, color: [0.52, 0.42, 0.27], decay: 15.5 },
+      { id: 21, name: 'Quarter Bell 3 (John Taylor)', note: 'A♭3', freq: 207.7, keyLabel: '3 / D', radius: 0.48, height: 0.80, pos: [-1.34, 39.05, -1.10], hammerSide: -1, color: [0.50, 0.40, 0.26], decay: 17.5 },
+      { id: 22, name: 'Quarter Bell 4 (John Taylor)', note: 'E♭3', freq: 155.6, keyLabel: '4 / F', radius: 0.58, height: 0.96, pos: [ 1.34, 39.15, -1.10], hammerSide:  1, color: [0.48, 0.39, 0.25], decay: 21.0 },
+      { id: 23, name: 'Great Hour Bell (1930, 4.25t)', note: 'A♭2', freq: 103.8, keyLabel: 'Space / G', radius: 0.94, height: 1.54, pos: [0.0, 38.45, 0.0], hammerSide: -1, color: [0.44, 0.36, 0.23], decay: 30.0 }
+    ].map((b) => ({
+      ...b,
+      hammerPivot: [b.pos[0] + b.hammerSide * (b.radius * 1.04 + 0.44), b.pos[1] - b.height * 0.92, b.pos[2]]
+    }));
+
     const SKY_MOODS = [
       {
         name: 'Dusk',
@@ -1717,6 +1841,22 @@
       clock:       { yaw: 0.14, pitch:  0.02, dist: 15.8, targetX:  0.0, targetY: 27.50, targetZ:  0.0 },
       gears:       { yaw: 0.36, pitch:  0.05, dist:  8.4, targetX:  0.0, targetY: 20.65, targetZ:  0.0 },
       belfry:      { yaw: 0.22, pitch:  0.02, dist:  8.8, targetX:  0.0, targetY: 27.65, targetZ:  0.0 }
+    };
+
+    const CAM_PRESETS_OTTAWA = {
+      westminster: { yaw: 0.26, pitch:  0.11, dist: 98.0, targetX: 0.0, targetY: 23.5, targetZ:  0.0 },
+      street:      { yaw: 0.22, pitch: -0.02, dist: 42.0, targetX: 0.0, targetY: 14.5, targetZ: 15.0 },
+      clock:       { yaw: 0.16, pitch:  0.02, dist: 13.5, targetX: 0.0, targetY: 33.65, targetZ: 0.0 },
+      gears:       { yaw: 0.32, pitch:  0.05, dist:  8.2, targetX: 0.0, targetY: 33.65, targetZ: 0.0 },
+      belfry:      { yaw: 0.22, pitch:  0.03, dist: 13.0, targetX: 0.0, targetY: 23.40, targetZ: 0.0 }
+    };
+
+    const CAM_PRESETS_BRISBANE = {
+      westminster: { yaw:  0.30, pitch:  0.11, dist: 96.0, targetX: 0.0, targetY: 23.5, targetZ:  2.0 },
+      street:      { yaw: -0.18, pitch:  0.02, dist: 42.0, targetX: 0.0, targetY: 14.2, targetZ: 18.0 },
+      clock:       { yaw:  0.16, pitch:  0.02, dist: 13.5, targetX: 0.0, targetY: 30.00, targetZ: 0.0 },
+      gears:       { yaw:  0.34, pitch:  0.05, dist:  7.8, targetX: 0.0, targetY: 30.00, targetZ: 0.0 },
+      belfry:      { yaw:  0.22, pitch:  0.03, dist:  8.2, targetX: 0.0, targetY: 38.30, targetZ: 0.0 }
     };
 
     function bridgeY(z) {
@@ -2379,6 +2519,262 @@
           [1568.0, 0.12, 1.3, 0.0015, 0.003],
           [2093.0, 0.07, 0.75, 0.0012, 0.003]
         ]
+      },
+      // 14: Ottawa Peace Tower Carillon Bell 1 (G#3, 207.7 Hz)
+      {
+        name: 'Peace Tower Carillon Bell 1',
+        note: 'G♯3',
+        strikeHz: 207.7,
+        nominalHz: 415.3,
+        voiceGain: 0.48,
+        wetSend: 0.78,
+        impact: [
+          { freq: 340.0, q: 1.5, amp: 0.34, dec: 0.045, shaper: false },
+          { freq: 1240.0, q: 2.6, amp: 0.28, dec: 0.030, shaper: false },
+          { freq: 2850.0, q: 2.8, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [103.8, 0.36, 17.5, 0.018, 0],
+          [207.7, 0.54, 13.5, 0.007, 0],
+          [246.9, 0.58, 14.0, 0.007, 0],
+          [311.1, 0.22, 8.5, 0.005, 0],
+          [414.7, 0.80, 10.6, 0.004, 0.003],
+          [415.9, 0.36, 10.0, 0.004, 0.003],
+          [622.3, 0.44, 6.0, 0.0028, 0.003],
+          [830.6, 0.30, 4.1, 0.0022, 0.003],
+          [1046.5, 0.18, 2.7, 0.0018, 0.003],
+          [1244.5, 0.12, 1.8, 0.0015, 0.003]
+        ]
+      },
+      // 15: Ottawa Peace Tower Carillon Bell 2 (F#3, 185.0 Hz)
+      {
+        name: 'Peace Tower Carillon Bell 2',
+        note: 'F♯3',
+        strikeHz: 185.0,
+        nominalHz: 370.0,
+        voiceGain: 0.50,
+        wetSend: 0.80,
+        impact: [
+          { freq: 295.0, q: 1.5, amp: 0.36, dec: 0.048, shaper: false },
+          { freq: 1120.0, q: 2.5, amp: 0.28, dec: 0.032, shaper: false },
+          { freq: 2620.0, q: 2.8, amp: 0.16, dec: 0.019, shaper: false }
+        ],
+        partials: [
+          [92.5, 0.38, 19.0, 0.020, 0],
+          [185.0, 0.56, 14.5, 0.008, 0],
+          [220.0, 0.60, 15.0, 0.008, 0],
+          [277.2, 0.22, 9.0, 0.005, 0],
+          [369.4, 0.82, 11.4, 0.004, 0.003],
+          [370.6, 0.38, 10.8, 0.004, 0.003],
+          [554.4, 0.45, 6.5, 0.003, 0.003],
+          [740.0, 0.32, 4.4, 0.0022, 0.003],
+          [932.3, 0.18, 2.9, 0.0018, 0.003],
+          [1108.7, 0.12, 1.9, 0.0015, 0.003]
+        ]
+      },
+      // 16: Ottawa Peace Tower Carillon Bell 3 (E3, 164.8 Hz)
+      {
+        name: 'Peace Tower Carillon Bell 3',
+        note: 'E3',
+        strikeHz: 164.8,
+        nominalHz: 329.6,
+        voiceGain: 0.52,
+        wetSend: 0.82,
+        impact: [
+          { freq: 260.0, q: 1.5, amp: 0.38, dec: 0.052, shaper: false },
+          { freq: 980.0, q: 2.4, amp: 0.28, dec: 0.034, shaper: false },
+          { freq: 2380.0, q: 2.8, amp: 0.16, dec: 0.020, shaper: false }
+        ],
+        partials: [
+          [82.4, 0.42, 21.0, 0.022, 0],
+          [164.8, 0.58, 16.0, 0.009, 0],
+          [196.0, 0.62, 16.5, 0.009, 0],
+          [246.9, 0.24, 9.8, 0.005, 0],
+          [329.0, 0.84, 12.6, 0.0045, 0.003],
+          [330.2, 0.39, 12.0, 0.0045, 0.003],
+          [493.9, 0.48, 7.2, 0.003, 0.004],
+          [659.3, 0.34, 4.9, 0.0024, 0.004],
+          [830.6, 0.20, 3.2, 0.0018, 0.004],
+          [987.8, 0.14, 2.2, 0.0015, 0.004]
+        ]
+      },
+      // 17: Ottawa Peace Tower Carillon Bell 4 (B2, 123.5 Hz)
+      {
+        name: 'Peace Tower Carillon Bell 4',
+        note: 'B2',
+        strikeHz: 123.5,
+        nominalHz: 246.9,
+        voiceGain: 0.56,
+        wetSend: 0.84,
+        impact: [
+          { freq: 195.0, q: 1.4, amp: 0.42, dec: 0.058, shaper: false },
+          { freq: 760.0, q: 2.3, amp: 0.30, dec: 0.038, shaper: false },
+          { freq: 1980.0, q: 2.6, amp: 0.16, dec: 0.022, shaper: false }
+        ],
+        partials: [
+          [61.7, 0.48, 25.0, 0.026, 0],
+          [123.5, 0.62, 19.0, 0.010, 0],
+          [146.8, 0.66, 19.5, 0.010, 0],
+          [185.0, 0.26, 11.4, 0.006, 0],
+          [246.4, 0.86, 14.8, 0.005, 0.003],
+          [247.4, 0.40, 14.2, 0.005, 0.003],
+          [370.0, 0.50, 8.6, 0.0032, 0.004],
+          [493.9, 0.36, 5.9, 0.0026, 0.004],
+          [622.3, 0.22, 3.8, 0.002, 0.004],
+          [740.0, 0.15, 2.5, 0.0016, 0.004]
+        ]
+      },
+      // 18: Ottawa Peace Tower Dominion Bourdon (1927, 10,090 kg, E2, 82.4 Hz)
+      {
+        name: 'Peace Tower Dominion Bourdon (10,090 kg)',
+        note: 'E2',
+        strikeHz: 82.4,
+        nominalHz: 164.8,
+        voiceGain: 0.68,
+        wetSend: 0.92,
+        impact: [
+          { freq: 120.0, q: 1.3, amp: 0.52, dec: 0.075, shaper: true },
+          { freq: 490.0, q: 2.1, amp: 0.34, dec: 0.048, shaper: true },
+          { freq: 1480.0, q: 2.4, amp: 0.18, dec: 0.026, shaper: false }
+        ],
+        partials: [
+          [41.2, 0.62, 36.0, 0.036, 0],
+          [82.4, 0.72, 28.0, 0.015, 0],
+          [98.0, 0.76, 29.0, 0.015, 0],
+          [123.5, 0.34, 16.5, 0.009, 0],
+          [164.4, 0.94, 21.5, 0.006, 0.004],
+          [165.2, 0.44, 20.5, 0.006, 0.004],
+          [246.9, 0.56, 12.8, 0.004, 0.004],
+          [329.6, 0.42, 8.8, 0.0032, 0.004],
+          [415.3, 0.24, 5.6, 0.0024, 0.004],
+          [493.9, 0.16, 3.8, 0.002, 0.004]
+        ]
+      },
+      // 19: Brisbane City Hall Quarter Bell 1 (John Taylor, C4, 261.6 Hz)
+      {
+        name: 'Brisbane Quarter Bell 1 (John Taylor)',
+        note: 'C4',
+        strikeHz: 261.6,
+        nominalHz: 523.3,
+        voiceGain: 0.46,
+        wetSend: 0.74,
+        impact: [
+          { freq: 420.0, q: 1.6, amp: 0.32, dec: 0.038, shaper: false },
+          { freq: 1500.0, q: 2.7, amp: 0.28, dec: 0.026, shaper: false },
+          { freq: 3350.0, q: 2.8, amp: 0.18, dec: 0.016, shaper: false }
+        ],
+        partials: [
+          [130.8, 0.32, 14.5, 0.016, 0],
+          [261.6, 0.48, 11.4, 0.006, 0],
+          [311.1, 0.56, 12.0, 0.006, 0],
+          [392.0, 0.22, 7.2, 0.004, 0],
+          [522.5, 0.78, 9.2, 0.0035, 0.003],
+          [524.0, 0.36, 8.8, 0.0035, 0.003],
+          [784.0, 0.42, 5.2, 0.0025, 0.003],
+          [1046.5, 0.28, 3.5, 0.002, 0.003],
+          [1318.5, 0.16, 2.2, 0.0018, 0.003]
+        ]
+      },
+      // 20: Brisbane City Hall Quarter Bell 2 (John Taylor, Bb3, 233.1 Hz)
+      {
+        name: 'Brisbane Quarter Bell 2 (John Taylor)',
+        note: 'B♭3',
+        strikeHz: 233.1,
+        nominalHz: 466.2,
+        voiceGain: 0.48,
+        wetSend: 0.76,
+        impact: [
+          { freq: 375.0, q: 1.5, amp: 0.34, dec: 0.042, shaper: false },
+          { freq: 1360.0, q: 2.6, amp: 0.28, dec: 0.028, shaper: false },
+          { freq: 3080.0, q: 2.8, amp: 0.16, dec: 0.017, shaper: false }
+        ],
+        partials: [
+          [116.5, 0.34, 16.0, 0.018, 0],
+          [233.1, 0.50, 12.5, 0.007, 0],
+          [277.2, 0.58, 13.0, 0.007, 0],
+          [349.2, 0.22, 8.0, 0.0045, 0],
+          [465.4, 0.80, 10.0, 0.0038, 0.003],
+          [466.9, 0.37, 9.5, 0.0038, 0.003],
+          [698.5, 0.44, 5.8, 0.0026, 0.003],
+          [932.3, 0.30, 3.9, 0.002, 0.003],
+          [1174.7, 0.18, 2.5, 0.0018, 0.003]
+        ]
+      },
+      // 21: Brisbane City Hall Quarter Bell 3 (John Taylor, Ab3, 207.7 Hz)
+      {
+        name: 'Brisbane Quarter Bell 3 (John Taylor)',
+        note: 'A♭3',
+        strikeHz: 207.7,
+        nominalHz: 415.3,
+        voiceGain: 0.50,
+        wetSend: 0.78,
+        impact: [
+          { freq: 330.0, q: 1.5, amp: 0.36, dec: 0.046, shaper: false },
+          { freq: 1210.0, q: 2.5, amp: 0.28, dec: 0.030, shaper: false },
+          { freq: 2790.0, q: 2.8, amp: 0.16, dec: 0.018, shaper: false }
+        ],
+        partials: [
+          [103.8, 0.38, 18.0, 0.020, 0],
+          [207.7, 0.54, 14.0, 0.008, 0],
+          [246.9, 0.60, 14.5, 0.008, 0],
+          [311.1, 0.24, 9.0, 0.005, 0],
+          [414.6, 0.82, 11.2, 0.004, 0.003],
+          [416.0, 0.38, 10.6, 0.004, 0.003],
+          [622.3, 0.46, 6.4, 0.0028, 0.003],
+          [830.6, 0.32, 4.3, 0.0022, 0.003],
+          [1046.5, 0.20, 2.8, 0.0018, 0.003]
+        ]
+      },
+      // 22: Brisbane City Hall Quarter Bell 4 (John Taylor, Eb3, 155.6 Hz)
+      {
+        name: 'Brisbane Quarter Bell 4 (John Taylor)',
+        note: 'E♭3',
+        strikeHz: 155.6,
+        nominalHz: 311.1,
+        voiceGain: 0.54,
+        wetSend: 0.82,
+        impact: [
+          { freq: 245.0, q: 1.4, amp: 0.40, dec: 0.054, shaper: false },
+          { freq: 920.0, q: 2.4, amp: 0.30, dec: 0.036, shaper: false },
+          { freq: 2240.0, q: 2.7, amp: 0.16, dec: 0.020, shaper: false }
+        ],
+        partials: [
+          [77.8, 0.44, 22.0, 0.024, 0],
+          [155.6, 0.58, 16.5, 0.009, 0],
+          [185.0, 0.64, 17.5, 0.009, 0],
+          [233.1, 0.24, 10.2, 0.0055, 0],
+          [310.5, 0.86, 13.4, 0.0045, 0.003],
+          [311.8, 0.40, 12.6, 0.0045, 0.003],
+          [466.2, 0.48, 7.6, 0.003, 0.004],
+          [622.3, 0.36, 5.2, 0.0024, 0.004],
+          [784.0, 0.22, 3.4, 0.002, 0.004]
+        ]
+      },
+      // 23: Brisbane City Hall Great Hour Bell (1930, 4.25t John Taylor, Ab2, 103.8 Hz)
+      {
+        name: 'Brisbane Great Hour Bell (4.25t John Taylor)',
+        note: 'A♭2',
+        strikeHz: 103.8,
+        nominalHz: 207.7,
+        voiceGain: 0.64,
+        wetSend: 0.88,
+        impact: [
+          { freq: 155.0, q: 1.3, amp: 0.48, dec: 0.068, shaper: true },
+          { freq: 620.0, q: 2.2, amp: 0.32, dec: 0.044, shaper: true },
+          { freq: 1720.0, q: 2.5, amp: 0.18, dec: 0.024, shaper: false }
+        ],
+        partials: [
+          [51.9, 0.56, 30.0, 0.030, 0],
+          [103.8, 0.68, 24.0, 0.012, 0],
+          [123.5, 0.72, 24.5, 0.012, 0],
+          [155.6, 0.30, 14.0, 0.008, 0],
+          [207.1, 0.90, 18.2, 0.0055, 0.004],
+          [208.2, 0.42, 17.4, 0.0055, 0.004],
+          [311.1, 0.52, 10.6, 0.0036, 0.004],
+          [415.3, 0.38, 7.2, 0.0028, 0.004],
+          [523.3, 0.22, 4.6, 0.0022, 0.004],
+          [622.3, 0.14, 3.0, 0.0018, 0.004]
+        ]
       }
     ];
 
@@ -2633,7 +3029,15 @@
 
       _triggerVoice(ctx, dryDest, wetDest, now, bellIndex, velocity = 1.0, hammerSlot = 0, deterministic = false) {
         const spec = BELL_ACOUSTICS[bellIndex];
-        const info = bellIndex === 5 ? HK_BELL_INFO : (bellIndex >= 9 ? ZURICH_BELL_INFO[bellIndex - 9] : (bellIndex >= 6 ? BERN_BELL_INFO[bellIndex - 6] : BELL_INFO[bellIndex]));
+        const info = bellIndex >= 19
+          ? BRISBANE_BELL_INFO[bellIndex - 19]
+          : (bellIndex >= 14
+            ? OTTAWA_BELL_INFO[bellIndex - 14]
+            : (bellIndex >= 9
+              ? ZURICH_BELL_INFO[bellIndex - 9]
+              : (bellIndex >= 6
+                ? BERN_BELL_INFO[bellIndex - 6]
+                : (bellIndex === 5 ? HK_BELL_INFO : BELL_INFO[bellIndex]))));
         if (!spec || !info) return null;
 
         const vel = Math.min(1.15, Math.max(0.5, velocity));
@@ -2642,7 +3046,7 @@
 
         const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
         if (panner) {
-          let pan = (bellIndex === 4 || bellIndex === 5 || (bellIndex >= 6 && bellIndex < 9)) ? 0 : info.pos[0] * 0.22;
+          let pan = (bellIndex === 4 || bellIndex === 5 || (bellIndex >= 6 && bellIndex < 9) || bellIndex === 18 || bellIndex === 23) ? 0 : info.pos[0] * 0.22;
           if (bellIndex === 3) {
             pan += (hammerSlot % 2 === 0 ? -0.09 : 0.09);
           }
@@ -4688,6 +5092,207 @@
       return tex;
     }
 
+    function createOttawaClockDialTexture(gl) {
+      const S = 1024;
+      const c = document.createElement('canvas');
+      c.width = S;
+      c.height = S;
+      const g = c.getContext('2d');
+      const cx = S * 0.5, cy = S * 0.5, R = S * 0.485;
+
+      // Backlit warm-white opal glass disc
+      g.fillStyle = '#1b1d20';
+      g.fillRect(0, 0, S, S);
+      const bg = g.createRadialGradient(cx, cy, R * 0.08, cx, cy, R);
+      bg.addColorStop(0.0, '#fbfaf4');
+      bg.addColorStop(0.68, '#f4f1e6');
+      bg.addColorStop(1.0, '#ded9c8');
+      g.beginPath();
+      g.arc(cx, cy, R, 0, Math.PI * 2);
+      g.fillStyle = bg;
+      g.fill();
+
+      // Subtle mottled glass patina
+      for (let k = 0; k < 220; k++) {
+        const a = (k * 2.39996) % (Math.PI * 2);
+        const rr = R * (((k * 53) % 95) / 100);
+        g.fillStyle = k % 2 === 0 ? 'rgba(255,252,240,0.06)' : 'rgba(120,115,96,0.035)';
+        g.fillRect(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 8, 8);
+      }
+
+      const iron = '#1d2024';
+      // Outer bezel rim & minute track concentric circles
+      g.strokeStyle = iron;
+      g.lineWidth = 20;
+      g.beginPath(); g.arc(cx, cy, R * 0.968, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 7;
+      g.beginPath(); g.arc(cx, cy, R * 0.905, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 9;
+      g.beginPath(); g.arc(cx, cy, R * 0.652, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 6;
+      g.beginPath(); g.arc(cx, cy, R * 0.365, 0, Math.PI * 2); g.stroke();
+
+      // 60 crisp minute tick marks
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
+        const isHour = i % 5 === 0;
+        g.lineWidth = isHour ? 8 : 4;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * R * 0.905, cy + Math.sin(a) * R * 0.905);
+        g.lineTo(cx + Math.cos(a) * R * 0.958, cy + Math.sin(a) * R * 0.958);
+        g.stroke();
+      }
+
+      // Signature interlaced 6-pointed star & radial Gothic iron tracery (matches peace_clock.jpg)
+      g.lineWidth = 5;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * R * 0.10, cy + Math.sin(a) * R * 0.10);
+        g.lineTo(cx + Math.cos(a) * R * 0.652, cy + Math.sin(a) * R * 0.652);
+        g.stroke();
+      }
+      // Two overlapping equilateral triangles forming a hexagram
+      g.lineWidth = 6;
+      [0, Math.PI / 3].forEach((offset) => {
+        g.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a = offset + (k / 3) * Math.PI * 2 - Math.PI * 0.5;
+          const x = cx + Math.cos(a) * R * 0.648;
+          const y = cy + Math.sin(a) * R * 0.648;
+          if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath();
+        g.stroke();
+      });
+      // Inner rotated hexagon connecting midpoints
+      g.lineWidth = 4;
+      g.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2 - Math.PI * 0.5;
+        const x = cx + Math.cos(a) * R * 0.365;
+        const y = cy + Math.sin(a) * R * 0.365;
+        if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.closePath();
+      g.stroke();
+
+      // Slender radial Gothic Roman numerals (authentic IIII)
+      const numerals = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = '600 94px Georgia, "Times New Roman", serif';
+      g.fillStyle = iron;
+      numerals.forEach((num, idx) => {
+        const a = (idx / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.save();
+        g.translate(cx + Math.cos(a) * R * 0.778, cy + Math.sin(a) * R * 0.778);
+        g.rotate(a + Math.PI * 0.5);
+        g.scale(0.68, 1.18);
+        g.fillText(num, 0, 0);
+        g.restore();
+      });
+
+      // Center iron hub boss
+      g.fillStyle = iron;
+      g.beginPath(); g.arc(cx, cy, R * 0.085, 0, Math.PI * 2); g.fill();
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      return tex;
+    }
+
+    function createBrisbaneClockDialTexture(gl) {
+      const S = 1024;
+      const c = document.createElement('canvas');
+      c.width = S;
+      c.height = S;
+      const g = c.getContext('2d');
+      const cx = S * 0.5, cy = S * 0.5, R = S * 0.485;
+
+      // Bright illuminated white opal-glass circular face (matches brisbane_tower.jpg)
+      g.fillStyle = '#1d1f22';
+      g.fillRect(0, 0, S, S);
+      const bg = g.createRadialGradient(cx, cy, R * 0.08, cx, cy, R);
+      bg.addColorStop(0.0, '#fcfbf6');
+      bg.addColorStop(0.72, '#f5f2e8');
+      bg.addColorStop(1.0, '#e3dfd0');
+      g.beginPath();
+      g.arc(cx, cy, R, 0, Math.PI * 2);
+      g.fillStyle = bg;
+      g.fill();
+
+      const ink = '#15181c';
+      // Outer dark bronze-iron rim & crisp 60-minute tick track
+      g.strokeStyle = ink;
+      g.lineWidth = 22;
+      g.beginPath(); g.arc(cx, cy, R * 0.968, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 5;
+      g.beginPath(); g.arc(cx, cy, R * 0.922, 0, Math.PI * 2); g.stroke();
+
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5;
+        if (i % 5 === 0) continue;
+        g.lineWidth = 5;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * R * 0.920, cy + Math.sin(a) * R * 0.920);
+        g.lineTo(cx + Math.cos(a) * R * 0.962, cy + Math.sin(a) * R * 0.962);
+        g.stroke();
+      }
+
+      // Subtle iron lead-mullion glass-pane structural circles & 12 delicate radial joints
+      g.strokeStyle = 'rgba(28, 32, 36, 0.55)';
+      g.lineWidth = 4;
+      g.beginPath(); g.arc(cx, cy, R * 0.54, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(cx, cy, R * 0.34, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(cx, cy, R * 0.13, 0, Math.PI * 2); g.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * R * 0.13, cy + Math.sin(a) * R * 0.13);
+        g.lineTo(cx + Math.cos(a) * R * 0.67, cy + Math.sin(a) * R * 0.67);
+        g.stroke();
+      }
+
+      // 12 bold black radial rectangular hour baton bars (no numerals, authentic Brisbane City Hall)
+      g.fillStyle = ink;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI * 0.5;
+        g.save();
+        g.translate(cx, cy);
+        g.rotate(a);
+        const bw = R * 0.235;
+        const bh = i % 3 === 0 ? 34 : 26;
+        g.fillRect(R * 0.680, -bh * 0.5, bw, bh);
+        g.restore();
+      }
+
+      // Central brass-iron hub cap
+      g.fillStyle = ink;
+      g.beginPath(); g.arc(cx, cy, R * 0.088, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#484c52';
+      g.beginPath(); g.arc(cx, cy, R * 0.044, 0, Math.PI * 2); g.fill();
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      return tex;
+    }
+
     /* =========================================================================
        6. SHADERS & WEBGL 1 RENDERING ENGINE
        ========================================================================= */
@@ -5530,6 +6135,12 @@
             bridgeShadow = 1.0 - 0.72 * (bx * bz);
             bankAO = mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 7.4)))
                    * mix(0.46, 1.0, smoothstep(0.0, 3.2, abs(vWorldPos.z - 96.0)));
+          } else if (uSceneMode > 4.5) {
+            bankAO = mix(0.50, 1.0, smoothstep(0.0, 3.4, abs(vWorldPos.z + 70.0)))
+                   * mix(0.52, 1.0, smoothstep(0.0, 4.0, abs(vWorldPos.z + 132.0)));
+          } else if (uSceneMode > 3.5) {
+            bankAO = mix(0.48, 1.0, smoothstep(0.0, 3.8, abs(vWorldPos.z + 38.0)))
+                   * mix(0.52, 1.0, smoothstep(0.0, 4.2, abs(vWorldPos.z + 132.0)));
           } else if (uSceneMode > 2.5) {
             float mx = smoothstep(17.5, 19.0, vWorldPos.x) * smoothstep(26.5, 25.0, vWorldPos.x);
             float rx = smoothstep(-29.5, -28.0, vWorldPos.x) * smoothstep(-22.5, -24.0, vWorldPos.x);
@@ -5557,7 +6168,13 @@
           vec3 R = reflect(-V, N);
           vec3 horAz = horizonSkyLin(R, horLin, sunLin, sdir);
           vec3 envSky = mix(horAz, zenLin * 1.15, pow(clamp(R.y, 0.0, 1.0), 0.55));
-          vec3 waterLin = (uSceneMode > 2.5 ? vec3(0.025, 0.155, 0.195) : (uSceneMode > 1.5 ? vec3(0.032, 0.165, 0.175) : toLinear(uWaterBase))) * (0.72 + 0.28 * uAmbIntensity);
+          vec3 waterLin = (uSceneMode > 4.5
+            ? vec3(0.020, 0.125, 0.185)
+            : (uSceneMode > 3.5
+              ? vec3(0.016, 0.085, 0.155)
+              : (uSceneMode > 2.5
+                ? vec3(0.025, 0.155, 0.195)
+                : (uSceneMode > 1.5 ? vec3(0.032, 0.165, 0.175) : toLinear(uWaterBase))))) * (0.72 + 0.28 * uAmbIntensity);
           vec3 skyRef = mix(waterLin, envSky * 0.88, clamp(fresnel * 0.94, 0.0, 1.0)) * bridgeShadow * bankAO;
 
           // Tight sparkling sun / moon specular glitter facets across capillary ripples
@@ -5577,6 +6194,24 @@
             float bankReflect = exp(-abs(vWorldPos.z - 7.4) * 0.24) * (0.4 + 0.6 * sin(vWorldPos.x * 0.38) * sin(vWorldPos.x * 0.38));
             skyRef += vec3(1.0, 0.54, 0.16) * (towerReflect * 0.46 + bridgeReflect * 0.38 + bankReflect * 0.22) * shimmer * nightAmt * bankAO;
             skyRef += vec3(1.0, 0.84, 0.46) * dialReflect * 0.42 * shimmer * nightAmt;
+          } else if (uSceneMode > 4.5) {
+            // Brisbane River subtropical blue-teal flow, CBD skyline ribbons & South Bank lights
+            float bneRip = 0.60 + 0.40 * wnoise(vec2(p.x * 0.60 + uTime * 1.5, p.y * 1.25 + rippleBreak * 0.5));
+            float northBank = exp(-abs(vWorldPos.z + 70.5) * 0.22) * (0.40 + 0.60 * sin(vWorldPos.x * 0.26) * sin(vWorldPos.x * 0.26));
+            float southBank = exp(-abs(vWorldPos.z + 131.5) * 0.24) * (0.40 + 0.60 * sin(vWorldPos.x * 0.22 + 0.9) * sin(vWorldPos.x * 0.22 + 0.9));
+            float cbdRef = exp(-abs(vWorldPos.x * 0.045) * 1.1) * exp(-max(0.0, -vWorldPos.z - 70.0) * 0.025);
+            skyRef += vec3(0.06, 0.28, 0.38) * 0.12 * bneRip * (0.5 + 0.5 * uAmbIntensity) * bankAO;
+            skyRef += vec3(1.0, 0.72, 0.32) * (northBank * 0.36 + cbdRef * 0.34) * bneRip * nightAmt * bankAO;
+            skyRef += vec3(0.32, 0.78, 1.0) * southBank * 0.26 * bneRip * nightAmt * bankAO;
+          } else if (uSceneMode > 3.5) {
+            // Ottawa River northern slate-blue flow & Parliament Hill / Library floodlight reflection
+            float ottRip = 0.62 + 0.38 * wnoise(vec2(p.x * 0.58 - uTime * 1.4, p.y * 1.35 + rippleBreak * 0.5));
+            float hillBank = exp(-abs(vWorldPos.z + 39.0) * 0.22) * (0.42 + 0.58 * sin(vWorldPos.x * 0.24) * sin(vWorldPos.x * 0.24));
+            float libRef = exp(-abs(vWorldPos.x + rippleBreak * 0.8) * 0.14) * exp(-max(0.0, -vWorldPos.z - 38.0) * 0.024);
+            float gatineau = exp(-abs(vWorldPos.z + 131.0) * 0.26) * (0.35 + 0.65 * sin(vWorldPos.x * 0.20 + 1.4) * sin(vWorldPos.x * 0.20 + 1.4));
+            skyRef += vec3(0.05, 0.20, 0.32) * 0.10 * ottRip * (0.5 + 0.5 * uAmbIntensity) * bankAO;
+            skyRef += vec3(1.0, 0.66, 0.28) * (hillBank * 0.34 + libRef * 0.42) * ottRip * nightAmt * bankAO;
+            skyRef += vec3(0.86, 0.90, 1.0) * gatineau * 0.16 * ottRip * nightAmt * bankAO;
           } else if (uSceneMode > 2.5) {
             // Limmat River Alpine emerald flow, embankment lamps & St. Peter gold dial shimmer
             float limRip = 0.60 + 0.40 * wnoise(vec2(p.x * 0.72 - uTime * 1.9, p.y * 1.35 + rippleBreak * 0.6));
@@ -11157,6 +11792,968 @@
       zbt.addBox(-0.2, 1.40, 0, 7.8, 0.10, 2.30, [0.96, 0.97, 0.99], 0.22, 0);
       const zurichBoatMesh = zbt.upload(gl);
 
+      /* =======================================================================
+         OTTAWA — PEACE TOWER, PARLIAMENT HILL & 53-BELL DOMINION CARILLON
+         ======================================================================= */
+      const otSand      = [0.66, 0.59, 0.46]; // Nepean sandstone
+      const otSandLt    = [0.76, 0.69, 0.56]; // Dressed trim sandstone
+      const otSandDk    = [0.49, 0.43, 0.34]; // Shadowed plinth sandstone
+      const otGranite   = [0.67, 0.68, 0.69]; // Stanstead grey granite (gargoyles/steps)
+      const otCopper    = [0.33, 0.61, 0.50]; // Verdigris copper roof
+      const otCopperDk  = [0.22, 0.46, 0.38]; // Shadowed copper seam
+      const otRoofDk    = [0.25, 0.26, 0.25]; // Centre Block weathered copper-slate
+      const otIron      = [0.14, 0.15, 0.17];
+      const otSteel     = [0.36, 0.38, 0.40];
+      const otOak       = [0.42, 0.28, 0.16];
+      const otGold      = [0.84, 0.66, 0.28];
+      const otRed       = [0.82, 0.11, 0.13]; // Maple Leaf crimson
+      const otWhite     = [0.95, 0.96, 0.97];
+      const otGlass     = [0.22, 0.30, 0.36];
+      const otWinWarm   = [0.98, 0.80, 0.48];
+      const otLawn      = [0.20, 0.38, 0.17];
+      const otFoliageA  = [0.19, 0.39, 0.17];
+      const otFoliageB  = [0.30, 0.46, 0.20];
+      const otMapleAut  = [0.68, 0.24, 0.14];
+      const otAsphalt   = [0.18, 0.19, 0.21];
+      const otWalk      = [0.64, 0.61, 0.56];
+      const otHillRock  = [0.34, 0.33, 0.30];
+
+      // --- 1) Ottawa Static Tower + Attached Centre Block + Library of Parliament ---
+      const otb = new MeshBuilder();
+      // Base & Porte-Cochère (Y = 2.00 .. 9.20)
+      otb.setSurface(1, 0.80);
+      otb.addBox(0, 2.38, 0, 7.12, 0.76, 7.12, otSandDk);
+      // 4 massive corner porte-cochère piers leaving arched drive-through portals
+      [[-2.58, -2.58], [2.58, -2.58], [-2.58, 2.58], [2.58, 2.58]].forEach(([px, pz]) => {
+        otb.addBox(px, 5.78, pz, 1.54, 6.84, 1.54, otSand);
+      });
+      // Porte-cochère core recess above lower arch openings
+      otb.addBox(0, 7.45, 0, 6.64, 3.50, 6.64, otSand);
+      otb.addBox(0, 4.32, 0, 3.60, 4.64, 3.60, [0.14, 0.13, 0.12]); // recessed vaulted shadow
+      otb.addBox(0, 5.60, 3.36, 3.44, 0.46, 0.28, otSandLt); // arch lintel front
+      // Steep gabled hood molding over +Z porte-cochère entrance (matches peace_overview.jpg)
+      otb.addAxisCylinder(-2.05, 5.82, 3.42, 0.0, 8.68, 3.42, 0.18, 6, otSandLt, 0.0, 0);
+      otb.addAxisCylinder( 2.05, 5.82, 3.42, 0.0, 8.68, 3.42, 0.18, 6, otSandLt, 0.0, 0);
+      otb.addFrustumAt(0, 3.38, 5.82, 8.55, 3.92, 0.26, 0.10, 0.22, otSandDk, 0.0, 0);
+      otb.addCylinder(0, 8.92, 3.42, 0.08, 0.05, 0.62, 6, otSandLt);
+      // Warm lantern inside porte-cochère
+      otb.setSurface(4, 0.15);
+      otb.addSphere(0, 4.95, 2.40, 0.16, 6, 5, otWinWarm, 0.1, 0.92);
+
+      // Memorial Chamber stage (Y = 9.20 .. 14.80)
+      otb.setSurface(1, 0.78);
+      otb.addBox(0, 12.00, 0, 6.60, 5.60, 6.60, otSand);
+      otb.addBox(0, 9.30, 0, 6.86, 0.22, 6.86, otSandLt);
+      otb.addBox(0, 14.70, 0, 6.92, 0.24, 6.92, otSandLt);
+      // Tall 5-light Gothic pointed stained-glass lancet window on +Z
+      otb.setSurface(1, 0.74);
+      otb.addBox(0, 11.95, 3.32, 2.46, 3.68, 0.16, otSandLt);
+      otb.setSurface(4, 0.18);
+      otb.addBox(0, 11.88, 3.40, 2.06, 3.24, 0.06, [0.92, 0.74, 0.44], 0.1, 0.46);
+      otb.setSurface(1, 0.74);
+      [-0.64, -0.21, 0.21, 0.64].forEach((mx) => {
+        otb.addBox(mx, 11.88, 3.45, 0.08, 3.24, 0.08, otSandLt);
+      });
+      otb.addAxisCylinder(-1.12, 13.45, 3.44, 0.0, 14.32, 3.44, 0.11, 6, otSandLt, 0, 0);
+      otb.addAxisCylinder( 1.12, 13.45, 3.44, 0.0, 14.32, 3.44, 0.11, 6, otSandLt, 0, 0);
+
+      // Stepped corner buttress piers rising cleanly through Carillon Belfry (Y = 14.80 .. 28.40)
+      [[-2.88, -2.88], [2.88, -2.88], [-2.88, 2.88], [2.88, 2.88]].forEach(([px, pz]) => {
+        otb.addBox(px, 21.60, pz, 0.80, 13.60, 0.80, otSand);
+        otb.addBox(px + Math.sign(px) * 0.16, 17.80, pz + Math.sign(pz) * 0.16, 0.62, 11.80, 0.62, otSandDk);
+      });
+      // Lower corner accent buttress gablets at Y = 15.6..26.8
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        otb.addBox(sx * 3.38, 26.82, sz * 3.38, 0.28, 0.24, 0.62, otGranite);
+      });
+
+      // Gargoyle Cornice & Observation Deck Stage (Y = 28.40 .. 31.10)
+      otb.setSurface(1, 0.78);
+      otb.addBox(0, 28.56, 0, 7.12, 0.34, 7.12, otSandDk);
+      otb.addBox(0, 29.06, 0, 6.72, 0.68, 6.72, otSand);
+      otb.addBox(0, 29.52, 0, 7.06, 0.24, 7.06, otSandLt);
+      // Quatrefoil frieze bosses along all 4 sides
+      for (let q = -2.2; q <= 2.21; q += 0.88) {
+        otb.addBox(q, 29.06,  3.40, 0.36, 0.36, 0.08, otSandDk);
+        otb.addBox(q, 29.06, -3.40, 0.36, 0.36, 0.08, otSandDk);
+        otb.addBox( 3.40, 29.06, q, 0.08, 0.36, 0.36, otSandDk);
+        otb.addBox(-3.40, 29.06, q, 0.08, 0.36, 0.36, otSandDk);
+      }
+      // 4 iconic cantilevered pale-grey Stanstead granite corner gargoyles (matches peace_clock.jpg)
+      otb.setSurface(1, 0.70);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        const bx = sx * 3.12, bz = sz * 3.12;
+        otb.addAxisCylinder(bx, 28.92, bz, bx + sx * 1.18, 29.18, bz + sz * 1.18, 0.18, 6, otGranite, 0.05, 0);
+        otb.addSphere(bx + sx * 1.24, 29.24, bz + sz * 1.24, 0.21, 7, 5, otGranite, 0.05, 0);
+        otb.addAxisCylinder(bx + sx * 1.28, 29.22, bz + sz * 1.28, bx + sx * 1.48, 29.08, bz + sz * 1.48, 0.09, 5, otGranite, 0.05, 0);
+      });
+      // Continuous recessed glazed observation deck strip windows right below clock faces
+      otb.setSurface(4, 0.16);
+      otb.addBox(0, 30.26, 0, 5.96, 1.08, 5.96, otGlass, 0.2, 0.18);
+      otb.setSurface(1, 0.76);
+      otb.addBox(0, 30.94, 0, 6.46, 0.24, 6.46, otSandLt);
+      // Pointed gablet row & window mullions around observation strip
+      for (let m = -2.4; m <= 2.41; m += 0.80) {
+        otb.addBox(m, 30.26,  3.00, 0.08, 1.14, 0.10, otSandLt);
+        otb.addBox(m, 30.26, -3.00, 0.08, 1.14, 0.10, otSandLt);
+        otb.addBox( 3.00, 30.26, m, 0.10, 1.14, 0.08, otSandLt);
+        otb.addBox(-3.00, 30.26, m, 0.10, 1.14, 0.08, otSandLt);
+        if (Math.abs(m) < 2.2) {
+          otb.addFrustumAt(m + 0.4,  3.04, 29.62, 30.22, 0.60, 0.16, 0.06, 0.12, otSandDk, 0, 0);
+          otb.addFrustumAt(m + 0.4, -3.04, 29.62, 30.22, 0.60, 0.16, 0.06, 0.12, otSandDk, 0, 0);
+          otb.addFrustumAt( 3.04, m + 0.4, 29.62, 30.22, 0.16, 0.60, 0.12, 0.06, otSandDk, 0, 0);
+          otb.addFrustumAt(-3.04, m + 0.4, 29.62, 30.22, 0.16, 0.60, 0.12, 0.06, otSandDk, 0, 0);
+        }
+      }
+
+      // Clock Stage inner corner piers (Y = 31.06 .. 36.22)
+      otb.setSurface(1, 0.78);
+      [[-2.82, -2.82], [2.82, -2.82], [-2.82, 2.82], [2.82, 2.82]].forEach(([px, pz]) => {
+        otb.addBox(px, 33.64, pz, 0.56, 5.16, 0.56, otSand);
+      });
+      // 4 authentic open colonnaded corner pinnacle turrets (matches peace_clock.jpg)
+      [[-3.06, -3.06], [3.06, -3.06], [-3.06, 3.06], [3.06, 3.06]].forEach(([tx, tz]) => {
+        otb.addBox(tx, 31.75, tz, 0.84, 1.58, 0.84, otSand);
+        otb.addBox(tx, 32.54, tz, 0.94, 0.16, 0.94, otSandLt);
+        [[-0.30, -0.30], [0.30, -0.30], [-0.30, 0.30], [0.30, 0.30]].forEach(([cx, cz]) => {
+          otb.addCylinder(tx + cx, 33.65, tz + cz, 0.075, 0.068, 2.08, 6, otGranite);
+        });
+        otb.addBox(tx, 34.76, tz, 0.88, 0.18, 0.88, otSandLt);
+        otb.addFrustumAt(tx, tz, 34.85, 37.35, 0.82, 0.82, 0.08, 0.08, otSandDk, 0.0, 0);
+        otb.addSphere(tx, 37.45, tz, 0.10, 6, 5, otSandLt);
+      });
+      // Upper eaves cornice above clock faces + 4 sandstone roof-flank piers
+      otb.addBox(0, 36.26, 0, 6.26, 0.28, 6.26, otSandDk);
+      [[-2.52, -2.52], [2.52, -2.52], [-2.52, 2.52], [2.52, 2.52]].forEach(([px, pz]) => {
+        otb.addBox(px, 37.65, pz, 0.68, 2.58, 0.68, otSand);
+      });
+
+      // Steep standing-seam verdigris-copper hipped roof (Y = 36.40 .. 44.40)
+      otb.setSurface(0, 0.42);
+      otb.addFrustumAt(0, 0, 36.40, 44.40, 5.56, 5.56, 0.96, 0.96, otCopper, 0.46, 0);
+      // Raised copper standing-seam ridges & lower/upper dormer windows (matches peace_clock.jpg)
+      [0, 1, 2, 3].forEach((f) => {
+        const yaw = f * Math.PI * 0.5;
+        const nx = Math.sin(yaw), nz = Math.cos(yaw);
+        const tx = Math.cos(yaw), tz = -Math.sin(yaw);
+        [-1.6, -0.8, 0.0, 0.8, 1.6].forEach((u) => {
+          otb.addAxisCylinder(nx * 2.79 + tx * u, 36.44, nz * 2.79 + tz * u, nx * 0.49 + tx * (u * 0.17), 44.36, nz * 0.49 + tz * (u * 0.17), 0.04, 4, otCopperDk, 0.52, 0);
+        });
+        // Two lower dormers & one upper centered dormer per face
+        [-0.96, 0.96].forEach((du) => {
+          const rx = f % 2 === 0 ? 0.56 : 0.42;
+          const rz = f % 2 === 0 ? 0.42 : 0.56;
+          otb.addBox(nx * 2.48 + tx * du, 37.35, nz * 2.48 + tz * du, rx, 0.94, rz, otCopperDk, 0.46, 0);
+          otb.addBox(nx * 2.70 + tx * du, 37.35, nz * 2.70 + tz * du, f % 2 === 0 ? 0.28 : 0.06, 0.56, f % 2 === 0 ? 0.06 : 0.28, otGlass, 0.2, 0.24);
+          otb.addFrustumAt(nx * 2.48 + tx * du, nz * 2.48 + tz * du, 37.82, 38.52, rx + 0.08, rz + 0.08, 0.06, 0.06, otCopper, 0.48, 0);
+        });
+        otb.addBox(nx * 1.44, 40.65, nz * 1.44, f % 2 === 0 ? 0.48 : 0.36, 0.86, f % 2 === 0 ? 0.36 : 0.48, otCopperDk, 0.46, 0);
+        otb.addBox(nx * 1.63, 40.65, nz * 1.63, f % 2 === 0 ? 0.24 : 0.06, 0.48, f % 2 === 0 ? 0.06 : 0.24, otGlass, 0.2, 0.22);
+      });
+      // Flat roof crest, 4 mini corner finials, central flagpole & Canadian Maple Leaf Flag
+      otb.addBox(0, 44.48, 0, 1.12, 0.16, 1.12, otCopperDk, 0.52, 0);
+      [[-0.44, -0.44], [0.44, -0.44], [-0.44, 0.44], [0.44, 0.44]].forEach(([fx, fz]) => {
+        otb.addCylinder(fx, 44.82, fz, 0.04, 0.02, 0.58, 5, otCopperDk, 0.56, 0);
+      });
+      otb.addCylinder(0, 46.38, 0, 0.052, 0.036, 3.84, 6, otSteel, 0.80, 0);
+      otb.addSphere(0, 48.36, 0, 0.10, 6, 5, otGold, 0.90, 0);
+      // Canadian Flag (1:2 ratio, red bars + white center pale + crimson Maple Leaf silhouette)
+      otb.setSurface(0, 0.72);
+      otb.addBox(0.38, 47.42, 0.0, 0.72, 1.42, 0.04, otRed);
+      otb.addBox(1.44, 47.42, 0.0, 1.40, 1.42, 0.04, otWhite);
+      otb.addBox(2.50, 47.42, 0.0, 0.72, 1.42, 0.04, otRed);
+      otb.addBox(1.44, 47.46, 0.03, 0.48, 0.44, 0.04, otRed);
+      otb.addBox(1.44, 47.18, 0.03, 0.08, 0.28, 0.04, otRed);
+      otb.addFrustumAt(1.44, 0.0, 47.66, 47.96, 0.36, 0.09, 0.04, 0.06, otRed, 0, 0);
+      otb.addBox(1.44, 47.46, -0.03, 0.48, 0.44, 0.04, otRed);
+      otb.addBox(1.44, 47.18, -0.03, 0.08, 0.28, 0.04, otRed);
+
+      // Attached Centre Block Gothic Parliament Wings (X = -38..-3.45 & +3.45..+38, Z = -14.5..-2.6)
+      [-1, 1].forEach((side) => {
+        const wingCX = side * 20.72;
+        otb.setSurface(1, 0.80);
+        otb.addBox(wingCX, 6.20, -8.55, 34.54, 8.40, 11.90, otSand);
+        otb.addBox(wingCX, 10.48, -8.55, 34.80, 0.24, 12.16, otSandLt);
+        // Steep weathered dark roof + dormers + twin verdigris cupolas
+        otb.setSurface(0, 0.48);
+        otb.addPitchedRoof(wingCX, -8.55, 10.60, 15.20, 34.80, 12.20, true, otRoofDk);
+        otb.setSurface(1, 0.78);
+        for (let wx = 7.0; wx <= 31.0; wx += 3.8) {
+          const rx = side * wx;
+          [4.2, 7.6].forEach((wy) => {
+            otb.addBox(rx, wy, -2.54, 1.38, 1.92, 0.14, otSandLt);
+            otb.setSurface(4, 0.18);
+            otb.addBox(rx, wy, -2.44, 0.98, 1.52, 0.06, otWinWarm, 0.1, 0.30);
+            otb.setSurface(1, 0.78);
+          });
+          otb.setSurface(0, 0.48);
+          otb.addBox(rx, 11.90, -3.95, 1.05, 1.25, 0.96, otRoofDk, 0.35, 0);
+          otb.addBox(rx, 11.88, -3.45, 0.54, 0.72, 0.06, otWinWarm, 0.1, 0.22);
+          otb.setSurface(1, 0.78);
+        }
+        // Verdigris-copper roof cupola flanking Peace Tower (matches peace_overview.jpg)
+        otb.setSurface(0, 0.40);
+        otb.addFrustumAt(side * 8.6, -10.8, 14.50, 17.80, 3.10, 3.10, 2.15, 2.15, otCopper, 0.48, 0);
+        otb.addBox(side * 8.6, 17.90, -10.8, 2.35, 0.22, 2.35, otCopperDk, 0.52, 0);
+        // Projecting end pavilion towers at X = ±34.5
+        otb.setSurface(1, 0.78);
+        otb.addBox(side * 34.5, 7.20, -6.20, 7.40, 10.40, 14.20, otSand);
+        otb.setSurface(0, 0.46);
+        otb.addFrustumAt(side * 34.5, -6.20, 12.40, 17.40, 7.60, 14.40, 3.60, 9.60, otRoofDk, 0.38, 0);
+      });
+
+      // Library of Parliament (16-sided Victorian Gothic copper-domed rotunda behind Centre Block)
+      otb.setSurface(1, 0.78);
+      otb.addCylinder(0, 6.95, -24.5, 7.60, 7.60, 9.90, 16, otSand);
+      otb.addCylinder(0, 12.02, -24.5, 7.90, 7.90, 0.28, 16, otSandLt);
+      for (let b = 0; b < 8; b++) {
+        const ba = (b / 8) * Math.PI * 2;
+        otb.addAxisCylinder(Math.cos(ba) * 8.8, 2.05, -24.5 + Math.sin(ba) * 8.8, Math.cos(ba) * 7.2, 11.4, -24.5 + Math.sin(ba) * 7.2, 0.36, 4, otSandDk, 0, 0);
+      }
+      otb.setSurface(0, 0.40);
+      otb.addCylinder(0, 14.86, -24.5, 7.60, 4.60, 5.44, 16, otCopper, 0.48, 0);
+      otb.addCylinder(0, 19.68, -24.5, 4.60, 1.55, 4.20, 16, otCopper, 0.48, 0);
+      otb.addCylinder(0, 23.00, -24.5, 1.35, 1.35, 2.40, 10, otSandLt);
+      otb.addCylinder(0, 25.88, -24.5, 1.42, 0.08, 3.40, 12, otCopper, 0.50, 0);
+      otb.addSphere(0, 27.72, -24.5, 0.22, 6, 5, otGold, 0.90, 0);
+
+      const ottawaStaticVertCount = otb.pos.length / 3;
+      const ottawaStaticMesh = otb.upload(gl);
+
+      // --- 2) Ottawa Cutaway Carillon Belfry Walls (Y = 14.84 .. 28.36) ---
+      const ottawaBelfryWallMeshes = [];
+      let ottawaBelfryWallVertCount = 0;
+      [
+        { nx:  0, nz:  1, yaw: 0 },
+        { nx:  1, nz:  0, yaw: Math.PI / 2 },
+        { nx:  0, nz: -1, yaw: Math.PI },
+        { nx: -1, nz:  0, yaw: -Math.PI / 2 }
+      ].forEach((fd) => {
+        const wb = new MeshBuilder();
+        const th = 0.48, dist = 2.96; // inner 2.72, outer 3.20 (clear of piers ±2.48)
+        const pushBox = (lx, cy, lz, sx, sy, sz, col, surf = 1, rough = 0.78, met = 0.0) => {
+          wb.setSurface(surf, rough);
+          const wx = lx * Math.cos(fd.yaw) + lz * Math.sin(fd.yaw);
+          const wz = -lx * Math.sin(fd.yaw) + lz * Math.cos(fd.yaw);
+          const rx = Math.abs(fd.nz) > 0.5 ? sx : sz;
+          const rz = Math.abs(fd.nz) > 0.5 ? sz : sx;
+          wb.addBox(wx, cy, wz, rx, sy, rz, col, met, 0);
+        };
+        pushBox(0, 21.60, dist, 4.92, 13.52, th, otSand);
+        // Lower twin perforated Gothic stone screen bays (matches peace_overview.jpg)
+        [-1.08, 1.08].forEach((bx) => {
+          pushBox(bx, 18.20, 3.22, 1.56, 6.20, 0.06, otSandDk, 1, 0.84, 0);
+          for (let gy = 15.6; gy <= 20.8; gy += 0.65) {
+            pushBox(bx, gy, 3.27, 1.58, 0.14, 0.06, otSandLt, 1, 0.76, 0);
+          }
+          pushBox(bx, 22.35, 3.23, 1.32, 1.95, 0.08, otIron, 0, 0.55, 0.25);
+        });
+        // Upper 4 tall narrow pointed Gothic louvered lancet sound windows (matches peace_overview.jpg)
+        [-1.62, -0.54, 0.54, 1.62].forEach((lx) => {
+          pushBox(lx, 26.05, 3.22, 0.56, 3.45, 0.08, otIron, 0, 0.58, 0.25);
+          for (let ly = 24.6; ly <= 27.4; ly += 0.34) {
+            pushBox(lx, ly, 3.27, 0.52, 0.06, 0.08, otSandDk, 1, 0.72, 0);
+          }
+          pushBox(lx, 27.86, 3.26, 0.72, 0.16, 0.10, otSandLt, 1, 0.76, 0);
+        });
+        ottawaBelfryWallVertCount += wb.pos.length / 3;
+        ottawaBelfryWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
+      });
+
+      // --- 3) Ottawa 53-Bell Dominion Carillon Interior (Gillett & Johnston Steel Frame) ---
+      const obf = new MeshBuilder();
+      obf.setSurface(0, 0.76);
+      obf.addBox(0, 14.92, 0, 5.44, 0.12, 5.44, otOak); // carillon floor deck
+      obf.addBox(0, 28.26, 0, 5.44, 0.12, 5.44, otOak); // ceiling slab
+      // Oak carillonneur keyboard cabin (wooden baton clavier) tucked beneath Bourdon frame
+      obf.addBox(0, 16.55, -1.52, 2.38, 3.12, 1.88, otOak);
+      obf.addBox(0, 16.45, -0.54, 1.82, 1.25, 0.08, [0.88, 0.74, 0.44], 0, 0);
+      obf.setSurface(4, 0.22);
+      obf.addBox(0, 17.55, -0.52, 0.72, 0.32, 0.06, otWinWarm, 0.1, 0.65);
+      // 2-tier 12t Gillett & Johnston structural steel I-beam cage
+      obf.setSurface(0, 0.38);
+      [[-2.28, -2.28], [2.28, -2.28], [-2.28, 2.28], [2.28, 2.28]].forEach(([sx, sz]) => {
+        obf.addBox(sx, 21.58, sz, 0.22, 13.20, 0.22, otSteel, 0.78, 0);
+      });
+      // Main girders supporting Bourdon (18) and 4 Westminster Quarter Bells (14..17)
+      obf.addBox(0, 23.02, 0.00, 4.78, 0.26, 0.32, otSteel, 0.80, 0);
+      obf.addBox(0, 25.72,  1.12, 4.78, 0.22, 0.26, otSteel, 0.78, 0);
+      obf.addBox(0, 25.84, -1.12, 4.78, 0.22, 0.26, otSteel, 0.78, 0);
+      obf.addBox(0, 26.86, 0.00, 4.78, 0.16, 4.46, otSteel, 0.74, 0);
+      // 28 static treble carillon bells hung in dense rows on upper steel rack (representing 53-bell carillon)
+      for (let row = 0; row < 4; row++) {
+        const rz = -1.65 + row * 1.10;
+        const nB = 7;
+        for (let bi = 0; bi < nB; bi++) {
+          const bx = -1.68 + bi * 0.56;
+          const sc = 0.12 + (row * 0.015) + ((bi % 3) * 0.012);
+          obf.setSurface(0, 0.34);
+          obf.addFrustumAt(bx, rz, 26.94, 27.38 + sc * 1.1, sc * 1.7, sc * 1.7, sc * 0.72, sc * 0.72, [0.54, 0.44, 0.28], 0.78, 0);
+          obf.addCylinder(bx, 27.58, rz, 0.025, 0.025, 0.42, 4, otIron, 0.8, 0);
+        }
+      }
+      // Hammer pivot brackets & steel mounting posts for the 5 playable bells
+      OTTAWA_BELL_INFO.forEach((b) => {
+        const [hx, hy, hz] = b.hammerPivot;
+        obf.addBox(hx, hy, hz, 0.14, 0.18, 0.18, otIron, 0.82, 0);
+        const topY = b.pos[1] + 0.16;
+        obf.addBox(hx, (hy + topY) * 0.5, hz, 0.07, topY - hy, 0.08, otSteel, 0.78, 0);
+      });
+      const ottawaBelfryRoomVertCount = obf.pos.length / 3;
+      const ottawaBelfryRoomMesh = obf.upload(gl);
+
+      // --- 4) Ottawa Cutaway Clock-Stage Walls (Y = 31.14 .. 36.12) ---
+      const ottawaClockWallMeshes = [];
+      let ottawaClockWallVertCount = 0;
+      [
+        { nx:  0, nz:  1, yaw: 0 },
+        { nx:  1, nz:  0, yaw: Math.PI / 2 },
+        { nx:  0, nz: -1, yaw: Math.PI },
+        { nx: -1, nz:  0, yaw: -Math.PI / 2 }
+      ].forEach((fd) => {
+        const wb = new MeshBuilder();
+        const th = 0.48, dist = 2.86; // inner 2.62, outer 3.10
+        const pushBox = (lx, cy, lz, sx, sy, sz, col, surf = 1, rough = 0.78, met = 0.0) => {
+          wb.setSurface(surf, rough);
+          const wx = lx * Math.cos(fd.yaw) + lz * Math.sin(fd.yaw);
+          const wz = -lx * Math.sin(fd.yaw) + lz * Math.cos(fd.yaw);
+          const rx = Math.abs(fd.nz) > 0.5 ? sx : sz;
+          const rz = Math.abs(fd.nz) > 0.5 ? sz : sx;
+          wb.addBox(wx, cy, wz, rx, sy, rz, col, met, 0);
+        };
+        pushBox(0, 33.63, dist, 5.04, 4.98, th, otSand);
+        // Dark bronze circular bezel surrounding the 4.8 m clock face at dialZ=3.16
+        pushBox(0, 35.84, 3.14, 4.96, 0.28, 0.14, otSandLt);
+        for (let t = -2.0; t <= 2.01; t += 0.50) {
+          pushBox(t, 35.84, 3.22, 0.18, 0.22, 0.06, otSandDk);
+        }
+        wb.setSurface(0, 0.34);
+        const segs = 28;
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const x0 = Math.cos(a0) * 1.98, y0 = 33.65 + Math.sin(a0) * 1.98;
+          const x1 = Math.cos(a1) * 1.98, y1 = 33.65 + Math.sin(a1) * 1.98;
+          const wx0 = x0 * Math.cos(fd.yaw) + 3.15 * Math.sin(fd.yaw);
+          const wz0 = -x0 * Math.sin(fd.yaw) + 3.15 * Math.cos(fd.yaw);
+          const wx1 = x1 * Math.cos(fd.yaw) + 3.15 * Math.sin(fd.yaw);
+          const wz1 = -x1 * Math.sin(fd.yaw) + 3.15 * Math.cos(fd.yaw);
+          wb.addAxisCylinder(wx0, y0, wz0, wx1, y1, wz1, 0.095, 5, otIron, 0.72, 0);
+        }
+        ottawaClockWallVertCount += wb.pos.length / 3;
+        ottawaClockWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
+      });
+
+      // --- 5) Ottawa Verdin / 1927 Clock Room Interior (Y = 31.18 .. 36.08) ---
+      const orm = new MeshBuilder();
+      orm.setSurface(0, 0.78);
+      orm.addBox(0, 31.22, 0, 5.20, 0.08, 5.20, otOak);
+      orm.addBox(0, 36.02, 0, 5.20, 0.12, 5.20, otOak);
+      // Central 4-way dial distribution column & 4 bronze dial shafts
+      orm.setSurface(0, 0.30);
+      orm.addBox(0, 32.02, 0, 1.38, 1.52, 1.18, [0.16, 0.28, 0.24], 0.68, 0); // green-iron pedestal
+      orm.addCylinder(0, 33.30, 0, 0.12, 0.12, 1.35, 8, otSteel, 0.85, 0);
+      orm.addSphere(0, 33.65, 0, 0.24, 10, 8, otGold, 0.86, 0);
+      [[0, 2.55], [0, -2.55], [2.55, 0], [-2.55, 0]].forEach(([dx, dz]) => {
+        orm.addAxisCylinder(0, 33.65, 0, dx, 33.65, dz, 0.045, 6, otGold, 0.88, 0);
+      });
+      // NRC Time Signal sync rack cabinet on rear corner
+      orm.addBox(-1.95, 32.28, -1.65, 0.56, 2.04, 0.88, [0.22, 0.26, 0.30], 0.62, 0);
+      orm.setSurface(4, 0.16);
+      orm.addBox(-1.65, 32.68, -1.65, 0.04, 0.36, 0.52, [0.18, 0.84, 0.44], 0.1, 0.72);
+      const ottawaClockRoomVertCount = orm.pos.length / 3;
+      const ottawaClockRoomMesh = orm.upload(gl);
+
+      const ottawaDialMesh = makeDiscMesh(1.92, 40, 0.485);
+      // Cathedral Gothic iron clock hands (matches peace_clock.jpg)
+      const oMHB = new MeshBuilder();
+      oMHB.setSurface(0, 0.28);
+      oMHB.addAxisCylinder(0, 0, 0.01, 0, 0, 0.06, 0.14, 12, otIron, 0.82, 0);
+      oMHB.addBox(0, 0.78, 0.02, 0.13, 1.56, 0.04, otIron, 0.84, 0);
+      oMHB.addBox(0, 0.58, 0.025, 0.22, 0.22, 0.04, otIron, 0.84, 0);
+      oMHB.addPyramid(0, 1.24, 1.66, 0.16, 0.045, otIron, 0.84, 0);
+      oMHB.addBox(0, -0.22, 0.015, 0.10, 0.42, 0.036, otIron, 0.84, 0);
+      const ottawaMinuteHandMesh = oMHB.upload(gl);
+
+      const oHHB = new MeshBuilder();
+      oHHB.setSurface(0, 0.28);
+      oHHB.addBox(0, 0.52, 0.02, 0.16, 1.04, 0.042, otIron, 0.84, 0);
+      oHHB.addBox(0, 0.68, 0.026, 0.26, 0.24, 0.042, otIron, 0.84, 0);
+      oHHB.addPyramid(0, 0.88, 1.15, 0.20, 0.046, otIron, 0.84, 0);
+      oHHB.addBox(0, -0.18, 0.015, 0.11, 0.36, 0.036, otIron, 0.84, 0);
+      const ottawaHourHandMesh = oHHB.upload(gl);
+
+      const ottawaBellMeshes = OTTAWA_BELL_INFO.map((b) => {
+        const bb = new MeshBuilder();
+        bb.addBell(b.radius, b.height, 26, b.color, otGold, false);
+        bb.setSurface(0, 0.38);
+        bb.addBox(0, 0.15, 0, b.radius * 2.05, 0.20, 0.22, otSteel, 0.78, 0);
+        return bb.upload(gl);
+      });
+      const makeOtHammer = (dir) => {
+        const hb = new MeshBuilder();
+        hb.setSurface(0, 0.32);
+        hb.addAxisCylinder(0, 0, 0, dir * 0.36, 0, 0, 0.028, 6, otIron, 0.84, 0);
+        hb.addSphere(dir * 0.36, 0, 0, 0.06, 8, 6, otGold, 0.84, 0);
+        return hb.upload(gl);
+      };
+      const ottawaHammerMeshLeft  = makeOtHammer( 1);
+      const ottawaHammerMeshRight = makeOtHammer(-1);
+
+      // --- 6) Ottawa Parliament Hill Landscape, Lawns, Centennial Flame & Trees ---
+      const olb = new MeshBuilder();
+      const OTTAWA_LAMP_POOLS = [];
+      const OTTAWA_LAMP_HALOS = [];
+      const addOtLamp = (lx, ly, lz, h = 3.95) => {
+        olb.addLamppost(lx, ly, lz, h);
+        OTTAWA_LAMP_POOLS.push({ x: lx, y: ly + 0.03, z: lz, r: 5.6, color: [1.0, 0.76, 0.42] });
+        OTTAWA_LAMP_HALOS.push({ x: lx, y: ly + h + 0.26, z: lz, size: 1.55, color: [1.0, 0.82, 0.46] });
+      };
+      // Main Parliament Hill lawn terrace (Y = 1.92, Z = -38 .. +58)
+      olb.setSurface(1, 0.90);
+      olb.addBox(0, 0.96, 10.0, 220.0, 1.92, 96.0, otLawn);
+      // Granite ceremonial esplanade & walkways (staggered >= 6 cm above lawn)
+      olb.setSurface(1, 0.78);
+      olb.addBox(0, 1.96,  6.0, 88.0, 0.08, 20.0, otWalk);   // Y top = 2.00
+      olb.addBox(0, 1.95, 37.0, 13.5, 0.06, 42.0, otWalk);   // Y top = 1.98 central walk
+      olb.addBox(-24.0, 1.95, 29.0, 38.0, 0.06, 4.2, otWalk);
+      olb.addBox( 24.0, 1.95, 29.0, 38.0, 0.06, 4.2, otWalk);
+      // Wooded rocky cliff escarpment sloping down to Ottawa River (Z = -38 .. -48)
+      olb.addFrustumAt(0, -41.5, 0.0, 1.92, 219.6, 10.0, 219.6, 4.0, otHillRock);
+      // Wellington St asphalt & south sidewalk (Z = 58 .. 68, top Y = 1.84, south 1.94)
+      olb.setSurface(1, 0.88);
+      olb.addBox(0, 0.92, 63.0, 240.0, 1.84, 10.0, otAsphalt);
+      olb.addBox(0, 0.97, 98.0, 240.0, 1.94, 60.0, otWalk);
+      // White crosswalk zebra bars across Wellington St at X = 0
+      olb.setSurface(1, 0.80);
+      for (let cz = 59.0; cz <= 67.0; cz += 1.25) {
+        olb.addBox(0, 1.855, cz, 3.8, 0.03, 0.56, otWhite);
+      }
+      // Stone lawn benches along walkways & Centennial Flame plaza
+      [[-10.5, 20.0], [10.5, 20.0], [-10.5, 26.0], [10.5, 26.0], [-18.0, 13.5], [18.0, 13.5]].forEach(([bx, bz]) => {
+        olb.setSurface(1, 0.78);
+        olb.addBox(bx, 2.24, bz, 2.35, 0.44, 0.66, otGranite);
+      });
+      // Heritage globe lampposts
+      [[-8.2, 16.5], [8.2, 16.5], [-8.2, 34.0], [8.2, 34.0], [-8.2, 49.0], [8.2, 49.0], [-28.0, 15.0], [28.0, 15.0]].forEach(([lx, lz]) => {
+        addOtLamp(lx, 1.98, lz, 3.95);
+      });
+      // Canadian maples & elms along edges of Parliament Hill
+      [
+        [-38, 12, 9.6, 3.4, otFoliageA], [-44, 30, 10.4, 3.8, otMapleAut],
+        [ 38, 12, 9.8, 3.6, otFoliageB], [ 44, 30, 10.0, 3.6, otMapleAut],
+        [-28, 44, 8.8, 3.1, otFoliageA], [ 28, 44, 9.2, 3.2, otFoliageB],
+        [-58, -10, 11.2, 4.0, otFoliageA], [ 58, -10, 11.0, 4.0, otMapleAut]
+      ].forEach(([tx, tz, th, tr, tc]) => olb.addTree(tx, 1.94, tz, th, tr, tc));
+      const ottawaLandscapeVertCount = olb.pos.length / 3;
+      const ottawaLandscapeMesh = olb.upload(gl);
+
+      // --- 7) Ottawa City Context: Centennial Flame, East/West Blocks, Wellington St Skyline & Gatineau Hills ---
+      const ocb = new MeshBuilder();
+      // Centennial Flame Monument directly on main axis (X = 0, Z = 22.0)
+      ocb.setSurface(1, 0.72);
+      ocb.addCylinder(0, 2.16, 22.0, 4.35, 4.45, 0.36, 20, otGranite);
+      ocb.addCylinder(0, 2.48, 22.0, 4.05, 4.05, 0.28, 20, otSandLt);
+      // Basin water surface (staggered cleanly at 2.66)
+      ocb.setSurface(4, 0.12);
+      ocb.addCylinder(0, 2.65, 22.0, 3.68, 3.68, 0.04, 20, [0.16, 0.56, 0.62], 0.25, 0.18);
+      // Central bronze provincial-crest pedestal & glowing Eternal Flame core
+      ocb.setSurface(0, 0.36);
+      ocb.addCylinder(0, 2.86, 22.0, 1.25, 0.92, 0.42, 12, [0.34, 0.28, 0.20], 0.78, 0);
+      ocb.setSurface(4, 0.10);
+      ocb.addFrustumAt(0, 22.0, 3.06, 3.88, 0.78, 0.78, 0.12, 0.12, [1.0, 0.56, 0.14], 0.0, 1.45);
+      ocb.addSphere(0, 3.30, 22.0, 0.36, 8, 6, [1.0, 0.84, 0.28], 0.0, 1.55);
+
+      // East Block & West Block Gothic Parliament flanks
+      [[-56.0, 24.0, 18.0, 34.0], [56.0, 24.0, 18.0, 34.0]].forEach(([bx, bz, bw, bd]) => {
+        ocb.setSurface(1, 0.80);
+        ocb.addBox(bx, 6.40, bz, bw, 8.96, bd, otSand);
+        ocb.setSurface(0, 0.42);
+        ocb.addFrustumAt(bx, bz, 10.88, 15.60, bw + 0.5, bd + 0.5, bw * 0.45, bd * 0.78, otCopper, 0.46, 0);
+        ocb.setSurface(1, 0.78);
+        ocb.addBox(bx, 9.60, bz + 12.5, 5.8, 15.4, 5.8, otSand);
+        ocb.setSurface(0, 0.42);
+        ocb.addFrustumAt(bx, bz + 12.5, 17.30, 23.20, 6.0, 6.0, 0.6, 0.6, otCopper, 0.48, 0);
+      });
+      // Downtown Ottawa Wellington St heritage & glass office blocks (south Z = 82 .. 110)
+      const otBlocks = [
+        [-68, 118, 22, 22, 18, otSandDk], [-40, 114, 20, 28, 18, [0.46, 0.49, 0.52]],
+        [-12, 118, 24, 24, 18, otSand],   [ 18, 116, 24, 32, 18, [0.28, 0.36, 0.46]],
+        [ 46, 114, 22, 26, 18, otSandLt], [ 74, 120, 24, 20, 18, [0.36, 0.40, 0.44]]
+      ];
+      otBlocks.forEach(([bx, bz, bw, bh, bd, col]) => {
+        ocb.setSurface(1, 0.74);
+        ocb.addBox(bx, 1.94 + bh * 0.5, bz, bw, bh, bd, col);
+        ocb.setSurface(4, 0.22);
+        ocb.addBox(bx, 1.94 + bh * 0.55, bz - bd * 0.5 - 0.04, bw * 0.80, bh * 0.62, 0.08, [0.92, 0.80, 0.54], 0.2, 0.22);
+      });
+      // Gatineau Hills wooded ridge across Ottawa River (Z = -132 .. -185)
+      [[-118, -158, 52, 16], [-62, -164, 58, 20], [-8, -162, 54, 18], [52, -160, 60, 21], [116, -154, 52, 15]].forEach(([gx, gz, gr, gh]) => {
+        ocb.setSurface(1, 0.90);
+        ocb.addCylinder(gx, gh * 0.35, gz, gr, gr * 0.42, gh * 0.70, 12, [0.18, 0.30, 0.21]);
+        ocb.addCylinder(gx, gh * 0.82, gz, gr * 0.42, gr * 0.08, gh * 0.34, 12, [0.20, 0.33, 0.23]);
+      });
+      const ottawaCityVertCount = ocb.pos.length / 3;
+      const ottawaCityMesh = ocb.upload(gl);
+
+      // OC Transpo Red-and-White Ottawa Transit Bus on Wellington St
+      const obm = new MeshBuilder();
+      obm.setSurface(0, 0.26);
+      obm.addBox(0, 1.48, 0, 10.6, 2.38, 2.36, otWhite, 0.22, 0);
+      obm.addBox(0, 0.96, 0, 10.66, 0.98, 2.40, otRed, 0.22, 0);
+      obm.addBox(0, 2.58, 0, 10.68, 0.22, 2.38, otRed, 0.22, 0);
+      obm.setSurface(4, 0.16);
+      obm.addBox(0, 1.88, 0, 9.6, 0.78, 2.43, [0.22, 0.30, 0.38], 0.3, 0.22);
+      obm.setSurface(0, 0.24);
+      [[-3.2, -1.16], [-3.2, 1.16], [3.2, -1.16], [3.2, 1.16]].forEach(([wx, wz]) => {
+        obm.addAxisCylinder(wx, 0.46, wz - 0.12, wx, 0.46, wz + 0.12, 0.46, 10, otIron, 0.3, 0);
+      });
+      obm.addBox( 5.34, 0.88, -0.74, 0.06, 0.22, 0.30, headLight, 0, 1.25);
+      obm.addBox( 5.34, 0.88,  0.74, 0.06, 0.22, 0.30, headLight, 0, 1.25);
+      obm.addBox(-5.34, 0.88, -0.74, 0.06, 0.22, 0.30, tailLight, 0, 1.10);
+      obm.addBox(-5.34, 0.88,  0.74, 0.06, 0.22, 0.30, tailLight, 0, 1.10);
+      const ottawaBusMesh = obm.upload(gl);
+
+      /* =======================================================================
+         BRISBANE — CITY HALL CLOCK TOWER, SYNCHRONOME CLOCK & KING GEORGE SQ.
+         ======================================================================= */
+      const bnSand      = [0.85, 0.76, 0.59]; // Helidon freestone / sandstone
+      const bnSandLt    = [0.91, 0.84, 0.69]; // Sunlit carved trim
+      const bnSandDk    = [0.68, 0.59, 0.44]; // Shadowed recess / cornice underside
+      const bnGranite   = [0.46, 0.45, 0.44]; // Camp Mountain grey granite base
+      const bnCopper    = [0.36, 0.44, 0.37]; // Weathered bronze-copper spire & dome
+      const bnCopperDk  = [0.27, 0.32, 0.28]; // Darkened copper ridge
+      const bnBronze    = [0.24, 0.32, 0.28]; // Patinated bronze statues
+      const bnIron      = [0.14, 0.15, 0.17];
+      const bnSteel     = [0.32, 0.34, 0.37];
+      const bnMahog     = [0.34, 0.16, 0.09]; // Synchronome mahogany clock cabinet
+      const bnGold      = [0.86, 0.68, 0.28];
+      const bnGreenEng  = [0.16, 0.36, 0.24]; // 1930 electric chime/strike motors
+      const bnGlass     = [0.18, 0.32, 0.42]; // Brisbane CBD curtain wall
+      const bnPlaza     = [0.74, 0.73, 0.71]; // King George Square granite paving
+      const bnPlazaBand = [0.56, 0.55, 0.54]; // Decorative dark bands
+      const bnAsphalt   = [0.18, 0.19, 0.21];
+      const bnBrickRed  = [0.54, 0.24, 0.19]; // Albert St Uniting Church
+      const bnFoliageA  = [0.18, 0.40, 0.18];
+      const bnFoliageB  = [0.26, 0.48, 0.22];
+      const bnWhite     = [0.95, 0.96, 0.97];
+      const bnBlue      = [0.12, 0.38, 0.68]; // CityGlider & CityCat livery
+
+      // --- 1) Brisbane Static Civic Hall, Corinthian Portico, Pantheon Dome & Campanile ---
+      const bnTb = new MeshBuilder();
+      // Rusticated Camp Mountain granite ground-storey podium (Y = 2.00 .. 5.20)
+      bnTb.setSurface(1, 0.80);
+      bnTb.addBox(0, 3.60, -4.0, 62.0, 3.20, 32.0, bnGranite);
+      // Wide granite civic entry steps down to King George Square (+Z = 12.0 .. 16.5)
+      bnTb.addBox(0, 2.16, 15.20, 20.0, 0.32, 2.20, bnGranite);
+      bnTb.addBox(0, 2.48, 14.10, 19.6, 0.32, 2.00, bnGranite);
+      bnTb.addBox(0, 2.80, 13.00, 19.2, 0.32, 1.80, bnGranite);
+
+      // Symmetrical left & right Helidon sandstone Ionic colonnade wings (Y = 5.20 .. 14.60)
+      [-1, 1].forEach((side) => {
+        const wingX = side * 19.95;
+        bnTb.setSurface(1, 0.74);
+        bnTb.addBox(wingX, 9.60, -4.8, 22.2, 8.80, 28.4, bnSandDk);
+        bnTb.addBox(wingX, 13.85, -4.8, 22.6, 1.15, 29.2, bnSandLt); // entablature frieze
+        bnTb.addBox(wingX, 14.65, -4.8, 23.0, 0.45, 29.6, bnSand);   // parapet cornice
+        // Recessed dark loggia bays & fluted Ionic columns on front (+Z = 9.4..11.2)
+        for (let cx = 10.6; cx <= 28.8; cx += 3.6) {
+          bnTb.addCylinder(side * cx, 9.25, 10.75, 0.44, 0.39, 8.10, 10, bnSand);
+          bnTb.addBox(side * cx, 13.20, 10.75, 1.05, 0.32, 1.05, bnSandLt); // Ionic capital
+        }
+        // Subtle recessed bronze windows inside wings
+        bnTb.setSurface(4, 0.18);
+        for (let wx = 12.4; wx <= 27.0; wx += 3.6) {
+          bnTb.addBox(side * wx, 9.10, 9.45, 1.55, 4.90, 0.08, [0.20, 0.24, 0.26], 0.1, 0.22);
+        }
+      });
+
+      // Central Grand Corinthian Portico (X = -8.8 .. +8.8, Z = 8.8 .. 14.2)
+      bnTb.setSurface(1, 0.74);
+      bnTb.addBox(0, 9.25, 5.2, 17.6, 8.10, 13.8, bnSandDk);
+      bnTb.addBox(0, 12.90, 9.2, 18.4, 1.45, 10.4, bnSand);    // grand architrave/frieze
+      bnTb.addBox(0, 13.78, 9.2, 19.2, 0.40, 11.2, bnSandLt);  // dentilated cornice
+      // 6 monumental fluted Corinthian columns across front portico (matches brisbane_square.jpg)
+      [-7.0, -4.2, -1.4, 1.4, 4.2, 7.0].forEach((px) => {
+        bnTb.addCylinder(px, 5.42, 13.35, 0.56, 0.52, 0.44, 10, bnSandLt); // base plinth
+        bnTb.addCylinder(px, 8.80, 13.35, 0.46, 0.40, 6.32, 12, bnSand);   // shaft
+        bnTb.addFrustumAt(px, 13.35, 11.96, 12.50, 0.88, 0.88, 1.18, 1.18, bnSandLt, 0, 0); // Corinthian capital
+      });
+      // Sculpted Triangular Daphne Mayo Tympanum Pediment (Y = 14.03 .. 17.18, matches brisbane_hall.jpg!)
+      bnTb.setSurface(1, 0.72);
+      bnTb.addFrustumAt(0, 13.55, 14.03, 17.18, 19.0, 1.15, 0.24, 1.00, bnSandDk, 0, 0);
+      bnTb.addPitchedRoof(0, 8.6, 14.03, 17.08, 18.6, 8.8, false, bnCopperDk, 0.40, 0);
+      bnTb.addAxisCylinder(-9.6, 14.02, 14.32, 0.0, 17.24, 14.32, 0.28, 6, bnSandLt, 0, 0);
+      bnTb.addAxisCylinder( 9.6, 14.02, 14.32, 0.0, 17.24, 14.32, 0.28, 6, bnSandLt, 0, 0);
+      // Relief sculpture frieze inside tympanum (Daphne Mayo "Progress of Civilization")
+      bnTb.addCylinder( 0.0, 15.02, 14.14, 0.36, 0.28, 1.45, 8, bnSand);
+      bnTb.addSphere(   0.0, 15.92, 14.16, 0.26, 7, 6, bnSandLt);
+      bnTb.addBox(     -1.35, 14.88, 14.12, 0.65, 1.25, 0.24, bnSand);
+      bnTb.addBox(      1.35, 14.88, 14.12, 0.65, 1.25, 0.24, bnSand);
+      bnTb.addBox(     -2.85, 14.70, 14.10, 1.15, 0.96, 0.24, bnSandLt);
+      bnTb.addBox(      2.85, 14.70, 14.10, 1.15, 0.96, 0.24, bnSandLt);
+      bnTb.addBox(     -4.80, 14.48, 14.08, 1.45, 0.68, 0.22, bnSand);
+      bnTb.addBox(      4.80, 14.48, 14.08, 1.45, 0.68, 0.22, bnSand);
+      // Twin carved palmette corner acroteria flanking pediment base
+      bnTb.addBox(-8.9, 14.52, 14.06, 0.95, 0.95, 0.52, bnSandLt);
+      bnTb.addBox( 8.9, 14.52, 14.06, 0.95, 0.95, 0.52, bnSandLt);
+
+      // Pantheon Circular Weathered-Copper Auditorium Dome behind the clock tower (X = 0, Z = -12.0)
+      bnTb.setSurface(1, 0.76);
+      bnTb.addCylinder(0, 15.70, -12.0, 12.2, 12.2, 3.00, 24, bnSand);
+      bnTb.addCylinder(0, 17.30, -12.0, 12.6, 12.6, 0.26, 24, bnSandLt);
+      bnTb.setSurface(0, 0.44);
+      bnTb.addCylinder(0, 18.58, -12.0, 12.0, 9.8, 2.34, 24, bnCopper, 0.46, 0);
+      bnTb.addCylinder(0, 20.42, -12.0,  9.8, 5.8, 1.40, 24, bnCopper, 0.46, 0);
+      bnTb.addCylinder(0, 21.48, -12.0,  5.8, 1.4, 0.76, 24, bnCopper, 0.46, 0);
+      bnTb.addCylinder(0, 22.02, -12.0,  1.4, 1.0, 0.36, 16, bnCopperDk, 0.50, 0);
+      bnTb.addSphere(0, 22.36, -12.0, 0.55, 10, 6, bnCopperDk, 0.52, 0);
+
+      // Clean Venetian Campanile Sandstone Shaft (Y = 14.80 .. 26.80, matches brisbane_tower.jpg)
+      bnTb.setSurface(1, 0.74);
+      bnTb.addBox(0, 20.80, 0, 5.96, 12.00, 5.96, bnSand);
+      // Corner pilasters & horizontal stringcourse bands
+      [[-2.78, -2.78], [2.78, -2.78], [-2.78, 2.78], [2.78, 2.78]].forEach(([px, pz]) => {
+        bnTb.addBox(px, 20.80, pz, 0.62, 12.04, 0.62, bnSandLt);
+      });
+      bnTb.addBox(0, 26.68, 0, 6.26, 0.28, 6.26, bnSandLt);
+
+      // Clock Stage Corner Piers (Y = 26.80 .. 33.20)
+      [[-2.60, -2.60], [2.60, -2.60], [-2.60, 2.60], [2.60, 2.60]].forEach(([px, pz]) => {
+        bnTb.addBox(px, 30.00, pz, 0.56, 6.40, 0.56, bnSand);
+      });
+
+      // Classical Dentilated Cornice & Panelled Balustrade Attic (Y = 33.20 .. 35.05)
+      bnTb.addBox(0, 33.41, 0, 6.52, 0.42, 6.52, bnSandLt);
+      bnTb.addBox(0, 34.28, 0, 5.76, 1.32, 5.76, bnSand);
+      bnTb.addBox(0, 35.02, 0, 6.28, 0.22, 6.28, bnSandLt);
+      for (let bp = -2.1; bp <= 2.11; bp += 0.84) {
+        bnTb.addBox(bp, 34.28,  2.92, 0.56, 0.72, 0.08, bnSandDk);
+        bnTb.addBox(bp, 34.28, -2.92, 0.56, 0.72, 0.08, bnSandDk);
+        bnTb.addBox( 2.92, 34.28, bp, 0.08, 0.72, 0.56, bnSandDk);
+        bnTb.addBox(-2.92, 34.28, bp, 0.08, 0.72, 0.56, bnSandDk);
+      }
+
+      // Open Venetian Observation Loggia & Belfry Corner Piers + Parapet (Y = 35.13 .. 40.82)
+      [[-2.52, -2.52], [2.52, -2.52], [-2.52, 2.52], [2.52, 2.52]].forEach(([px, pz]) => {
+        bnTb.addBox(px, 37.74, pz, 0.62, 5.22, 0.62, bnSand);
+      });
+      // Low perimeter observation parapet railing (leaves upper 3-bay arches open around bells)
+      bnTb.addBox(0, 35.56,  2.52, 4.42, 0.84, 0.28, bnSandLt);
+      bnTb.addBox(0, 35.56, -2.52, 4.42, 0.84, 0.28, bnSandLt);
+      bnTb.addBox( 2.52, 35.56, 0, 0.28, 0.84, 4.42, bnSandLt);
+      bnTb.addBox(-2.52, 35.56, 0, 0.28, 0.84, 4.42, bnSandLt);
+      bnTb.addBox(0, 40.58, 0, 6.24, 0.46, 6.24, bnSandLt);
+
+      // Slotted Attic Band & Steep Weathered-Copper Pyramidal Spire (Y = 40.82 .. 47.40)
+      bnTb.addBox(0, 41.28, 0, 5.28, 0.94, 5.28, bnSand);
+      bnTb.setSurface(0, 0.42);
+      bnTb.addFrustumAt(0, 0, 41.75, 46.30, 5.06, 5.06, 0.56, 0.56, bnCopper, 0.48, 0);
+      // Helidon sandstone corner edge ribs on pyramidal spire (matches brisbane_tower.jpg!)
+      bnTb.setSurface(1, 0.72);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+        bnTb.addAxisCylinder(sx * 2.54, 41.75, sz * 2.54, sx * 0.28, 46.30, sz * 0.28, 0.12, 5, bnSandLt, 0, 0);
+      });
+      // Finial lantern orb & lightning mast
+      bnTb.setSurface(0, 0.36);
+      bnTb.addCylinder(0, 46.46, 0, 0.34, 0.28, 0.32, 10, bnCopperDk, 0.58, 0);
+      bnTb.addSphere(0, 46.88, 0, 0.36, 12, 8, bnBronze, 0.62, 0);
+      bnTb.addCylinder(0, 47.62, 0, 0.04, 0.02, 0.92, 6, bnGold, 0.88, 0);
+
+      const brisbaneStaticVertCount = bnTb.pos.length / 3;
+      const brisbaneStaticMesh = bnTb.upload(gl);
+
+      // --- 2) Brisbane Cutaway Clock-Stage Walls (Y = 26.84 .. 33.16) ---
+      const brisbaneClockWallMeshes = [];
+      let brisbaneClockWallVertCount = 0;
+      [
+        { nx:  0, nz:  1, yaw: 0 },
+        { nx:  1, nz:  0, yaw: Math.PI / 2 },
+        { nx:  0, nz: -1, yaw: Math.PI },
+        { nx: -1, nz:  0, yaw: -Math.PI / 2 }
+      ].forEach((fd) => {
+        const wb = new MeshBuilder();
+        const th = 0.46, dist = 2.64; // inner 2.41, outer 2.87
+        const pushBox = (lx, cy, lz, sx, sy, sz, col, surf = 1, rough = 0.74, met = 0.0) => {
+          wb.setSurface(surf, rough);
+          const wx = lx * Math.cos(fd.yaw) + lz * Math.sin(fd.yaw);
+          const wz = -lx * Math.sin(fd.yaw) + lz * Math.cos(fd.yaw);
+          const rx = Math.abs(fd.nz) > 0.5 ? sx : sz;
+          const rz = Math.abs(fd.nz) > 0.5 ? sz : sx;
+          wb.addBox(wx, cy, wz, rx, sy, rz, col, met, 0);
+        };
+        pushBox(0, 30.00, dist, 4.60, 6.32, th, bnSand);
+        wb.setSurface(0, 0.34);
+        const segs = 28;
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+          const x0 = Math.cos(a0) * 2.00, y0 = 30.00 + Math.sin(a0) * 2.00;
+          const x1 = Math.cos(a1) * 2.00, y1 = 30.00 + Math.sin(a1) * 2.00;
+          const wx0 = x0 * Math.cos(fd.yaw) + 2.93 * Math.sin(fd.yaw);
+          const wz0 = -x0 * Math.sin(fd.yaw) + 2.93 * Math.cos(fd.yaw);
+          const wx1 = x1 * Math.cos(fd.yaw) + 2.93 * Math.sin(fd.yaw);
+          const wz1 = -x1 * Math.sin(fd.yaw) + 2.93 * Math.cos(fd.yaw);
+          wb.addAxisCylinder(wx0, y0, wz0, wx1, y1, wz1, 0.09, 5, bnIron, 0.72, 0);
+        }
+        brisbaneClockWallVertCount += wb.pos.length / 3;
+        brisbaneClockWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
+      });
+
+      // --- 3) Brisbane Cutaway Venetian Loggia Column Screens (3 bays per side) ---
+      const brisbaneBelfryWallMeshes = [];
+      let brisbaneBelfryWallVertCount = 0;
+      [
+        { nx:  0, nz:  1, yaw: 0 },
+        { nx:  1, nz:  0, yaw: Math.PI / 2 },
+        { nx:  0, nz: -1, yaw: Math.PI },
+        { nx: -1, nz:  0, yaw: -Math.PI / 2 }
+      ].forEach((fd) => {
+        const wb = new MeshBuilder();
+        wb.setSurface(1, 0.72);
+        [-0.82, 0.82].forEach((lx) => {
+          const wx = lx * Math.cos(fd.yaw) + 2.52 * Math.sin(fd.yaw);
+          const wz = -lx * Math.sin(fd.yaw) + 2.52 * Math.cos(fd.yaw);
+          wb.addCylinder(wx, 38.16, wz, 0.24, 0.21, 4.30, 10, bnSandLt);
+          wb.addBox(wx, 40.22, wz, 0.62, 0.22, 0.62, bnSandLt);
+        });
+        brisbaneBelfryWallVertCount += wb.pos.length / 3;
+        brisbaneBelfryWallMeshes.push({ normal: [fd.nx, 0, fd.nz], mesh: wb.upload(gl) });
+      });
+
+      // --- 4) Brisbane 1930 Synchronome Electrical Clock Room Interior ---
+      const bnRm = new MeshBuilder();
+      bnRm.setSurface(0, 0.78);
+      bnRm.addBox(0, 26.92, 0, 4.78, 0.08, 4.78, [0.46, 0.42, 0.36]); // floor
+      bnRm.addBox(0, 33.06, 0, 4.78, 0.12, 4.78, [0.46, 0.42, 0.36]); // ceiling
+      // Mahogany-cased English Synchronome Master Pendulum Clock (rear Z = -1.78)
+      bnRm.addBox(0, 28.55, -1.78, 1.08, 3.16, 0.56, bnMahog);
+      bnRm.setSurface(4, 0.16);
+      bnRm.addBox(0, 28.72, -1.48, 0.78, 2.38, 0.06, [0.74, 0.82, 0.88], 0.2, 0.16);
+      // Central 4-way dial distribution column & 4 bronze dial shafts
+      bnRm.setSurface(0, 0.30);
+      bnRm.addBox(0, 27.62, 0, 0.96, 1.32, 0.96, bnGreenEng, 0.65, 0);
+      bnRm.addCylinder(0, 29.10, 0, 0.10, 0.10, 2.15, 8, bnSteel, 0.85, 0);
+      bnRm.addSphere(0, 30.00, 0, 0.22, 10, 8, bnGold, 0.88, 0);
+      [[0, 2.35], [0, -2.35], [2.35, 0], [-2.35, 0]].forEach(([dx, dz]) => {
+        bnRm.addAxisCylinder(0, 30.00, 0, dx, 30.00, dz, 0.042, 6, bnGold, 0.88, 0);
+      });
+      // Twin green-enamel electric-motor Chime & Strike worm-gear pedestals (X = ±1.42)
+      [-1.42, 1.42].forEach((mx) => {
+        bnRm.addBox(mx, 27.58, 0.25, 0.82, 1.24, 0.88, bnGreenEng, 0.62, 0);
+        bnRm.addCylinder(mx, 28.48, 0.25, 0.28, 0.28, 0.44, 10, bnCopperDk, 0.72, 0);
+        // Vertical hammer-trip actuator rod rising toward belfry above
+        bnRm.addCylinder(mx, 30.80, 0.25, 0.025, 0.025, 4.40, 5, bnSteel, 0.84, 0);
+      });
+      // Historic 1930s timber & wrought-iron cage lift enclosure in rear corner
+      bnRm.setSurface(0, 0.56);
+      bnRm.addBox(-1.68, 29.88, -1.48, 1.12, 5.84, 1.12, bnMahog);
+      bnRm.setSurface(0, 0.36);
+      for (let gx = -2.14; gx <= -1.22; gx += 0.30) {
+        bnRm.addCylinder(gx, 29.88, -0.90, 0.02, 0.02, 5.76, 4, bnIron, 0.82, 0);
+      }
+      const brisbaneClockRoomVertCount = bnRm.pos.length / 3;
+      const brisbaneClockRoomMesh = bnRm.upload(gl);
+
+      // --- 5) Brisbane John Taylor 5-Bell Belfry Interior & X-Braced Frame ---
+      const bnBf = new MeshBuilder();
+      bnBf.setSurface(1, 0.78);
+      bnBf.addBox(0, 35.12, 0, 4.92, 0.12, 4.92, bnGranite); // observation deck floor
+      // Dark steel structural X-braced bell frame (visible inside loggia in brisbane_tower.jpg!)
+      bnBf.setSurface(0, 0.38);
+      [[-1.98, -1.98], [1.98, -1.98], [-1.98, 1.98], [1.98, 1.98]].forEach(([sx, sz]) => {
+        bnBf.addBox(sx, 37.72, sz, 0.18, 5.08, 0.18, bnSteel, 0.78, 0);
+      });
+      // Prominent cross X-bracing bays visible from plaza
+      [[0, 1.98], [0, -1.98]].forEach(([, bz]) => {
+        bnBf.addAxisCylinder(-1.92, 35.35, bz, 1.92, 38.45, bz, 0.065, 5, bnSteel, 0.78, 0);
+        bnBf.addAxisCylinder( 1.92, 35.35, bz, -1.92, 38.45, bz, 0.065, 5, bnSteel, 0.78, 0);
+      });
+      // Bell girders for 4.25t Hour Bell (23) and 4 Quarter Bells (19..22)
+      bnBf.addBox(0, 38.62,  0.00, 4.16, 0.24, 0.28, bnSteel, 0.80, 0);
+      bnBf.addBox(0, 39.12,  1.10, 4.16, 0.20, 0.24, bnSteel, 0.78, 0);
+      bnBf.addBox(0, 39.24, -1.10, 4.16, 0.20, 0.24, bnSteel, 0.78, 0);
+      BRISBANE_BELL_INFO.forEach((b) => {
+        const [hx, hy, hz] = b.hammerPivot;
+        bnBf.addBox(hx, hy, hz, 0.13, 0.17, 0.17, bnIron, 0.82, 0);
+        const topY = b.pos[1] + 0.15;
+        bnBf.addBox(hx, (hy + topY) * 0.5, hz, 0.065, topY - hy, 0.075, bnSteel, 0.78, 0);
+      });
+      const brisbaneBelfryRoomVertCount = bnBf.pos.length / 3;
+      const brisbaneBelfryRoomMesh = bnBf.upload(gl);
+
+      const brisbaneDialMesh = makeDiscMesh(1.92, 40, 0.485);
+      // Tapered modernist black baton clock hands (matches brisbane_tower.jpg)
+      const bnMHB = new MeshBuilder();
+      bnMHB.setSurface(0, 0.26);
+      bnMHB.addAxisCylinder(0, 0, 0.01, 0, 0, 0.06, 0.14, 12, bnIron, 0.82, 0);
+      bnMHB.addBox(0, 0.82, 0.02, 0.14, 1.66, 0.04, bnIron, 0.84, 0);
+      bnMHB.addPyramid(0, 1.56, 1.72, 0.13, 0.04, bnIron, 0.84, 0);
+      bnMHB.addBox(0, -0.22, 0.015, 0.11, 0.44, 0.036, bnIron, 0.84, 0);
+      const brisbaneMinuteHandMesh = bnMHB.upload(gl);
+
+      const bnHHB = new MeshBuilder();
+      bnHHB.setSurface(0, 0.26);
+      bnHHB.addBox(0, 0.56, 0.02, 0.18, 1.12, 0.042, bnIron, 0.84, 0);
+      bnHHB.addPyramid(0, 1.02, 1.18, 0.17, 0.042, bnIron, 0.84, 0);
+      bnHHB.addBox(0, -0.18, 0.015, 0.12, 0.36, 0.036, bnIron, 0.84, 0);
+      const brisbaneHourHandMesh = bnHHB.upload(gl);
+
+      const brisbaneBellMeshes = BRISBANE_BELL_INFO.map((b) => {
+        const bb = new MeshBuilder();
+        bb.addBell(b.radius, b.height, 26, b.color, bnGold, false);
+        bb.setSurface(0, 0.38);
+        bb.addBox(0, 0.15, 0, b.radius * 2.04, 0.20, 0.22, bnSteel, 0.78, 0);
+        return bb.upload(gl);
+      });
+      const makeBnHammer = (dir) => {
+        const hb = new MeshBuilder();
+        hb.setSurface(0, 0.32);
+        hb.addAxisCylinder(0, 0, 0, dir * 0.36, 0, 0, 0.028, 6, bnIron, 0.84, 0);
+        hb.addSphere(dir * 0.36, 0, 0, 0.06, 8, 6, bnGold, 0.84, 0);
+        return hb.upload(gl);
+      };
+      const brisbaneHammerMeshLeft  = makeBnHammer( 1);
+      const brisbaneHammerMeshRight = makeBnHammer(-1);
+
+      // --- 6) Brisbane King George Square Landscape, Palms, Statues & Adelaide St ---
+      const bnLb = new MeshBuilder();
+      const BRISBANE_LAMP_POOLS = [];
+      const BRISBANE_LAMP_HALOS = [];
+      const addBnLamp = (lx, ly, lz, h = 4.10) => {
+        bnLb.addLamppost(lx, ly, lz, h);
+        BRISBANE_LAMP_POOLS.push({ x: lx, y: ly + 0.03, z: lz, r: 5.8, color: [1.0, 0.82, 0.48] });
+        BRISBANE_LAMP_HALOS.push({ x: lx, y: ly + h + 0.26, z: lz, size: 1.55, color: [1.0, 0.84, 0.50] });
+      };
+      // Broad King George Square & CBD ground terrace (Y = 1.94, Z = -70 .. +62)
+      bnLb.setSurface(1, 0.80);
+      bnLb.addBox(0, 0.97, -4.0, 220.0, 1.94, 132.0, bnPlaza);
+      // Decorative dark granite plaza paving bands (staggered +2 cm above plaza)
+      for (let pz = 20.0; pz <= 56.0; pz += 9.0) {
+        bnLb.addBox(0, 1.955, pz, 56.0, 0.03, 1.40, bnPlazaBand);
+      }
+      // Adelaide St asphalt road (Z = 62 .. 72, top Y = 1.84) & far sidewalk
+      bnLb.setSurface(1, 0.88);
+      bnLb.addBox(0, 0.92, 67.0, 240.0, 1.84, 10.0, bnAsphalt);
+      bnLb.addBox(0, 0.97, 98.0, 240.0, 1.94, 52.0, bnPlaza);
+      // Timber plaza benches & subtropical umbrellas
+      [[-12.5, 25.0], [12.5, 25.0], [-12.5, 39.0], [12.5, 39.0], [-18.5, 32.0], [18.5, 32.0]].forEach(([bx, bz]) => {
+        bnLb.setSurface(0, 0.68);
+        bnLb.addBox(bx, 2.22, bz, 2.40, 0.44, 0.68, [0.46, 0.30, 0.16]);
+      });
+      [[-16.0, 44.0], [16.0, 44.0]].forEach(([ux, uz]) => {
+        bnLb.setSurface(0, 0.40);
+        bnLb.addCylinder(ux, 3.15, uz, 0.06, 0.06, 2.40, 6, bnSteel, 0.72, 0);
+        bnLb.setSurface(1, 0.72);
+        bnLb.addFrustumAt(ux, uz, 4.18, 4.72, 3.60, 3.60, 0.25, 0.25, bnWhite);
+      });
+      // Modern plaza lamps
+      [[-11.0, 18.0], [11.0, 18.0], [-11.0, 33.0], [11.0, 33.0], [-11.0, 49.0], [11.0, 49.0], [-24.0, 22.0], [24.0, 22.0]].forEach(([lx, lz]) => {
+        addBnLamp(lx, 1.96, lz, 4.10);
+      });
+      // Iconic subtropical Brisbane Palms flanking City Hall wings (matches brisbane_tower.jpg!)
+      [[-24.0, 15.0, 8.6], [-15.5, 16.2, 7.8], [15.5, 16.2, 7.8], [24.0, 15.0, 8.6], [-26.0, 32.0, 8.4], [26.0, 32.0, 8.4]].forEach(([px, pz, ph]) => {
+        bnLb.addPalmTree(px, 1.96, pz, ph);
+      });
+      // Subtropical fig trees framing square corners
+      [[-32.0, 50.0, 8.8, 3.6, bnFoliageA], [32.0, 50.0, 9.2, 3.8, bnFoliageB]].forEach(([tx, tz, th, tr, tc]) => {
+        bnLb.addTree(tx, 1.96, tz, th, tr, tc);
+      });
+      const brisbaneLandscapeVertCount = bnLb.pos.length / 3;
+      const brisbaneLandscapeMesh = bnLb.upload(gl);
+
+      // --- 7) Brisbane City Context: King George V Statue, Bronze Lions, Albert St Church & CBD Skyline ---
+      const bnCb = new MeshBuilder();
+      // King George V Bronze Equestrian Statue on stepped Helidon plinth (X = 0, Z = 28.0)
+      bnCb.setSurface(1, 0.74);
+      bnCb.addBox(0, 2.26, 28.0, 4.40, 0.64, 5.40, bnGranite);
+      bnCb.addBox(0, 3.48, 28.0, 2.65, 1.80, 3.85, bnSand);
+      bnCb.setSurface(0, 0.34);
+      bnCb.addBox(0, 5.02, 28.0, 0.92, 1.05, 2.25, bnBronze, 0.76, 0); // horse body
+      bnCb.addBox(0, 5.65, 28.9, 0.42, 0.85, 0.56, bnBronze, 0.76, 0); // horse neck/head
+      bnCb.addBox(0, 5.95, 27.9, 0.54, 1.08, 0.54, bnBronze, 0.76, 0); // mounted rider
+      [[-0.28, 27.2], [0.28, 27.2], [-0.28, 28.8], [0.28, 28.8]].forEach(([lx, lz]) => {
+        bnCb.addCylinder(lx, 4.66, lz, 0.11, 0.09, 0.72, 6, bnBronze, 0.76, 0);
+      });
+      // Twin Trafalgar-style bronze lions guarding City Hall steps (X = ±7.5, Z = 23.5)
+      [-7.5, 7.5].forEach((lx) => {
+        bnCb.setSurface(1, 0.76);
+        bnCb.addBox(lx, 2.46, 23.5, 1.65, 1.04, 2.85, bnGranite);
+        bnCb.setSurface(0, 0.34);
+        bnCb.addBox(lx, 3.38, 23.5, 0.92, 0.82, 1.98, bnBronze, 0.78, 0);
+        bnCb.addSphere(lx, 3.88, 24.3, 0.46, 8, 6, bnBronze, 0.78, 0);
+      });
+
+      // Albert Street Uniting Church (red-brick Victorian Gothic church across the square, X = -38, Z = 44)
+      bnCb.setSurface(1, 0.82);
+      bnCb.addBox(-38.0, 6.20, 44.0, 12.0, 8.50, 18.0, bnBrickRed);
+      bnCb.addPitchedRoof(-38.0, 44.0, 10.45, 14.80, 12.6, 18.6, false, bnCopperDk);
+      bnCb.addBox(-33.5, 9.20, 36.8, 3.80, 14.50, 3.80, bnBrickRed);
+      bnCb.addBox(-33.5, 16.55, 36.8, 4.10, 0.24, 4.10, bnSandLt);
+      bnCb.addFrustumAt(-33.5, 36.8, 16.67, 29.80, 3.60, 3.60, 0.16, 0.16, bnSandLt);
+
+      // Modern Brisbane CBD High-Rise Skyline framing City Hall (matches brisbane_square.jpg!)
+      const bnTowers = [
+        [-42, -38, 22, 54, 20, [0.16, 0.28, 0.38]], // dark teal glass tower behind left
+        [-14, -44, 20, 66, 20, bnGlass],            // Telstra-style tall blue glass tower
+        [ 16, -42, 22, 58, 20, [0.78, 0.80, 0.82]], // crisp white modernist CBD tower
+        [ 44, -36, 24, 48, 22, [0.22, 0.34, 0.44]],
+        [-58,  10, 22, 46, 24, [0.80, 0.82, 0.84]],
+        [ 56,  14, 22, 52, 26, bnGlass],
+        [ 58,  48, 24, 42, 22, [0.68, 0.64, 0.56]],
+        [-64,  52, 22, 36, 22, [0.26, 0.36, 0.42]]
+      ];
+      bnTowers.forEach(([bx, bz, bw, bh, bd, col]) => {
+        bnCb.setSurface(4, 0.14);
+        bnCb.addBox(bx, 1.94 + bh * 0.5, bz, bw, bh, bd, col, 0.45, 0.08);
+        bnCb.setSurface(1, 0.72);
+        // Horizontal architectural floor ribs for authentic high-rise rhythm
+        for (let ry = 10.0; ry < bh - 2.0; ry += 8.0) {
+          bnCb.addBox(bx, 1.94 + ry, bz + bd * 0.5 + 0.12, bw + 0.18, 0.38, 0.08, bnWhite);
+        }
+        // Subtle lit night office bands on plaza-facing sides
+        bnCb.setSurface(4, 0.18);
+        bnCb.addBox(bx, 1.94 + bh * 0.62, bz + bd * 0.5 + 0.04, bw * 0.76, bh * 0.38, 0.04, [0.86, 0.90, 0.98], 0.3, 0.24);
+      });
+      // South Bank far skyline across the Brisbane River (Z = -132 .. -168)
+      [[-84, -148, 28, 34, 22], [-34, -152, 26, 28, 22], [22, -150, 30, 38, 22], [78, -148, 28, 32, 22]].forEach(([bx, bz, bw, bh, bd]) => {
+        bnCb.setSurface(4, 0.22);
+        bnCb.addBox(bx, bh * 0.5, bz, bw, bh, bd, [0.22, 0.30, 0.38], 0.35, 0.18);
+      });
+      const brisbaneCityVertCount = bnCb.pos.length / 3;
+      const brisbaneCityMesh = bnCb.upload(gl);
+
+      // Brisbane CityGlider Blue/White Bus on Adelaide St
+      const bnBm = new MeshBuilder();
+      bnBm.setSurface(0, 0.24);
+      bnBm.addBox(0, 1.48, 0, 10.4, 2.38, 2.36, bnWhite, 0.22, 0);
+      bnBm.addBox(0, 0.92, 0, 10.46, 0.92, 2.40, bnBlue, 0.24, 0);
+      bnBm.addBox(0, 2.58, 0, 10.48, 0.22, 2.38, bnGold, 0.30, 0);
+      bnBm.setSurface(4, 0.16);
+      bnBm.addBox(0, 1.88, 0, 9.4, 0.78, 2.43, [0.20, 0.30, 0.40], 0.3, 0.22);
+      bnBm.setSurface(0, 0.24);
+      [[-3.2, -1.16], [-3.2, 1.16], [3.2, -1.16], [3.2, 1.16]].forEach(([wx, wz]) => {
+        bnBm.addAxisCylinder(wx, 0.46, wz - 0.12, wx, 0.46, wz + 0.12, 0.46, 10, bnIron, 0.3, 0);
+      });
+      bnBm.addBox( 5.24, 0.88, -0.74, 0.06, 0.22, 0.30, headLight, 0, 1.25);
+      bnBm.addBox( 5.24, 0.88,  0.74, 0.06, 0.22, 0.30, headLight, 0, 1.25);
+      bnBm.addBox(-5.24, 0.88, -0.74, 0.06, 0.22, 0.30, tailLight, 0, 1.10);
+      bnBm.addBox(-5.24, 0.88,  0.74, 0.06, 0.22, 0.30, tailLight, 0, 1.10);
+      const brisbaneBusMesh = bnBm.upload(gl);
+
+      // Brisbane CityCat Twin-Hull Catamaran on Brisbane River
+      const bnFm = new MeshBuilder();
+      bnFm.setSurface(0, 0.28);
+      bnFm.addBox(0, 0.38, -1.25, 13.0, 0.76, 1.05, bnBlue, 0.24, 0);
+      bnFm.addBox(0, 0.38,  1.25, 13.0, 0.76, 1.05, bnBlue, 0.24, 0);
+      bnFm.addBox(0, 0.92,  0.00, 12.2, 0.36, 3.65, bnWhite, 0.22, 0);
+      bnFm.setSurface(4, 0.16);
+      bnFm.addBox(-0.3, 1.56, 0.0, 8.8, 0.92, 3.10, [0.22, 0.38, 0.50], 0.3, 0.26);
+      bnFm.setSurface(0, 0.26);
+      bnFm.addBox(-0.3, 2.08, 0.0, 9.2, 0.14, 3.28, bnWhite, 0.22, 0);
+      bnFm.addBox( 5.8, 1.38, 0.0, 1.8, 0.62, 2.20, bnBlue, 0.24, 0);
+      const brisbaneFerryMesh = bnFm.upload(gl);
+
       vertexCounts.hk = {
         static: hkStaticVertCount,
         city: hkCityVertCount,
@@ -11180,17 +12777,37 @@
         belfryWalls: zurichBelfryWallVertCount,
         belfryRoom: zurichBelfryRoomVertCount
       };
+      vertexCounts.ottawa = {
+        static: ottawaStaticVertCount,
+        city: ottawaCityVertCount,
+        landscape: ottawaLandscapeVertCount,
+        clockWalls: ottawaClockWallVertCount,
+        clockRoom: ottawaClockRoomVertCount,
+        belfryWalls: ottawaBelfryWallVertCount,
+        belfryRoom: ottawaBelfryRoomVertCount
+      };
+      vertexCounts.brisbane = {
+        static: brisbaneStaticVertCount,
+        city: brisbaneCityVertCount,
+        landscape: brisbaneLandscapeVertCount,
+        clockWalls: brisbaneClockWallVertCount,
+        clockRoom: brisbaneClockRoomVertCount,
+        belfryWalls: brisbaneBelfryWallVertCount,
+        belfryRoom: brisbaneBelfryRoomVertCount
+      };
 
       const clockTex = createClockDialTexture(gl);
       const hkClockTex = createHKClockDialTexture(gl);
       const bernClockTex = createBernClockDialTexture(gl);
       const bernAstroTex = createBernAstroDialTexture(gl);
       const zurichClockTex = createZurichClockDialTexture(gl);
+      const ottawaClockTex = createOttawaClockDialTexture(gl);
+      const brisbaneClockTex = createBrisbaneClockDialTexture(gl);
 
       return {
         skyProg, mainProg, dialProg, waterProg, ringProg, shadowProg, decalProg, glowProg,
         shadowFBO, shadowTex, shadowReady, shadowRes: SHADOW_RES, lightVP,
-        softDiscMesh, glowQuadMesh, LAMP_POOLS, LAMP_HALOS, HK_LAMP_POOLS, HK_LAMP_HALOS, HK_HALOS, BERN_LAMP_POOLS, BERN_LAMP_HALOS, ZURICH_LAMP_POOLS, ZURICH_LAMP_HALOS, HAMMER_SPECS,
+        softDiscMesh, glowQuadMesh, LAMP_POOLS, LAMP_HALOS, HK_LAMP_POOLS, HK_LAMP_HALOS, HK_HALOS, BERN_LAMP_POOLS, BERN_LAMP_HALOS, ZURICH_LAMP_POOLS, ZURICH_LAMP_HALOS, OTTAWA_LAMP_POOLS, OTTAWA_LAMP_HALOS, BRISBANE_LAMP_POOLS, BRISBANE_LAMP_HALOS, HAMMER_SPECS,
         staticMesh, cityMesh, landscapeMesh, londonEyeMesh,
         hkStaticMesh, hkCityMesh, hkLandscapeMesh, hkClockWallMeshes, hkClockRoomMesh,
         hkBellMesh, hkDialMesh, hkMinuteHandMesh, hkHourHandMesh, hkClockTex,
@@ -11205,6 +12822,12 @@
         zurichDialMesh, zurichMinuteHandMesh, zurichHourHandMesh, zurichClockTex,
         zurichBellMeshes, zurichWheelMeshes, zurichHammerMeshLeft, zurichHammerMeshRight,
         zurichTramMesh, zurichBoatMesh,
+        ottawaStaticMesh, ottawaCityMesh, ottawaLandscapeMesh, ottawaClockWallMeshes, ottawaClockRoomMesh,
+        ottawaBelfryWallMeshes, ottawaBelfryRoomMesh, ottawaDialMesh, ottawaMinuteHandMesh, ottawaHourHandMesh, ottawaClockTex,
+        ottawaBellMeshes, ottawaHammerMeshLeft, ottawaHammerMeshRight, ottawaBusMesh,
+        brisbaneStaticMesh, brisbaneCityMesh, brisbaneLandscapeMesh, brisbaneClockWallMeshes, brisbaneClockRoomMesh,
+        brisbaneBelfryWallMeshes, brisbaneBelfryRoomMesh, brisbaneDialMesh, brisbaneMinuteHandMesh, brisbaneHourHandMesh, brisbaneClockTex,
+        brisbaneBellMeshes, brisbaneHammerMeshLeft, brisbaneHammerMeshRight, brisbaneBusMesh, brisbaneFerryMesh,
         starFerryMesh, junkBoatMesh, hkTaxiMesh,
         busMesh, cabMesh, carMesh, boatMesh, signalBulbMesh,
         pedTorsoMesh, pedHeadMesh, pedHatHeadMesh, pedLimbMesh,
@@ -11349,6 +12972,40 @@
       { x:  42.0, z: 53.0, dir: -1, speed: 2.7, bobPhase: 2.1 }
     ];
     const zurichPedestrians = [];
+
+    const ottawaBellAnim = OTTAWA_BELL_INFO.map(() => ({ vibAmp: 0, vibPhase: 0, glow: 0 }));
+    const ottawaHammerAnim = OTTAWA_BELL_INFO.map((b) => ({
+      phase: 'idle',
+      angle: b.hammerSide < 0 ? 0.22 : -0.22,
+      vel: 0,
+      elapsed: 0,
+      dur: 0.72,
+      pendingImpact: false
+    }));
+    const ottawaBuses = [
+      { x: -42.0, z: 60.8, dir:  1, speed: 6.8, glanceSlowTimer: 0 },
+      { x:  48.0, z: 65.2, dir: -1, speed: 6.4, glanceSlowTimer: 0 }
+    ];
+    const ottawaPedestrians = [];
+
+    const brisbaneBellAnim = BRISBANE_BELL_INFO.map(() => ({ vibAmp: 0, vibPhase: 0, glow: 0 }));
+    const brisbaneHammerAnim = BRISBANE_BELL_INFO.map((b) => ({
+      phase: 'idle',
+      angle: b.hammerSide < 0 ? 0.22 : -0.22,
+      vel: 0,
+      elapsed: 0,
+      dur: 0.68,
+      pendingImpact: false
+    }));
+    const brisbaneBuses = [
+      { x: -46.0, z: 64.8, dir:  1, speed: 6.6, glanceSlowTimer: 0 },
+      { x:  44.0, z: 69.2, dir: -1, speed: 6.2, glanceSlowTimer: 0 }
+    ];
+    const brisbaneBoats = [
+      { x: -38.0, z: -88.0, dir:  1, speed: 4.4, bobPhase: 0.5 },
+      { x:  44.0, z: -108.0, dir: -1, speed: 3.9, bobPhase: 2.2 }
+    ];
+    const brisbanePedestrians = [];
 
     const shockwaves = [];
 
@@ -12116,6 +13773,154 @@
       }
     }
 
+    function ottawaPedGroundY(x, z) {
+      if (z >= 58.0 && z <= 68.0) return 1.87;
+      if (z > 68.0) return 1.94;
+      if (Math.abs(x) <= 44.0 && z >= -4.0 && z <= 16.0) return 2.00;
+      if (Math.abs(x) <= 6.8 && z > 16.0 && z < 58.0) return 1.98;
+      return 1.92;
+    }
+
+    function initOttawaTrafficAndCrowds() {
+      let seed = 1927;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const otPaths = [
+        { pts: [[-28.0, 12.0], [0.0, 12.0], [28.0, 12.0]], count: 8 },
+        { pts: [[-5.2, 16.5], [-5.2, 34.0], [-5.2, 55.0]], count: 6 },
+        { pts: [[ 5.2, 16.5], [ 5.2, 34.0], [ 5.2, 55.0]], count: 6 },
+        { pts: [[-36.0, 29.0], [-10.0, 29.0], [10.0, 29.0], [36.0, 29.0]], count: 8 },
+        { pts: [[-28.0, 56.5], [0.0, 56.5], [28.0, 56.5]], count: 8 }
+      ];
+      let pedId = 500;
+      otPaths.forEach((p) => {
+        for (let c = 0; c < p.count; c++) {
+          const frac = (c + 0.3 + rand() * 0.4) / p.count;
+          const totalSegs = p.pts.length - 1;
+          const segF = Math.min(totalSegs - 0.001, Math.max(0, frac * totalSegs));
+          const segIdx = Math.floor(segF);
+          const localT = segF - segIdx;
+          const pA = p.pts[segIdx], pB = p.pts[segIdx + 1];
+          const x = pA[0] + (pB[0] - pA[0]) * localT;
+          const z = pA[1] + (pB[1] - pA[1]) * localT;
+          const dir = (c % 2 === 0) ? 1 : -1;
+          const wpIdx = dir > 0 ? segIdx + 1 : segIdx;
+          const tgt = p.pts[wpIdx];
+          ottawaPedestrians.push({
+            id: pedId++, x, z, yaw: Math.atan2(tgt[0] - x, tgt[1] - z),
+            path: p.pts, wpIdx, wpDir: dir, speed: 1.15 + rand() * 0.38,
+            walkPhase: rand() * Math.PI * 2, scale: 0.94 + rand() * 0.14,
+            archetype: ARCHETYPES[pedId % ARCHETYPES.length],
+            coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+            pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+            skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+            hasHat: rand() < 0.28, state: 'walk', stateTimer: 0, stateDur: 0, pendingReaction: null, seated: false,
+            headYaw: 0, torsoTurn: 0, headPitch: 0, leftArmPitch: 0, rightArmPitch: 0, leftArmRoll: 0, rightArmRoll: 0, jumpY: 0, jumpVel: 0, hurryBoost: 0
+          });
+        }
+      });
+      // Seated visitors on Parliament Hill stone benches facing Peace Tower & Centennial Flame
+      [[-10.5, 20.0, Math.PI], [10.5, 20.0, Math.PI], [-10.5, 26.0, Math.PI], [10.5, 26.0, Math.PI], [-18.0, 13.5, Math.PI], [18.0, 13.5, Math.PI]].forEach(([sx, sz, yaw], i) => {
+        ottawaPedestrians.push({
+          id: pedId++, x: sx, z: sz, yaw, restYaw: yaw, seated: true, seatType: 'bench', seatYOffset: 0.46,
+          path: null, wpIdx: 0, wpDir: 1, speed: 0, walkPhase: 0, scale: 0.95 + rand() * 0.1,
+          archetype: ['tourist', 'photographer', 'local', 'music_lover'][i % 4],
+          coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+          pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+          skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+          hasHat: rand() < 0.25, state: 'sit', stateTimer: 0, stateDur: 0, pendingReaction: null,
+          headYaw: 0, torsoTurn: 0, headPitch: 0, leftArmPitch: -0.58, rightArmPitch: -0.58, leftArmRoll: 0, rightArmRoll: 0, jumpY: 0, jumpVel: 0, hurryBoost: 0
+        });
+      });
+    }
+    initOttawaTrafficAndCrowds();
+
+    function updateOttawaTraffic(dt) {
+      for (let i = 0; i < ottawaBuses.length; i++) {
+        const b = ottawaBuses[i];
+        if (b.glanceSlowTimer > 0) b.glanceSlowTimer = Math.max(0, b.glanceSlowTimer - dt);
+        const spd = b.glanceSlowTimer > 0 ? b.speed * 0.45 : b.speed;
+        b.x += b.dir * spd * dt;
+        if (b.dir > 0 && b.x > 96.0) b.x = -96.0;
+        if (b.dir < 0 && b.x < -96.0) b.x = 96.0;
+      }
+    }
+
+    function brisbanePedGroundY(x, z) {
+      if (z >= 62.0 && z <= 72.0) return 1.87;
+      return 1.94;
+    }
+
+    function initBrisbaneTrafficAndCrowds() {
+      let seed = 1930;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const bnPaths = [
+        { pts: [[-26.0, 19.0], [0.0, 19.0], [26.0, 19.0]], count: 8 },
+        { pts: [[-6.5, 22.0], [-6.5, 38.0], [-6.5, 58.0]], count: 6 },
+        { pts: [[ 6.5, 22.0], [ 6.5, 38.0], [ 6.5, 58.0]], count: 6 },
+        { pts: [[-26.0, 38.0], [0.0, 38.0], [26.0, 38.0]], count: 8 },
+        { pts: [[-28.0, 56.0], [0.0, 56.0], [28.0, 56.0]], count: 8 }
+      ];
+      let pedId = 700;
+      bnPaths.forEach((p) => {
+        for (let c = 0; c < p.count; c++) {
+          const frac = (c + 0.3 + rand() * 0.4) / p.count;
+          const totalSegs = p.pts.length - 1;
+          const segF = Math.min(totalSegs - 0.001, Math.max(0, frac * totalSegs));
+          const segIdx = Math.floor(segF);
+          const localT = segF - segIdx;
+          const pA = p.pts[segIdx], pB = p.pts[segIdx + 1];
+          const x = pA[0] + (pB[0] - pA[0]) * localT;
+          const z = pA[1] + (pB[1] - pA[1]) * localT;
+          const dir = (c % 2 === 0) ? 1 : -1;
+          const wpIdx = dir > 0 ? segIdx + 1 : segIdx;
+          const tgt = p.pts[wpIdx];
+          brisbanePedestrians.push({
+            id: pedId++, x, z, yaw: Math.atan2(tgt[0] - x, tgt[1] - z),
+            path: p.pts, wpIdx, wpDir: dir, speed: 1.15 + rand() * 0.38,
+            walkPhase: rand() * Math.PI * 2, scale: 0.94 + rand() * 0.14,
+            archetype: ARCHETYPES[pedId % ARCHETYPES.length],
+            coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+            pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+            skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+            hasHat: rand() < 0.22, state: 'walk', stateTimer: 0, stateDur: 0, pendingReaction: null, seated: false,
+            headYaw: 0, torsoTurn: 0, headPitch: 0, leftArmPitch: 0, rightArmPitch: 0, leftArmRoll: 0, rightArmRoll: 0, jumpY: 0, jumpVel: 0, hurryBoost: 0
+          });
+        }
+      });
+      // Seated visitors on King George Square timber benches
+      [[-12.5, 25.0, Math.PI], [12.5, 25.0, Math.PI], [-12.5, 39.0, Math.PI], [12.5, 39.0, Math.PI], [-18.5, 32.0, Math.PI], [18.5, 32.0, Math.PI]].forEach(([sx, sz, yaw], i) => {
+        brisbanePedestrians.push({
+          id: pedId++, x: sx, z: sz, yaw, restYaw: yaw, seated: true, seatType: 'bench', seatYOffset: 0.45,
+          path: null, wpIdx: 0, wpDir: 1, speed: 0, walkPhase: 0, scale: 0.95 + rand() * 0.1,
+          archetype: ['tourist', 'photographer', 'local', 'music_lover'][i % 4],
+          coatColor: COAT_COLORS[Math.floor(rand() * COAT_COLORS.length)],
+          pantsColor: PANTS_COLORS[Math.floor(rand() * PANTS_COLORS.length)],
+          skinColor: SKIN_TONES[Math.floor(rand() * SKIN_TONES.length)],
+          hasHat: rand() < 0.20, state: 'sit', stateTimer: 0, stateDur: 0, pendingReaction: null,
+          headYaw: 0, torsoTurn: 0, headPitch: 0, leftArmPitch: -0.58, rightArmPitch: -0.58, leftArmRoll: 0, rightArmRoll: 0, jumpY: 0, jumpVel: 0, hurryBoost: 0
+        });
+      });
+    }
+    initBrisbaneTrafficAndCrowds();
+
+    function updateBrisbaneTrafficAndBoats(dt) {
+      for (let i = 0; i < brisbaneBuses.length; i++) {
+        const b = brisbaneBuses[i];
+        if (b.glanceSlowTimer > 0) b.glanceSlowTimer = Math.max(0, b.glanceSlowTimer - dt);
+        const spd = b.glanceSlowTimer > 0 ? b.speed * 0.45 : b.speed;
+        b.x += b.dir * spd * dt;
+        if (b.dir > 0 && b.x > 96.0) b.x = -96.0;
+        if (b.dir < 0 && b.x < -96.0) b.x = 96.0;
+      }
+      for (let i = 0; i < brisbaneBoats.length; i++) {
+        const b = brisbaneBoats[i];
+        b.bobPhase += dt * 1.65;
+        b.x += b.dir * b.speed * dt;
+        if (b.x > 92.0) { b.x = 92.0; b.dir = -1; }
+        else if (b.x < -92.0) { b.x = -92.0; b.dir = 1; }
+      }
+    }
+
     function updateHKTrafficAndBoats(dt) {
       for (let i = 0; i < hkVehicles.length; i++) {
         const v = hkVehicles[i];
@@ -12169,10 +13974,18 @@
       while (recentBellStrikes.length > 0 && nowMs - recentBellStrikes[0] > 3500) {
         recentBellStrikes.shift();
       }
-      const isBigBen = bellIdx === 4 || bellIdx === 5 || bellIdx === 6 || bellIdx === 9;
+      const isBigBen = bellIdx === 4 || bellIdx === 5 || bellIdx === 6 || bellIdx === 9 || bellIdx === 18 || bellIdx === 23;
       const combo = recentBellStrikes.length >= 3;
       const reduced = motionPaused || prefersReducedMotion.matches;
-      const pList = activeTower === 'hongkong' ? hkPedestrians : (activeTower === 'bern' ? bernPedestrians : (activeTower === 'zurich' ? zurichPedestrians : pedestrians));
+      const pList = activeTower === 'hongkong'
+        ? hkPedestrians
+        : (activeTower === 'bern'
+          ? bernPedestrians
+          : (activeTower === 'zurich'
+            ? zurichPedestrians
+            : (activeTower === 'ottawa'
+              ? ottawaPedestrians
+              : (activeTower === 'brisbane' ? brisbanePedestrians : pedestrians))));
 
       for (let i = 0; i < pList.length; i++) {
         const ped = pList[i];
@@ -12194,6 +14007,10 @@
           if (Math.abs(bernTram.z) < 42) bernTram.glanceSlowTimer = 1.8;
         } else if (activeTower === 'zurich') {
           if (Math.abs(zurichTram.x) < 48) zurichTram.glanceSlowTimer = 1.8;
+        } else if (activeTower === 'ottawa') {
+          ottawaBuses.forEach((b) => { if (Math.abs(b.x) < 48) b.glanceSlowTimer = 1.8; });
+        } else if (activeTower === 'brisbane') {
+          brisbaneBuses.forEach((b) => { if (Math.abs(b.x) < 48) b.glanceSlowTimer = 1.8; });
         } else {
           const vList = activeTower === 'hongkong' ? hkVehicles : vehicles;
           const lMap = activeTower === 'hongkong' ? HK_LANES : LANES;
@@ -12658,7 +14475,15 @@
       let seatedCount = 0;
       let seatedLookingCount = 0;
       const seatedSample = [];
-      const activePedList = activeTower === 'hongkong' ? hkPedestrians : (activeTower === 'bern' ? bernPedestrians : (activeTower === 'zurich' ? zurichPedestrians : pedestrians));
+      const activePedList = activeTower === 'hongkong'
+        ? hkPedestrians
+        : (activeTower === 'bern'
+          ? bernPedestrians
+          : (activeTower === 'zurich'
+            ? zurichPedestrians
+            : (activeTower === 'ottawa'
+              ? ottawaPedestrians
+              : (activeTower === 'brisbane' ? brisbanePedestrians : pedestrians))));
       for (let i = 0; i < activePedList.length; i++) {
         const p = activePedList[i];
         stateCounts[p.state] = (stateCounts[p.state] || 0) + 1;
@@ -12731,6 +14556,14 @@
         zurichHammerAngles: zurichHammerAnim.map((h) => Number(h.angle.toFixed(3))),
         zurichPedestrians: zurichPedestrians.length,
         zurichTramX: Number(zurichTram.x.toFixed(2)),
+        ottawaVertexCounts: scene.vertexCounts.ottawa,
+        ottawaBellGlows: ottawaBellAnim.map((b) => Number(b.glow.toFixed(3))),
+        ottawaHammerAngles: ottawaHammerAnim.map((h) => Number(h.angle.toFixed(3))),
+        ottawaPedestrians: ottawaPedestrians.length,
+        brisbaneVertexCounts: scene.vertexCounts.brisbane,
+        brisbaneBellGlows: brisbaneBellAnim.map((b) => Number(b.glow.toFixed(3))),
+        brisbaneHammerAngles: brisbaneHammerAnim.map((h) => Number(h.angle.toFixed(3))),
+        brisbanePedestrians: brisbanePedestrians.length,
         handDragActive: handDrag.active,
         hoveredHand,
         trafficPhase: { ns: trafficLight.nsState, ew: trafficLight.ewState },
@@ -12994,6 +14827,8 @@
     const hkBellBtn = document.getElementById('hk-bell-btn');
     const bernButtons = Array.from(document.querySelectorAll('.bell-key[data-bern-bell]'));
     const zurichButtons = Array.from(document.querySelectorAll('.bell-key[data-zurich-bell]'));
+    const ottawaButtons = Array.from(document.querySelectorAll('.bell-key[data-ottawa-bell]'));
+    const brisbaneButtons = Array.from(document.querySelectorAll('.bell-key[data-brisbane-bell]'));
     const modeChallengeBtn = document.getElementById('mode-challenge');
     const challengeHud = document.getElementById('challenge-hud');
     const pieceSelect = document.getElementById('piece-select');
@@ -13467,13 +15302,175 @@
       }
     }
 
+    function triggerOttawaBellImpact(idx) {
+      const info = OTTAWA_BELL_INFO[idx];
+      if (!info) return;
+      ottawaBellAnim[idx].vibAmp = 1.0;
+      ottawaBellAnim[idx].glow = 1.0;
+      audio.strike(14 + idx, 1.0, 0);
+      const btn = ottawaButtons.find((b) => Number(b.dataset.ottawaBell) === idx);
+      if (btn) {
+        btn.classList.add('is-struck');
+        clearTimeout(btn._strikeTimer);
+        btn._strikeTimer = setTimeout(() => btn.classList.remove('is-struck'), 190);
+      }
+      shockwaves.push({
+        x: info.pos[0], y: info.pos[1] - info.height * 0.62, z: info.pos[2],
+        r: info.radius * 1.15, maxR: idx === 4 ? 15.5 : 8.2, speed: idx === 4 ? 10.5 : 8.2,
+        alpha: idx === 4 ? 0.90 : 0.72, color: idx === 4 ? [1.0, 0.78, 0.36] : [0.68, 0.96, 0.84]
+      });
+      if (idx === 4 && !motionPaused && !prefersReducedMotion.matches) camera.impulse = 0.10;
+      triggerPedestrianReaction(14 + idx);
+    }
+
+    function strikeOttawaBell(idx, fromUser = true) {
+      const bi = Math.max(0, Math.min(OTTAWA_BELL_INFO.length - 1, Math.floor(Number(idx) || 0)));
+      if (fromUser) audio.ensure();
+      const b = OTTAWA_BELL_INFO[bi];
+      const h = ottawaHammerAnim[bi];
+      const sign = b.hammerSide < 0 ? 1 : -1;
+      if (!fromUser) {
+        h.pendingImpact = false;
+        h.phase = 'rebound';
+        h.angle = 0.0;
+        h.vel = sign * 2.2;
+        triggerOttawaBellImpact(bi);
+      } else {
+        if (bi === 4 && autoChimeActive) stopAutoChime();
+        h.phase = 'lift';
+        h.elapsed = 0;
+        h.dur = bi === 4 ? 0.95 : 0.50;
+        h.pendingImpact = true;
+      }
+    }
+
+    function updateOttawaState(dt) {
+      for (let i = 0; i < ottawaBellAnim.length; i++) {
+        const st = ottawaBellAnim[i];
+        st.vibPhase += dt * (i === 4 ? 26.0 : 38.0);
+        st.vibAmp *= Math.exp(-(i === 4 ? 0.82 : 1.25) * dt);
+        if (st.vibAmp < 0.001) st.vibAmp = 0;
+        st.glow *= Math.exp(-(i === 4 ? 0.52 : 0.88) * dt);
+        const b = OTTAWA_BELL_INFO[i];
+        const h = ottawaHammerAnim[i];
+        const sign = b.hammerSide < 0 ? 1 : -1;
+        const rest = sign * 0.22;
+        const peak = sign * 0.50;
+        if (h.phase === 'lift') {
+          h.elapsed += dt;
+          const u = Math.min(1.0, h.elapsed / Math.max(0.05, h.dur));
+          const eased = u * u * (3.0 - 2.0 * u);
+          h.angle = rest + eased * (peak - rest);
+          if (u >= 1.0) { h.phase = 'drop'; h.vel = -sign * 4.6; }
+        } else if (h.phase === 'drop') {
+          h.vel -= sign * 18.0 * dt;
+          h.angle += h.vel * dt;
+          if (sign * h.angle <= 0.0) {
+            h.angle = 0.0;
+            if (h.pendingImpact) { h.pendingImpact = false; triggerOttawaBellImpact(i); }
+            h.phase = 'rebound';
+            h.vel = sign * 2.1;
+          }
+        } else {
+          h.angle += (rest - h.angle) * (1 - Math.exp(-7.2 * dt));
+          if (h.phase === 'rebound' && Math.abs(h.angle - rest) < 0.005) { h.angle = rest; h.phase = 'idle'; }
+        }
+      }
+    }
+
+    function triggerBrisbaneBellImpact(idx) {
+      const info = BRISBANE_BELL_INFO[idx];
+      if (!info) return;
+      brisbaneBellAnim[idx].vibAmp = 1.0;
+      brisbaneBellAnim[idx].glow = 1.0;
+      audio.strike(19 + idx, 1.0, 0);
+      const btn = brisbaneButtons.find((b) => Number(b.dataset.brisbaneBell) === idx);
+      if (btn) {
+        btn.classList.add('is-struck');
+        clearTimeout(btn._strikeTimer);
+        btn._strikeTimer = setTimeout(() => btn.classList.remove('is-struck'), 190);
+      }
+      shockwaves.push({
+        x: info.pos[0], y: info.pos[1] - info.height * 0.62, z: info.pos[2],
+        r: info.radius * 1.15, maxR: idx === 4 ? 14.5 : 7.8, speed: idx === 4 ? 10.2 : 8.0,
+        alpha: idx === 4 ? 0.90 : 0.72, color: idx === 4 ? [1.0, 0.84, 0.42] : [1.0, 0.92, 0.62]
+      });
+      if (idx === 4 && !motionPaused && !prefersReducedMotion.matches) camera.impulse = 0.095;
+      triggerPedestrianReaction(19 + idx);
+    }
+
+    function strikeBrisbaneBell(idx, fromUser = true) {
+      const bi = Math.max(0, Math.min(BRISBANE_BELL_INFO.length - 1, Math.floor(Number(idx) || 0)));
+      if (fromUser) audio.ensure();
+      const b = BRISBANE_BELL_INFO[bi];
+      const h = brisbaneHammerAnim[bi];
+      const sign = b.hammerSide < 0 ? 1 : -1;
+      if (!fromUser) {
+        h.pendingImpact = false;
+        h.phase = 'rebound';
+        h.angle = 0.0;
+        h.vel = sign * 2.2;
+        triggerBrisbaneBellImpact(bi);
+      } else {
+        if (bi === 4 && autoChimeActive) stopAutoChime();
+        h.phase = 'lift';
+        h.elapsed = 0;
+        h.dur = bi === 4 ? 0.88 : 0.48;
+        h.pendingImpact = true;
+      }
+    }
+
+    function updateBrisbaneState(dt) {
+      for (let i = 0; i < brisbaneBellAnim.length; i++) {
+        const st = brisbaneBellAnim[i];
+        st.vibPhase += dt * (i === 4 ? 28.0 : 40.0);
+        st.vibAmp *= Math.exp(-(i === 4 ? 0.88 : 1.30) * dt);
+        if (st.vibAmp < 0.001) st.vibAmp = 0;
+        st.glow *= Math.exp(-(i === 4 ? 0.56 : 0.92) * dt);
+        const b = BRISBANE_BELL_INFO[i];
+        const h = brisbaneHammerAnim[i];
+        const sign = b.hammerSide < 0 ? 1 : -1;
+        const rest = sign * 0.22;
+        const peak = sign * 0.50;
+        if (h.phase === 'lift') {
+          h.elapsed += dt;
+          const u = Math.min(1.0, h.elapsed / Math.max(0.05, h.dur));
+          const eased = u * u * (3.0 - 2.0 * u);
+          h.angle = rest + eased * (peak - rest);
+          if (u >= 1.0) { h.phase = 'drop'; h.vel = -sign * 4.6; }
+        } else if (h.phase === 'drop') {
+          h.vel -= sign * 18.0 * dt;
+          h.angle += h.vel * dt;
+          if (sign * h.angle <= 0.0) {
+            h.angle = 0.0;
+            if (h.pendingImpact) { h.pendingImpact = false; triggerBrisbaneBellImpact(i); }
+            h.phase = 'rebound';
+            h.vel = sign * 2.1;
+          }
+        } else {
+          h.angle += (rest - h.angle) * (1 - Math.exp(-7.2 * dt));
+          if (h.phase === 'rebound' && Math.abs(h.angle - rest) < 0.005) { h.angle = rest; h.phase = 'idle'; }
+        }
+      }
+    }
+
     function setActiveTower(nextTower, shouldAnnounce = true) {
-      const normalized = nextTower === 'hongkong' ? 'hongkong' : (nextTower === 'bern' ? 'bern' : (nextTower === 'zurich' ? 'zurich' : 'london'));
+      const normalized = nextTower === 'hongkong'
+        ? 'hongkong'
+        : (nextTower === 'bern'
+          ? 'bern'
+          : (nextTower === 'zurich'
+            ? 'zurich'
+            : (nextTower === 'ottawa'
+              ? 'ottawa'
+              : (nextTower === 'brisbane' ? 'brisbane' : 'london'))));
       if (normalized === activeTower) return;
       activeTower = normalized;
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
       const isLondon = activeTower === 'london';
 
       stopAutoChime();
@@ -13508,6 +15505,18 @@
         h.vel = 0;
         h.pendingImpact = false;
       });
+      ottawaHammerAnim.forEach((h, i) => {
+        h.phase = 'idle';
+        h.angle = OTTAWA_BELL_INFO[i].hammerSide < 0 ? 0.22 : -0.22;
+        h.vel = 0;
+        h.pendingImpact = false;
+      });
+      brisbaneHammerAnim.forEach((h, i) => {
+        h.phase = 'idle';
+        h.angle = BRISBANE_BELL_INFO[i].hammerSide < 0 ? 0.22 : -0.22;
+        h.vel = 0;
+        h.pendingImpact = false;
+      });
       handDrag.active = false;
       handDrag.moved = false;
       hoveredHand = null;
@@ -13534,12 +15543,24 @@
       });
 
       if (brandTitleEl) {
-        brandTitleEl.textContent = isHK ? 'HK Clock Tower' : (isBern ? 'Zytglogge · Bern' : (isZurich ? 'St. Peter · Zurich' : 'Big Ben'));
+        brandTitleEl.textContent = isHK
+          ? 'HK Clock Tower'
+          : (isBern
+            ? 'Zytglogge · Bern'
+            : (isZurich
+              ? 'St. Peter · Zurich'
+              : (isOttawa ? 'Peace Tower · Ottawa' : (isBrisbane ? 'City Hall · Brisbane' : 'Big Ben'))));
       }
       if (clockPopoverNameEl) {
         clockPopoverNameEl.textContent = isHK
           ? 'Tsim Sha Tsui Clock'
-          : (isBern ? 'Zytglogge Astronomical Clock' : (isZurich ? 'St. Peter Great Clock (8.64 m)' : 'Westminster Clock'));
+          : (isBern
+            ? 'Zytglogge Astronomical Clock'
+            : (isZurich
+              ? 'St. Peter Great Clock (8.64 m)'
+              : (isOttawa
+                ? 'Peace Tower Clock (4.8 m)'
+                : (isBrisbane ? 'Brisbane City Hall Clock (4.8 m)' : 'Westminster Clock'))));
       }
       if (clockAutoRingLabelEl) {
         clockAutoRingLabelEl.textContent = isHK
@@ -13556,8 +15577,8 @@
       const camStreetBtn = document.getElementById('cam-street');
       const camWeightsBtn = document.getElementById('cam-weights');
       const camLinkBtn = document.getElementById('cam-linkroom');
-      if (camWestBtn) camWestBtn.textContent = isHK ? 'Harbour' : (isBern ? 'Old Town' : (isZurich ? 'Limmat' : 'Westminster'));
-      if (camStreetBtn) camStreetBtn.textContent = isHK ? 'Piazza' : (isBern ? 'Kramgasse' : (isZurich ? 'Hofstatt' : 'Street'));
+      if (camWestBtn) camWestBtn.textContent = isHK ? 'Harbour' : (isBern ? 'Old Town' : (isZurich ? 'Limmat' : (isOttawa ? 'Parliament' : (isBrisbane ? 'City Hall' : 'Westminster'))));
+      if (camStreetBtn) camStreetBtn.textContent = isHK ? 'Piazza' : (isBern ? 'Kramgasse' : (isZurich ? 'Hofstatt' : (isOttawa ? 'Centennial' : (isBrisbane ? 'King George' : 'Street'))));
       if (camWeightsBtn) camWeightsBtn.hidden = !isLondon;
       if (camLinkBtn) camLinkBtn.hidden = !isLondon;
 
@@ -13565,11 +15586,15 @@
         consoleGridEl.classList.toggle('hk-mode', isHK);
         consoleGridEl.classList.toggle('bern-mode', isBern);
         consoleGridEl.classList.toggle('zurich-mode', isZurich);
+        consoleGridEl.classList.toggle('ottawa-mode', isOttawa);
+        consoleGridEl.classList.toggle('brisbane-mode', isBrisbane);
       }
       bellButtons.forEach((btn) => { btn.hidden = !isLondon; });
       if (hkBellBtn) hkBellBtn.hidden = !isHK;
       bernButtons.forEach((btn) => { btn.hidden = !isBern; });
       zurichButtons.forEach((btn) => { btn.hidden = !isZurich; });
+      ottawaButtons.forEach((btn) => { btn.hidden = !isOttawa; });
+      brisbaneButtons.forEach((btn) => { btn.hidden = !isBrisbane; });
       if (consoleHintEl) {
         consoleHintEl.textContent = isHK
           ? 'Drag to orbit · Drag clock hands to set time & ring · Click cupola or press Space / 1 (1919 John Taylor Bell 5×)'
@@ -13577,7 +15602,11 @@
             ? 'Drag to orbit · Drag clock hands directly to set time & ring · Keys 1 Quarter · 2 Figure Show · Space 1405 Hour Bell'
             : (isZurich
               ? 'Drag to orbit · Drag 8.64 m clock hands directly to set time & ring · Click Uhrenstube or Glockenstube · Keys 1–4 & Space (Totenglocke)'
-              : 'Drag to orbit · Drag clock hands to set time & ring · Click Weights, Clock, Link Room, or Belfry · Keys 1–4 & Space (Big Ben 5×)'));
+              : (isOttawa
+                ? 'Drag to orbit · Drag 4.8 m clock hands to set time & ring · Click Carillon Belfry or Clock Room · Keys 1–4 & Space (10.1t Bourdon)'
+                : (isBrisbane
+                  ? 'Drag to orbit · Drag 4.8 m opal dial hands to set time & ring · Click Synchronome Room or Venetian Loggia · Keys 1–4 & Space (4.25t Hour Bell)'
+                  : 'Drag to orbit · Drag clock hands to set time & ring · Click Weights, Clock, Link Room, or Belfry · Keys 1–4 & Space (Big Ben 5×)'))));
       }
 
       const presetName = getActivePresets()[activePreset] ? activePreset : 'westminster';
@@ -13591,7 +15620,11 @@
             ? 'Switched to Zytglogge, Bern Old Town — 1530 astronomical clock, automata show & Hans von Thann'
             : (isZurich
               ? 'Switched to St. Peter, Zurich — 8.64 m clock face, 1844 Frech clockwork & 1880 Jakob Keller 5-bell ring'
-              : 'Switched to Big Ben, Palace of Westminster, London')));
+              : (isOttawa
+                ? 'Switched to Peace Tower, Ottawa — Parliament Hill, 53-bell Dominion Carillon & 10.1t E2 Bourdon'
+                : (isBrisbane
+                  ? 'Switched to Brisbane City Hall Clock Tower — King George Square, Synchronome electric clock & John Taylor bells'
+                  : 'Switched to Big Ben, Palace of Westminster, London')))));
       }
     }
 
@@ -13984,6 +16017,36 @@
         }
         return { seq: [], hourCount: 0, label: '' };
       }
+      if (activeTower === 'ottawa' || activeTower === 'brisbane') {
+        const isOt = activeTower === 'ottawa';
+        const base = isOt ? 14 : 19;
+        const hourBell = isOt ? 18 : 23;
+        let ch = [];
+        let hc = 0;
+        let lbl = '';
+        const tName = isOt ? 'Peace Tower' : 'Brisbane City Hall';
+        if (quarterMin === 15) { ch = [4]; lbl = `${tName} Quarter Past`; }
+        else if (quarterMin === 30) { ch = [4, 5]; lbl = `${tName} Half Past`; }
+        else if (quarterMin === 45) { ch = [4, 5, 4]; lbl = `${tName} Three Quarters`; }
+        else if (quarterMin === 0) {
+          ch = [4, 5, 4, 5];
+          hc = ((hour24 % 12) || 12);
+          lbl = `${tName} Quarters + ${hc} ${hc === 1 ? 'toll' : 'tolls'}`;
+        } else {
+          return { seq: [], hourCount: 0, label: '' };
+        }
+        const seq = [];
+        ch.forEach((chIdx, pIdx) => {
+          const pStart = pIdx * 4.82;
+          WESTMINSTER_CHANGES[chIdx].forEach((bell, nIdx) => {
+            seq.push([pStart + nIdx * 0.96, base + bell]);
+          });
+        });
+        if (hc > 0) {
+          for (let k = 0; k < hc; k++) seq.push([21.14 + k * (isOt ? 4.40 : 4.00), hourBell]);
+        }
+        return { seq, hourCount: hc, label: lbl };
+      }
 
       let changes = [];
       let hourCount = 0;
@@ -14057,6 +16120,8 @@
       hkHammerAnim.manualDone = 0;
       updateHKBellButtonLabel();
       zurichHammerAnim.forEach((h) => { h.pendingImpact = false; });
+      ottawaHammerAnim.forEach((h) => { h.pendingImpact = false; });
+      brisbaneHammerAnim.forEach((h) => { h.pendingImpact = false; });
       autoChimeActive = true;
       const btn = document.getElementById('autochime-btn');
       btn.setAttribute('aria-pressed', 'true');
@@ -14065,6 +16130,8 @@
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
       const hh = String(Math.floor(hour24) % 24).padStart(2, '0');
       const mm = String(Math.floor(quarterMin) % 60).padStart(2, '0');
       lastTriggeredChime = {
@@ -14084,11 +16151,15 @@
       autoChimeSchedule = seq.map(([sec, bell]) => ({ tPerf: basePerf + sec * 1000, bell }));
       let tollCounter = 0;
       seq.forEach(([sec, bell]) => {
-        const isHourToll = isZurich ? (bell === 9) : (bell === 4 || bell === 5 || bell === 6);
+        const isHourToll = isOttawa
+          ? (bell === 18)
+          : (isBrisbane
+            ? (bell === 23)
+            : (isZurich ? (bell === 9) : (bell === 4 || bell === 5 || bell === 6)));
         const myTollNum = (isHourToll && hourCount > 0) ? ++tollCounter : 0;
         autoChimeTimers.push(setTimeout(() => {
           if (!autoChimeActive) return;
-          if (!isHK && !isBern && !isZurich && bell === 4 && bigBenStopped) return;
+          if (activeTower === 'london' && bell === 4 && bigBenStopped) return;
           if (myTollNum > 0) {
             clockStatusMsgEl.textContent = isHK
               ? `Chiming ${hh}:00 — HK Clock Tower toll ${myTollNum} of ${hourCount}`
@@ -14096,9 +16167,17 @@
                 ? `Chiming ${hh}:00 — Hans von Thann toll ${myTollNum} of ${hourCount}`
                 : (isZurich
                   ? `Chiming ${hh}:00 — Totenglocke toll ${myTollNum} of ${hourCount}`
-                  : `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`));
+                  : (isOttawa
+                    ? `Chiming ${hh}:00 — Peace Tower Bourdon toll ${myTollNum} of ${hourCount}`
+                    : (isBrisbane
+                      ? `Chiming ${hh}:00 — Brisbane Hour Bell toll ${myTollNum} of ${hourCount}`
+                      : `Chiming ${hh}:00 — Big Ben toll ${myTollNum} of ${hourCount}`))));
           }
-          if (isZurich) {
+          if (isOttawa) {
+            if (bell >= 14 && bell <= 18) strikeOttawaBell(bell - 14, false);
+          } else if (isBrisbane) {
+            if (bell >= 19 && bell <= 23) strikeBrisbaneBell(bell - 19, false);
+          } else if (isZurich) {
             if (bell >= 9 && bell <= 13) strikeZurichBell(bell - 9, false);
           } else if (bell === 5) strikeHKBell(false);
           else if (bell === 6) strikeBernBell('hour', false);
@@ -14204,6 +16283,8 @@
       if (activeTower === 'hongkong') return CAM_PRESETS_HK;
       if (activeTower === 'bern') return CAM_PRESETS_BERN;
       if (activeTower === 'zurich') return CAM_PRESETS_ZURICH;
+      if (activeTower === 'ottawa') return CAM_PRESETS_OTTAWA;
+      if (activeTower === 'brisbane') return CAM_PRESETS_BRISBANE;
       return CAM_PRESETS;
     }
 
@@ -14246,7 +16327,15 @@
 
     function pickBell(clientX, clientY) {
       const { origin, dir } = screenToRay(clientX, clientY);
-      const list = activeTower === 'hongkong' ? [HK_BELL_INFO] : (activeTower === 'bern' ? [BERN_BELL_INFO[0], BERN_BELL_INFO[1]] : (activeTower === 'zurich' ? ZURICH_BELL_INFO : BELL_INFO));
+      const list = activeTower === 'hongkong'
+        ? [HK_BELL_INFO]
+        : (activeTower === 'bern'
+          ? [BERN_BELL_INFO[0], BERN_BELL_INFO[1]]
+          : (activeTower === 'zurich'
+            ? ZURICH_BELL_INFO
+            : (activeTower === 'ottawa'
+              ? OTTAWA_BELL_INFO
+              : (activeTower === 'brisbane' ? BRISBANE_BELL_INFO : BELL_INFO))));
       let hitBell = -1;
       let bestT = Infinity;
 
@@ -14326,8 +16415,10 @@
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
-      const min = isHK ? [-2.65, 27.6, -2.65] : (isBern ? [-1.8, 33.0, -1.8] : (isZurich ? [-3.55, 23.8, -3.55] : [-3.15, 33.5, -3.15]));
-      const max = isHK ? [ 2.65, 32.8,  2.65] : (isBern ? [ 1.8, 38.2,  1.8] : (isZurich ? [ 3.55, 31.4,  3.55] : [ 3.15, 36.9,  3.15]));
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
+      const min = isHK ? [-2.65, 27.6, -2.65] : (isBern ? [-1.8, 33.0, -1.8] : (isZurich ? [-3.55, 23.8, -3.55] : (isOttawa ? [-3.30, 14.8, -3.30] : (isBrisbane ? [-2.95, 35.0, -2.95] : [-3.15, 33.5, -3.15]))));
+      const max = isHK ? [ 2.65, 32.8,  2.65] : (isBern ? [ 1.8, 38.2,  1.8] : (isZurich ? [ 3.55, 31.4,  3.55] : (isOttawa ? [ 3.30, 28.5,  3.30] : (isBrisbane ? [ 2.95, 40.5,  2.95] : [ 3.15, 36.9,  3.15]))));
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -14350,8 +16441,10 @@
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
-      const min = isHK ? [-2.85, 20.6, -2.85] : (isBern ? [-4.05, 14.3, -3.65] : (isZurich ? [-3.55, 17.6, -3.55] : [-3.25, 26.4, -3.25]));
-      const max = isHK ? [ 2.85, 26.8,  2.85] : (isBern ? [ 4.05, 21.5,  3.65] : (isZurich ? [ 3.55, 23.7,  3.55] : [ 3.25, 32.22, 3.25]));
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
+      const min = isHK ? [-2.85, 20.6, -2.85] : (isBern ? [-4.05, 14.3, -3.65] : (isZurich ? [-3.55, 17.6, -3.55] : (isOttawa ? [-3.25, 31.0, -3.25] : (isBrisbane ? [-2.95, 26.7, -2.95] : [-3.25, 26.4, -3.25]))));
+      const max = isHK ? [ 2.85, 26.8,  2.85] : (isBern ? [ 4.05, 21.5,  3.65] : (isZurich ? [ 3.55, 23.7,  3.55] : (isOttawa ? [ 3.25, 36.3,  3.25] : (isBrisbane ? [ 2.95, 33.3,  2.95] : [ 3.25, 32.22, 3.25]))));
       let tmin = -Infinity;
       let tmax = Infinity;
       for (let i = 0; i < 3; i++) {
@@ -14555,7 +16648,11 @@
           ? { dialY: 17.85, dialZ: 3.56, handMinZ: 3.68, handHrZ: 3.61, dialR: 2.15, minLen: 1.72, hrLen: 1.38, count: 2 }
           : (activeTower === 'zurich'
             ? { dialY: 27.50, dialZ: 3.43, handMinZ: 3.57, handHrZ: 3.50, dialR: 2.94, minLen: 2.76, hrLen: 2.02, count: 4 }
-            : { dialY: 30.2, dialZ: 3.23, handMinZ: 3.29, handHrZ: 3.33, dialR: 2.25, minLen: 1.85, hrLen: 1.28, count: 4 }));
+            : (activeTower === 'ottawa'
+              ? { dialY: 33.65, dialZ: 3.16, handMinZ: 3.24, handHrZ: 3.29, dialR: 1.92, minLen: 1.62, hrLen: 1.12, count: 4 }
+              : (activeTower === 'brisbane'
+                ? { dialY: 30.00, dialZ: 2.94, handMinZ: 3.02, handHrZ: 3.07, dialR: 1.92, minLen: 1.66, hrLen: 1.12, count: 4 }
+                : { dialY: 30.2, dialZ: 3.23, handMinZ: 3.29, handHrZ: 3.33, dialR: 2.25, minLen: 1.85, hrLen: 1.28, count: 4 }))));
       const faces = [];
       for (let f = 0; f < cfg.count; f++) {
         const yaw = cfg.count === 2 ? (f * Math.PI) : ((f * Math.PI) / 2);
@@ -14792,6 +16889,8 @@
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
       if (!belfryViewOpen) {
         hoveredBell = -1;
         const handHit = pickClockHand(e.clientX, e.clientY);
@@ -14813,7 +16912,11 @@
               ? 'Zytglogge Copper Cupola · Click to inspect bells & Hans von Thann'
               : (isZurich
                 ? 'St. Peter Glockenstube (5 Bells) · Click to go inside'
-                : 'Elizabeth Tower Belfry · Click to go inside'));
+                : (isOttawa
+                  ? 'Peace Tower 53-Bell Dominion Carillon · Click to go inside'
+                  : (isBrisbane
+                    ? 'Brisbane City Hall Venetian Belfry (5 John Taylor Bells) · Click to go inside'
+                    : 'Elizabeth Tower Belfry · Click to go inside'))));
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
@@ -14831,7 +16934,11 @@
               ? 'Zytglogge Clock Room · Click to inspect 1530 Kaspar Brunner gears'
               : (isZurich
                 ? 'St. Peter Uhrenstube (1844 Clockwork) · Click to go inside'
-                : 'Great Clock Room · Click to go inside gears'));
+                : (isOttawa
+                  ? 'Peace Tower Clock Room (Verdin / NRC) · Click to go inside'
+                  : (isBrisbane
+                    ? 'Brisbane Synchronome Electrical Clock Room · Click to go inside'
+                    : 'Great Clock Room · Click to go inside gears'))));
           hoverPillEl.style.left = `${e.clientX}px`;
           hoverPillEl.style.top = `${e.clientY}px`;
           hoverPillEl.hidden = false;
@@ -14849,10 +16956,18 @@
       }
 
       const hb = pickBell(e.clientX, e.clientY);
-      hoveredBell = (!isHK && !isBern && !isZurich && hb === 4 && bigBenStopped) ? -1 : hb;
+      hoveredBell = (activeTower === 'london' && hb === 4 && bigBenStopped) ? -1 : hb;
       if (hb >= 0) {
-        const info = hb === 5 ? HK_BELL_INFO : (hb >= 9 ? ZURICH_BELL_INFO[hb - 9] : (hb >= 6 ? BERN_BELL_INFO[hb - 6] : BELL_INFO[hb]));
-        if (!isHK && !isBern && !isZurich && hb === 4 && bigBenStopped) {
+        const info = hb >= 19
+          ? BRISBANE_BELL_INFO[hb - 19]
+          : (hb >= 14
+            ? OTTAWA_BELL_INFO[hb - 14]
+            : (hb >= 9
+              ? ZURICH_BELL_INFO[hb - 9]
+              : (hb >= 6
+                ? BERN_BELL_INFO[hb - 6]
+                : (hb === 5 ? HK_BELL_INFO : BELL_INFO[hb]))));
+        if (activeTower === 'london' && hb === 4 && bigBenStopped) {
           canvas.classList.remove('hovering-bell');
           hoverPillEl.textContent = `${info.name} · ${info.note} (Stopped)`;
         } else {
@@ -14925,6 +17040,8 @@
           const isHK = activeTower === 'hongkong';
           const isBern = activeTower === 'bern';
           const isZurich = activeTower === 'zurich';
+          const isOttawa = activeTower === 'ottawa';
+          const isBrisbane = activeTower === 'brisbane';
           if (!belfryViewOpen) {
             if (pickBelfryExterior(e.clientX, e.clientY)) {
               enterBelfryFromOutside();
@@ -14937,7 +17054,11 @@
             }
           } else {
             const hit = pickBell(e.clientX, e.clientY);
-            if (hit >= 9 && hit <= 13) {
+            if (hit >= 19 && hit <= 23) {
+              strikeBrisbaneBell(hit - 19, true);
+            } else if (hit >= 14 && hit <= 18) {
+              strikeOttawaBell(hit - 14, true);
+            } else if (hit >= 9 && hit <= 13) {
               strikeZurichBell(hit - 9, true);
             } else if (hit === 5) {
               strikeHKBell(true);
@@ -14949,11 +17070,13 @@
               strikeBell(hit, true);
             } else if (activePreset === 'belfry') {
               const { origin, dir } = screenToRay(e.clientX, e.clientY);
-              const t = ((isHK ? 30.3 : (isBern ? 35.5 : (isZurich ? 27.4 : 37.8))) - origin[1]) / (dir[1] || -0.001);
+              const t = ((isHK ? 30.3 : (isBern ? 35.5 : (isZurich ? 27.4 : (isOttawa ? 22.85 : (isBrisbane ? 38.45 : 37.8))))) - origin[1]) / (dir[1] || -0.001);
               if (t > 0 && Math.hypot(origin[0] + dir[0]*t, origin[2] + dir[2]*t) < 2.2) {
                 if (isHK) strikeHKBell(true);
                 else if (isBern) strikeBernBell('hour', true);
                 else if (isZurich) strikeZurichBell(0, true);
+                else if (isOttawa) strikeOttawaBell(4, true);
+                else if (isBrisbane) strikeBrisbaneBell(4, true);
                 else strikeBell(4, true);
               }
             }
@@ -15034,6 +17157,36 @@
         if (e.detail === 0) {
           audio.ensure();
           strikeZurichBell(idx, true);
+        }
+      });
+    });
+
+    ottawaButtons.forEach((btn) => {
+      const idx = Number(btn.dataset.ottawaBell);
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        audio.ensure();
+        strikeOttawaBell(idx, true);
+      });
+      btn.addEventListener('click', (e) => {
+        if (e.detail === 0) {
+          audio.ensure();
+          strikeOttawaBell(idx, true);
+        }
+      });
+    });
+
+    brisbaneButtons.forEach((btn) => {
+      const idx = Number(btn.dataset.brisbaneBell);
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        audio.ensure();
+        strikeBrisbaneBell(idx, true);
+      });
+      btn.addEventListener('click', (e) => {
+        if (e.detail === 0) {
+          audio.ensure();
+          strikeBrisbaneBell(idx, true);
         }
       });
     });
@@ -15250,6 +17403,20 @@
           }
           return;
         }
+        if (activeTower === 'ottawa' || activeTower === 'brisbane') {
+          const strikeFn = activeTower === 'ottawa' ? strikeOttawaBell : strikeBrisbaneBell;
+          if (e.code === 'Digit1' || e.code === 'KeyA') { audio.ensure(); strikeFn(0, true); return; }
+          if (e.code === 'Digit2' || e.code === 'KeyS') { audio.ensure(); strikeFn(1, true); return; }
+          if (e.code === 'Digit3' || e.code === 'KeyD') { audio.ensure(); strikeFn(2, true); return; }
+          if (e.code === 'Digit4' || e.code === 'KeyF') { audio.ensure(); strikeFn(3, true); return; }
+          if (e.code === 'Space' || e.code === 'Digit5' || e.code === 'KeyG') {
+            if (e.code === 'Space') e.preventDefault();
+            audio.ensure();
+            strikeFn(4, true);
+            return;
+          }
+          return;
+        }
         const bellIdx = KEY_BELL_MAP[e.code];
         if (bellIdx === 4 && bigBenStopped) return;
         if (e.code === 'Space') e.preventDefault();
@@ -15400,7 +17567,11 @@
           ? [scene.bernStaticMesh, scene.bernCityMesh, scene.bernLandscapeMesh, ...scene.bernClockWallMeshes.map((w) => w.mesh)]
           : (activeTower === 'zurich'
             ? [scene.zurichStaticMesh, scene.zurichCityMesh, scene.zurichLandscapeMesh, ...scene.zurichClockWallMeshes.map((w) => w.mesh), ...scene.zurichBelfryWallMeshes.map((w) => w.mesh)]
-            : [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.weightWallMeshes.map((w) => w.mesh), ...scene.clockWallMeshes.map((w) => w.mesh), ...scene.linkWallMeshes.map((w) => w.mesh)]));
+            : (activeTower === 'ottawa'
+              ? [scene.ottawaStaticMesh, scene.ottawaCityMesh, scene.ottawaLandscapeMesh, ...scene.ottawaClockWallMeshes.map((w) => w.mesh), ...scene.ottawaBelfryWallMeshes.map((w) => w.mesh)]
+              : (activeTower === 'brisbane'
+                ? [scene.brisbaneStaticMesh, scene.brisbaneCityMesh, scene.brisbaneLandscapeMesh, ...scene.brisbaneClockWallMeshes.map((w) => w.mesh), ...scene.brisbaneBelfryWallMeshes.map((w) => w.mesh)]
+                : [scene.staticMesh, scene.cityMesh, scene.landscapeMesh, ...scene.belfryScreenMeshes.map((s) => s.mesh), ...scene.weightWallMeshes.map((w) => w.mesh), ...scene.clockWallMeshes.map((w) => w.mesh), ...scene.linkWallMeshes.map((w) => w.mesh)]))));
       shadowMeshes.forEach((mesh) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
         gl.vertexAttribPointer(shadowLocs.aPos, 3, gl.FLOAT, false, 0, 0);
@@ -16043,6 +18214,8 @@
       const isHK = activeTower === 'hongkong';
       const isBern = activeTower === 'bern';
       const isZurich = activeTower === 'zurich';
+      const isOttawa = activeTower === 'ottawa';
+      const isBrisbane = activeTower === 'brisbane';
       const isLondon = activeTower === 'london';
 
       const ambientActive = !motionPaused && !prefersReducedMotion.matches;
@@ -16055,12 +18228,20 @@
           updateBernTram(rawDt);
         } else if (isZurich) {
           updateZurichTrafficAndBoats(rawDt);
+        } else if (isOttawa) {
+          updateOttawaTraffic(rawDt);
+        } else if (isBrisbane) {
+          updateBrisbaneTrafficAndBoats(rawDt);
         } else {
           londonEyeAngle += rawDt * 0.08;
           updateTrafficAndBoats(rawDt);
         }
       }
-      updatePedestrians(rawDt, ambientActive, isHK ? hkPedestrians : (isBern ? bernPedestrians : (isZurich ? zurichPedestrians : pedestrians)));
+      updatePedestrians(
+        rawDt,
+        ambientActive,
+        isHK ? hkPedestrians : (isBern ? bernPedestrians : (isZurich ? zurichPedestrians : (isOttawa ? ottawaPedestrians : (isBrisbane ? brisbanePedestrians : pedestrians))))
+      );
       updateClockwork(rawDt, ambientActive);
 
       // Advance live/custom clock readout smoothly & evaluate automatic chime conditions (paused during direct hand drag)
@@ -16091,7 +18272,13 @@
 
       // Update bell recoil springs, hammer returns & Bern automata show
       let belfryGlowMax = 0;
-      let belfryGlowPos = isHK ? [0, 30.35, 0] : (isBern ? [0, 35.6, 0] : (isZurich ? [0, 27.5, 0] : [0, 35.7, 0]));
+      let belfryGlowPos = isHK
+        ? [0, 30.35, 0]
+        : (isBern
+          ? [0, 35.6, 0]
+          : (isZurich
+            ? [0, 27.5, 0]
+            : (isOttawa ? [0, 23.0, 0] : (isBrisbane ? [0, 38.4, 0] : [0, 35.7, 0]))));
       const nowPerf = performance.now();
 
       if (isHK) {
@@ -16190,6 +18377,24 @@
           if (st.glow > belfryGlowMax) {
             belfryGlowMax = st.glow;
             const p = ZURICH_BELL_INFO[idx].pos;
+            belfryGlowPos = [p[0], p[1] - 0.65, p[2]];
+          }
+        });
+      } else if (isOttawa) {
+        updateOttawaState(rawDt);
+        ottawaBellAnim.forEach((st, idx) => {
+          if (st.glow > belfryGlowMax) {
+            belfryGlowMax = st.glow;
+            const p = OTTAWA_BELL_INFO[idx].pos;
+            belfryGlowPos = [p[0], p[1] - 0.65, p[2]];
+          }
+        });
+      } else if (isBrisbane) {
+        updateBrisbaneState(rawDt);
+        brisbaneBellAnim.forEach((st, idx) => {
+          if (st.glow > belfryGlowMax) {
+            belfryGlowMax = st.glow;
+            const p = BRISBANE_BELL_INFO[idx].pos;
             belfryGlowPos = [p[0], p[1] - 0.65, p[2]];
           }
         });
@@ -16407,7 +18612,7 @@
       gl.uniform3fv(waterLocs.uWaterBase, mood.waterBase);
       gl.uniform1f(waterLocs.uKeyIntensity, mood.keyIntensity);
       gl.uniform1f(waterLocs.uAmbIntensity, mood.ambIntensity);
-      gl.uniform1f(waterLocs.uSceneMode, isHK ? 1.0 : (isBern ? 2.0 : (isZurich ? 3.0 : 0.0)));
+      gl.uniform1f(waterLocs.uSceneMode, isHK ? 1.0 : (isBern ? 2.0 : (isZurich ? 3.0 : (isOttawa ? 4.0 : (isBrisbane ? 5.0 : 0.0)))));
 
       resetVertexAttribs([waterLocs.aPos]);
       gl.bindBuffer(gl.ARRAY_BUFFER, scene.waterMesh.vboPos);
@@ -16444,11 +18649,15 @@
       // Static tower architecture (with subtle ashlar/brick masonry variation)
       gl.uniform1f(mainLocs.uStoneNoise, 1.0);
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, isHK ? scene.hkStaticMesh : (isBern ? scene.bernStaticMesh : (isZurich ? scene.zurichStaticMesh : scene.staticMesh)), modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(
+        scene.mainProg,
+        isHK ? scene.hkStaticMesh : (isBern ? scene.bernStaticMesh : (isZurich ? scene.zurichStaticMesh : (isOttawa ? scene.ottawaStaticMesh : (isBrisbane ? scene.brisbaneStaticMesh : scene.staticMesh)))),
+        modelMat, [0,0,0], 0.0, mainLocs
+      );
 
       // Compute weight-room, clock-room & link-room cutaway states first (mutually exclusive)
-      const clkCenterY = isHK ? 23.6 : (isBern ? 17.85 : (isZurich ? 20.65 : 29.55));
-      const belfCenterY = isHK ? 30.25 : (isBern ? 35.48 : (isZurich ? 27.50 : 35.25));
+      const clkCenterY = isHK ? 23.6 : (isBern ? 17.85 : (isZurich ? 20.65 : (isOttawa ? 33.65 : (isBrisbane ? 30.00 : 29.55))));
+      const belfCenterY = isHK ? 30.25 : (isBern ? 35.48 : (isZurich ? 27.50 : (isOttawa ? 22.60 : (isBrisbane ? 38.20 : 35.25))));
       const linkRoomCamDist = Math.hypot(camX, camY - 32.90, camZ);
       linkRoomOpen = isLondon && (
         (activePreset === 'linkroom' && linkRoomCamDist < 14.5) ||
@@ -16460,7 +18669,9 @@
         (isHK ? (clockRoomCamDist < 8.5 && camY > 20.5 && camY < 27.0)
           : (isBern ? (clockRoomCamDist < 9.5 && camY > 14.0 && camY < 21.8)
             : (isZurich ? (clockRoomCamDist < 9.5 && camY > 17.4 && camY < 23.7)
-              : (clockRoomCamDist < 9.5 && camY > 26.2 && camY < 32.15))))
+              : (isOttawa ? (clockRoomCamDist < 9.5 && camY > 30.2 && camY < 36.8)
+                : (isBrisbane ? (clockRoomCamDist < 9.5 && camY > 26.2 && camY < 33.6)
+                  : (clockRoomCamDist < 9.5 && camY > 26.2 && camY < 32.15))))))
       );
       const weightRoomCamDist = Math.hypot(camX, camY - 21.05, camZ);
       weightRoomOpen = isLondon && !linkRoomOpen && !clockRoomOpen && (
@@ -16472,13 +18683,17 @@
       const cxDir = camX / lenXZ;
       const czDir = camZ / lenXZ;
 
-      // Belfry screens / cutaway walls: London has Gothic louvered screens; HK & Bern cupolas are open; Zurich has 4 cutaway Glockenstube walls
+      // Belfry screens / cutaway walls
       const belfryCamDist = Math.hypot(camX, camY - belfCenterY, camZ);
       belfryViewOpen = (isHK || isBern)
         ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 14.5) || belfryCamDist < 10.5))
         : (isZurich
           ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || (belfryCamDist < 11.0 && camY > 23.7 && camY < 32.0)))
-          : (!clockRoomOpen && !linkRoomOpen && !weightRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5)));
+          : (isOttawa
+            ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 17.5) || (belfryCamDist < 12.5 && camY > 14.2 && camY < 29.0)))
+            : (isBrisbane
+              ? (!clockRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || (belfryCamDist < 11.0 && camY > 34.4 && camY < 41.2)))
+              : (!clockRoomOpen && !linkRoomOpen && !weightRoomOpen && ((activePreset === 'belfry' && belfryCamDist < 15.5) || belfryCamDist < 11.5)))));
       visibleBelfryScreens = 0;
       if (isLondon) {
         for (let i = 0; i < scene.belfryScreenMeshes.length; i++) {
@@ -16503,6 +18718,17 @@
           }
         }
       }
+      if (isOttawa || isBrisbane) {
+        const bwList = isOttawa ? scene.ottawaBelfryWallMeshes : scene.brisbaneBelfryWallMeshes;
+        for (let f = 0; f < bwList.length; f++) {
+          const w = bwList[f];
+          if (!belfryViewOpen || (w.normal[0] * cxDir + w.normal[2] * czDir <= 0.28)) {
+            Mat4.identity(modelMat);
+            drawStandardMesh(scene.mainProg, w.mesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+            visibleBelfryScreens++;
+          }
+        }
+      }
 
       // 4 cutaway weight-shaft walls (London only, y = 16.80 .. 25.10)
       visibleWeightWalls = 0;
@@ -16519,7 +18745,13 @@
       }
 
       // 4 cutaway clock-stage walls: cover clock room outside, open near side(s) in Gears view
-      const activeClockWalls = isHK ? scene.hkClockWallMeshes : (isBern ? scene.bernClockWallMeshes : (isZurich ? scene.zurichClockWallMeshes : scene.clockWallMeshes));
+      const activeClockWalls = isHK
+        ? scene.hkClockWallMeshes
+        : (isBern
+          ? scene.bernClockWallMeshes
+          : (isZurich
+            ? scene.zurichClockWallMeshes
+            : (isOttawa ? scene.ottawaClockWallMeshes : (isBrisbane ? scene.brisbaneClockWallMeshes : scene.clockWallMeshes))));
       visibleClockWalls = 0;
       const clockFaceVisible = [true, true, true, true];
       for (let f = 0; f < activeClockWalls.length; f++) {
@@ -16548,12 +18780,20 @@
       }
 
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, isHK ? scene.hkCityMesh : (isBern ? scene.bernCityMesh : (isZurich ? scene.zurichCityMesh : scene.cityMesh)), modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(
+        scene.mainProg,
+        isHK ? scene.hkCityMesh : (isBern ? scene.bernCityMesh : (isZurich ? scene.zurichCityMesh : (isOttawa ? scene.ottawaCityMesh : (isBrisbane ? scene.brisbaneCityMesh : scene.cityMesh)))),
+        modelMat, [0,0,0], 0.0, mainLocs
+      );
 
       // Landscape terrain, roads, gardens & dynamic entities (no masonry noise)
       gl.uniform1f(mainLocs.uStoneNoise, 0.0);
       Mat4.identity(modelMat);
-      drawStandardMesh(scene.mainProg, isHK ? scene.hkLandscapeMesh : (isBern ? scene.bernLandscapeMesh : (isZurich ? scene.zurichLandscapeMesh : scene.landscapeMesh)), modelMat, [0,0,0], 0.0, mainLocs);
+      drawStandardMesh(
+        scene.mainProg,
+        isHK ? scene.hkLandscapeMesh : (isBern ? scene.bernLandscapeMesh : (isZurich ? scene.zurichLandscapeMesh : (isOttawa ? scene.ottawaLandscapeMesh : (isBrisbane ? scene.brisbaneLandscapeMesh : scene.landscapeMesh)))),
+        modelMat, [0,0,0], 0.0, mainLocs
+      );
 
       const SIG_COLORS = { red: [1.0, 0.14, 0.10], amber: [1.0, 0.72, 0.08], green: [0.12, 0.96, 0.34] };
       const SIG_Y = { red: 5.52, amber: 5.15, green: 4.78 };
@@ -16621,6 +18861,24 @@
         Mat4.translate(modelMat, zurichTram.x, 1.94, 70.5);
         if (zurichTram.dir < 0) Mat4.rotateY(modelMat, Math.PI);
         drawStandardMesh(scene.mainProg, scene.zurichTramMesh, modelMat, [0,0,0], 0.0, mainLocs);
+      } else if (isOttawa) {
+        bindStandardMesh(scene.ottawaBusMesh, mainLocs);
+        for (let i = 0; i < ottawaBuses.length; i++) {
+          const b = ottawaBuses[i];
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, 1.85, b.z);
+          if (b.dir < 0) Mat4.rotateY(modelMat, Math.PI);
+          drawBoundMesh(scene.ottawaBusMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
+      } else if (isBrisbane) {
+        bindStandardMesh(scene.brisbaneBusMesh, mainLocs);
+        for (let i = 0; i < brisbaneBuses.length; i++) {
+          const b = brisbaneBuses[i];
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, 1.85, b.z);
+          if (b.dir < 0) Mat4.rotateY(modelMat, Math.PI);
+          drawBoundMesh(scene.brisbaneBusMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
       } else {
         const VEHICLE_MESHES = { bus: scene.busMesh, cab: scene.cabMesh, car: scene.carMesh };
         ['bus', 'cab', 'car'].forEach((vType) => {
@@ -16645,7 +18903,7 @@
         });
       }
 
-      // Boats / Harbour Ferries / Limmat River Boats
+      // Boats / Harbour Ferries / Limmat & Brisbane River Boats
       if (isHK) {
         bindStandardMesh(scene.starFerryMesh, mainLocs);
         for (let i = 0; i < hkBoats.length; i++) {
@@ -16677,6 +18935,16 @@
           Mat4.rotateX(modelMat, Math.sin(b.bobPhase * 0.8) * 0.02);
           drawBoundMesh(scene.zurichBoatMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
         }
+      } else if (isBrisbane) {
+        bindStandardMesh(scene.brisbaneFerryMesh, mainLocs);
+        for (let i = 0; i < brisbaneBoats.length; i++) {
+          const b = brisbaneBoats[i];
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, Math.sin(b.bobPhase) * 0.07, b.z);
+          if (b.dir < 0) Mat4.rotateY(modelMat, Math.PI);
+          Mat4.rotateX(modelMat, Math.sin(b.bobPhase * 0.8) * 0.02);
+          drawBoundMesh(scene.brisbaneFerryMesh, modelMat, UNIT_TINT, [0,0,0], 0.0, mainLocs);
+        }
       } else if (isLondon) {
         bindStandardMesh(scene.boatMesh, mainLocs);
         for (let i = 0; i < boats.length; i++) {
@@ -16690,10 +18958,24 @@
       }
 
       // Animated Pedestrians & Seated Park Visitors (batched by body part mesh)
-      const renderPeds = isHK ? hkPedestrians : (isBern ? bernPedestrians : (isZurich ? zurichPedestrians : pedestrians));
+      const renderPeds = isHK
+        ? hkPedestrians
+        : (isBern
+          ? bernPedestrians
+          : (isZurich
+            ? zurichPedestrians
+            : (isOttawa ? ottawaPedestrians : (isBrisbane ? brisbanePedestrians : pedestrians))));
       for (let i = 0; i < renderPeds.length; i++) {
         const ped = renderPeds[i];
-        ped._gy = (isHK ? 1.88 : (isBern ? 1.98 : (isZurich ? zurichPedGroundY(ped.x, ped.z) : pedGroundY(ped.x, ped.z)))) + ped.jumpY;
+        ped._gy = (isHK
+          ? 1.88
+          : (isBern
+            ? 1.98
+            : (isZurich
+              ? zurichPedGroundY(ped.x, ped.z)
+              : (isOttawa
+                ? ottawaPedGroundY(ped.x, ped.z)
+                : (isBrisbane ? brisbanePedGroundY(ped.x, ped.z) : pedGroundY(ped.x, ped.z)))))) + ped.jumpY;
         ped._hipY = ped._gy + (ped.seated ? ped.seatYOffset : 0.46) * ped.scale;
         ped._upperYaw = ped.seated ? ped.restYaw + (ped.torsoTurn || 0) : ped.yaw;
       }
@@ -16967,6 +19249,48 @@
           const hMesh = b.hammerSide < 0 ? scene.zurichHammerMeshLeft : scene.zurichHammerMeshRight;
           drawStandardMesh(scene.mainProg, hMesh, modelMat, [1.0, 0.84, 0.44], st.glow * 0.55, mainLocs);
         });
+      } else if (isOttawa) {
+        Mat4.identity(modelMat);
+        drawStandardMesh(scene.mainProg, scene.ottawaBelfryRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+        OTTAWA_BELL_INFO.forEach((b, i) => {
+          const st = ottawaBellAnim[i];
+          const h = ottawaHammerAnim[i];
+          const isHovered = hoveredBell === b.id;
+          const hlAmount = Math.max(st.glow * 0.95, isHovered ? 0.62 : 0.0);
+          const vibScale = 1.0 + st.vibAmp * 0.011 * Math.sin(st.vibPhase);
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.pos[0], b.pos[1], b.pos[2]);
+          Mat4.scale(modelMat, vibScale, 1.0, vibScale);
+          drawStandardMesh(scene.mainProg, scene.ottawaBellMeshes[i], modelMat, [1.0, 0.84, 0.44], hlAmount, mainLocs);
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.hammerPivot[0], b.hammerPivot[1], b.hammerPivot[2]);
+          Mat4.rotateZ(modelMat, h.angle);
+          const hMesh = b.hammerSide < 0 ? scene.ottawaHammerMeshLeft : scene.ottawaHammerMeshRight;
+          drawStandardMesh(scene.mainProg, hMesh, modelMat, [1.0, 0.84, 0.44], st.glow * 0.55, mainLocs);
+        });
+      } else if (isBrisbane) {
+        Mat4.identity(modelMat);
+        drawStandardMesh(scene.mainProg, scene.brisbaneBelfryRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+        BRISBANE_BELL_INFO.forEach((b, i) => {
+          const st = brisbaneBellAnim[i];
+          const h = brisbaneHammerAnim[i];
+          const isHovered = hoveredBell === b.id;
+          const hlAmount = Math.max(st.glow * 0.95, isHovered ? 0.62 : 0.0);
+          const vibScale = 1.0 + st.vibAmp * 0.011 * Math.sin(st.vibPhase);
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.pos[0], b.pos[1], b.pos[2]);
+          Mat4.scale(modelMat, vibScale, 1.0, vibScale);
+          drawStandardMesh(scene.mainProg, scene.brisbaneBellMeshes[i], modelMat, [1.0, 0.86, 0.46], hlAmount, mainLocs);
+
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.hammerPivot[0], b.hammerPivot[1], b.hammerPivot[2]);
+          Mat4.rotateZ(modelMat, h.angle);
+          const hMesh = b.hammerSide < 0 ? scene.brisbaneHammerMeshLeft : scene.brisbaneHammerMeshRight;
+          drawStandardMesh(scene.mainProg, hMesh, modelMat, [1.0, 0.86, 0.46], st.glow * 0.55, mainLocs);
+        });
       } else {
         BELL_INFO.forEach((info, idx) => {
           const st = bellAnim[idx];
@@ -17101,6 +19425,49 @@
           Mat4.rotateZ(modelMat, clockworkState.pendulumAngle * 1.15);
           drawStandardMesh(scene.mainProg, scene.zurichPendulumMesh, modelMat, [1.0, 0.85, 0.45], 0.0, mainLocs);
           clockworkState.gearDrawCount = 7;
+        } else if (isOttawa) {
+          drawStandardMesh(scene.mainProg, scene.ottawaClockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+          const otActive = ottawaBellAnim.some((b) => b.glow > 0.08) || ottawaHammerAnim.some((h) => h.phase === 'lift' || h.phase === 'drop');
+          [
+            [-0.42, 32.92,  0.46,  1.0,  0.80, false],
+            [ 0.42, 32.92,  0.46, -1.0,  0.80, otActive],
+            [ 0.00, 33.42,  0.46,  0.65, 0.92, false],
+            [ 0.00, 33.42, -0.46, -0.65, 0.92, otActive]
+          ].forEach(([gx, gy, gz, rate, sc, fast]) => {
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, gx, gy, gz);
+            Mat4.rotateZ(modelMat, clockworkState.time * rate * (fast ? 2.4 : 1.0));
+            Mat4.scale(modelMat, sc, sc, sc);
+            drawStandardMesh(scene.mainProg, scene.zurichGearMesh, modelMat, [1.0, 0.85, 0.45], fast ? 0.20 : 0.0, mainLocs);
+          });
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, 0.95, 33.45, -1.10);
+          Mat4.rotateZ(modelMat, clockworkState.pendulumAngle * 1.1);
+          Mat4.scale(modelMat, 0.72, 0.72, 0.72);
+          drawStandardMesh(scene.mainProg, scene.zurichPendulumMesh, modelMat, [1.0, 0.85, 0.45], 0.0, mainLocs);
+          clockworkState.gearDrawCount = 5;
+        } else if (isBrisbane) {
+          drawStandardMesh(scene.mainProg, scene.brisbaneClockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
+          const bnActive = brisbaneBellAnim.some((b) => b.glow > 0.08) || brisbaneHammerAnim.some((h) => h.phase === 'lift' || h.phase === 'drop');
+          [
+            [-1.42, 28.48,  0.25,  1.4,  0.76, bnActive],
+            [ 1.42, 28.48,  0.25, -1.4,  0.76, bnActive],
+            [ 0.00, 29.15,  0.32,  0.60, 0.88, false],
+            [ 0.00, 29.75,  0.00, -0.90, 0.72, false]
+          ].forEach(([gx, gy, gz, rate, sc, fast]) => {
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, gx, gy, gz);
+            if (Math.abs(gx) > 1.0) Mat4.rotateX(modelMat, Math.PI * 0.5);
+            Mat4.rotateZ(modelMat, clockworkState.time * rate * (fast ? 2.8 : 1.0));
+            Mat4.scale(modelMat, sc, sc, sc);
+            drawStandardMesh(scene.mainProg, scene.zurichGearMesh, modelMat, [1.0, 0.86, 0.46], fast ? 0.24 : 0.0, mainLocs);
+          });
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, 0.0, 29.85, -1.52);
+          Mat4.rotateZ(modelMat, clockworkState.pendulumAngle * 1.15);
+          Mat4.scale(modelMat, 0.78, 0.78, 0.78);
+          drawStandardMesh(scene.mainProg, scene.zurichPendulumMesh, modelMat, [1.0, 0.86, 0.46], 0.0, mainLocs);
+          clockworkState.gearDrawCount = 5;
         } else {
           drawStandardMesh(scene.mainProg, isHK ? scene.hkClockRoomMesh : scene.clockRoomMesh, modelMat, [0, 0, 0], 0.0, mainLocs);
           renderClockwork(clockFaceVisible, minuteAngle, hourAngle, isHK);
@@ -17121,11 +19488,11 @@
         weightRoomDrawCount = 0;
       }
 
-      const dialY = isHK ? 23.6 : (isBern ? 17.85 : (isZurich ? 27.50 : 30.2));
-      const handMinZ = isHK ? 2.80 : (isBern ? 3.68 : (isZurich ? 3.57 : 3.29));
-      const handHrZ  = isHK ? 2.84 : (isBern ? 3.61 : (isZurich ? 3.50 : 3.33));
-      const activeMinHand = isHK ? scene.hkMinuteHandMesh : (isBern ? scene.bernMainMinHandMesh : (isZurich ? scene.zurichMinuteHandMesh : scene.minuteHandMesh));
-      const activeHrHand  = isHK ? scene.hkHourHandMesh : (isBern ? scene.bernMainHrHandMesh : (isZurich ? scene.zurichHourHandMesh : scene.hourHandMesh));
+      const dialY = isHK ? 23.6 : (isBern ? 17.85 : (isZurich ? 27.50 : (isOttawa ? 33.65 : (isBrisbane ? 30.00 : 30.2))));
+      const handMinZ = isHK ? 2.80 : (isBern ? 3.68 : (isZurich ? 3.57 : (isOttawa ? 3.24 : (isBrisbane ? 3.02 : 3.29))));
+      const handHrZ  = isHK ? 2.84 : (isBern ? 3.61 : (isZurich ? 3.50 : (isOttawa ? 3.29 : (isBrisbane ? 3.07 : 3.33))));
+      const activeMinHand = isHK ? scene.hkMinuteHandMesh : (isBern ? scene.bernMainMinHandMesh : (isZurich ? scene.zurichMinuteHandMesh : (isOttawa ? scene.ottawaMinuteHandMesh : (isBrisbane ? scene.brisbaneMinuteHandMesh : scene.minuteHandMesh))));
+      const activeHrHand  = isHK ? scene.hkHourHandMesh : (isBern ? scene.bernMainHrHandMesh : (isZurich ? scene.zurichHourHandMesh : (isOttawa ? scene.ottawaHourHandMesh : (isBrisbane ? scene.brisbaneHourHandMesh : scene.hourHandMesh))));
       const activeDialVis = isZurich ? zurichBelfryVisible : clockFaceVisible;
       const dialFaceCount = isBern ? 2 : 4;
       const minHL = (handDrag.active && handDrag.hand === 'minute') ? 0.68 : (hoveredHand === 'minute' ? 0.52 : 0.0);
@@ -17171,9 +19538,9 @@
       }
 
       /* --- 4. Illuminated Clock Dials --- */
-      const activeDialMesh = isHK ? scene.hkDialMesh : (isBern ? scene.bernDialMesh : (isZurich ? scene.zurichDialMesh : scene.dialMesh));
-      const activeDialTex  = isHK ? scene.hkClockTex : (isBern ? scene.bernClockTex : (isZurich ? scene.zurichClockTex : scene.clockTex));
-      const dialZ = isHK ? 2.74 : (isBern ? 3.56 : (isZurich ? 3.43 : 3.23));
+      const activeDialMesh = isHK ? scene.hkDialMesh : (isBern ? scene.bernDialMesh : (isZurich ? scene.zurichDialMesh : (isOttawa ? scene.ottawaDialMesh : (isBrisbane ? scene.brisbaneDialMesh : scene.dialMesh))));
+      const activeDialTex  = isHK ? scene.hkClockTex : (isBern ? scene.bernClockTex : (isZurich ? scene.zurichClockTex : (isOttawa ? scene.ottawaClockTex : (isBrisbane ? scene.brisbaneClockTex : scene.clockTex))));
+      const dialZ = isHK ? 2.74 : (isBern ? 3.56 : (isZurich ? 3.43 : (isOttawa ? 3.16 : (isBrisbane ? 2.94 : 3.23))));
       gl.useProgram(scene.dialProg);
       gl.uniformMatrix4fv(dialLocs.uViewProj, false, vpMat);
       gl.uniform3fv(dialLocs.uCamPos, eye);
@@ -17235,11 +19602,29 @@
       }
 
       /* --- 5. Grounded Contact Shadows & Warm Headlight / Streetlamp Pools --- */
-      const activeVehs = isHK ? hkVehicles : ((isBern || isZurich) ? [] : vehicles);
+      const activeVehs = isHK ? hkVehicles : (isLondon ? vehicles : []);
       const activeLanes = isHK ? HK_LANES : LANES;
-      const activePeds = isHK ? hkPedestrians : (isBern ? bernPedestrians : (isZurich ? zurichPedestrians : pedestrians));
-      const activeLampPools = isHK ? scene.HK_LAMP_POOLS : (isBern ? scene.BERN_LAMP_POOLS : (isZurich ? scene.ZURICH_LAMP_POOLS : scene.LAMP_POOLS));
-      const activeLampHalos = isHK ? scene.HK_LAMP_HALOS : (isBern ? scene.BERN_LAMP_HALOS : (isZurich ? scene.ZURICH_LAMP_HALOS : scene.LAMP_HALOS));
+      const activePeds = isHK
+        ? hkPedestrians
+        : (isBern
+          ? bernPedestrians
+          : (isZurich
+            ? zurichPedestrians
+            : (isOttawa ? ottawaPedestrians : (isBrisbane ? brisbanePedestrians : pedestrians))));
+      const activeLampPools = isHK
+        ? scene.HK_LAMP_POOLS
+        : (isBern
+          ? scene.BERN_LAMP_POOLS
+          : (isZurich
+            ? scene.ZURICH_LAMP_POOLS
+            : (isOttawa ? scene.OTTAWA_LAMP_POOLS : (isBrisbane ? scene.BRISBANE_LAMP_POOLS : scene.LAMP_POOLS))));
+      const activeLampHalos = isHK
+        ? scene.HK_LAMP_HALOS
+        : (isBern
+          ? scene.BERN_LAMP_HALOS
+          : (isZurich
+            ? scene.ZURICH_LAMP_HALOS
+            : (isOttawa ? scene.OTTAWA_LAMP_HALOS : (isBrisbane ? scene.BRISBANE_LAMP_HALOS : scene.LAMP_HALOS))));
 
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -17289,6 +19674,16 @@
         Mat4.scale(modelMat, 6.2, 1, 1.25);
         gl.uniformMatrix4fv(decalLocs.uModel, false, modelMat);
         gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+      } else if (isOttawa || isBrisbane) {
+        const bList = isOttawa ? ottawaBuses : brisbaneBuses;
+        for (let i = 0; i < bList.length; i++) {
+          const b = bList[i];
+          Mat4.identity(modelMat);
+          Mat4.translate(modelMat, b.x, 1.875, b.z);
+          Mat4.scale(modelMat, 5.6, 1, 1.35);
+          gl.uniformMatrix4fv(decalLocs.uModel, false, modelMat);
+          gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+        }
       }
 
       for (let i = 0; i < activePeds.length; i++) {
@@ -17352,14 +19747,24 @@
           Mat4.scale(modelMat, 2.4, 1, 1.35);
           gl.uniformMatrix4fv(decalLocs.uModel, false, modelMat);
           gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+        } else if (isOttawa || isBrisbane) {
+          const bList = isOttawa ? ottawaBuses : brisbaneBuses;
+          for (let i = 0; i < bList.length; i++) {
+            const b = bList[i];
+            Mat4.identity(modelMat);
+            Mat4.translate(modelMat, b.x + b.dir * 7.6, 1.88, b.z);
+            Mat4.scale(modelMat, 2.6, 1, 1.45);
+            gl.uniformMatrix4fv(decalLocs.uModel, false, modelMat);
+            gl.drawElements(gl.TRIANGLES, scene.softDiscMesh.indexCount, gl.UNSIGNED_SHORT, 0);
+          }
         }
       }
 
       /* --- 5b. Atmospheric Additive Halo Sprites --- */
-      if (mood.dialGlow > 0.30) {
+      if (mood.dialGlow > 0.30 || isOttawa) {
         const camRight = [viewMat[0], viewMat[4], viewMat[8]];
         const camUp    = [viewMat[1], viewMat[5], viewMat[9]];
-        const haloGain = Math.min(1.0, (mood.dialGlow - 0.25) / 0.75);
+        const haloGain = Math.min(1.0, Math.max(0.0, (mood.dialGlow - 0.25) / 0.75));
         gl.enable(gl.DEPTH_TEST);
         gl.depthMask(false);
         gl.enable(gl.BLEND);
@@ -17382,29 +19787,52 @@
           gl.drawElements(gl.TRIANGLES, scene.glowQuadMesh.count, gl.UNSIGNED_SHORT, 0);
         };
 
-        if (isHK) {
-          drawHalo(0, 30.20, 0, 3.4, [1.0, 0.78, 0.42], 0.22 + hkBellAnim.glow * 0.36);
-          drawHalo(0, 33.40, 0, 2.2, [0.98, 0.94, 0.86], 0.14);
-          for (let i = 0; i < scene.HK_HALOS.length; i++) {
-            const h = scene.HK_HALOS[i];
-            drawHalo(h.x, h.y, h.z, h.size, h.color, h.alpha);
-          }
-        } else if (isBern) {
-          drawHalo(0, 35.60, 0, 3.2, [1.0, 0.80, 0.42], 0.24 + belfryGlowMax * 0.35);
-          drawHalo(2.15, 11.80, 4.10, 2.2, [1.0, 0.84, 0.48], bernShowState.active ? 0.32 : 0.12);
-        } else if (isZurich) {
-          drawHalo(0, 27.50, 0, 3.6, [1.0, 0.80, 0.44], 0.22 + belfryGlowMax * 0.36);
-          drawHalo(0, 32.72, 3.65, 1.6, [1.0, 0.82, 0.48], 0.26);
-        } else {
-          drawHalo(0, 40.38, 0, 2.8, [1.0, 0.84, 0.44], 0.56);
-          [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
-            drawHalo(lx, 36.52, lz, 0.85, [1.0, 0.78, 0.36], 0.42);
-          });
+        // Always-on eternal flame glow at Ottawa Centennial Flame (Day & Dusk/Night)
+        if (isOttawa) {
+          const flick = 0.85 + 0.15 * Math.sin(simTime * 11.0 + Math.sin(simTime * 4.3));
+          gl.uniform3f(glowLocs.uCenter, 0, 3.55, 22.0);
+          gl.uniform1f(glowLocs.uSize, 2.35 * flick);
+          gl.uniform3f(glowLocs.uColor, 1.0, 0.56, 0.14);
+          gl.uniform1f(glowLocs.uAlpha, (mood.dialGlow > 0.30 ? 0.56 : 0.34) * flick);
+          gl.drawElements(gl.TRIANGLES, scene.glowQuadMesh.count, gl.UNSIGNED_SHORT, 0);
+          gl.uniform3f(glowLocs.uCenter, 0, 3.78, 22.0);
+          gl.uniform1f(glowLocs.uSize, 1.15 * flick);
+          gl.uniform3f(glowLocs.uColor, 1.0, 0.86, 0.34);
+          gl.uniform1f(glowLocs.uAlpha, (mood.dialGlow > 0.30 ? 0.62 : 0.42) * flick);
+          gl.drawElements(gl.TRIANGLES, scene.glowQuadMesh.count, gl.UNSIGNED_SHORT, 0);
         }
 
-        for (let i = 0; i < activeLampHalos.length; i++) {
-          const lh = activeLampHalos[i];
-          drawHalo(lh.x, lh.y, lh.z, lh.size, lh.color, 0.32);
+        if (mood.dialGlow > 0.30) {
+          if (isHK) {
+            drawHalo(0, 30.20, 0, 3.4, [1.0, 0.78, 0.42], 0.22 + hkBellAnim.glow * 0.36);
+            drawHalo(0, 33.40, 0, 2.2, [0.98, 0.94, 0.86], 0.14);
+            for (let i = 0; i < scene.HK_HALOS.length; i++) {
+              const h = scene.HK_HALOS[i];
+              drawHalo(h.x, h.y, h.z, h.size, h.color, h.alpha);
+            }
+          } else if (isBern) {
+            drawHalo(0, 35.60, 0, 3.2, [1.0, 0.80, 0.42], 0.24 + belfryGlowMax * 0.35);
+            drawHalo(2.15, 11.80, 4.10, 2.2, [1.0, 0.84, 0.48], bernShowState.active ? 0.32 : 0.12);
+          } else if (isZurich) {
+            drawHalo(0, 27.50, 0, 3.6, [1.0, 0.80, 0.44], 0.22 + belfryGlowMax * 0.36);
+            drawHalo(0, 32.72, 3.65, 1.6, [1.0, 0.82, 0.48], 0.26);
+          } else if (isOttawa) {
+            drawHalo(0, 23.00, 0, 4.2, [1.0, 0.80, 0.42], 0.22 + belfryGlowMax * 0.36);
+            drawHalo(0, 33.65, 3.40, 2.8, [1.0, 0.92, 0.72], 0.18);
+          } else if (isBrisbane) {
+            drawHalo(0, 38.20, 0, 3.8, [1.0, 0.82, 0.44], 0.24 + belfryGlowMax * 0.36);
+            drawHalo(0, 15.20, 14.30, 5.2, [1.0, 0.78, 0.42], 0.18);
+          } else {
+            drawHalo(0, 40.38, 0, 2.8, [1.0, 0.84, 0.44], 0.56);
+            [[-2.18, -2.18], [2.18, -2.18], [-2.18, 2.18], [2.18, 2.18]].forEach(([lx, lz]) => {
+              drawHalo(lx, 36.52, lz, 0.85, [1.0, 0.78, 0.36], 0.42);
+            });
+          }
+
+          for (let i = 0; i < activeLampHalos.length; i++) {
+            const lh = activeLampHalos[i];
+            drawHalo(lh.x, lh.y, lh.z, lh.size, lh.color, 0.32);
+          }
         }
 
         if (isLondon) {

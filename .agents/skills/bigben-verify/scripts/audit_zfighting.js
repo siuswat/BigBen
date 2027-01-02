@@ -406,3 +406,47 @@ auditGroup(
   ],
   { minArea: 0.25 }
 );
+
+auditGroup(
+  'OTTAWA TOWER + ROOMS',
+  [
+    ['ottawaStaticMesh', scene.ottawaStaticMesh],
+    ['ottawaClockWalls', scene.ottawaClockWallMeshes],
+    ['ottawaBelfryWalls', scene.ottawaBelfryWallMeshes],
+    ['ottawaClockRoom', scene.ottawaClockRoomMesh],
+    ['ottawaBelfryRoom', scene.ottawaBelfryRoomMesh],
+  ],
+  { minArea: 0.08 }
+);
+
+auditGroup(
+  'OTTAWA CITY + LANDSCAPE',
+  [
+    ['ottawaStaticMesh', scene.ottawaStaticMesh],
+    ['ottawaCityMesh', scene.ottawaCityMesh],
+    ['ottawaLandscapeMesh', scene.ottawaLandscapeMesh],
+  ],
+  { minArea: 0.25 }
+);
+
+auditGroup(
+  'BRISBANE TOWER + ROOMS',
+  [
+    ['brisbaneStaticMesh', scene.brisbaneStaticMesh],
+    ['brisbaneClockWalls', scene.brisbaneClockWallMeshes],
+    ['brisbaneBelfryWalls', scene.brisbaneBelfryWallMeshes],
+    ['brisbaneClockRoom', scene.brisbaneClockRoomMesh],
+    ['brisbaneBelfryRoom', scene.brisbaneBelfryRoomMesh],
+  ],
+  { minArea: 0.08 }
+);
+
+auditGroup(
+  'BRISBANE CITY + LANDSCAPE',
+  [
+    ['brisbaneStaticMesh', scene.brisbaneStaticMesh],
+    ['brisbaneCityMesh', scene.brisbaneCityMesh],
+    ['brisbaneLandscapeMesh', scene.brisbaneLandscapeMesh],
+  ],
+  { minArea: 0.25 }
+);

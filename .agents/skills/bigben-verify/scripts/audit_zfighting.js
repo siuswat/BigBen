@@ -384,3 +384,25 @@ auditGroup(
   ],
   { minArea: 0.25 }
 );
+
+auditGroup(
+  'ZURICH TOWER + ROOMS',
+  [
+    ['zurichStaticMesh', scene.zurichStaticMesh],
+    ['zurichClockWalls', scene.zurichClockWallMeshes],
+    ['zurichBelfryWalls', scene.zurichBelfryWallMeshes],
+    ['zurichClockRoom', scene.zurichClockRoomMesh],
+    ['zurichBelfryRoom', scene.zurichBelfryRoomMesh],
+  ],
+  { minArea: 0.08 }
+);
+
+auditGroup(
+  'ZURICH CITY + LANDSCAPE',
+  [
+    ['zurichStaticMesh', scene.zurichStaticMesh],
+    ['zurichCityMesh', scene.zurichCityMesh],
+    ['zurichLandscapeMesh', scene.zurichLandscapeMesh],
+  ],
+  { minArea: 0.25 }
+);
